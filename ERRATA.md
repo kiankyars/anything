@@ -1,13 +1,13 @@
 # Printed lines that need a correction
 
-558 guessed lines in 520 OEIS entries do not hold exactly as printed. Most of them are nearly right: only the starting index or the stated range is off. The full list is in [`bulk/errata.csv`](bulk/errata.csv). Nothing has been reported to the OEIS yet, and a person should check each line before doing so.
+542 guessed lines in 520 OEIS entries do not hold exactly as printed. Most of them are nearly right: only the starting index or the stated range is off. The full list is in [`bulk/errata.csv`](bulk/errata.csv). Nothing has been reported to the OEIS yet, and a person should check each line before doing so.
 
 | Kind | Lines | Meaning |
 |---|---|---|
-| index shift | 218 | True after shifting the index by one or two, usually because the sequence starts at n = 1 and the formula counts from 0 |
-| range | 288 | True from a later n than printed, or printed without any range |
+| index shift | 209 | True after shifting the index by one or two, usually because the sequence starts at n = 1 and the formula counts from 0 |
+| range | 287 | True from a later n than printed, or printed without any range |
 | misprint | 8 | A sign, factor or term is missing or wrong |
-| wrong | 30 | Contradicts the exact values and is not repaired by a shift |
+| wrong | 24 | Contradicts the exact values and is not repaired by a shift |
 | noted in the entry | 14 | The entry already says that the line is wrong |
 
 
@@ -15,10 +15,8 @@
 
 | Sequence | Printed | What is wrong |
 |---|---|---|
-| [A010466](https://oeis.org/A010466) | Conjecture: Equals Sum_{k>=0} A210067(k) / exp(k*Pi). - _Simon Plouffe_, Sep 09 2025 | The sum over A210067 is sqrt(8)-2 (PROVED), not sqrt(8). |
-| [A010466](https://oeis.org/A010466) | Equals Sum_{k>=0} A210067(k)/exp(k*Pi) | The sum over A210067 is sqrt(8)-2 = 0.828427... (proved), not sqrt(8). |
-| [A095813](https://oeis.org/A095813) | Empirical: Sum_{n>=1} a(n)/exp(Pi*n) = -13/8 - (5/8)*sqrt(5) + (5/8)*sqrt(10 + 6*sqrt(5)). - _Simon Plouffe_, Mar 01 2021 | Corrected and PROVED: the right side is the value at exp(-2*Pi), i.e. Sum_{n>=1} a(n)/exp(2*Pi*n). |
-| [A095813](https://oeis.org/A095813) | Sum_{n>=1} a(n)/exp(Pi*n) = -13/8 - (5/8)*sqrt(5) + (5/8)*sqrt(10 + 6*sqrt(5)) | Wrong exponent: the right side is Sum_{n>=1} a(n)/exp(2*Pi*n) (proved). At exp(-Pi) the sum is 0.0413433..., the claim gives 0.00186395... |
+| [A010466](https://oeis.org/A010466) | Conjecture: Equals Sum_{k>=0} A210067(k) / exp(k*Pi). - _Simon Plouffe_, Sep 09 2025 | The sum over A210067 is sqrt(8)-2 = 0.828427... (proved), not sqrt(8). |
+| [A095813](https://oeis.org/A095813) | Empirical: Sum_{n>=1} a(n)/exp(Pi*n) = -13/8 - (5/8)*sqrt(5) + (5/8)*sqrt(10 + 6*sqrt(5)). - _Simon Plouffe_, Mar 01 2021 | Wrong exponent: the right side is Sum_{n>=1} a(n)/exp(2*Pi*n) (proved). At exp(-Pi) the sum is 0.0413433..., the claim gives 0.00186395... |
 | [A126364](https://oeis.org/A126364) | Conjecture: a(n) = 3*a(n-1) - A025565(n), n >= 2. - _Daniel Forgues_, Aug 23 2011 | True for 2<=n<=11, false at n=12: a(12)=1161634 but 3*a(11)-A025565(12)=1161632. Reason: 3*a(n-1)-a(n) is twice the number of (n-1)-digit words ending in the digit 0, which equals 2*A005773(n-1)=A025565(n) only while such a word cannot run past the digit 9. |
 | [A132970](https://oeis.org/A132970) | Empirical: Sum_{n>=0} a(n) / exp(n*Pi) = (1/2) * exp(-Pi/24) * Pi^(1/4) * 2^(7/8) * sqrt(2) * (3^(1/2)-1) / Gamma(3/4) = A388601. | The definition phi(-x)*chi(-x) matches all published terms. At q=exp(-Pi) its value is 0.874029132555708, but the right side is 0.904861541919. The certified ratio is 0.965925826289, which equals cos(Pi/12), so the claim is off by exactly that factor. |
 | [A132972](https://oeis.org/A132972) | Empirical: Sum_{n>=0} a(n) / exp(n*Pi) = (1/3) * Pi^(1/3) * 3^(2/3) * Gamma(3/4)^(4/3) * (sqrt(2) * (1+3^(1/2)))^(1/3) / Gamma(11/12)^(1/3) / Gamma(7/12) / Gamma(2/3)^(2/3) = A388602. - _Simon Plouffe_, Sep 18 2025 | Corrected and PROVED: multiply the right side by (sqrt(6)-sqrt(2)); it then equals (2*sqrt(3)-2)^(1/3). |
@@ -31,14 +29,10 @@
 | [A265382](https://oeis.org/A265382) | a(n) = 2*a(n-1) - 2*a(n-2) - a(n-3) + a(n-4) for n>4 | At n=5 the published value is 27, the formula gives 10. The other formulas of the entry are proved. |
 | [A266839](https://oeis.org/A266839) | Conjecture: a(n) = 2*4^n - 61*8^floor(n/2)/16 - 1 for odd n > 2; a(n) = 23*8^(n/2)/16 for even n > 3. - _Karl V. Keller, Jr._, Dec 16 2021 | first failure at n=3: true 97, formula 193/2 |
 | [A266839](https://oeis.org/A266839) | a(n) = 2*4^n - 61*8^floor(n/2)/16 - 1 for odd n > 2 (Karl V. Keller, Jr.) | Gives 193/2 at n=3, the true value is 97. |
-| [A272706](https://oeis.org/A272706) | Conjecture: a(n) = 3*4^n - 8*2^n + 9. - _Lars Blomberg_, Jul 08 2016 | first failure at n=0: true 1, formula 4 |
 | [A277560](https://oeis.org/A277560) | a(n) = (-1)*(-1 + (-1)^n)*(-1 - 10^n)/18 for n>0. (End) | first failure at n=1: true 11, formula -11/9 |
 | [A283644](https://oeis.org/A283644) | G.f.: (1 + x + x^2 - 99*x^3 + x^4 - 99*x^5 - 9999*x^6 + 1009901*x^7 - ...) / ((1-x)*(1+x)*(1-10*x)*(1+x^2)*(1+x^4)) and a(n) = 10*a(n-1) + a(n-8) - 10*a(n-9) for n>11 | Contradicts the published terms: the g.f. gives a(2)=111 but a(2)=101, and the recurrence fails at n=12. Correct g.f., proved here: (1 + 11x + 100x^2 + 1090x^3 + 10000x^4 + 109000x^5 + 1001000x^6 + 10891000x^7 - 10^7 x^9 + 10^7 x^10 - 9*10^7 x^11 + 10^8 x^15) / ((1-x^2)(1-10^8 x^8)). |
 | [A283644](https://oeis.org/A283644) | G.f.: (1 + x + x^2 - 99*x^3 + x^4 - 99*x^5 - 9999*x^6 + 1009901*x^7 - 100*x^9 - 10000*x^10 + 1010000*x^11 - 100000000*x^12) / ((1 - x)*(1 + x)*(1 - 10*x)*(1 + x^2)*(1 + x^4)). | first difference at n=2: true 101, formula 111 |
-| [A283644](https://oeis.org/A283644) | a(n) = 10*a(n-1) + a(n-8) - 10*a(n-9) for n>11. | fails first at n=12 |
 | [A285563](https://oeis.org/A285563) | Empirical g.f.: (1 + x - x^2 + 2*x^3 - 6*x^4 - 64*x^8 + 128*x^9 + 64*x^10 - 128*x^11) / ((1-x)*(1+x)*(1-2*x)*(1-2*x^2)*(1+2*x^2)) | Fails first at n=36, beyond the published terms: a(36)=120257773568, the formula gives 137437642752. Confirmed by a second independent simulation. The entry does not mention this yet. |
-| [A286772](https://oeis.org/A286772) | a(n) = 1 for n>2. | first failure at n=3: true 14, formula 1 |
-| [A286772](https://oeis.org/A286772) | a(n) = 2^(n+1) - 2 for n>2. | first failure at n=4: true 1, formula 30 |
 | [A287199](https://oeis.org/A287199) | a(n) = 2^(n-1) - 1 for n odd. | first failure at n=1: true 3, formula 0 |
 | [A320140](https://oeis.org/A320140) | Empirical: Sum_{n>=0} a(n) / exp(n*Pi) = -(128/15) * (-3+3^(1/2)) * 10^(1/4) * (2-sqrt(2))^(9/2) * (5/2+5^(1/2)) * Pi^4 * Gamma(7/8)^9 / (2+sqrt(2))^(1/2) * (5-5^(1/2))^(3/2) / (5^(1/2)+1)^3 / Gamma(11/12)^2 / … | Corrected and PROVED: the sum is (Pi/Gamma(3/4)^4)*sqrt(2+sqrt(2))/2/((6*sqrt(3)-9)^(1/4)*sqrt(5*sqrt(5)-10)) = 1.0906688539950340... |
 | [A388479](https://oeis.org/A388479) | Empirical: Equals Sum_{k>=0} A092924(k) / exp(k*Pi). | Sign: the sum over A092924 equals minus this constant (PROVED, and so stated in A092924). |

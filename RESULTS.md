@@ -1,22 +1,28 @@
 # Conjectures settled one by one
 
-82 conjectures printed in the OEIS: 63 proved, 19 disproved. Each has a proof checked by the Lean kernel (`Settled/`) or, for a counterexample too heavy for Lean, a short program (`refuted/`). Most of them are easy once looked at; the level is given for each one. "Nothing found" means that a short search found no earlier proof, not that none exists. No mathematician has reviewed this file.
+80 conjectures printed in the OEIS: 61 proved, 19 disproved. Each has a proof checked by the Lean kernel (`Settled/`) or, for a counterexample too heavy for Lean, a short program (`refuted/`). Most of them are easy once looked at; the level is given for each one. "Nothing found" means that a short search found no earlier proof, not that none exists. No mathematician has reviewed this file.
 
 | Sequence | Result | In one sentence |
 |---|---|---|
 | [A046960](#a046960) | false | The record values of the Bessel function J_0 seem to come every 710 steps, because 710 is almost a multiple of 2*Pi. The tiny mismatch adds up: after 25732 the next record is not 26442 but only 129725. |
 | [A046961](#a046961) | false | The regular steps of 710 are interrupted after 25743: the next record is 26431 instead of 26453. The steps of 710 then resume and last until 77551, so the simple formula is false, but the pattern does not vanish at once. |
+| [A182336](#a182336) | proved | a(n) is the smallest number m >= n whose binary form differs from that of n in exactly 4 places. Greathouse conjectured in 2012 that n+1 <= a(n) <= 9n/8 + 1 for every n > 96, and this is now proved for all such n. |
+| [A188570](#a188570) | false | Clark Kimberling conjectured in 2024 that every prime divides infinitely many of the numbers a(n), where a(n) is the rational part of (1+sqrt(2)+sqrt(3))^n. This is false: the prime 23 divides none of them, because the numbers repeat modulo 23 with period 22 and no value in that cycle is 0. |
 | [A231548](#a231548) | false | The conjecture says the sum of the non-divisors of n never drops when you go from n-3 to n. It does drop at n = 332640, by about ten thousand, because that number has unusually many divisors. This is the first time it happens. |
 | [A317587](#a317587) | false | For a prime p, the conjecture says that whenever a(p) is odd it must be the next prime after p. For p = 198139 the value is 198151, which is odd but equals 19 times 10429. This is the smallest prime where the rule fails. |
 | [A026002](#a026002) | proved | J. M. Bergot conjectured that an array with n(n-1)+1 in its first row and column, filled by the rule west + north-west + north, has this sequence (the Delannoy numbers two steps off the diagonal) on its main diagonal. This is now proved for all n >= 1: the array is the average of two shifted Delannoy arrays. |
 | [A103528](#a103528) | proved | Mikhail Kurkov conjectured that the sum of 2^(k-1) over all k < n with n == k (mod 2^k) equals (b(n) - b(n-1) - 1)/2 for n > 1, where b(n) adds up the numbers n-k rounded down to multiples of 2^k for k = 0 to floor(log2 n). This is now proved as an exact identity, with no truncated subtraction or division. |
 | [A164012](#a164012) | proved | R. J. Mathar conjectured that for every n > 36 the 12th smallest number whose largest divisor not exceeding its square root is n equals n*(n+11). This is now proved for all n > 36. |
+| [A182614](#a182614) | proved | a(n) is the smallest whole number k for which k divided by the n-th power of the golden ratio, rounded down, equals n. Wu's 2023 recurrence (for all n > 6) and generating function are now proved, because a(n) equals n times the n-th Lucas number, plus 1 when n is odd. |
+| [A203165](#a203165) | proved | Take the first n terms of 3,4,1,2,3,4,1,2,... and add up all products of n-1 of them. Mathar's 2013 conjectures that these sums satisfy a(n) = 48a(n-4) - 576a(n-8), here proved for all n >= 9, and have the stated generating function are now proved. |
 | [A242396](#a242396) | false | Someone guessed a formula from the first 61 values. It uses a growth rate of 30/13, but the true rate is 4/sqrt(3), which is very slightly larger. The gap first shows at n = 97, where the formula gives 224 and the correct count is 226. |
+| [A306562](#a306562) | proved | Start with 1, add the next number, subtract the next two, add the next three, and so on. The running totals turn around exactly j(j+1)/2 steps after the initial 1 (j = 1, 2, 3, ...), and the j-th turning value is ((-1)^(j+1)(2j+1)(2j^2+2j+5)+21)/16, as Alcover conjectured in 2019. |
 | [A329278](#a329278) | proved | Peter Kagey conjectured that the list of triangular numbers k(k+1)/2 mod 2^n, for k = 0 to 2^n - 1, steps down at exactly 2^(n-1) - 1 places for every n > 0. This is now proved: each descent is one subtraction of 2^n, so counting them is a single division. |
 | [A343311](#a343311) | proved | Robert Israel conjectured that the numbers x+y+z, with x, y, z distinct positive integers and x*y*z divisible by x+y+z, are exactly the composite numbers except 4, 8, 9 and 25. This is now proved in both directions. |
 | [A382074](#a382074) | false | The refutation stands. If a prime p equals q + 2^k with q an odd prime, then x = 2q and 2p - x = 2^(k+1) always solve phi(x) + phi(2p - x) = phi(2p). The conjecture amounts to saying that primes p > 2 not of that form have no solution at all. That holds for the first 49 such primes after 2 but fails at p = 3697, where 959 + 6435 = 7394 and 816 + 2880 = 3696. It is not a one-off: 115 of the 1245 such primes between 2 and 10^5 fail. The author would very likely accept this, because his own published table already lists a(7394) = 1. It is a real but modest result: a numerical pattern that breaks once the numbers get larger, not a deep statement. |
 | [A403966](#a403966) | false | The conjecture says that from n = 7 on, no a(n) is divisible by the square of a prime. That is false: a(1589), a number with 4469 digits, is divisible by 1709 squared, and a(1590) has the same value. I confirmed this with a separate program built only from the definition. The failure is real but not very surprising. The conjecture was five days old, and the published table stops at n = 450. A rough probability estimate, not a proof, also suggests that such square factors should turn up occasionally as n grows. The related entry A403965 has a similar conjecture, which this example does not settle. |
 | [A084199](#a084199) | false | The conjecture says every prime appears as a value. The prime 5 never can, because whenever 5 would qualify, the smaller prime 2 qualifies as well. This is certain and machine-checked, but very easy. |
+| [A044279](#a044279) | proved | Take the numbers k whose base-9 expansion contains the string 31 while that of k-1 does not; Harvey P. Dale conjectured in 2025 that the decimal digit sum of such a k is always a multiple of 9 or one more than a multiple of 9. This is true, because the last base-9 digit of such a k must be 0 or 1. |
 | [A104863](#a104863) | false | Start with 10 and 30. Each new number is the hypotenuse of a right triangle whose legs are the two previous numbers, rounded down: 10, 30, 31, 43, 53, 68, ... In 2010 Ralf Stephan conjectured that from the 13th term on, the numbers follow a simple Fibonacci formula. The OEIS listed only 32 terms at the time, and the formula fits every one from the 13th to the 32nd. It fails at the very next term: the 33rd number is 43873, but the formula gives 43874, and the gap grows from there. The add-on rule he printed also has a sign typo (+1 should be -1), but the corrected rule fails at the same place. |
 | [A224928](#a224928) | proved | Triangular numbers are 0, 1, 3, 6, 10, 15, ... The powers 8, 32, 128, 512, ... (2 to an odd power above 1) are never a sum of two of them. |
 | [A285129](#a285129) | false | Take the endless 0/1 word built by repeatedly replacing 0 with 10 and 1 with 0000, and list where the zeros stand: 2, 4, 6, 8, 9, ... The conjecture says the n-th zero always stands less than 1 away from n times 1.3903. The second zero already breaks this: it stands at 4, but 2 times 1.3903 is only 2.78. This is not just a slip at the start. Among the first 833,049 zeros, only the 1st and the 8th obey the rule, and the gap keeps growing without limit (about 651 at n = 448,894 and about 1,589 at n = 2,948,041). Neither a different constant nor a wider fixed margin can rescue the statement. It is an easy refutation, because the failure is visible in the first few listed terms. |
@@ -27,23 +33,18 @@
 | [A092028](#a092028) | proved | Look for the smallest m > 1 that divides n^m - 1. It is always a prime, namely the smallest prime factor of n - 1. |
 | [A133907](#a133907) | proved | Two different-looking tests for a prime p, one with a binomial coefficient and one with a sum of powers, are passed by exactly the same primes. So the smallest prime passing one test is also the smallest passing the other. |
 | [A142591](#a142591) | proved | Take a composite number, add each divisor to its partner, and ask that the most balanced pair's sum divides all the other sums. Such a number is always a product of exactly two primes p and q, with p+q dividing pq+1. |
-| [A182336](#a182336) | proved | To reach a larger number that differs from n in exactly four binary digits, you never have to go more than about one eighth above n (once n is bigger than 96). |
-| [A182614](#a182614) | proved | The sequence is n times the n-th power of the golden ratio, rounded up. That turns out to be n times the n-th Lucas number, plus 1 when n is odd, and this explains the guessed recurrence and generating function. |
 | [A187916](#a187916) | proved | The sequence is the Catalan numbers with a small correction at even positions. A rule that computes each term from the four before it, guessed by computer, holds for every n. |
-| [A188570](#a188570) | false | Raise 1 + sqrt 2 + sqrt 3 to the n-th power and keep the whole-number part that carries no root. The entry guessed that every prime divides infinitely many of these numbers; in fact 23 divides none of them. |
-| [A203165](#a203165) | proved | Take the first n numbers of 3, 4, 1, 2, 3, 4, 1, 2, ... and add up all products that leave out exactly one of them. From the ninth value on, each result is 48 times the value four places back minus 576 times the value eight places back. |
 | [A210196](#a210196) | proved | A number triangle made by a two-step recipe for polynomials has a simple formula: its first column is all 1s, and every other entry is twice the matching coefficient of (1+2x)^(n-1). |
 | [A219431](#a219431) | proved | Overpartitions are ways of writing a number as a sum in which some parts may carry an extra mark. A sequence built from counting them for square numbers leaves remainder 2 on division by 4 at odd positions and 0 at even positions. |
 | [A221130](#a221130) | proved | Some whole numbers can be written as a multiple of a power of two plus the exponent, with the multiplier smaller than that power. The first time n such numbers come in a row is exactly at 2^(2n-1) + n. |
 | [A237930](#a237930) | proved | The numbers 3, 10, 31, 94, 283, ... (each is three times the previous one plus 1) never have a prime factor that leaves remainder 11, 13, 23, 61, 71 or 73 on division by 84. |
 | [A266753](#a266753) | proved | The cellular automaton "Rule 163", started from one black cell, adds the two digits 1 0 to the end of its row at every step after the first. So the row, read as a binary number, is exactly (7*4^n - 4)/6, and all the guessed formulas in the entry are right. |
 | [A266982](#a266982) | proved | The black-and-white pattern that the cellular automaton Rule 81 grows from one black cell can be read off from a simple sum. The n-th cell is black exactly when floor((n-2)/1) + floor((n-2)/2) + ... is odd. |
-| [A267604](#a267604) | proved | In this simple black-and-white cell pattern, every row after the first has exactly one white cell, and it slides one step left each time. So the middle column is all black except for one cell, which gives an exact formula. |
 | [A284005](#a284005) | proved | The terms are products that depend on the ones in the binary digits of n. A guessed formula that builds a term from other terms with binomial coefficients is always right, because it is the binomial theorem in disguise. |
 | [A284364](#a284364) | proved | Start with 1 and keep replacing every 0 by 1 and every 1 by 101010. In the endless string this produces, the share of 1s settles at (sqrt(21)+1)/10, about 55.8 percent. |
 | [A295520](#a295520) | proved | Take the smallest number that turns n into a prime when the two are combined bit by bit with XOR. For every odd n from 5 on, this number is exactly one less than for the even number just before n. |
 | [A302706](#a302706) | proved | Take whole numbers x <= y up to n and divide x^2+y^2 by x+y. The largest remainder you can get is close to 2n, about as big as it could possibly be, and it only happens when x and y are both close to n. |
-| [A306562](#a306562) | proved | Add and subtract the numbers 1, 2, 3, ... in blocks of growing length with alternating signs. The turning points 3, -4, 14, -24, 46, ... follow one explicit cubic formula for ever. |
+| [A337949](#a337949) | proved | For n >= 1 let a(n) = 2^(n(n-1)/2) + 2^(n(n+1)/2). The entry conjectures that the remainders of a(1), a(2), a(3), ... modulo 3 repeat in the pattern 0, 1, 0, 2, and this is now proved by an easy parity argument. |
 | [A340991](#a340991) | proved | A number triangle built by repeatedly combining the list of primes with itself can also be produced row by row with a short rule. The rule has nothing to do with primes: it works for any list of numbers. |
 | [A364919](#a364919) | proved | At each step this sequence takes the smallest unused number that can be built from an allowed set of primes. In the end it uses every positive whole number exactly once. |
 | [A372420](#a372420) | proved | Look at the p-th term for an odd prime p. If p leaves remainder 1 on division by 4, the term is 5 more than a multiple of p; if p leaves remainder 3, it is 1 less than a multiple of p. |
@@ -75,15 +76,12 @@
 | [A384350](#a384350) | proved | A subset of {1..n} contains an element that is a sum of distinct non-elements exactly when its elements can be split into pairwise disjoint strict partitions in more than one way. So the two ways of counting subsets give the same sequence for every n. |
 | [A391620](#a391620) | proved | A partition of n, written in decreasing order, is the list of neighbour sums (c1+c2, c2+c3, ...) of some composition with all parts at least 2 exactly when all its parts are at least 4. So the partitions counted by the sequence are precisely those with least part below 4. |
 | [A394343](#a394343) | proved | The numbers that cannot be written as (x*y + gcd(x-1,y-1) + 1)/2 with x, y >= 3 all leave remainder 2 on division by 6, apart from 3, 4 and 5. For every other remainder an explicit representation with x = 3 or x = 4 is given. |
-| [A044279](#a044279) | proved | Take the numbers whose base 9 writing contains the digits 3,1 next to each other while the number just before does not. Adding up their ordinary decimal digits always gives a multiple of 9, or one more than a multiple of 9. |
 | [A114213](#a114213) | proved | A certain triangle of zeros and ones can be read as an infinite matrix and inverted. In the inverse the first row adds up to 1 and every other row adds up to 0. |
 | [A131418](#a131418) | proved | Add to a number the sum of its digits. If the digit sum does not change (315 + 9 = 324, both have digit sum 9), the number was a multiple of 9. This is the old rule of casting out nines. |
-| [A133212](#a133212) | proved | From its second term on, this sequence is exactly twice what you get by adding every fourth number along a row of Pascal's triangle. |
 | [A143132](#a143132) | proved | The last digits of this sequence repeat 1, 6, 6, 6 forever. |
 | [A260619](#a260619) | proved | The arithmetic derivative gives every prime the derivative 1 and obeys the product rule of calculus. The derivative of 1^1 · 2^2 · ... · n^n is that number times the sum of the derivatives of 1, 2, ..., n. |
 | [A274536](#a274536) | proved | Multiplying n by 5 multiplies the sum of its divisors by 6 exactly when n was not already a multiple of 5. |
 | [A276646](#a276646) | proved | Write each whole number behind a decimal point: 0.1, 0.2, ..., 0.9, 0.10, 0.11, and so on. The average of the first n of these is always below 0.55, and it gets as close to 0.55 as you like. |
-| [A337949](#a337949) | proved | From the term a(1) on, the remainders of the terms on division by 3 repeat the pattern 0, 1, 0, 2. |
 | [A355007](#a355007) | proved | Two number triangles in the encyclopedia are the same up to a factor: row n of one is n times row n of the other. It shows at once when y is replaced by n*y in the standard product formula for the Stirling numbers. |
 | [A390088](#a390088) | proved | Every whole number except 0, 1, 4, 6 and 9 can be written in some number base using only prime digits. From 10 on, the digits 22 or 23 always work. |
 
@@ -106,7 +104,7 @@ The pattern lasts so long because 710 = 226pi + 0.00006.
 - Check: [`refuted/A046960_A046961.py`](refuted/A046960_A046961.py)
 - Level: easy
 - Follows from a known theorem: Three lines from two standard facts: Hankel's asymptotic formula for J_0 and the density of multiples of 710 modulo 2pi (pi irrational, Kronecker). Nothing in the entry contradicts the conjecture. One web search (record small positive values of J_0 at integers, 710, 355/113) found only the OEIS entries and no correction. The short argument without computation is mine; the program gives the exact p
-- Difference from the printed text: The entry never states the selection rule. The program reads it as greedy (start at n = 1, take the next n with 0 < J_0(n) < all earlier values) and reproduces all 40 printed terms; I reran it and it passed. The program's header quotes only the recurrence, not the equivalent g.f., which falls with it. The disproof itself needs only that every term has J_0 > 0.
+- Does the check match the printed statement? The entry never states the selection rule. The program reads it as greedy (start at n = 1, take the next n with 0 < J_0(n) < all earlier values) and reproduces all 40 printed terms; I reran it and it passed. The program's header quotes only the recurrence, not the equivalent g.f., which falls with it. The disproof itself needs only that every term has J_0 > 0.
 
 
 ### A046961
@@ -128,7 +126,54 @@ By hand: Y_0(x) = sqrt(2/(pi x)) * sin(t) with t = x - pi/4 - 1/(8x) (errors far
 - Check: [`refuted/A046960_A046961.py`](refuted/A046960_A046961.py)
 - Level: easy
 - Follows from a known theorem: Same two standard facts as for A046960 (Hankel's asymptotic formula, pi irrational). Nothing in the entry contradicts the conjecture; the search made for A046960 also covered this one and found no correction.
-- Difference from the printed text: Same remarks as for A046960: the greedy rule is the program's reading (0 < Y_0(n) < all earlier values, from n = 1) and reproduces all 39 printed terms; the g.f. is not mentioned in the program but is equivalent to the recurrence.
+- Does the check match the printed statement? Same remarks as for A046960: the greedy rule is the program's reading (0 < Y_0(n) < all earlier values, from n = 1) and reproduces all 39 printed terms; the g.f. is not mentioned in the program but is equivalent to the recurrence.
+
+
+### A182336
+
+[A182336](https://oeis.org/A182336): a(n) is the least m>=n, such that the Hamming distance D(n,m)=4.
+
+> Conjecture: for n > 96, n + 1 <= a(n) <= 9n/8 + 1.
+>
+> Charles R Greathouse IV, Apr 25 2012
+
+**Proved.** a(n) is the smallest number m >= n whose binary form differs from that of n in exactly 4 places. Greathouse conjectured in 2012 that n+1 <= a(n) <= 9n/8 + 1 for every n > 96, and this is now proved for all such n.
+
+*Why.* Count binary places from 0. D(n,n)=0 gives a(n)>=n+1. For the upper bound find m with D(n,m)=4 and 0 < m-n <= n/8+1.
+
+**Case 1: places 3, 4, 5 of n all hold 1.** Let p be the lowest place above them holding 0. Put 1 at p and 0 at p-1, p-2, p-3; then m-n = 2^(p-3). Places 3..p-1 hold 1, so n >= 2^p-8 and 2^(p-3) <= n/8+1.
+
+**Case 2: otherwise.** Let c be the lowest of places 3, 4, 5 holding 0. Put 1 at c and 0 at places 3..c-1 (this adds 8), and flip the lowest 6-c digits: four changes in all.
+- c > 3: at most two low digits flip, so 5 <= m-n <= 11 < n/8+1.
+- c = 3: m-n = 15-2s > 0, s = n mod 8. If n >= 112, then 15 <= n/8+1. If 97 <= n <= 111, then n <= 103 (place 3 is 0), so s >= 1 and m-n <= 13 < n/8+1.
+
+- Check: [`Settled/A182336.lean`](Settled/A182336.lean)
+- Level: easy
+- Earlier proof: nothing found in a short search
+- Does the check match the printed statement? Yes. a(n) is defined as the least m >= n whose binary digits differ from those of n in exactly 4 places, and the bound is stated with the exact fraction 9n/8, for all n > 96. The Lean proof splits the cases differently (a machine check of the last six digits and of n = 97..111). The proof given here needs no machine check; I also tested its construction for every n up to 20000.
+
+
+### A188570
+
+[A188570](https://oeis.org/A188570): a(n) = coefficient of the term that is independent of sqrt(2) and sqrt(3) in the expansion of (1 + sqrt(2) + sqrt(3))^n.
+
+> Conjecture: every prime divides a(n) for infinitely many n, and if K(p) = (k(1), k(2),...) is the maximal subsequence of indices n such that p divides a(n), then the difference sequence of K(p) is eventually periodic; indeed, K(p) is purely periodic for the first 6 primes, with respective period lengths 1,5,5,3,3,5 and these periods: p = 2: (4) | p = 3: (8, 1, 4, 3, 8) | p = 5: (9, 10, 1, 20, 20) | p = 7: (9, 9, 18) | p = 11: (10, 11, 43) | p = 13: (7, 21, 21, 7, 28)
+>
+> Clark Kimberling, Oct 23 2024
+
+**False.** Clark Kimberling conjectured in 2024 that every prime divides infinitely many of the numbers a(n), where a(n) is the rational part of (1+sqrt(2)+sqrt(3))^n. This is false: the prime 23 divides none of them, because the numbers repeat modulo 23 with period 22 and no value in that cycle is 0.
+
+*Why.* Counterexample: p = 23 divides no a(n).
+Averaging over the four sign choices removes the terms with sqrt 2, sqrt 3, sqrt 6, so 4a(n) is the sum of (1 ± sqrt 2 ± sqrt 3)^n over all signs.
+Mod 23, 5^2 = 2 and 7^2 = 3, so sqrt 2 -> 5, sqrt 3 -> 7 is a ring map from Z[sqrt 2, sqrt 3] to the field with 23 elements. The bases 1+5+7, 1-5+7, 1-5-7, 1+5-7 become 13, 3, 12, -1. Hence 4a(n) = T(n) + (-1)^n mod 23 with T(n) = 3^n + 12^n + 13^n.
+3 = 7^2, 12 = 9^2, 13 = 6^2 mod 23, so their 11th powers are 1 (Fermat) and T has period 11. For n = 0..10, T(n) mod 23 is
+3, 5, 0, 19, 20, 12, 8, 4, 16, 2, 3.
+Neither 1 nor 22 occurs, so 4a(n) is never 0 mod 23.
+
+- Check: [`Settled/A188570.lean`](Settled/A188570.lean)
+- Level: easy
+- Earlier proof: nothing found in a short search
+- Does the check match the printed statement? The file refutes only the first clause, 'every prime divides a(n) for infinitely many n', by proving more: 23 divides no term at all. It does not address the second clause (eventually periodic differences). That clause is true for any prime dividing infinitely many terms, since a linear recurrence modulo p is eventually periodic. It also does not address the printed table of periods, which is mislabelled (see notes). a(n) is defined by a coordinate recursion, and the file proves that this is the
 
 
 ### A231548
@@ -157,7 +202,7 @@ That there are infinitely many counterexamples also follows at once from a theor
 - Check: [`refuted/A231548.py`](refuted/A231548.py)
 - Level: easy
 - Earlier proof: nothing found in a short search
-- Difference from the printed text: yes. The program computes antisigma as n(n+1)/2 - sigma(n), tests every n from 4 to 332640 (n-3 must be at least 1), finds 332640 as the only and therefore smallest counterexample in that range, and recomputes both values directly from the definition. I reran it (about one second of computing time) with the same result.
+- Does the check match the printed statement? Yes. The program computes antisigma as n(n+1)/2 - sigma(n), tests every n from 4 to 332640 (n-3 must be at least 1), finds 332640 as the only and therefore smallest counterexample in that range, and recomputes both values directly from the definition. I reran it (about one second of computing time) with the same result.
 
 
 ### A317587
@@ -186,7 +231,7 @@ m = 198151 works:
 - Check: [`refuted/A317587.py`](refuted/A317587.py)
 - Level: easy
 - Earlier proof: nothing found in a short search
-- Difference from the printed text: Yes: same rule as the entry's PARI program, and the program reproduces the 69 printed terms. The program does not claim that p = 198139 is the smallest counterexample, and it should not be called that: my quick scan found none among primes below 76333, the range from there to 198139 was not scanned.
+- Does the check match the printed statement? Yes: same rule as the entry's PARI program, and the program reproduces the 69 printed terms. The program does not claim that p = 198139 is the smallest counterexample, and it should not be called that: my quick scan found none among primes below 76333, the range from there to 198139 was not scanned.
 
 
 ### A026002
@@ -211,7 +256,7 @@ Border and rule determine the whole array, so m = E. On the diagonal the two sum
 - Check: [`Settled/A026002.lean`](Settled/A026002.lean)
 - Level: easy
 - Earlier proof: nothing found in a short search
-- Difference from the printed text: yes. The Lean file numbers rows and columns of the Delannoy array from 1, as the entry does (offset 1, first term T(1,3) = 1), and checks the first nine terms. It shows that its array m has the prescribed border and recurrence, then proves m(n,n) = a(n) for all n >= 1.
+- Does the check match the printed statement? Yes. The Lean file numbers rows and columns of the Delannoy array from 1, as the entry does (offset 1, first term T(1,3) = 1), and checks the first nine terms. It shows that its array m has the prescribed border and recurrence, then proves m(n,n) = a(n) for all n >= 1.
 
 
 ### A103528
@@ -239,7 +284,7 @@ a(1) = 0 is an empty sum.
 - Check: [`Settled/A103528.lean`](Settled/A103528.lean)
 - Level: easy
 - Earlier proof: nothing found in a short search
-- Difference from the printed text: Yes. The Lean statement is a(1) = 0 together with the identity for every n > 1, written in rational numbers so nothing is truncated. b and c use natural-number subtraction, but n-k ≥ 1 for all k ≤ floor(log2 n), so it is never cut off.
+- Does the check match the printed statement? Yes. The Lean statement is a(1) = 0 together with the identity for every n > 1, written in rational numbers so nothing is truncated. b and c use natural-number subtraction, but n-k ≥ 1 for all k ≤ floor(log2 n), so it is never cut off.
 
 
 ### A164012
@@ -267,7 +312,57 @@ The bound 25 is best possible: 25·36 = 30·30 is missing from column 25, so a(2
 - Check: [`Settled/A164012.lean`](Settled/A164012.lean)
 - Level: easy
 - Earlier proof: nothing found in a short search
-- Difference from the printed text: yes. The range n > 36 is the entry's, A119412(n) is written out as n(n+11), and the array is built from the description in A163280 (column n = numbers whose largest divisor at most the square root is n; row 12 = the twelfth of them). The first 17 terms are compared with the data.
+- Does the check match the printed statement? Yes. The range n > 36 is the entry's, A119412(n) is written out as n(n+11), and the array is built from the description in A163280 (column n = numbers whose largest divisor at most the square root is n; row 12 = the twelfth of them). The first 17 terms are compared with the data.
+
+
+### A182614
+
+[A182614](https://oeis.org/A182614): Least k such that floor(k/r^n)=n, where r = golden ratio = (1+sqrt(5))/2.
+
+> a(n) = 2*a(n-1) + 2*a(n-2) - 4*a(n-3) - 2*a(n-4) + 2*a(n-5) + a(n-6) for n > 6. G.f.: x*(-2*x^4 + 2*x^3 + 3*x^2 - 2*x - 2)/((x - 1)*(x + 1)*(x^2 + x - 1)^2).
+>
+> Chai Wah Wu, Jan 12 2023
+
+**Proved.** a(n) is the smallest whole number k for which k divided by the n-th power of the golden ratio, rounded down, equals n. Wu's 2023 recurrence (for all n > 6) and generating function are now proved, because a(n) equals n times the n-th Lucas number, plus 1 when n is odd.
+
+*Why.* floor(k/r^n) = n means n*r^n <= k < (n+1)*r^n. For n >= 1 this interval has length r^n > 1, so a(n) is n*r^n rounded up.
+
+Let L(n) = r^n + (-1/r)^n (Lucas numbers). Then n*r^n = n*L(n) - (-1)^n * n/r^n. Here 0 < n/r^n < 1, because r^n > n by induction: r > 1, and r^(n+1) = r^n + r^(n-1) >= r^n + 1 > n + 1. Hence, for n >= 1, a(n) = n*L(n) for even n and a(n) = n*L(n) + 1 for odd n. Put a(0) = 0, which fits the same formula.
+
+n*L(n) satisfies the recurrence with characteristic polynomial (x^2-x-1)^2, and the parity term 0, 1, 0, 1, ... the one with x^2-1. So a(n) satisfies the one with (x^2-1)(x^2-x-1)^2 = x^6 - 2x^5 - 2x^4 + 4x^3 + 2x^2 - 2x - 1. This is the conjectured recurrence, and it holds for all n >= 6 (for n = 6 with a(0) = 0).
+
+G.f.: the printed denominator is -(1 - 2x - 2x^2 + 4x^3 + 2x^4 - 2x^5 - x^6). Times 2x + 6x^2 + 13x^3 + 28x^4 + 56x^5 + 108x^6 + ... it gives -2x - 2x^2 + 3x^3 + 2x^4 - 2x^5, the printed numerator. The coefficients from x^6 on vanish by the recurrence for n >= 6; for x^6 this reads 108 = 2*56 + 2*28 - 4*13 - 2*6 + 2*2 + 0.
+
+- Check: [`Settled/A182614.lean`](Settled/A182614.lean)
+- Level: easy
+- Earlier proof: nothing found in a short search
+- Does the check match the printed statement? Yes: the recurrence for all n > 6 and the generating function (offset 1, constant term 0). The generating function is stated multiplied out (series times denominator = numerator), which is equivalent because the denominator has constant term -1.
+
+
+### A203165
+
+[A203165](https://oeis.org/A203165): (n-1)-st elementary symmetric function of the first n terms of the periodic sequence (3,4,1,2,3,4,1,2,...).
+
+> Conjecture: G.f. x*(1+7*x+19*x^2+50*x^3+126*x^4+432*x^5+144*x^6) / (-1+24*x^4)^2 with a(n) = 48*a(n-4)-576*a(n-8).
+>
+> R. J. Mathar, Jul 02 2013
+
+**Proved.** Take the first n terms of 3,4,1,2,3,4,1,2,... and add up all products of n-1 of them. Mathar's 2013 conjectures that these sums satisfy a(n) = 48a(n-4) - 576a(n-8), here proved for all n >= 9, and have the stated generating function are now proved.
+
+*Why.* Let c_1, c_2, ... be 3,4,1,2,3,4,1,2,..., let P(n) be the product of the first n terms and H(n) = 1/c_1 + ... + 1/c_n. The (n-1)-st elementary symmetric function leaves out one factor at a time, so a(n) = P(n)H(n).
+
+Any four consecutive terms have product 24 and reciprocal sum 1/3+1/4+1+1/2 = 25/12. So P(n+4) = 24P(n) and
+
+a(n+4) = 24P(n)(H(n) + 25/12) = 24a(n) + 50P(n).
+
+Used twice: a(n+8) = 24a(n+4) + 24·50P(n) = 24a(n+4) + 24(a(n+4) - 24a(n)) = 48a(n+4) - 576a(n) for n >= 1.
+
+**Generating function.** (-1+24x^4)^2 = 1 - 48x^4 + 576x^8, so in G(x)(-1+24x^4)^2 all coefficients from x^9 on vanish. From a(1..8) = 1, 7, 19, 50, 174, 768, 1056, 2400 the first eight are 1, 7, 19, 50, 174-48 = 126, 768-336 = 432, 1056-912 = 144, 2400-2400 = 0: the stated numerator.
+
+- Check: [`Settled/A203165.lean`](Settled/A203165.lean)
+- Level: easy
+- Earlier proof: nothing found in a short search
+- Does the check match the printed statement? Yes. The quotient is written multiplied out, G(x) times (-1+24x^4)^2 = numerator, which is equivalent because the denominator has constant term 1. The entry gives no range for the recurrence; Lean proves it for all n >= 9, the first n for which a(n-8) exists.
 
 
 ### A242396
@@ -291,7 +386,23 @@ The asymptotics fail too: a(n)/n tends to 4/sqrt(3) = 2.3094..., not 30/13 = 2.3
 - Check: [`refuted/A242396.py`](refuted/A242396.py)
 - Level: easy
 - Earlier proof: nothing found in a short search
-- Difference from the printed text: Yes. The program computes a(n) exactly in integers as 2*min{c : 3c^2 >= 4n^2} = 2*ceiling(2n/sqrt(3)), which is the geometric definition for both centres; I checked that it equals the entry's own program for n up to 1199. All numerator and denominator coefficients match the printed g.f., and the offset is right (x^1 belongs to a(1)). The program tests only the g.f. line; the asymptotic line a(n) ~ 30/13*n is not tested there, but it is false as well.
+- Does the check match the printed statement? Yes. The program computes a(n) exactly in integers as 2*min{c : 3c^2 >= 4n^2} = 2*ceiling(2n/sqrt(3)), which is the geometric definition for both centres; I checked that it equals the entry's own program for n up to 1199. All numerator and denominator coefficients match the printed g.f., and the offset is right (x^1 belongs to a(1)). The program tests only the g.f. line; the asymptotic line a(n) ~ 30/13*n is not tested there, but it is false as well.
+
+
+### A306562
+
+[A306562](https://oeis.org/A306562): a(n) = 1 + 2 - 3 - 4 + 5 + 6 + 7 - 8 - 9 - 10 - 11 + 12 + 13 + 14 + 15 + ... + (+-1)*n, where, after the 1st summand there is one plus, two minuses, three plusses, etc.
+
+> F(n) = ((-1)^(n+1)(2n+1)(2n^2+2n+5)+21)/16 gives local extrema 3, -4, 14, -24, 46, -71, 111, -157, ... (conjectured).
+>
+> Jean-François Alcover, Jun 01 2019
+
+**Proved.** Start with 1, add the next number, subtract the next two, add the next three, and so on. The running totals turn around exactly j(j+1)/2 steps after the initial 1 (j = 1, 2, 3, ...), and the j-th turning value is ((-1)^(j+1)(2j+1)(2j^2+2j+5)+21)/16, as Alcover conjectured in 2019.
+
+- Check: [`Settled/A306562.lean`](Settled/A306562.lean)
+- Level: easy
+- Earlier proof: nothing found in a short search
+- Does the check match the printed statement? Yes, with the vague words made precise: 'local extremum' means strictly larger or strictly smaller than both neighbours, and the start n = 0 is not counted (the entry's list starts with 3, so this fits). Lean proves that the extrema are exactly at n = j(j+1)/2, j >= 1, with value F(j).
 
 
 ### A329278
@@ -315,7 +426,7 @@ Check n = 3: 0,1,3,6,2,7,5,4 has the 3 descents 6>2, 7>5, 5>4.
 - Check: [`Settled/A329278.lean`](Settled/A329278.lean)
 - Level: easy
 - Earlier proof: nothing found in a short search
-- Difference from the printed text: Yes. Rows n > 0, columns 0 to 2^n-1, T(n,k) = k(k+1)/2 mod 2^n; a descent is a position k with both k and k+1 in the row and T(n,k) > T(n,k+1).
+- Does the check match the printed statement? Yes. Rows n > 0, columns 0 to 2^n-1, T(n,k) = k(k+1)/2 mod 2^n; a descent is a position k with both k and k+1 in the row and T(n,k) > T(n,k+1).
 
 
 ### A343311
@@ -342,7 +453,7 @@ Check n = 3: 0,1,3,6,2,7,5,4 has the 3 descents 6>2, 7>5, 5>4.
 - Check: [`Settled/A343311.lean`](Settled/A343311.lean)
 - Level: easy
 - Earlier proof: nothing found in a short search
-- Difference from the printed text: yes. The set is defined word for word as in the name (three distinct positive integers, n equal to their sum, the sum dividing their product), and 'composite' is written as 1 < n and n not prime.
+- Does the check match the printed statement? Yes. The set is defined word for word as in the name (three distinct positive integers, n equal to their sum, the sum dividing their product), and 'composite' is written as 1 < n and n not prime.
 
 
 ### A382074
@@ -366,7 +477,7 @@ So a(2·3697) >= 1 (exactly 1 by computer), although 3697 = A065381(51). By comp
 - Check: [`Settled/A382074_refuted.lean`](Settled/A382074_refuted.lean)
 - Level: easy
 - Earlier proof: nothing found in a short search
-- Difference from the printed text: Yes. The program uses the entry's definition (1 <= x <= floor(n/2)) and the definition of A065381 (primes not of the form q+2^k, q prime, k >= 0). The same conjecture is printed twice in the entry, in a comment and as a formula; both fall. The other statements of the entry (a(p) = 0 for primes p != 3, and a(2^k(2m-1)) > 0 for k > 1) carry proofs there and are not affected.
+- Does the check match the printed statement? Yes. The program uses the entry's definition (1 <= x <= floor(n/2)) and the definition of A065381 (primes not of the form q+2^k, q prime, k >= 0). The same conjecture is printed twice in the entry, in a comment and as a formula; both fall. The other statements of the entry (a(p) = 0 for primes p != 3, and a(2^k(2m-1)) > 0 for k > 1) carry proofs there and are not affected.
 
 
 ### A403966
@@ -386,7 +497,7 @@ The computation takes about a second. The full 4469-digit integer a(1589), compu
 - Check: [`refuted/A403966.py`](refuted/A403966.py)
 - Level: easy
 - Earlier proof: nothing found in a short search
-- Difference from the printed text: Yes. The program uses the definition in the title with exact integers and reproduces all 26 printed terms, and 1589 and 1590 lie in the stated range n >= 7. Neither the file nor I claim that 1589 is the smallest failure. The sister entry A403965 (Bernoulli(k,0) in place of Bernoulli(k,1)) has its own similar conjecture, which this does not touch.
+- Does the check match the printed statement? Yes. The program uses the definition in the title with exact integers and reproduces all 26 printed terms, and 1589 and 1590 lie in the stated range n >= 7. Neither the file nor I claim that 1589 is the smallest failure. The sister entry A403965 (Bernoulli(k,0) in place of Bernoulli(k,1)) has its own similar conjecture, which this does not touch.
 
 
 ### A084199
@@ -403,6 +514,28 @@ The computation takes about a second. The full 4469-digit integer a(1589), compu
 
 - Check: [`Settled/A084199_refuted.lean`](Settled/A084199_refuted.lean)
 - Earlier proof: not searched
+
+
+### A044279
+
+[A044279](https://oeis.org/A044279): Numbers k such that string 3,1 occurs in the base 9 representation of k but not of k-1.
+
+> Conjecture: the sum of the digits of the terms of the sequence is always a multiple of 9 or 1 plus a multiple of 9.
+>
+> Harvey P. Dale, May 25 2025
+
+**Proved.** Take the numbers k whose base-9 expansion contains the string 31 while that of k-1 does not; Harvey P. Dale conjectured in 2025 that the decimal digit sum of such a k is always a multiple of 9 or one more than a multiple of 9. This is true, because the last base-9 digit of such a k must be 0 or 1.
+
+*Why.* Let k be a term and r its last base 9 digit. Suppose r >= 2. Then k-1 has the same base 9 digits as k, except that the last digit is r-1. An occurrence of the string 3,1 in k cannot use the last digit, because it would have to end there and r is not 1. So the string lies among the earlier digits, which k-1 shares, and k-1 contains it too. That contradicts the definition of a term.
+
+Hence r is 0 or 1, that is k = 0 or 1 (mod 9). Every number is congruent to its decimal digit sum modulo 9, so the digit sum of k is 9j or 9j+1.
+
+Both cases occur: 28 is 31 in base 9 (digit sum 10), 252 is 310 in base 9 (digit sum 9).
+
+- Check: [`Settled/A044279.lean`](Settled/A044279.lean)
+- Level: one-line
+- Earlier proof: nothing found in a short search
+- Does the check match the printed statement? Yes. The Lean definition of a term is k >= 1, the string 3,1 occurs as consecutive base 9 digits of k, and it does not occur in k-1. The conclusion is about the decimal digit sum. The entry does not say 'decimal', but no other reading fits: the base 9 digit sum of 28 is 4. The data check in the file reproduces all 39 printed terms.
 
 
 ### A104863
@@ -428,7 +561,7 @@ The even-index formula first fails at m = 19: it gives a(40) = 8·4181 + 30·676
 - Check: [`refuted/A104863.py`](refuted/A104863.py)
 - Level: one-line
 - Earlier proof: not searched
-- Difference from the printed text: The program tests three things: the recurrence exactly as printed (fails at n = 17), the version with the sign corrected to -1 (fails at n = 33), and the odd-index Fibonacci formula (fails at n = 33). It does not test the even-index formula, which first fails at n = 40. Failure at n = 17 alone is only the misprinted sign; the failure at n = 33 is the real counterexample.
+- Does the check match the printed statement? The program tests three things: the recurrence exactly as printed (fails at n = 17), the version with the sign corrected to -1 (fails at n = 33), and the odd-index Fibonacci formula (fails at n = 33). It does not test the even-index formula, which first fails at n = 40. Failure at n = 17 alone is only the misprinted sign; the failure at n = 33 is the real counterexample.
 
 
 ### A224928
@@ -452,7 +585,7 @@ Case q = 3. Then m = 3^k, k >= 2. Since 2^9+1 = 27·19, the same lemma gives v_1
 - Check: [`Settled/A224928.lean`](Settled/A224928.lean)
 - Level: moderate
 - Follows from a known theorem: Curtis's theorem is exactly what is needed: "Curtis showed that 2^n+1 is the sum of two squares if and only if n is even or n=3", quoted in G. Dresden, K. Hess, S. Islam, J. Rouse, A. Schmitt, E. Stamm, T. Warren, P. Yue, 'When is a^n+1 the sum of two squares?', Involve 12 (2019) no. 4, https://arxiv.org/abs/1609.04391 (sentence checked in the arXiv text). Original: Keenan Curtis, 'Sums of two squ
-- Difference from the printed text: Only the first of the entry's two conjectures. For that one, yes: a(n) is the number of pairs x <= y of nonnegative integers with T(x)+T(y) = 2^n, and the claim is for all odd n > 1. The second conjecture ("a(n) is even for even n > 14") is not treated; it would imply that there is no Fermat prime above 65537, so it is out of reach. The file's header says this.
+- Does the check match the printed statement? Only the first of the entry's two conjectures. For that one, yes: a(n) is the number of pairs x <= y of nonnegative integers with T(x)+T(y) = 2^n, and the claim is for all odd n > 1. The second conjecture ("a(n) is even for even n > 14") is not treated; it would imply that there is no Fermat prime above 65537, so it is out of reach. The file's header says this.
 
 
 ### A285129
@@ -482,7 +615,7 @@ For any other real number s in place of r, the gap at n = z_m is (s-r) z_m + (1-
 - Check: [`refuted/A285129.py`](refuted/A285129.py)
 - Level: one-line
 - Earlier proof: not searched
-- Difference from the printed text: Yes. The program builds the word from the morphism of A285128 with an odd number of steps, as that entry specifies, checks it against all printed terms of A285129 and the printed terms of A285128, and tests the inequality for every r between 1.3903 and 1.3904, so the truncated decimal does not matter. I ran it: it finishes in seconds, and of the first 833049 terms only two are not violations; with the exact r those are n = 1 and n = 8. The entry never says what r is; the program takes r = (3+sqr
+- Does the check match the printed statement? Yes. The program builds the word from the morphism of A285128 with an odd number of steps, as that entry specifies, checks it against all printed terms of A285129 and the printed terms of A285128, and tests the inequality for every r between 1.3903 and 1.3904, so the truncated decimal does not matter. I ran it: it finishes in seconds, and of the first 833049 terms only two are not violations; with the exact r those are n = 1 and n = 8. The entry never says what r is; the program takes r = (3+sqr
 
 
 ### A000178
@@ -506,7 +639,7 @@ Check n = 2: x^x has value 1 and derivative 1 at x = 1, x^(x+1) has value 1 and 
 - Check: [`Settled/A000178.lean`](Settled/A000178.lean)
 - Level: easy
 - Follows from a known theorem: It is the classical Wronskian product rule W(f*g_1,...,f*g_n) = f^n * W(g_1,...,g_n) with f = x^x, f(1) = 1. The rest is already a formula in the entry: 'a(n) = Wronskian(1, x, x^2, ..., x^n). - Mohammed Yaseen, Aug 01 2023'. The search showed the product rule stated in, e.g., 'Critical points of master functions and flag varieties' (https://arxiv.org/pdf/math/0209017, Lemma 9.2) and 'Wronskian/Ca
-- Difference from the printed text: Yes for this conjecture: order n >= 1, indices run from 0 in Lean and are shifted, ordinary real derivatives at x = 1. Difference in scope: the entry has a second empirical statement by the same author (Dec 27 2016, about f(x)/((1-x)^(i-1)) at x = 0) which the Lean file does not cover.
+- Does the check match the printed statement? Yes for this conjecture: order n >= 1, indices run from 0 in Lean and are shifted, ordinary real derivatives at x = 1. Difference in scope: the entry has a second empirical statement by the same author (Dec 27 2016, about f(x)/((1-x)^(i-1)) at x = 0) which the Lean file does not cover.
 
 
 ### A009003
@@ -528,7 +661,7 @@ Check n = 2: x^x has value 1 and derivative 1 at x = 1, x^(x+1) has value 1 and 
 - Check: [`Settled/A009003.lean`](Settled/A009003.lean)
 - Level: easy
 - Earlier proof: nothing found in a short search
-- Difference from the printed text: Yes for this conjecture, for all m >= 1, and both halves are proved (the limit exists; the absolute value of the sum is 0). Readings chosen: 'exists' means a finite limit, with s -> 1 through complex numbers different from 1. The entry does not say real or complex, and the argument is the same for real s. Membership is defined by the title of the entry (m^2 = a^2 + b^2 with a, b > 0). Not covered: the other conjecture in the same entry, by Patrick A. Thomas (Mar 01 2020), on n-adic solutions of 
+- Does the check match the printed statement? Yes for this conjecture, for all m >= 1, and both halves are proved (the limit exists; the absolute value of the sum is 0). Readings chosen: 'exists' means a finite limit, with s -> 1 through complex numbers different from 1. The entry does not say real or complex, and the argument is the same for real s. Membership is defined by the title of the entry (m^2 = a^2 + b^2 with a, b > 0). Not covered: the other conjecture in the same entry, by Patrick A. Thomas (Mar 01 2020), on n-adic solutions of 
 
 
 ### A025060
@@ -552,7 +685,7 @@ No small cases are needed. Example: N = 0 gives (3, -2, 6), and -6 - 12 + 18 = 0
 - Check: [`Settled/A025060.lean`](Settled/A025060.lean)
 - Level: one-line
 - Earlier proof: nothing found in a short search
-- Difference from the printed text: Yes. Lean proves that the set of all ij + jk + ki with i, j, k integers, nonzero and pairwise distinct, equals all of Z. The order i < j < k is dropped, which changes nothing because the expression is symmetric.
+- Does the check match the printed statement? Yes. Lean proves that the set of all ij + jk + ki with i, j, k integers, nonzero and pairwise distinct, equals all of Z. The order i < j < k is dropped, which changes nothing because the expression is symmetric.
 
 
 ### A058764
@@ -577,7 +710,7 @@ So a(n) >= 3*2^(n-1). For n >= 2, x = 3*2^(n-1) has phi(x) = 2^(n-1), c(x) = 2^n
 - Check: [`Settled/A058764.lean`](Settled/A058764.lean)
 - Level: easy
 - Earlier proof: nothing found in a short search
-- Difference from the printed text: Yes. The Lean theorem covers all n >= 0 and both branches (at n = 0 the factor 2^(n-1) = 1/2 is read in the rationals), and separately a(n) = 3*2^(n-1) for n > 1. The minimum is taken over all natural numbers including 0, which changes nothing because 0 has cototient 0.
+- Does the check match the printed statement? Yes. The Lean theorem covers all n >= 0 and both branches (at n = 0 the factor 2^(n-1) = 1/2 is read in the rationals), and separately a(n) = 3*2^(n-1) for n > 1. The minimum is taken over all natural numbers including 0, which changes nothing because 0 has cototient 0.
 
 
 ### A092028
@@ -598,7 +731,7 @@ So a(n) = q. That is Conjecture 2, and it contains Conjecture 1.
 - Check: [`Settled/A092028.lean`](Settled/A092028.lean)
 - Level: easy
 - Follows from a known theorem: Theorem 1 of Chris Smyth, 'The divisibility of a^n - b^n by powers of n', arXiv:0909.2598 (14 Sep 2009), https://arxiv.org/abs/0909.2598. For gcd(a,b) = 1 it says that if n divides a^n - b^n, the smallest prime factor of n divides a - b. With b = 1 this is the key step here (I read the theorem in the paper). The same argument is the standard solution of Putnam 1972 A5, 'n does not divide 2^n - 1',
-- Difference from the printed text: Yes. Both conjectures, for every n >= 3, which is the entry's offset. a(n) is defined as the least element (infimum) of the set of admissible m, exactly as in the title.
+- Does the check match the printed statement? Yes. Both conjectures, for every n >= 3, which is the entry's offset. a(n) is defined as the least element (infimum) of the set of admissible m, exactly as in the title.
 
 
 ### A133907
@@ -624,7 +757,7 @@ Both conditions select the same primes, so the smallest ones agree. One exists, 
 - Check: [`Settled/A133907.lean`](Settled/A133907.lean)
 - Level: easy
 - Follows from a known theorem: Half of it is already in the entry: the second comment says a(n) is the least prime p such that p divides floor(n/p) or p > n (this is Lucas' theorem), and Robert Israel's 2017 program uses it. The other half is Fermat's little theorem. The entry does not put the two together. A317358 also states the inequality a(n) <= A133907(n) as a plain remark. No web search was made.
-- Difference from the printed text: The first sentence is proved exactly, for all n >= 0 (the entry starts at n = 1). The second sentence, 'Thus a(n) >= A317358(n)', is not in the Lean theorem. It follows immediately from the definition of A317358, as shown in the proof above.
+- Does the check match the printed statement? The first sentence is proved exactly, for all n >= 0 (the entry starts at n = 1). The second sentence, 'Thus a(n) >= A317358(n)', is not in the Lean theorem. It follows immediately from the definition of A317358, as shown in the proof above.
 
 
 ### A142591
@@ -648,55 +781,7 @@ Conversely let n = pq, p <= q primes, p+q dividing pq+1. The divisors are 1, p, 
 - Check: [`Settled/A142591.lean`](Settled/A142591.lean)
 - Level: easy
 - Earlier proof: nothing found in a short search
-- Difference from the printed text: Yes. The definition is copied from A143578 (j the largest divisor with j*j <= n; j+n/j divides k+n/k for every divisor k), composite means > 1 and not prime, and the statement is an if-and-only-if for every n. p = q is not excluded in the Lean statement, as in the entry, but it never satisfies the condition.
-
-
-### A182336
-
-[A182336](https://oeis.org/A182336): a(n) is the least m>=n, such that the Hamming distance D(n,m)=4.
-
-> Conjecture: for n > 96, n + 1 <= a(n) <= 9n/8 + 1.
->
-> Charles R Greathouse IV, Apr 25 2012
-
-**Proved.** To reach a larger number that differs from n in exactly four binary digits, you never have to go more than about one eighth above n (once n is bigger than 96).
-
-*Why.* Count binary places from 0. D(n,n)=0 gives a(n)>=n+1. For the upper bound find m with D(n,m)=4 and 0 < m-n <= n/8+1.
-
-**Case 1: places 3, 4, 5 of n all hold 1.** Let p be the lowest place above them holding 0. Put 1 at p and 0 at p-1, p-2, p-3; then m-n = 2^(p-3). Places 3..p-1 hold 1, so n >= 2^p-8 and 2^(p-3) <= n/8+1.
-
-**Case 2: otherwise.** Let c be the lowest of places 3, 4, 5 holding 0. Put 1 at c and 0 at places 3..c-1 (this adds 8), and flip the lowest 6-c digits: four changes in all.
-- c > 3: at most two low digits flip, so 5 <= m-n <= 11 < n/8+1.
-- c = 3: m-n = 15-2s > 0, s = n mod 8. If n >= 112, then 15 <= n/8+1. If 97 <= n <= 111, then n <= 103 (place 3 is 0), so s >= 1 and m-n <= 13 < n/8+1.
-
-- Check: [`Settled/A182336.lean`](Settled/A182336.lean)
-- Level: easy
-- Earlier proof: nothing found in a short search
-- Difference from the printed text: Yes. a(n) is defined as the least m >= n whose binary digits differ from those of n in exactly 4 places, and the bound is stated with the exact fraction 9n/8, for all n > 96. The Lean proof splits the cases differently (a machine check of the last six digits and of n = 97..111). The proof given here needs no machine check; I also tested its construction for every n up to 20000.
-
-
-### A182614
-
-[A182614](https://oeis.org/A182614): Least k such that floor(k/r^n)=n, where r = golden ratio = (1+sqrt(5))/2.
-
-> a(n) = 2*a(n-1) + 2*a(n-2) - 4*a(n-3) - 2*a(n-4) + 2*a(n-5) + a(n-6) for n > 6. G.f.: x*(-2*x^4 + 2*x^3 + 3*x^2 - 2*x - 2)/((x - 1)*(x + 1)*(x^2 + x - 1)^2).
->
-> Chai Wah Wu, Jan 12 2023
-
-**Proved.** The sequence is n times the n-th power of the golden ratio, rounded up. That turns out to be n times the n-th Lucas number, plus 1 when n is odd, and this explains the guessed recurrence and generating function.
-
-*Why.* floor(k/r^n) = n means n*r^n <= k < (n+1)*r^n. For n >= 1 this interval has length r^n > 1, so a(n) is n*r^n rounded up.
-
-Let L(n) = r^n + (-1/r)^n (Lucas numbers). Then n*r^n = n*L(n) - (-1)^n * n/r^n. Here 0 < n/r^n < 1, because r^n > n by induction: r > 1, and r^(n+1) = r^n + r^(n-1) >= r^n + 1 > n + 1. Hence, for n >= 1, a(n) = n*L(n) for even n and a(n) = n*L(n) + 1 for odd n. Put a(0) = 0, which fits the same formula.
-
-n*L(n) satisfies the recurrence with characteristic polynomial (x^2-x-1)^2, and the parity term 0, 1, 0, 1, ... the one with x^2-1. So a(n) satisfies the one with (x^2-1)(x^2-x-1)^2 = x^6 - 2x^5 - 2x^4 + 4x^3 + 2x^2 - 2x - 1. This is the conjectured recurrence, and it holds for all n >= 6 (for n = 6 with a(0) = 0).
-
-G.f.: the printed denominator is -(1 - 2x - 2x^2 + 4x^3 + 2x^4 - 2x^5 - x^6). Times 2x + 6x^2 + 13x^3 + 28x^4 + 56x^5 + 108x^6 + ... it gives -2x - 2x^2 + 3x^3 + 2x^4 - 2x^5, the printed numerator. The coefficients from x^6 on vanish by the recurrence for n >= 6; for x^6 this reads 108 = 2*56 + 2*28 - 4*13 - 2*6 + 2*2 + 0.
-
-- Check: [`Settled/A182614.lean`](Settled/A182614.lean)
-- Level: easy
-- Earlier proof: nothing found in a short search
-- Difference from the printed text: Yes: the recurrence for all n > 6 and the generating function (offset 1, constant term 0). The generating function is stated multiplied out (series times denominator = numerator), which is equivalent because the denominator has constant term -1.
+- Does the check match the printed statement? Yes. The definition is copied from A143578 (j the largest divisor with j*j <= n; j+n/j divides k+n/k for every divisor k), composite means > 1 and not prime, and the statement is an if-and-only-if for every n. p = q is not excluded in the Lean statement, as in the entry, but it never satisfies the condition.
 
 
 ### A187916
@@ -723,56 +808,7 @@ a = C - D, so the recurrence holds for a.
 - Check: [`Settled/A187916.lean`](Settled/A187916.lean)
 - Level: easy
 - Earlier proof: nothing found in a short search
-- Difference from the printed text: Yes, for n >= 5. The entry gives no range; its offset is 1, so n >= 5 is exactly the range in which all five terms exist. With a(0) = C(0)-C(0) = 0 the relation also holds at n = 4 (checked by hand), which the Lean statement does not include. The five polynomial coefficients match the entry term by term.
-
-
-### A188570
-
-[A188570](https://oeis.org/A188570): a(n) = coefficient of the term that is independent of sqrt(2) and sqrt(3) in the expansion of (1 + sqrt(2) + sqrt(3))^n.
-
-> Conjecture: every prime divides a(n) for infinitely many n, and if K(p) = (k(1), k(2),...) is the maximal subsequence of indices n such that p divides a(n), then the difference sequence of K(p) is eventually periodic; indeed, K(p) is purely periodic for the first 6 primes, with respective period lengths 1,5,5,3,3,5 and these periods: p = 2: (4) | p = 3: (8, 1, 4, 3, 8) | p = 5: (9, 10, 1, 20, 20) | p = 7: (9, 9, 18) | p = 11: (10, 11, 43) | p = 13: (7, 21, 21, 7, 28)
->
-> Clark Kimberling, Oct 23 2024
-
-**False.** Raise 1 + sqrt 2 + sqrt 3 to the n-th power and keep the whole-number part that carries no root. The entry guessed that every prime divides infinitely many of these numbers; in fact 23 divides none of them.
-
-*Why.* Counterexample: p = 23 divides no a(n).
-Averaging over the four sign choices removes the terms with sqrt 2, sqrt 3, sqrt 6, so 4a(n) is the sum of (1 ± sqrt 2 ± sqrt 3)^n over all signs.
-Mod 23, 5^2 = 2 and 7^2 = 3, so sqrt 2 -> 5, sqrt 3 -> 7 is a ring map from Z[sqrt 2, sqrt 3] to the field with 23 elements. The bases 1+5+7, 1-5+7, 1-5-7, 1+5-7 become 13, 3, 12, -1. Hence 4a(n) = T(n) + (-1)^n mod 23 with T(n) = 3^n + 12^n + 13^n.
-3 = 7^2, 12 = 9^2, 13 = 6^2 mod 23, so their 11th powers are 1 (Fermat) and T has period 11. For n = 0..10, T(n) mod 23 is
-3, 5, 0, 19, 20, 12, 8, 4, 16, 2, 3.
-Neither 1 nor 22 occurs, so 4a(n) is never 0 mod 23.
-
-- Check: [`Settled/A188570.lean`](Settled/A188570.lean)
-- Level: easy
-- Earlier proof: nothing found in a short search
-- Difference from the printed text: The file refutes only the first clause, 'every prime divides a(n) for infinitely many n', by proving more: 23 divides no term at all. It does not address the second clause (eventually periodic differences). That clause is true for any prime dividing infinitely many terms, since a linear recurrence modulo p is eventually periodic. It also does not address the printed table of periods, which is mislabelled (see notes). a(n) is defined by a coordinate recursion, and the file proves that this is the
-
-
-### A203165
-
-[A203165](https://oeis.org/A203165): (n-1)-st elementary symmetric function of the first n terms of the periodic sequence (3,4,1,2,3,4,1,2,...).
-
-> Conjecture: G.f. x*(1+7*x+19*x^2+50*x^3+126*x^4+432*x^5+144*x^6) / (-1+24*x^4)^2 with a(n) = 48*a(n-4)-576*a(n-8).
->
-> R. J. Mathar, Jul 02 2013
-
-**Proved.** Take the first n numbers of 3, 4, 1, 2, 3, 4, 1, 2, ... and add up all products that leave out exactly one of them. From the ninth value on, each result is 48 times the value four places back minus 576 times the value eight places back.
-
-*Why.* Let c_1, c_2, ... be 3,4,1,2,3,4,1,2,..., let P(n) be the product of the first n terms and H(n) = 1/c_1 + ... + 1/c_n. The (n-1)-st elementary symmetric function leaves out one factor at a time, so a(n) = P(n)H(n).
-
-Any four consecutive terms have product 24 and reciprocal sum 1/3+1/4+1+1/2 = 25/12. So P(n+4) = 24P(n) and
-
-a(n+4) = 24P(n)(H(n) + 25/12) = 24a(n) + 50P(n).
-
-Used twice: a(n+8) = 24a(n+4) + 24·50P(n) = 24a(n+4) + 24(a(n+4) - 24a(n)) = 48a(n+4) - 576a(n) for n >= 1.
-
-**Generating function.** (-1+24x^4)^2 = 1 - 48x^4 + 576x^8, so in G(x)(-1+24x^4)^2 all coefficients from x^9 on vanish. From a(1..8) = 1, 7, 19, 50, 174, 768, 1056, 2400 the first eight are 1, 7, 19, 50, 174-48 = 126, 768-336 = 432, 1056-912 = 144, 2400-2400 = 0: the stated numerator.
-
-- Check: [`Settled/A203165.lean`](Settled/A203165.lean)
-- Level: easy
-- Earlier proof: nothing found in a short search
-- Difference from the printed text: yes. The quotient is written multiplied out, G(x) times (-1+24x^4)^2 = numerator, which is equivalent because the denominator has constant term 1. The entry gives no range for the recurrence; Lean proves it for all n >= 9, the first n for which a(n-8) exists.
+- Does the check match the printed statement? Yes, for n >= 5. The entry gives no range; its offset is 1, so n >= 5 is exactly the range in which all five terms exist. With a(0) = C(0)-C(0) = 0 the relation also holds at n = 4 (checked by hand), which the Lean statement does not include. The five polynomial coefficients match the entry term by term.
 
 
 ### A210196
@@ -796,7 +832,7 @@ So v_n = 2(1+2x)^(n-1) - 1. By the binomial theorem the coefficient of x^k in 2(
 - Check: [`Settled/A210196.lean`](Settled/A210196.lean)
 - Level: easy
 - Follows from a known theorem: Not a theorem with a name, but the closest category. The entry points to A208510, whose general discussion (Clark Kimberling) gives for every such pair v(n,x) = (a+e)*v(n-1,x) + (b*d-a*e)*v(n-2,x) + c*d - a*f + f. With a = b = c = f = 1 and d = e = 2x this is v(n) = (1+2x)*v(n-1) + 2x, and the binomial theorem finishes. No proof or remark in the entry itself. A134347 carries a sibling conjecture b
-- Difference from the printed text: Yes. T(n,k) is defined as the coefficient of x^k in v(n,x) with the recurrence and starting values of the formula section, for all rows n >= 1. The Lean statement covers all k > 0, also k >= n, where both sides are 0 (outside the printed triangle).
+- Does the check match the printed statement? Yes. T(n,k) is defined as the coefficient of x^k in v(n,x) with the recurrence and starting values of the formula section, for all rows n >= 1. The Lean statement covers all k > 0, also k >= n, where both sides are 0 (outside the printed triangle).
 
 
 ### A219431
@@ -820,7 +856,7 @@ So a(n) is 2 mod 4 for odd n and 0 mod 4 for even n >= 2.
 - Check: [`Settled/A219431.lean`](Settled/A219431.lean)
 - Level: easy
 - Earlier proof: nothing found in a short search
-- Difference from the printed text: Yes. a(n) is the coefficient of x^(n-1) in G'/G, where G is the generating function of A219430 built from genuine overpartitions. One harmless addition: the even case is stated for n >= 1, because the entry starts at offset 1 and has no a(0).
+- Does the check match the printed statement? Yes. a(n) is the coefficient of x^(n-1) in G'/G, where G is the generating function of A219430 built from genuine overpartitions. One harmless addition: the even case is stated for n >= 1, because the entry starts at offset 1 and has no a(0).
 
 
 ### A221130
@@ -844,7 +880,7 @@ So a(n) is 2 mod 4 for odd n and 0 mod 4 for even n >= 2.
 - Check: [`Settled/A221130.lean`](Settled/A221130.lean)
 - Level: easy
 - Earlier proof: nothing found in a short search
-- Difference from the printed text: Yes, for every n >= 1. The loose wording 'w, w+1, ..., w+k-1 for k=1..n' is read as: all of w, ..., w+n-1 have the form. This is the only sensible reading and matches the entry's example. 'Natural number' is taken as m >= 1; allowing m = 0 changes nothing, since 1 <= h < 2^0 is impossible.
+- Does the check match the printed statement? Yes, for every n >= 1. The loose wording 'w, w+1, ..., w+k-1 for k=1..n' is read as: all of w, ..., w+n-1 have the form. This is the only sensible reading and matches the entry's example. 'Natural number' is taken as m >= 1; allowing m = 0 changes nothing, since 1 <= h < 2^0 is impossible.
 
 
 ### A237930
@@ -865,7 +901,7 @@ Then 7*3^n is (non-square)*(square)^n, a non-square: contradiction.
 - Check: [`Settled/A237930.lean`](Settled/A237930.lean)
 - Level: easy
 - Follows from a known theorem: It is quadratic reciprocity for 3 and 7 applied to 7*3^n = 2a(n) + 1. The formula a(n) = (7*3^n - 1)/2 is already in the entry (Eric W. Weisstein, Mar 13 2018), but nobody there draws the consequence. The six listed classes are exactly those where 3 is a square and 7 is not. No web search was made for this easy result.
-- Difference from the printed text: Yes, for all n >= 0 and all primes p. The missing comma in '61 71' is read as 61, 71. The file proves slightly more: no divisor of a term, prime or not, lies in these six classes.
+- Does the check match the printed statement? Yes, for all n >= 0 and all primes p. The missing comma in '61 71' is read as 61, 71. The file proves slightly more: no divisor of a term, prime or not, lies in these six classes.
 
 
 ### A266753
@@ -902,7 +938,7 @@ The other formulas (n >= 1) follow by inserting A020988(n) = 2(4^n-1)/3, A072197
 - Check: [`Settled/A266753.lean`](Settled/A266753.lean)
 - Level: easy
 - Earlier proof: nothing found in a short search
-- Difference from the printed text: Yes, all six formula lines, each with the printed range (n > 2, n > 1 or n > 0). Differences of form only: the g.f. is stated multiplied out, (sum of a(n)x^n)*(1-x)*(1-4x) = 1-x+2x^2, and A020988, A072197, A002450 are defined inside the file by the formulas of their own entries. The automaton runs on the infinite line and a(n) reads cells -n..n from the left, as in the entry's program. The file's header drops the bracketed remark "n range correction" from its quotation.
+- Does the check match the printed statement? Yes, all six formula lines, each with the printed range (n > 2, n > 1 or n > 0). Differences of form only: the g.f. is stated multiplied out, (sum of a(n)x^n)*(1-x)*(1-4x) = 1-x+2x^2, and A020988, A072197, A002450 are defined inside the file by the formulas of their own entries. The automaton runs on the infinite line and a(n) reads cells -n..n from the left, as in the entry's program. The file's header drops the bracketed remark "n range correction" from its quotation.
 
 
 ### A266982
@@ -930,33 +966,7 @@ For n = 1 the sum is empty, and a(1) = 0 because row 1 begins with 0.
 - Check: [`Settled/A266982.lean`](Settled/A266982.lean)
 - Level: easy
 - Earlier proof: nothing found in a short search
-- Difference from the printed text: Yes. The automaton runs on the whole integer line from rule number 81, row k is read at cells -k..k, and the formula is proved for a(0) = 1 and all n > 0. For n = 1 the entry's sum runs from 1 to -1 and Lean's from 1 to 0; both are empty. The entry's side remark that Rule 113 gives the same triangle is not part of the conjecture and is not covered.
-
-
-### A267604
-
-[A267604](https://oeis.org/A267604): Decimal representation of the middle column of the "Rule 175" elementary cellular automaton starting with a single ON (black) cell.
-
-> a(n) = A086224(n-2), for n > 1. a(n) = ceiling((7/4)*2^n - 1).
->
-> Altug Alkan, Jan 18 2016
-
-**Proved.** In this simple black-and-white cell pattern, every row after the first has exactly one white cell, and it slides one step left each time. So the middle column is all black except for one cell, which gives an exact formula.
-
-*Why.* In binary 175 = 10101111; only the bits for the neighbourhoods 110 and 100 are 0. So a cell becomes white exactly when its left neighbour is black and its right neighbour is white.
-
-Row 0 has only cell 0 black, so in row 1 only cell 1 is white. If exactly one cell j is white, then in the next row exactly cell j-1 is white. So row t >= 1 has one white cell, at position 2-t. The middle column (position 0) is therefore 1,1,0,1,1,1,... with its only 0 at t = 2.
-
-Reading in base 2: a(0), a(1), a(2) = 1, 3, 6 and a(n) = 2a(n-1)+1 for n >= 3. So a(n)+1 doubles each time, and a(n) = 7*2^(n-2) - 1 = A086224(n-2) for n >= 2.
-
-For n >= 2 the number (7/4)*2^n - 1 is this integer. For n = 0, 1 it is 0.75 and 2.5, with ceilings 1 and 3.
-
-The other two conjectures (Barker's recurrence and g.f.) follow by substitution.
-
-- Check: [`Settled/A267604.lean`](Settled/A267604.lean)
-- Level: easy
-- Earlier proof: not searched
-- Difference from the printed text: The Lean theorem says exactly what Altug Alkan's two formulas say. The entry prints two more conjectured formulas, by Colin Barker (Jan 18 2016 and Apr 20 2019): a(n) = 3*a(n-1)-2*a(n-2) for n>3, and the g.f. (1-x^2+x^3)/((1-x)*(1-2*x)). They are not in the Lean file. Both follow at once from the formula, so all four are settled, but only two are formally proved. The automaton is modelled on an infinite line with white background, as in the entry's program.
+- Does the check match the printed statement? Yes. The automaton runs on the whole integer line from rule number 81, row k is read at cells -k..k, and the formula is proved for a(0) = 1 and all n > 0. For n = 1 the entry's sum runs from 1 to -1 and Lean's from 1 to 0; both are empty. The entry's side remark that Rule 113 gives the same triangle is not part of the conjecture and is not covered.
 
 
 ### A284005
@@ -977,7 +987,7 @@ The right side is a(n) * Sum_{k=0..m+1} binomial(m+1,k) (1+w)^k = a(n) (1 + (1+w
 - Check: [`Settled/A284005.lean`](Settled/A284005.lean)
 - Level: easy
 - Earlier proof: not searched
-- Difference from the printed text: Yes, for all m, n >= 0. It covers only this one of the entry's three conjectures; Kurkov's conjectures of Nov 10 2019 and Mar 10 2023 are not covered. The title says 'for n > 1, a(n) = (1 + A000120(n))*a(floor(n/2))'. Lean applies the rule from n = 1 on, which the printed value a(1) = 2 requires. The second description in the title, A000005(A283477(n)), is not used.
+- Does the check match the printed statement? Yes, for all m, n >= 0. It covers only this one of the entry's three conjectures; Kurkov's conjectures of Nov 10 2019 and Mar 10 2023 are not covered. The title says 'for n > 1, a(n) = (1 + A000120(n))*a(floor(n/2))'. Lean applies the rule from n = 1 on, which the printed value a(1) = 2 requires. The second description in the title, A000005(A283477(n)), is not used.
 
 
 ### A284364
@@ -1001,7 +1011,7 @@ By induction |D(p)| < 3, because 0.8·3 + 0.5 < 3. So the number of 1s among the
 - Check: [`Settled/A284364.lean`](Settled/A284364.lean)
 - Level: easy
 - Follows from a known theorem: Perron-Frobenius theorem for primitive substitutions: in a fixed point of a primitive morphism the letter frequencies exist and are the normalised leading eigenvector (Queffélec; Allouche and Shallit, Automatic Sequences, Theorem 8.4.7, number cited from memory; the fact is also stated in arXiv:2304.00458). Here the matrix has eigenvalue v = (3+sqrt(21))/2 and the frequency of 1 is v/(v+3) = (1+sq
-- Difference from the printed text: Yes for the mean conjecture. The entry also contains Clark Kimberling's 2017 conjecture (-2 < n·r - u(n) < 2 and -1 < n·s - v(n) < 2), which Lean does not touch; comments dated Nov 15 2026 in A284365 and A284366 already give counterexamples to its upper bounds. In Lean the k-th term is the k-th letter of the k-th iterate starting from 1, and the file proves that later iterates agree.
+- Does the check match the printed statement? Yes for the mean conjecture. The entry also contains Clark Kimberling's 2017 conjecture (-2 < n·r - u(n) < 2 and -1 < n·s - v(n) < 2), which Lean does not touch; comments dated Nov 15 2026 in A284365 and A284366 already give counterexamples to its upper bounds. In Lean the k-th term is the k-th letter of the k-th iterate starting from 1, and the file proves that later iterates agree.
 
 
 ### A295520
@@ -1023,7 +1033,7 @@ By induction |D(p)| < 3, because 0.8·3 + 0.5 < 3. So the number of 1s among the
 - Check: [`Settled/A295520.lean`](Settled/A295520.lean)
 - Level: easy
 - Earlier proof: nothing found in a short search
-- Difference from the printed text: yes. The range k > 1 is the entry's (the formula is false for k = 0 and k = 1, where the pairs are 2,2 and 0,0). Lean states it in the integers, so that the minus sign is an ordinary subtraction, and compares 85 terms with the data.
+- Does the check match the printed statement? Yes. The range k > 1 is the entry's (the formula is false for k = 0 and k = 1, where the pairs are 2,2 and 0,0). Lean states it in the integers, so that the minus sign is an ordinary subtraction, and compares 85 terms with the data.
 
 
 ### A302706
@@ -1053,23 +1063,28 @@ Location: if (x,y) attains the maximum for n, then x+y > a(n) > 2n - 8 sqrt(n). 
 - Check: [`Settled/A302706.lean`](Settled/A302706.lean)
 - Level: easy
 - Earlier proof: nothing found in a short search
-- Difference from the printed text: Yes, with one interpretation. a(n)/(2n) tends to 1 exactly as stated. The second half of the entry's sentence is informal; the file proves its strong reading: however the maximising pairs (x(n), y(n)) are chosen, x(n)/n and y(n)/n both tend to 1.
+- Does the check match the printed statement? Yes, with one interpretation. a(n)/(2n) tends to 1 exactly as stated. The second half of the entry's sentence is informal; the file proves its strong reading: however the maximising pairs (x(n), y(n)) are chosen, x(n)/n and y(n)/n both tend to 1.
 
 
-### A306562
+### A337949
 
-[A306562](https://oeis.org/A306562): a(n) = 1 + 2 - 3 - 4 + 5 + 6 + 7 - 8 - 9 - 10 - 11 + 12 + 13 + 14 + 15 + ... + (+-1)*n, where, after the 1st summand there is one plus, two minuses, three plusses, etc.
+[A337949](https://oeis.org/A337949): a(n) = 2^(n*(n-1)/2) + 2^(n*(n+1)/2) for n > 0, with a(0) = 1.
 
-> F(n) = ((-1)^(n+1)(2n+1)(2n^2+2n+5)+21)/16 gives local extrema 3, -4, 14, -24, 46, -71, 111, -157, ... (conjectured).
+> a(2*n+1) = 0 (mod 3), a(4*n+2) = 1 (mod 3), a(4*n+4) = 2 (mod 3), for n >= 0 (conjecture).
 >
-> Jean-François Alcover, Jun 01 2019
+> Paul D. Hanna, Oct 03 2020 (the formula line itself is unsigned; name and date are the entry's author line)
 
-**Proved.** Add and subtract the numbers 1, 2, 3, ... in blocks of growing length with alternating signs. The turning points 3, -4, 14, -24, 46, ... follow one explicit cubic formula for ever.
+**Proved.** For n >= 1 let a(n) = 2^(n(n-1)/2) + 2^(n(n+1)/2). The entry conjectures that the remainders of a(1), a(2), a(3), ... modulo 3 repeat in the pattern 0, 1, 0, 2, and this is now proved by an easy parity argument.
 
-- Check: [`Settled/A306562.lean`](Settled/A306562.lean)
-- Level: easy
+*Why.* 2^e mod 3 is 1 for even e and 2 for odd e, so only the parities of the exponents u = N(N-1)/2 and v = N(N+1)/2 matter; note v - u = N.
+N odd: u and v have different parity, so a(N) = 1 + 2 = 0 mod 3.
+N = 4n+2: u = (2n+1)(4n+1) and v = (2n+1)(4n+3) are both odd, so a(N) = 2 + 2 = 1 mod 3.
+N = 4n+4: u = (2n+2)(4n+3) and v = (2n+2)(4n+5) are both even, so a(N) = 1 + 1 = 2 mod 3.
+
+- Check: [`Settled/A337949.lean`](Settled/A337949.lean)
+- Level: one-line
 - Earlier proof: nothing found in a short search
-- Difference from the printed text: Yes, with the vague words made precise: 'local extremum' means strictly larger or strictly smaller than both neighbours, and the start n = 0 is not counted (the entry's list starts with 3, so this fits). Lean proves that the extrema are exactly at n = j(j+1)/2, j >= 1, with value F(j).
+- Does the check match the printed statement? Yes: all three congruences, for all n >= 0, with a(0) = 1 as in the entry (the statement does not touch a(0)).
 
 
 ### A340991
@@ -1093,7 +1108,7 @@ Put k = 1 in (2) and V_n = x R(n,1): V_n = x(p(n) + Sum_{i=1..n-1} p(n-i)V_i). S
 - Check: [`Settled/A340991.lean`](Settled/A340991.lean)
 - Level: easy
 - Earlier proof: nothing found in a short search
-- Difference from the printed text: Yes, both sentences: the statement for the primes, and the statement for an arbitrary sequence, with values in any commutative ring. T(n,k) is the coefficient formula printed in the entry, and the file proves that its R satisfies exactly the stated recursion. Values at k = 0 exist in Lean but are never used.
+- Does the check match the printed statement? Yes, both sentences: the statement for the primes, and the statement for an arbitrary sequence, with values in any commutative ring. T(n,k) is the coefficient formula printed in the entry, and the file proves that its R satisfies exactly the stated recursion. Values at k = 0 exist in Lean but are never used.
 
 
 ### A364919
@@ -1119,7 +1134,7 @@ So every positive integer occurs exactly once.
 - Check: [`Settled/A364919.lean`](Settled/A364919.lean)
 - Level: easy
 - Earlier proof: nothing found in a short search
-- Difference from the printed text: Yes. "Permutation of natural numbers" is read as: every value is positive, none repeats, and every positive integer occurs. (The entry has offset 0 and a(0) = 1, so the map goes from 0, 1, 2, ... onto 1, 2, 3, ....) The candidate m is required to be positive, and the file proves that a candidate always exists.
+- Does the check match the printed statement? Yes. "Permutation of natural numbers" is read as: every value is positive, none repeats, and every positive integer occurs. (The entry has offset 0 and a(0) = 1, so the map goes from 0, 1, 2, ... onto 1, 2, 3, ....) The candidate m is required to be positive, and the file proves that a candidate always exists.
 
 
 ### A372420
@@ -1145,7 +1160,7 @@ So a(p) = 2 + 3(-1)^h (mod p). If p = 1 (mod 4), h is even and a(p) = 5. If p = 
 - Check: [`Settled/A372420.lean`](Settled/A372420.lean)
 - Level: easy
 - Follows from a known theorem: Zhi-Wei Sun, 'Binomial coefficients, Catalan numbers and Lucas quotients', Sci. China Math. 53 (2010) 2473-2488, https://arxiv.org/abs/0909.5648, Corollary 1.1: sum_{k=0}^{p-1} binomial(2k,k)/2^k = (-1)^((p-1)/2) (mod p^2) for every odd prime p. Put this into the first formula printed in the entry, a(n) = binomial(2*n,n) + 3*Sum_{k=0..n-1} 2^(n-k-1)*binomial(2*k,k), and use binomial(2p,p) = 2 (mod
-- Difference from the printed text: Yes, both conjectures, for every prime of the two kinds. The sequence is defined as the coefficients of the generating function in the title, with lemmas confirming that the two series used really are 1/(1-2x) and 1/sqrt(1-4x). The prime 2 belongs to neither class, in the entry or in the file.
+- Does the check match the printed statement? Yes, both conjectures, for every prime of the two kinds. The sequence is defined as the coefficients of the generating function in the title, with lemmas confirming that the two series used really are 1/(1-2x) and 1/sqrt(1-4x). The prime 2 belongs to neither class, in the entry or in the file.
 
 
 ### A389000
@@ -1169,7 +1184,7 @@ Nothing smaller works: let 0 < k < K have both digit sums divisible by n. Then s
 - Check: [`Settled/A389000.lean`](Settled/A389000.lean)
 - Level: easy
 - Earlier proof: nothing found in a short search
-- Difference from the printed text: Yes, for all m >= 0, including the convention a(n) = -1 when no k exists. One thing is made explicit: k must be positive. The entry does not say so, but its data show it is meant (k = 0 would satisfy the condition trivially). The entry's other open question (does digsum(a(n))/n depend only on n mod 9) is not treated.
+- Does the check match the printed statement? Yes, for all m >= 0, including the convention a(n) = -1 when no k exists. One thing is made explicit: k must be positive. The entry does not say so, but its data show it is meant (k = 0 would satisfy the condition trivially). The entry's other open question (does digsum(a(n))/n depend only on n mod 9) is not treated.
 
 
 ### A049473
@@ -1184,6 +1199,7 @@ Nothing smaller works: let 0 < k < K have both digit sums divisible by n. Then s
 
 - Check: [`Settled/A049473.lean`](Settled/A049473.lean)
 - Earlier proof: not searched
+- A second agent has not yet compared the Lean statement with the printed text
 
 
 ### A129455
@@ -1198,6 +1214,7 @@ Nothing smaller works: let 0 < k < K have both digit sums divisible by n. Then s
 
 - Check: [`Settled/A129455.lean`](Settled/A129455.lean)
 - Earlier proof: not searched
+- A second agent has not yet compared the Lean statement with the printed text
 
 
 ### A163617
@@ -1212,6 +1229,7 @@ Nothing smaller works: let 0 < k < K have both digit sums divisible by n. Then s
 
 - Check: [`Settled/A163617.lean`](Settled/A163617.lean)
 - Earlier proof: not searched
+- A second agent has not yet compared the Lean statement with the printed text
 
 
 ### A173644
@@ -1226,6 +1244,7 @@ Nothing smaller works: let 0 < k < K have both digit sums divisible by n. Then s
 
 - Check: [`Settled/A173644.lean`](Settled/A173644.lean)
 - Earlier proof: not searched
+- A second agent has not yet compared the Lean statement with the printed text
 
 
 ### A196020
@@ -1240,6 +1259,7 @@ Nothing smaller works: let 0 < k < K have both digit sums divisible by n. Then s
 
 - Check: [`Settled/A196020.lean`](Settled/A196020.lean)
 - Earlier proof: not searched
+- A second agent has not yet compared the Lean statement with the printed text
 
 
 ### A203299
@@ -1254,6 +1274,7 @@ Nothing smaller works: let 0 < k < K have both digit sums divisible by n. Then s
 
 - Check: [`Settled/A203299.lean`](Settled/A203299.lean)
 - Earlier proof: not searched
+- A second agent has not yet compared the Lean statement with the printed text
 
 
 ### A211516
@@ -1268,6 +1289,7 @@ Nothing smaller works: let 0 < k < K have both digit sums divisible by n. Then s
 
 - Check: [`Settled/A211516.lean`](Settled/A211516.lean)
 - Earlier proof: not searched
+- A second agent has not yet compared the Lean statement with the printed text
 
 
 ### A213859
@@ -1282,6 +1304,7 @@ Nothing smaller works: let 0 < k < K have both digit sums divisible by n. Then s
 
 - Check: [`Settled/A213859.lean`](Settled/A213859.lean)
 - Earlier proof: not searched
+- A second agent has not yet compared the Lean statement with the printed text
 
 
 ### A221018
@@ -1296,6 +1319,7 @@ Nothing smaller works: let 0 < k < K have both digit sums divisible by n. Then s
 
 - Check: [`Settled/A221018.lean`](Settled/A221018.lean)
 - Earlier proof: not searched
+- A second agent has not yet compared the Lean statement with the printed text
 
 
 ### A226838
@@ -1310,6 +1334,7 @@ Nothing smaller works: let 0 < k < K have both digit sums divisible by n. Then s
 
 - Check: [`Settled/A226838.lean`](Settled/A226838.lean)
 - Earlier proof: not searched
+- A second agent has not yet compared the Lean statement with the printed text
 
 
 ### A233656
@@ -1324,6 +1349,7 @@ Nothing smaller works: let 0 < k < K have both digit sums divisible by n. Then s
 
 - Check: [`Settled/A233656.lean`](Settled/A233656.lean)
 - Earlier proof: not searched
+- A second agent has not yet compared the Lean statement with the printed text
 
 
 ### A254074
@@ -1338,6 +1364,7 @@ Nothing smaller works: let 0 < k < K have both digit sums divisible by n. Then s
 
 - Check: [`Settled/A254074.lean`](Settled/A254074.lean)
 - Earlier proof: not searched
+- A second agent has not yet compared the Lean statement with the printed text
 
 
 ### A292273
@@ -1352,6 +1379,7 @@ Nothing smaller works: let 0 < k < K have both digit sums divisible by n. Then s
 
 - Check: [`Settled/A292273.lean`](Settled/A292273.lean)
 - Earlier proof: not searched
+- A second agent has not yet compared the Lean statement with the printed text
 
 
 ### A321770
@@ -1366,6 +1394,7 @@ Nothing smaller works: let 0 < k < K have both digit sums divisible by n. Then s
 
 - Check: [`Settled/A321770.lean`](Settled/A321770.lean)
 - Earlier proof: not searched
+- A second agent has not yet compared the Lean statement with the printed text
 
 
 ### A324017
@@ -1380,6 +1409,7 @@ Nothing smaller works: let 0 < k < K have both digit sums divisible by n. Then s
 
 - Check: [`Settled/A324017_3.lean`](Settled/A324017_3.lean)
 - Earlier proof: not searched
+- A second agent has not yet compared the Lean statement with the printed text
 
 
 ### A339147
@@ -1396,6 +1426,7 @@ Nothing smaller works: let 0 < k < K have both digit sums divisible by n. Then s
 
 - Check: [`Settled/A339147_refuted.lean`](Settled/A339147_refuted.lean)
 - Earlier proof: not searched
+- A second agent has not yet compared the Lean statement with the printed text
 
 
 ### A339979
@@ -1412,6 +1443,7 @@ Nothing smaller works: let 0 < k < K have both digit sums divisible by n. Then s
 
 - Check: [`Settled/A339979_refuted.lean`](Settled/A339979_refuted.lean)
 - Earlier proof: not searched
+- A second agent has not yet compared the Lean statement with the printed text
 
 
 ### A345993
@@ -1428,6 +1460,7 @@ Nothing smaller works: let 0 < k < K have both digit sums divisible by n. Then s
 
 - Check: [`Settled/A345993_refuted.lean`](Settled/A345993_refuted.lean)
 - Earlier proof: not searched
+- A second agent has not yet compared the Lean statement with the printed text
 
 
 ### A352425
@@ -1442,6 +1475,7 @@ Nothing smaller works: let 0 < k < K have both digit sums divisible by n. Then s
 
 - Check: [`Settled/A352425.lean`](Settled/A352425.lean)
 - Earlier proof: not searched
+- A second agent has not yet compared the Lean statement with the printed text
 
 
 ### A354062
@@ -1456,6 +1490,7 @@ Nothing smaller works: let 0 < k < K have both digit sums divisible by n. Then s
 
 - Check: [`Settled/A354062.lean`](Settled/A354062.lean)
 - Earlier proof: not searched
+- A second agent has not yet compared the Lean statement with the printed text
 
 
 ### A363798
@@ -1472,6 +1507,7 @@ Nothing smaller works: let 0 < k < K have both digit sums divisible by n. Then s
 
 - Check: [`Settled/A363798_refuted.lean`](Settled/A363798_refuted.lean)
 - Earlier proof: not searched
+- A second agent has not yet compared the Lean statement with the printed text
 
 
 ### A370461
@@ -1488,6 +1524,7 @@ Nothing smaller works: let 0 < k < K have both digit sums divisible by n. Then s
 
 - Check: [`Settled/A370461_refuted.lean`](Settled/A370461_refuted.lean)
 - Earlier proof: not searched
+- A second agent has not yet compared the Lean statement with the printed text
 
 
 ### A376360
@@ -1504,6 +1541,7 @@ Nothing smaller works: let 0 < k < K have both digit sums divisible by n. Then s
 
 - Check: [`Settled/A376360_refuted.lean`](Settled/A376360_refuted.lean)
 - Earlier proof: not searched
+- A second agent has not yet compared the Lean statement with the printed text
 
 
 ### A379907
@@ -1518,6 +1556,7 @@ Nothing smaller works: let 0 < k < K have both digit sums divisible by n. Then s
 
 - Check: [`Settled/A379907.lean`](Settled/A379907.lean)
 - Earlier proof: not searched
+- A second agent has not yet compared the Lean statement with the printed text
 
 
 ### A384350
@@ -1532,6 +1571,7 @@ Nothing smaller works: let 0 < k < K have both digit sums divisible by n. Then s
 
 - Check: [`Settled/A384350.lean`](Settled/A384350.lean)
 - Earlier proof: not searched
+- A second agent has not yet compared the Lean statement with the printed text
 
 
 ### A391620
@@ -1546,6 +1586,7 @@ Nothing smaller works: let 0 < k < K have both digit sums divisible by n. Then s
 
 - Check: [`Settled/A391620.lean`](Settled/A391620.lean)
 - Earlier proof: not searched
+- A second agent has not yet compared the Lean statement with the printed text
 
 
 ### A394343
@@ -1560,28 +1601,7 @@ Nothing smaller works: let 0 < k < K have both digit sums divisible by n. Then s
 
 - Check: [`Settled/A394343.lean`](Settled/A394343.lean)
 - Earlier proof: not searched
-
-
-### A044279
-
-[A044279](https://oeis.org/A044279): Numbers k such that string 3,1 occurs in the base 9 representation of k but not of k-1.
-
-> Conjecture: the sum of the digits of the terms of the sequence is always a multiple of 9 or 1 plus a multiple of 9.
->
-> Harvey P. Dale, May 25 2025
-
-**Proved.** Take the numbers whose base 9 writing contains the digits 3,1 next to each other while the number just before does not. Adding up their ordinary decimal digits always gives a multiple of 9, or one more than a multiple of 9.
-
-*Why.* Let k be a term and r its last base 9 digit. Suppose r >= 2. Then k-1 has the same base 9 digits as k, except that the last digit is r-1. An occurrence of the string 3,1 in k cannot use the last digit, because it would have to end there and r is not 1. So the string lies among the earlier digits, which k-1 shares, and k-1 contains it too. That contradicts the definition of a term.
-
-Hence r is 0 or 1, that is k = 0 or 1 (mod 9). Every number is congruent to its decimal digit sum modulo 9, so the digit sum of k is 9j or 9j+1.
-
-Both cases occur: 28 is 31 in base 9 (digit sum 10), 252 is 310 in base 9 (digit sum 9).
-
-- Check: [`Settled/A044279.lean`](Settled/A044279.lean)
-- Level: one-line
-- Earlier proof: not searched
-- Difference from the printed text: Yes. The Lean definition of a term is k >= 1, the string 3,1 occurs as consecutive base 9 digits of k, and it does not occur in k-1. The conclusion is about the decimal digit sum. The entry does not say 'decimal', but no other reading fits: the base 9 digit sum of 28 is 4. The data check in the file reproduces all 39 printed terms.
+- A second agent has not yet compared the Lean statement with the printed text
 
 
 ### A114213
@@ -1606,7 +1626,7 @@ Nothing else about the triangle is used: every lower triangular matrix with firs
 - Check: [`Settled/A114213.lean`](Settled/A114213.lean)
 - Level: one-line
 - Earlier proof: nothing found in a short search
-- Difference from the printed text: Equivalent, not literally the same. (1) Lean states it for the first N rows and columns, for every N, instead of for the infinite matrix; for lower triangular matrices the N by N corner of the inverse is the inverse of the N by N corner, so nothing is lost. (2) The inverse is taken over the rational numbers (its entries are integers). The entry does not say whether it means this or the inverse modulo 2; the argument covers both.
+- Does the check match the printed statement? Equivalent, not literally the same. (1) Lean states it for the first N rows and columns, for every N, instead of for the infinite matrix; for lower triangular matrices the N by N corner of the inverse is the inverse of the N by N corner, so nothing is lost. (2) The inverse is taken over the rational numbers (its entries are integers). The entry does not say whether it means this or the inverse modulo 2; the argument covers both.
 
 
 ### A131418
@@ -1631,35 +1651,7 @@ If n is a term, the two right-hand sides are equal. So n is congruent to n + s(n
 - Check: [`Settled/A131418.lean`](Settled/A131418.lean)
 - Level: one-line
 - Follows from a known theorem: Casting out nines (a number is congruent to its digit sum modulo 9), used twice. The entry contains no remark that settles it. No web search made, since it is a one-line result.
-- Difference from the printed text: Yes. Same definition as the entry (decimal digit sum, all n >= 0 including 0), and the conclusion is "9 divides n" for every term.
-
-
-### A133212
-
-[A133212](https://oeis.org/A133212): a(n) = 4*a(n-1) - 6*a(n-2) + 4*a(n-3), n > 3; a(0) = 1, a(1) = 4, a(2) = 12, a(3) = 32.
-
-> Conjecture: a(n) = 2*A038503(n+3) if n > 0.
->
-> R. J. Mathar, Oct 23 2007
-
-**Proved.** From its second term on, this sequence is exactly twice what you get by adding every fourth number along a row of Pascal's triangle.
-
-*Why.* Let s(N) = A038503(N), the sum of binomial(N,k) over all k divisible by 4. Adding the binomial expansions of (1+w)^N over the four fourth roots of unity w = 1, i, -1, -i gives
-
-4 s(N) = 2^N + (1+i)^N + 0^N + (1-i)^N.
-
-For N >= 1 the term 0^N is 0. The numbers 2, 1+i, 1-i are the roots of (x-2)(x^2-2x+2) = x^3 - 4x^2 + 6x - 4. Hence s(N) = 4s(N-1) - 6s(N-2) + 4s(N-3) for all N >= 4.
-
-So b(n) = 2 s(n+3) satisfies b(n) = 4b(n-1) - 6b(n-2) + 4b(n-3) for n > 3, which is the rule defining a(n).
-
-The starting values agree: s(4) = 1+1 = 2, s(5) = 1+5 = 6, s(6) = 1+15 = 16, so b(1), b(2), b(3) = 4, 12, 32 = a(1), a(2), a(3). By induction a(n) = b(n) for all n >= 1.
-
-(At n = 0 it fails: a(0) = 1 but 2 s(3) = 2.)
-
-- Check: [`Settled/A133212.lean`](Settled/A133212.lean)
-- Level: one-line
-- Follows from a known theorem: No web search (one-line result). The closed form used is Ramus's identity for sums of every r-th binomial coefficient. The entry A038503 has printed both that closed form and the recurrence a(n) = 4a(n-1) - 6a(n-2) + 4a(n-3) since 2004 (formulas signed Paul Barry, Mar 18 and Jul 25 2004), three years before the conjecture. So only three starting values had to be compared. Nothing in A133212 itself
-- Difference from the printed text: Yes. a is defined by the entry's recurrence and starting values, A038503 as the sum of binomial(n,k) over k <= n divisible by 4, and the theorem is a(n) = 2*A038503(n+3) for every n > 0. No difference found.
+- Does the check match the printed statement? Yes. Same definition as the entry (decimal digit sum, all n >= 0 including 0), and the conclusion is "9 divides n" for every term.
 
 
 ### A143132
@@ -1680,7 +1672,7 @@ So the last digits are 1, 6, 6, 6, repeated.
 - Check: [`Settled/A143132.lean`](Settled/A143132.lean)
 - Level: one-line
 - Earlier proof: not searched
-- Difference from the printed text: Yes, up to numbering. Lean counts the terms from 0 (first term a(0) = 1), while the entry has offset 1 (first term a(1) = 1). The Lean statement is that terms number 4k, 4k+1, 4k+2, 4k+3, counted from 0, end in 1, 6, 6, 6. The definition used is the binomial transform itself, checked against the 34 printed terms.
+- Does the check match the printed statement? Yes, up to numbering. Lean counts the terms from 0 (first term a(0) = 1), while the entry has offset 1 (first term a(1) = 1). The Lean statement is that terms number 4k, 4k+1, 4k+2, 4k+3, counted from 0, end in 1, 6, 6, 6. The definition used is the binomial transform itself, checked against the 34 printed terms.
 
 
 ### A260619
@@ -1702,7 +1694,7 @@ For n = 0 both sides are 0. Example n = 3: H = 108 and 108·(0+1+1) = 216 = a(3)
 - Check: [`Settled/A260619.lean`](Settled/A260619.lean)
 - Level: one-line
 - Follows from a known theorem: It is the product (Leibniz) rule for the arithmetic derivative, in the form that the logarithmic derivative is additive; see J. Kovic, The Arithmetic Derivative and Antiderivative, J. Integer Seq. 15 (2012), Article 12.3.8, https://cs.uwaterloo.ca/journals/JIS/VOL15/Kovic/kovic4.html. The Maple program in the entry itself (Alois P. Heinz, Sep 18 2015) computes a(n) = n^n·(a(n-1) + h(n-1)·n'), with
-- Difference from the printed text: yes. It also covers n = 0, where A190121 (offset 1) is read as the empty sum 0. The arithmetic derivative is defined by the formula n times the sum of e/p, and the file proves p' = 1 for primes and the product rule, which are the defining rules in A003415.
+- Does the check match the printed statement? Yes. It also covers n = 0, where A190121 (offset 1) is read as the empty sum 0. The arithmetic derivative is defined by the formula n times the sum of e/p, and the file proves p' = 1 for primes and the product rule, which are the defining rules in A003415.
 
 
 ### A274536
@@ -1726,7 +1718,7 @@ So sigma(5n) = 6*sigma(n) exactly when sigma(m) = sigma(n) = sigma(5^k) * sigma(
 - Check: [`Settled/A274536.lean`](Settled/A274536.lean)
 - Level: one-line
 - Follows from a known theorem: It is a case of the textbook multiplication rule for sigma, sigma(p)*sigma(n) = sigma(p*n) + p*sigma(n/p) with the last term absent when p does not divide n (the Hecke relation). Nothing in the entry or in A283118 proves or comments on it. No web search was made (one-line result).
-- Difference from the printed text: Yes, for all n >= 1. A283118(n) is replaced by its definition sigma(5*n).
+- Does the check match the printed statement? Yes, for all n >= 1. A283118(n) is replaced by its definition sigma(5*n).
 
 
 ### A276646
@@ -1750,28 +1742,7 @@ The constant is best possible: a full block sums to 9·10^e·(11·10^e-1)/(20·1
 - Check: [`Settled/A276646.lean`](Settled/A276646.lean)
 - Level: one-line
 - Earlier proof: not searched
-- Difference from the printed text: Yes, and slightly stronger: strict inequality for every n >= 1. 0.k is k divided by 10^(number of digits of k), the same as the entry's Magma program. The file also proves that 0.55 cannot be lowered, which the entry does not claim.
-
-
-### A337949
-
-[A337949](https://oeis.org/A337949): a(n) = 2^(n*(n-1)/2) + 2^(n*(n+1)/2) for n > 0, with a(0) = 1.
-
-> a(2*n+1) = 0 (mod 3), a(4*n+2) = 1 (mod 3), a(4*n+4) = 2 (mod 3), for n >= 0 (conjecture).
->
-> Paul D. Hanna, Oct 03 2020 (the formula line itself is unsigned; name and date are the entry's author line)
-
-**Proved.** From the term a(1) on, the remainders of the terms on division by 3 repeat the pattern 0, 1, 0, 2.
-
-*Why.* 2^e mod 3 is 1 for even e and 2 for odd e, so only the parities of the exponents u = N(N-1)/2 and v = N(N+1)/2 matter; note v - u = N.
-N odd: u and v have different parity, so a(N) = 1 + 2 = 0 mod 3.
-N = 4n+2: u = (2n+1)(4n+1) and v = (2n+1)(4n+3) are both odd, so a(N) = 2 + 2 = 1 mod 3.
-N = 4n+4: u = (2n+2)(4n+3) and v = (2n+2)(4n+5) are both even, so a(N) = 1 + 1 = 2 mod 3.
-
-- Check: [`Settled/A337949.lean`](Settled/A337949.lean)
-- Level: one-line
-- Earlier proof: not searched
-- Difference from the printed text: Yes: all three congruences, for all n >= 0, with a(0) = 1 as in the entry (the statement does not touch a(0)).
+- Does the check match the printed statement? Yes, and slightly stronger: strict inequality for every n >= 1. 0.k is k divided by 10^(number of digits of k), the same as the entry's Magma program. The file also proves that 0.55 cannot be lowered, which the entry does not claim.
 
 
 ### A355007
@@ -1799,7 +1770,7 @@ Check with row 4: 4*(6, 44, 96, 64) = (24, 176, 384, 256).
 - Check: [`Settled/A355007.lean`](Settled/A355007.lean)
 - Level: one-line
 - Follows from a known theorem: It is the standard generating function (rising factorial) of the unsigned Stirling numbers of the first kind, combined with the product formula already printed in A056856. Michael Somos's program there (Aug 01 2019), T(n,k) = coefficient of z^k in (-1)^(n-k)*binomial(n*z,n)*(n-1)!, says the same thing. No web search made, since it is a one-line result.
-- Difference from the printed text: Yes, with the index range made explicit: the Lean theorem is for n >= 1 and k >= 1, while the entry names no range. Row 0 and column 0 of A355007 have no counterpart in A056856, whose columns are counted from 1 here, as in the programs there. One formula line in A056856 counts k from 0; read that way the printed identity would be false (T(2,1) = 2, not 4), so counting from 1 is the only sensible reading.
+- Does the check match the printed statement? Yes, with the index range made explicit: the Lean theorem is for n >= 1 and k >= 1, while the entry names no range. Row 0 and column 0 of A355007 have no counterpart in A056856, whose columns are counted from 1 here, as in the programs there. One formula line in A056856 counts k from 0; read that way the printed identity would be false (T(2,1) = 2, not 4), so counting from 1 is the only sensible reading.
 
 
 ### A390088
@@ -1831,7 +1802,7 @@ Each of these contains a digit 0 or 1. So a(k) = 0 exactly for 0, 1, 4, 6, 9.
 - Check: [`Settled/A390088.lean`](Settled/A390088.lean)
 - Level: one-line
 - Earlier proof: not searched
-- Difference from the printed text: Yes, for all k >= 0. The number 0 is taken to be written with the single digit 0, which agrees with a(0) = 0 in the entry. The file also shows that its computable version equals the definition and compares it with the published data.
+- Does the check match the printed statement? Yes, for all k >= 0. The number 0 is taken to be written with the single digit 0, which agrees with a(0) = 0 in the entry. The file also shows that its computable version equals the definition and compares it with the published data.
 
 
 ## Settled on paper only
@@ -2563,7 +2534,7 @@ In both cases D(n+1) equals an earlier difference, so it is 0 or 1. Induction fi
 - Check: [`Settled/A171482.lean`](Settled/A171482.lean)
 - Level: easy
 - Earlier work: A. Isgur and M. Rahman, On variants of Conway and Conolly's Meta-Fibonacci recursions, Electronic J. Combinatorics 18(1) (2011), #P96, https://arxiv.org/abs/1407.0425, Proposition 1: 'Let A(n) = A(n - a - A^k(n - b)) + A(A^k(n - b)) with a >= 0, b >= 1, and k >= 1 integers. Suppose that A(n) is given b + j initial conditions (j >= 0) that satisfy: I) The b + j initial conditions are positive integers, slow-growing, and A(1) = 1. II) A(b + j + 1) is defined and satisfies A(b + j + 1) - A(b + j) in {0, 1}. Then A(n) is defined for all positive integers n, remains slow-growing, and is unbounded.'
-- Difference from the printed text: Only Conjecture 1 of the entry's two is treated; Conjecture 2 (a(n)/n tends to 1/3) is not, and the file says so. Conjecture 1 itself matches: for every n >= 1 the integer a(n) - a(n-1) is 0 or 1. The file also proves that the index n - a(n-1) - 2 is never negative, so natural-number subtraction hides nothing.
+- Does the check match the printed statement? Only Conjecture 1 of the entry's two is treated; Conjecture 2 (a(n)/n tends to 1/3) is not, and the file says so. Conjecture 1 itself matches: for every n >= 1 the integer a(n) - a(n-1) is 0 or 1. The file also proves that the index n - a(n-1) - 2 is never negative, so natural-number subtraction hides nothing.
 
 
 ### A306761
@@ -2589,7 +2560,7 @@ If k is even, it is a multiple of 54. By computer: 7210 multiples of 54 up to K 
 - Check: [`refuted/A306761.cpp`](refuted/A306761.cpp)
 - Level: easy
 - Earlier work: Almost all of it is in the entry. Giovanni Resta wrote on Mar 08 2019 that the smallest multiple of 54 that can be a(10) is 1069808930190, 'which is also a multiple of 7^2, so the two conjectures above cannot be both true'. What was missing is only which of the two fails: one has to exclude smaller candidates that are not multiples of 54. The mod 9 argument leaves a single such number, 902522205585, and it fails. No web search was made.
-- Difference from the printed text: The program tests exactly the definition in the entry (exactly n different prime factors, equal digit sums for k and every k/p). Differences: (1) only Conjecture 2 is refuted. Conjecture 1 (a(n) == 0 mod 54 for n > 1) is not settled; it holds at n = 10. (2) The search limits are command-line arguments and the file does not record the run. For a complete search it needs 10 prime factors, limit 1069808930190 and a prime bound of at least 4795. (3) The small check script confirms that K qualifies a
+- Does the check match the printed statement? The program tests exactly the definition in the entry (exactly n different prime factors, equal digit sums for k and every k/p). Differences: (1) only Conjecture 2 is refuted. Conjecture 1 (a(n) == 0 mod 54 for n > 1) is not settled; it holds at n = 10. (2) The search limits are command-line arguments and the file does not record the run. For a complete search it needs 10 prime factors, limit 1069808930190 and a prime bound of at least 4795. (3) The small check script confirms that K qualifies a
 
 
 ### A248802 (Conjecture 6)
@@ -2606,6 +2577,54 @@ If k is even, it is a multiple of 54. By computer: 7210 multiples of 54 up to K 
 
 - Check: [`refuted/A248802.py`](refuted/A248802.py)
 - Earlier work: YES, already published. Deep Bhattacharjee, preprints.org 202612.0981 (https://www.preprints.org/manuscript/202612.0981). The v1 abstract (9 Dec 2026) says: 'We prove three more, show that the remaining two are false, and prove corrected forms of both.' The v2 abstract (10 Dec 2026, 'Proof of a Progression Law for the Least Prime Factors of Fermat-Type Numbers') says this settles all seven formulas of Chai Wah Wu: 'five hold, and two fail and are corrected'. I read both abstracts through Crossref. The full text was behind a bot check, so I have not seen which counterexamples it gives. The abst
+
+
+### A165719
+
+[A165719](https://oeis.org/A165719): Integers of the form k*(k+9)/8.
+
+> Conjecture: Valid k values are pairs of the form (8*m-1,8*m) for m=1,2,3.... If true, 17 is the only prime term.
+>
+> Bill McEachen, May 06 2026
+
+**Proved.** The question was for which k >= 1 the number k(k+9)/8 is an integer, and whether 17 is the only prime that arises. It is an integer exactly when k = 8m-1 or k = 8m with m >= 1, and 17 (from k = 8) is the only prime; the first part was already contained in the entry's own formula.
+
+*Why.* k and k+9 have opposite parity, so one of them is odd. Hence 8 divides k(k+9) exactly when 8 divides k or 8 divides k+9. For k >= 1 this means k = 8m or k = 8m-1 with m >= 1 (in the second case k+9 = 8(m+1)).
+
+- k = 8m gives the term m(8m+9).
+- k = 8m-1 gives the term (8m-1)(m+1).
+
+The second is a product of a factor >= 7 and a factor >= 2, so it is never prime. The first is a product of m and 8m+9 >= 17, so it is composite for m >= 2; for m = 1 it is 17, which is prime. So 17 is the only prime term.
+
+- Check: [`Settled/A165719.lean`](Settled/A165719.lean)
+- Level: easy
+- Earlier work: A165719 itself, https://oeis.org/A165719. Formula line: 'a(n) = k*(k+9)/8 where k=A047521(n+1)', and the comment 'for k see A047521'. A047521 is 'Numbers that are congruent to {0, 7} mod 8', which is exactly the first half of the conjecture. Harvey P. Dale's 2020 program in the entry lists the terms as 9n+8n^2 and 14+23n+8n^2, which factor as n(8n+9) and (n+2)(8n+7), so 17 being the only prime follows in one line. The same factoring argument is already written out for the sibling sequences A165717 (Bruno Berselli, Apr 07 2013) and A165718 (Derek Orr, Feb 26 2017).
+- Does the check match the printed statement? Yes. k runs over 1, 2, 3, ... as in the entry's example section (k = 0 and negative k are left out there too). Both sentences are proved: 8 divides k(k+9) if and only if k = 8m-1 or k = 8m for some m >= 1, and a term v is prime if and only if v = 17. The second sentence is proved outright, not as "if true, then".
+
+
+### A190302
+
+[A190302](https://oeis.org/A190302): Smallest number h such that the decimal expansion of n*h starts with 1.
+
+> Conjecture: a(n) < 6 for all n (verified to n = 10022141).
+>
+> Felix Fröhlich, Jul 28 2018
+
+**Proved.** The question was whether the smallest multiplier h for which n*h starts with the digit 1 is always below 6. It is, for every n >= 1, because one of n, 2n, 4n, 5n always starts with 1; the related entry A187285 had already stated this bound in 2011, without a proof.
+
+*Why.* A number starts with the digit 1 exactly when it lies in [10^j, 2·10^j) for some j ≥ 0. Let 10^k ≤ n < 10^(k+1).
+
+- If n < 2·10^k, n itself starts with 1.
+- If 2·10^k ≤ n < 4·10^k, then 10^(k+1) ≤ 5n < 2·10^(k+1), so h = 5 works.
+- If 4·10^k ≤ n < 5·10^k, then 1.6·10^(k+1) ≤ 4n < 2·10^(k+1), so h = 4 works.
+- If 5·10^k ≤ n < 10^(k+1), then 10^(k+1) ≤ 2n < 2·10^(k+1), so h = 2 works.
+
+So the smallest h is at most 5 for every n ≥ 1. The value 5 occurs: for n = 2 the multiples 2, 4, 6, 8 fail and 10 works.
+
+- Check: [`Settled/A190302.lean`](Settled/A190302.lean)
+- Level: one-line
+- Earlier work: A190302's formula line is 'a(n) = A187285(n) / n'. The cited entry A187285 (https://oeis.org/A187285) carries the comment 'a(n) is in {n, 2n, 3n, 4n, 5n}. [Charles R Greathouse IV, Mar 07 2011]', and its PARI program searches only up to 5*n. Dividing by n gives a(n) <= 5, which is the conjecture, seven years before it was posed. The comment states this as a fact and gives no proof.
+- Does the check match the printed statement? Yes. a(n) is defined for n ≥ 1 as the smallest h ≥ 1 such that the decimal expansion of n·h starts with 1, and Lean proves a(n) < 6 for every n ≥ 1, which is the entry's range.
 
 
 ### A248982
@@ -2631,7 +2650,33 @@ Suppose c_j = F(m). As c_j > F(j+3), m = j+2+t with t ≥ 2, and F(m) = F(j+1)F(
 - Check: [`Settled/A248982.lean`](Settled/A248982.lean)
 - Level: moderate
 - Earlier work: Not new. The entry links two papers. (1) Sela Fried, arXiv:2410.07237 = J. Integer Seq. 28 (2025), 25.4.3, refines the conjecture and leaves open exactly the hard step (no even-indexed term is a Fibonacci number). (2) Duc Hieu Le, arXiv:2509.26138 (30 Sep 2025), Theorem 23, proves a(2m+1) = F(m+3) for all m ≥ 5 and the formula for the even terms, by essentially the same coprimality argument; its abstract says GPT-5 assisted. Caution: the author withdrew that paper on 6 Nov 2025 because some of its AI-generated proofs were incorrect. I read its proof of Theorem 23 and found it correct, apart fr
-- Difference from the printed text: Yes for this one conjecture, with the sequence defined as the greedy rule (least unused positive number that makes the average a Fibonacci number). The entry holds two more conjectural formulas, Colin Barker's recurrence for n > 17 and his generating function; the Lean statement does not cover them. The recurrence follows from the closed forms in the proof (odd terms F(j+3), even terms c_j); I checked both formulas numerically up to n = 60.
+- Does the check match the printed statement? Yes for this one conjecture, with the sequence defined as the greedy rule (least unused positive number that makes the average a Fibonacci number). The entry holds two more conjectural formulas, Colin Barker's recurrence for n > 17 and his generating function; the Lean statement does not cover them. The recurrence follows from the closed forms in the proof (odd terms F(j+3), even terms c_j); I checked both formulas numerically up to n = 60.
+
+
+### A267604
+
+[A267604](https://oeis.org/A267604): Decimal representation of the middle column of the "Rule 175" elementary cellular automaton starting with a single ON (black) cell.
+
+> a(n) = A086224(n-2), for n > 1. a(n) = ceiling((7/4)*2^n - 1).
+>
+> Altug Alkan, Jan 18 2016
+
+**Proved.** Run the cellular automaton Rule 175 from one black cell and read the first n+1 cells of its middle column as a binary number. The result is 7*2^(n-2) - 1 for n > 1 and ceiling((7/4)*2^n - 1) for all n >= 0, as Alkan conjectured in 2016; this already followed from a formula stated without proof in OEIS A266678.
+
+*Why.* In binary 175 = 10101111; only the bits for the neighbourhoods 110 and 100 are 0. So a cell becomes white exactly when its left neighbour is black and its right neighbour is white.
+
+Row 0 has only cell 0 black, so in row 1 only cell 1 is white. If exactly one cell j is white, then in the next row exactly cell j-1 is white. So row t >= 1 has one white cell, at position 2-t. The middle column (position 0) is therefore 1,1,0,1,1,1,... with its only 0 at t = 2.
+
+Reading in base 2: a(0), a(1), a(2) = 1, 3, 6 and a(n) = 2a(n-1)+1 for n >= 3. So a(n)+1 doubles each time, and a(n) = 7*2^(n-2) - 1 = A086224(n-2) for n >= 2.
+
+For n >= 2 the number (7/4)*2^n - 1 is this integer. For n = 0, 1 it is 0.75 and 2.5, with ceilings 1 and 3.
+
+The other two conjectures (Barker's recurrence and g.f.) follow by substitution.
+
+- Check: [`Settled/A267604.lean`](Settled/A267604.lean)
+- Level: easy
+- Earlier work: Not in A267604 itself, but in the sister entry A266678 that it is built from ("Middle column of the Rule 175 elementary cellular automaton", https://oeis.org/A266678). That entry states as fact, without proof: "a(n)=1 for n>=3. - R. J. Mathar, Aug 08 2025" and "G.f.: 1 + x + x^3/(1-x)" (Elmo R. Oliveira, Sep 24 2025). A267604(n) is by definition the first n+1 terms of A266678 read in base 2, so both conjectured formulas follow in one line. A265186 also displays the pattern of the single moving 0.
+- Does the check match the printed statement? The Lean theorem says exactly what Altug Alkan's two formulas say. The entry prints two more conjectured formulas, by Colin Barker (Jan 18 2016 and Apr 20 2019): a(n) = 3*a(n-1)-2*a(n-2) for n>3, and the g.f. (1-x^2+x^3)/((1-x)*(1-2*x)). They are not in the Lean file. Both follow at once from the formula, so all four are settled, but only two are formally proved. The automaton is modelled on an infinite line with white background, as in the entry's program.
 
 
 ### A298865
@@ -2656,7 +2701,7 @@ Result: the odd primes and the numbers 4p (never squares), that is, the sequence
 - Check: [`Settled/A298865.lean`](Settled/A298865.lean)
 - Level: easy
 - Earlier work: It is an immediate corollary of a published theorem. M. A. Nyblom, On the Representation of the Integers as a Difference of Squares, Fibonacci Quart. 40 (2002), 243-246, https://www.fq.math.ca/Scanned/40-3/nyblom.pdf, Theorem 1.1 (read by me) gives the exact number of representations as a difference of two squares of nonnegative integers. OEIS A034178 states the same count (Bernard Schott, Apr 11 2019, citing Crux Mathematicorum Problem 1717, 1993; I did not open the Crux page): 'a(n) = 0 if n == 2 (mod 4)', 'a(n) = floor((A000005(n) + 1)/2) if n == 1 or n == 3 (mod 4)', 'a(n) = floor((A000005
-- Difference from the printed text: Yes. The sequence is treated as the set of all p and 4p; "except for the first term" is the set minus {2}, and a separate theorem shows that 2 is its smallest element. x, y, n are natural numbers and the equation is written x^2 = y^2 + n to avoid subtraction. Both directions are proved.
+- Does the check match the printed statement? Yes. The sequence is treated as the set of all p and 4p; "except for the first term" is the set minus {2}, and a separate theorem shows that 2 is its smallest element. x, y, n are natural numbers and the equation is written x^2 = y^2 + n to avoid subtraction. Both directions are proved.
 
 
 ### A305550
@@ -2684,7 +2729,7 @@ So a(n+phi(k)) = a(n) (mod k) for n >= k. The least eventual period divides ever
 - Check: [`Settled/A305550.lean`](Settled/A305550.lean)
 - Level: moderate
 - Earlier work: NOT NEW. Ahaan Kallat, 'A Proof of Bala's Congruence Conjectures for A158690', arXiv:2609.07238 (7 Sep 2026), https://arxiv.org/abs/2609.07238, proves the general statement in Proposition 2.1 and Theorem 2.6: for every G with integer coefficients, lambda(k) (Carmichael's function, which divides phi(k)) is an eventual period mod k. The argument is the same as the one here, and the paper says it applies 'without change to any other integer sequence' of this form. It also reports a Lean 4 verification of the phi(k) statement for A158690. The A158690 entry already links this paper; the A305550 ent
-- Difference from the printed text: Yes: both parts are proved, for A305550 and for every integer sequence with e.g.f. G(exp(x)-1). 'Period dividing phi(k)' is stated as: some p > 0 dividing phi(k) satisfies b(n+p) = b(n) mod k from some point on, which is equivalent. The infinite product is cut after n factors, with a lemma that later factors do not change the coefficient. The mod 16 example is not in the Lean theorem. It follows from the sharper version: lambda(16) = 4, and the cycle starts by n = 4, the largest exponent in 16 =
+- Does the check match the printed statement? Yes: both parts are proved, for A305550 and for every integer sequence with e.g.f. G(exp(x)-1). 'Period dividing phi(k)' is stated as: some p > 0 dividing phi(k) satisfies b(n+p) = b(n) mod k from some point on, which is equivalent. The infinite product is cut after n factors, with a lemma that later factors do not change the coefficient. The mod 16 example is not in the Lean theorem. It follows from the sharper version: lambda(16) = 4, and the cycle starts by n = 4, the largest exponent in 16 =
 
 
 ### A069004
@@ -2738,7 +2783,7 @@ Finally floor(2(n+3)/3) = floor(2n/3)+2 and floor(3(n+3)/5) = floor((3n+4)/5)+1,
 - Check: [`Settled/A008676.lean`](Settled/A008676.lean)
 - Level: easy
 - Earlier work: The entry has the formula line "a(n) = floor((2*n+5)/5) - floor((n+2)/3). - Tani Akinari, Aug 07 2013", printed without the word conjecture (and without a proof). It is the same formula: floor((2n+5)/5) = floor(2n/5)+1 and floor((n+2)/3) = ceil(n/3), and the two rounding identities in the proof turn one into the other. It is also just the textbook count of solutions of 3i+5j=n. No web search made.
-- Difference from the printed text: Yes for this conjecture: a(n) is the coefficient of x^n in 1/((1-x^3)(1-x^5)), all n >= 0 (offset 0), true floor function. Not covered: two other unproved remarks in the same entry ("it appears that a(n) gives the number of distinct multisets...", Layman 2009; "Appears to be the number of ordered triples...", Wiseman 2022).
+- Does the check match the printed statement? Yes for this conjecture: a(n) is the coefficient of x^n in 1/((1-x^3)(1-x^5)), all n >= 0 (offset 0), true floor function. Not covered: two other unproved remarks in the same entry ("it appears that a(n) gives the number of distinct multisets...", Layman 2009; "Appears to be the number of ordered triples...", Wiseman 2022).
 
 
 ### A034097
@@ -2760,7 +2805,7 @@ Length: write k = 5q + r. For r = 0, 1, 2, 3, 4 we have L = q + floor(2r/5) = q,
 - Check: [`Settled/A034097.lean`](Settled/A034097.lean)
 - Level: easy
 - Earlier work: The decisive step is in the entry. Robert Israel's comment of Oct 31 2016, three days after the conjecture, gives the exact intervals: "Numbers n such that m^2 + m/5 < n <= m^2 + 2m/5 for some positive integer m." The run length floor(2m/5) - floor(m/5) can be read off from that; only the check of m modulo 5 is missing. The entry does not say that this settles the conjecture, which is still marked "conjectured". One web search found only the entry itself.
-- Difference from the printed text: Yes, and slightly stronger. The Lean theorem reads "run" as a complete run: the numbers just before and just after it are shown not to be terms, which the entry does not say explicitly. A term is defined by floor(10*frac(sqrt(m))) = 1, i.e. first digit after the decimal point equal to 1, for every natural number m, without using the index n. Rounding ties cannot occur, because 1/25 + k/5 is never a half-integer.
+- Does the check match the printed statement? Yes, and slightly stronger. The Lean theorem reads "run" as a complete run: the numbers just before and just after it are shown not to be terms, which the entry does not say explicitly. A term is defined by floor(10*frac(sqrt(m))) = 1, i.e. first digit after the decimal point equal to 1, for every natural number m, without using the index n. Rounding ties cannot occur, because 1/25 + k/5 is never a half-integer.
 
 
 ### A037301
@@ -2788,7 +2833,35 @@ Four is possible: 10, 11, 12, 13 have digit sums 2, 3, 2, 3 in both bases.
 - Check: [`Settled/A037301.lean`](Settled/A037301.lean)
 - Level: easy
 - Earlier work: NOT NEW. The conjecture is proved in the paper the entry itself links: Lukas Spiegelhofer, Collisions of digit sums in bases 2 and 3, [arXiv:2105.11173](https://arxiv.org/abs/2105.11173) (v1 of 24 May 2021, accepted by Israel J. Math.). In the Remarks after the list of first collisions: "contiguous subsequences of N of length greater than four do not appear in s2,3, since s3 on such a subsequence contains two consecutive up-steps, while s2 decreases or stays constant after one up-step." I read this sentence in the PDFs of v1 and v2 and checked that the argument is right. The entry's link line 
-- Difference from the printed text: Yes in substance. "Five or more consecutive terms" is read, as the example 10, 11, 12, 13 requires, as five or more consecutive integers that are all terms: for all n and all L >= 5, the numbers n, ..., n+L-1 are not all terms. A second theorem says the same for successive values a(k), ..., a(k+4). Terms are defined by the digit sums in bases 2 and 3 and compared with all printed terms.
+- Does the check match the printed statement? Yes in substance. "Five or more consecutive terms" is read, as the example 10, 11, 12, 13 requires, as five or more consecutive integers that are all terms: for all n and all L >= 5, the numbers n, ..., n+L-1 are not all terms. A second theorem says the same for successive values a(k), ..., a(k+4). Terms are defined by the digit sums in bases 2 and 3 and compared with all printed terms.
+
+
+### A133212
+
+[A133212](https://oeis.org/A133212): a(n) = 4*a(n-1) - 6*a(n-2) + 4*a(n-3), n > 3; a(0) = 1, a(1) = 4, a(2) = 12, a(3) = 32.
+
+> Conjecture: a(n) = 2*A038503(n+3) if n > 0.
+>
+> R. J. Mathar, Oct 23 2007
+
+**Proved.** R. J. Mathar conjectured in 2007 that for n > 0 the sequence 1, 4, 12, 32, 72, 144, ... (a(n) = 4a(n-1) - 6a(n-2) + 4a(n-3) for n > 3) is twice the sum of every fourth entry, starting with 'choose 0', of row n+3 of Pascal's triangle. This is true, and it already follows from the recurrence listed in A038503 since 2004 by comparing three values.
+
+*Why.* Let s(N) = A038503(N), the sum of binomial(N,k) over all k divisible by 4. Adding the binomial expansions of (1+w)^N over the four fourth roots of unity w = 1, i, -1, -i gives
+
+4 s(N) = 2^N + (1+i)^N + 0^N + (1-i)^N.
+
+For N >= 1 the term 0^N is 0. The numbers 2, 1+i, 1-i are the roots of (x-2)(x^2-2x+2) = x^3 - 4x^2 + 6x - 4. Hence s(N) = 4s(N-1) - 6s(N-2) + 4s(N-3) for all N >= 4.
+
+So b(n) = 2 s(n+3) satisfies b(n) = 4b(n-1) - 6b(n-2) + 4b(n-3) for n > 3, which is the rule defining a(n).
+
+The starting values agree: s(4) = 1+1 = 2, s(5) = 1+5 = 6, s(6) = 1+15 = 16, so b(1), b(2), b(3) = 4, 12, 32 = a(1), a(2), a(3). By induction a(n) = b(n) for all n >= 1.
+
+(At n = 0 it fails: a(0) = 1 but 2 s(3) = 2.)
+
+- Check: [`Settled/A133212.lean`](Settled/A133212.lean)
+- Level: one-line
+- Earlier work: The entry's own definition combined with the cited entry A038503 (https://oeis.org/A038503), whose formula section says 'a(n) = 4a(n-1) - 6a(n-2) + 4a(n-3)' (Paul Barry, Jul 25 2004). Both entries carry the signature (4,-6,4). A133212 has this recurrence by definition for n > 3, so comparing three values settles it: 4, 12, 32 = 2*(2, 6, 16). It also follows from the two e.g.f.s in the entries (A133212: Stefano Spezia, Jan 03 2023; A038503: Peter Luschny, Jul 10 2012): twice the third derivative of the second equals the first plus 1, so they differ only at n = 0.
+- Does the check match the printed statement? Yes. a is defined by the entry's recurrence and starting values, A038503 as the sum of binomial(n,k) over k <= n divisible by 4, and the theorem is a(n) = 2*A038503(n+3) for every n > 0. No difference found.
 
 
 ### A144837
@@ -2818,30 +2891,7 @@ The exponent is exact: with x^2 = 5s-4, x^4+3x^2+1 = 5 - 25s + 25s^2 is not divi
 - Check: [`Settled/A144837.lean`](Settled/A144837.lean)
 - Level: easy
 - Earlier work: Proved three years before the conjecture was posted: T. Lengyel, 'On p-adic properties of some Fibonacci and Lucas numbers', INTEGERS 19 (2019), #A63, Theorem 3.6, equation (3.9): the exact power of 5 in L(a·5^(n+1)) - L(a·5^n) is 2n+1 for positive integers a, n with a not divisible by 5. Take a = 1. https://math.colgate.edu/~integers/t63/t63.pdf (I read the theorem and its proof). The OEIS entry does not mention this paper.
-- Difference from the printed text: Yes. Same congruence for all n ≥ r. Lean also covers n = 0 (with a(0) = Lucas(1) = 1), although the entry starts at n = 1, and r may be 0. Lean's route is different (Fibonacci identities), and it does not prove that the exponent 2n+1 is exact.
-
-
-### A165719
-
-[A165719](https://oeis.org/A165719): Integers of the form k*(k+9)/8.
-
-> Conjecture: Valid k values are pairs of the form (8*m-1,8*m) for m=1,2,3.... If true, 17 is the only prime term.
->
-> Bill McEachen, May 06 2026
-
-**Proved.** Among the whole numbers of the form k(k+9)/8 only one is a prime, namely 17 (from k = 8). The usable k are exactly the multiples of 8 and the numbers just before them.
-
-*Why.* k and k+9 have opposite parity, so one of them is odd. Hence 8 divides k(k+9) exactly when 8 divides k or 8 divides k+9. For k >= 1 this means k = 8m or k = 8m-1 with m >= 1 (in the second case k+9 = 8(m+1)).
-
-- k = 8m gives the term m(8m+9).
-- k = 8m-1 gives the term (8m-1)(m+1).
-
-The second is a product of a factor >= 7 and a factor >= 2, so it is never prime. The first is a product of m and 8m+9 >= 17, so it is composite for m >= 2; for m = 1 it is 17, which is prime. So 17 is the only prime term.
-
-- Check: [`Settled/A165719.lean`](Settled/A165719.lean)
-- Level: easy
-- Earlier work: The first half was already stated as a fact in the formula section: "a(n) = k*(k+9)/8 where k=A047521(n+1)", and A047521 is the list of numbers congruent to 0 or 7 mod 8. Harvey P. Dale's program of Jan 07 2020 lists the terms as 9n+8n^2 and 14+23n+8n^2, which are n(8n+9) and (n+2)(8n+7); only the remark that these factor is missing. Nobody in the entry draws the conclusion about 17. One web search found nothing further.
-- Difference from the printed text: Yes. k runs over 1, 2, 3, ... as in the entry's example section (k = 0 and negative k are left out there too). Both sentences are proved: 8 divides k(k+9) if and only if k = 8m-1 or k = 8m for some m >= 1, and a term v is prime if and only if v = 17. The second sentence is proved outright, not as "if true, then".
+- Does the check match the printed statement? Yes. Same congruence for all n ≥ r. Lean also covers n = 0 (with a(0) = Lucas(1) = 1), although the entry starts at n = 1, and r may be 0. Lean's route is different (Fibonacci identities), and it does not prove that the exponent 2n+1 is exact.
 
 
 ### A059324
@@ -2865,7 +2915,7 @@ Every case is a contradiction. (Conversely, if 6n+5 is prime and n >= 1, then p 
 - Check: [`Settled/A059324.lean`](Settled/A059324.lean)
 - Level: one-line
 - Earlier work: Settled in OEIS one month after it was made. A138685 ("Numbers k such that there is no prime of the form 2k + p^2 for any prime p") has this line by N. J. A. Sloane, Apr 20 2008: "Based on comments from Zak Seidov, Don Reble and M. F. Hasler, we now know that these are the numbers k such that k == 1 (mod 3) and 2k + 9 is composite." With k = 3n-2 this is exactly the conjecture (2k = 6n-4, 2k+9 = 6n+5). The Maple program in A138479 (Alois P. Heinz, 2014) relies on the same fact. Only the A059324 entry was never updated. Found in the local copy of OEIS; no web search made.
-- Difference from the printed text: Yes. The entry does not say which n is meant; the Lean file takes n to be a term of the sequence (6n+5 > 1 and not prime), which is the only reading under which the sentence is true. p, q are primes with q > p^2, and the difference is taken in the integers.
+- Does the check match the printed statement? Yes. The entry does not say which n is meant; the Lean file takes n to be a term of the sequence (6n+5 > 1 and not prime), which is the only reading under which the sentence is true. p, q are primes with q > p^2, and the difference is taken in the integers.
 
 
 ### A141419
@@ -2888,32 +2938,7 @@ Probably gcd(t(n,m), 2n+1) was meant, and that version is true. Put N = 2n+1; th
 - Check: [`Settled/A141419.lean`](Settled/A141419.lean)
 - Level: one-line
 - Earlier work: Nobody in the entry says that the conjecture is false, but its own data contradict it (row 3 is 3, 5, 6), and so does the later formula by Stefano Spezia (Oct 14 2018), 'T(n, 3) = A008585(n - 1) for n > 2', that is t(n,3) = 3(n-1). No web search was made (one-line result).
-- Difference from the printed text: Yes for the statement as printed, with n >= 1 and 1 <= m <= n made explicit. The file also proves the presumably intended version with gcd(t(n,m), 2n+1); that version is not what the entry prints. This should be reported as a probable misprint, not as a deep refutation.
-
-
-### A190302
-
-[A190302](https://oeis.org/A190302): Smallest number h such that the decimal expansion of n*h starts with 1.
-
-> Conjecture: a(n) < 6 for all n (verified to n = 10022141).
->
-> Felix Fröhlich, Jul 28 2018
-
-**Proved.** Whatever number n you start with, at least one of n, 2n, 3n, 4n, 5n begins with the digit 1.
-
-*Why.* A number starts with the digit 1 exactly when it lies in [10^j, 2·10^j) for some j ≥ 0. Let 10^k ≤ n < 10^(k+1).
-
-- If n < 2·10^k, n itself starts with 1.
-- If 2·10^k ≤ n < 4·10^k, then 10^(k+1) ≤ 5n < 2·10^(k+1), so h = 5 works.
-- If 4·10^k ≤ n < 5·10^k, then 1.6·10^(k+1) ≤ 4n < 2·10^(k+1), so h = 4 works.
-- If 5·10^k ≤ n < 10^(k+1), then 10^(k+1) ≤ 2n < 2·10^(k+1), so h = 2 works.
-
-So the smallest h is at most 5 for every n ≥ 1. The value 5 occurs: for n = 2 the multiples 2, 4, 6, 8 fail and 10 works.
-
-- Check: [`Settled/A190302.lean`](Settled/A190302.lean)
-- Level: one-line
-- Earlier work: Already stated as a fact, without proof, seven years before the conjecture, in the companion entry A187285 (smallest multiple of n beginning with 1): 'a(n) is in {n, 2n, 3n, 4n, 5n}', Charles R Greathouse IV, Mar 07 2011. A190302 itself says a(n) = A187285(n)/n, so this is the same statement. https://oeis.org/A187285 . No web search (one-line result).
-- Difference from the printed text: Yes. a(n) is defined for n ≥ 1 as the smallest h ≥ 1 such that the decimal expansion of n·h starts with 1, and Lean proves a(n) < 6 for every n ≥ 1, which is the entry's range.
+- Does the check match the printed statement? Yes for the statement as printed, with n >= 1 and 1 <= m <= n made explicit. The file also proves the presumably intended version with gcd(t(n,m), 2n+1); that version is not what the entry prints. This should be reported as a probable misprint, not as a deep refutation.
 
 
 ### A224832
@@ -2937,5 +2962,5 @@ So k = 2m = 308691112171541299200 is a term with reciprocal sum 3, not 2. It is 
 - Check: [`Settled/A224832.lean`](Settled/A224832.lean)
 - Level: one-line
 - Earlier work: The number is classical: the smallest 6-perfect number, credited to R. D. Carmichael 1907 (https://en.wikipedia.org/wiki/Multiply_perfect_number, https://proofwiki.org/wiki/Smallest_Multiply_Perfect_Number_of_Order_6); Fermat had a larger 6-perfect number in 1643 (https://t5k.org/glossary/xpage/MultiplyPerfect.html). It is A007539(6) and the first term of A046061. The entry's own later formula a(n) = 2*A325637(n) (Amiram Eldar, Jun 26 2024), with A325637 = multiply-perfect numbers with an even abundancy index, makes the conjecture false at once, but no remark in the entry says so. One search f
-- Difference from the printed text: Yes. The Lean predicate asks for a positive sum (k has an even divisor), exactly as the entry's Maple program does. It shows one term that is not twice an even perfect number and has sum 3; it does not say which index n that term has.
+- Does the check match the printed statement? Yes. The Lean predicate asks for a positive sum (k has an even divisor), exactly as the entry's Maple program does. It shows one term that is not twice an even perfect number and has sum 3; it does not say which index n that term has.
 

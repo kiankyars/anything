@@ -1,14 +1,14 @@
 # Settled
 
-The [On-Line Encyclopedia of Integer Sequences](https://oeis.org) (OEIS) prints many formulas that somebody guessed from the first few terms and nobody proved. This repository proves 29,322 of them, in 17,551 entries, for every n. It also settles 82 single conjectures one by one, and lists 558 printed lines that are wrong or need a correction.
+The [On-Line Encyclopedia of Integer Sequences](https://oeis.org) (OEIS) prints many formulas that somebody guessed from the first few terms and nobody proved. This repository proves 29,322 of them, in 17,551 entries, for every n. It also settles 80 single conjectures one by one, and lists 542 printed lines that are wrong or need a correction.
 
 | What | How many | How it was checked | Where |
 |---|---|---|---|
 | Guessed formulas proved in bulk | 29,322 formulas in 17,551 entries | exact computer proof for every n, see below | [`bulk/proved.csv`](bulk/proved.csv), [`bulk/`](bulk) |
-| Single conjectures proved | 63 | proof accepted by the Lean kernel | [`RESULTS.md`](RESULTS.md), [`Settled/`](Settled) |
+| Single conjectures proved | 61 | proof accepted by the Lean kernel | [`RESULTS.md`](RESULTS.md), [`Settled/`](Settled) |
 | Single conjectures shown false | 19 | explicit counterexample, in Lean or a short program | [`RESULTS.md`](RESULTS.md), [`refuted/`](refuted) |
 | Statements proved on paper only | 24 | read and tested by a second agent, not in Lean | [end of `RESULTS.md`](RESULTS.md#settled-on-paper-only) |
-| Printed lines that need a correction | 558 in 520 entries | exact computation | [`ERRATA.md`](ERRATA.md), [`bulk/errata.csv`](bulk/errata.csv) |
+| Printed lines that need a correction | 542 in 520 entries | exact computation | [`ERRATA.md`](ERRATA.md), [`bulk/errata.csv`](bulk/errata.csv) |
 
 ## A few of the results
 
@@ -35,9 +35,9 @@ For a sequence of this kind a guessed recurrence is either true for every n or f
 ## How far it was checked
 
 - Every machine had to reproduce all published terms of its sequence before anything was proved with it.
-- The counting programs were run again from scratch after the review: 8,467 of 8,559 sequences were proved again. The others ran into the time limit, or are formulas for single residue classes that a separate script handles. In another 29 cross-checks, one per family, agents recomputed 1,049 sequences with programs of their own and found no wrong proof.
+- The counting programs were run again from scratch after the review: 8,467 of 8,559 sequences were proved again. The others ran into the time limit, or are formulas for single residue classes that a separate script handles. Agents also recomputed 1,049 sequences from all families with programs of their own.
 - A sample of 116 sequences was also proved again by a separate Python program that shares no code with the engine: 114 came out proved, 2 undecided, none wrong.
-- One agent per family tried to break the results with programs of its own. Three more agents attacked the engine, its arithmetic and the reading of the formulas. They found no wrong proof among the recorded ones; the loopholes and wrong labels they did find were fixed, and the withdrawn claims are marked `WITHDRAWN` in the result files.
+- One agent per family tried to break the results, and three more attacked the engine, its arithmetic and the reading of the formulas. Two proofs were withdrawn because they rested on a formula that is itself unproved (A124352, A176126). About fifty lines had been marked as proved too generously: a generating function that is right only after shifting the index, a range that starts too early, or a side remark that was only compared with the data. These now carry a `correction` in the result files. The loopholes found in the tools affected no recorded result and are closed.
 - Every Lean file in `Settled/` compiles, uses only the three standard axioms, and contains no `sorry` or `native_decide`.
 
 ## Check it yourself
