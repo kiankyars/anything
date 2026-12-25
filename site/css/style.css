@@ -35,8 +35,10 @@ sup,sub{line-height:0;font-size:.72em}
 .sampler{position:relative;margin-inline:-20px}
 .sampler canvas{width:100%;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .sampler .lift{position:absolute;pointer-events:none;box-shadow:0 0 0 2px var(--thread),0 6px 22px rgba(20,0,6,.6);z-index:2}
-.sampler figcaption{padding:12px 20px 0;font-size:15px;line-height:1.45;color:#ffdfe0}
-.sampler figcaption b{color:var(--thread)}
+.sampler #glow{position:absolute;left:0;top:0;pointer-events:none}
+.sampler figcaption{padding:14px 20px 0;font-size:16px;line-height:1.45;color:#ffe6e6;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;min-height:98px}
+.sampler #words{font:400 clamp(25px,7vw,34px)/1 var(--title);color:var(--thread);text-wrap:balance}
+#sing{font:700 17px/1.15 var(--text);min-height:50px;padding:10px 18px;border:0;border-radius:3px;background:var(--gold);color:#2b1117;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 @media(min-width:860px){.hero{padding-block:44px 52px}.hero .wrap{grid-template-columns:minmax(0,.78fr) minmax(0,1fr);gap:20px 48px;align-items:end}.sampler{margin:0;grid-column:2;grid-row:1/span 2}.sampler figcaption{padding-inline:0}.hero .intro{align-self:start}}
 
 .days{padding-block:44px 10px}
@@ -91,6 +93,7 @@ td.n,th.n{text-align:right;padding:8px 0 8px 14px}
 .toy label{display:grid;gap:6px;font-size:16px}
 .toy input[type=text],.toy select{font:16px/1.3 var(--text);min-height:44px;padding:8px 12px;border:0;border-radius:3px;background:var(--thread);color:#2b1117;width:100%}
 .toy input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--gold)}
+.toy label output{font-weight:700;font-variant-numeric:tabular-nums}
 .toy .step{display:inline-flex;align-items:center;gap:4px}.toy .step output{min-width:3.2em;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
 .toy .step button{width:46px;padding:0;font-size:22px}
 .toy .wait{padding:40px 0;text-align:center}

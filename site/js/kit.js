@@ -22,6 +22,16 @@ const stepper = (label, values, index, onchange, show = String) => {
   const go = j => { if (j < 0 || j >= values.length) return; i = j; paint(); onchange(values[i], i); };
   paint(); const e = el('div', { class: 'btns' }, el('span', {}, label), el('span', { class: 'step' }, dec, out, inc)); e.set = j => { i = j; paint(); }; return e;
 };
+// one of several: choice(['Flat', 'Wreath'], 0, (index, label) => ...)
+const choice = (labels, index, onchange) => {
+  const all = labels.map((l, i) => button(l, () => { set(i); onchange(i, l); }, 'alt')), set = j => all.forEach((b, i) => b.setAttribute('aria-pressed', i === j));
+  set(index); const e = btns(...all); e.set = set; return e;
+};
+// slider('Speed', 40, 200, 100, value => ..., value => value + ' beats a minute')
+const slider = (label, min, max, value, oninput, show = String, step = 1) => {
+  const out = el('output', {}, show(value)), r = el('input', { type: 'range', min, max, step, value, oninput: () => { out.textContent = show(+r.value); oninput(+r.value); } });
+  const e = el('label', {}, el('span', {}, label + ' ', out), r); e.set = v => { r.value = v; out.textContent = show(v); }; return e;
+};
 // a canvas as wide as its parent. draw(g, w, h) works in CSS pixels. ratio = height/width, or a function (w) => h.
 const canvas = (ratio, draw, label = '') => {
   const e = el('canvas', label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': 'true' }), g = e.getContext('2d'); let w = 0, h = 0;
@@ -50,6 +60,6 @@ const sound = () => {
     pluck: (f, t = ctx.currentTime, gain = .2, dur = .5) => { tone(f, t, dur, gain, 'triangle'); tone(f * 2, t, dur * .5, gain * .35); },
     drum: (f, t = ctx.currentTime, gain = .5) => { const o = tone(f * 1.9, t, .22, gain); o.frequency.setValueAtTime(f * 1.9, t); o.frequency.exponentialRampToValueAtTime(f, t + .06); } };
 };
-window.Kit = { C, reduced, el, button, btns, stepper, canvas, loop, wait, fmt, rng, sound };
+window.Kit = { C, reduced, el, button, btns, stepper, choice, slider, canvas, loop, wait, fmt, rng, sound };
 window.Toys = {}; window.Checks = {}; window.Data = {};
 }

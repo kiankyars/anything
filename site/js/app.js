@@ -1,11 +1,9 @@
 // Front page, routing between the presents, loading of the interactive parts, and the "check it here" runner.
 {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const { el, reduced, canvas } = Kit;
-const tiles = Hero.tiles, N = Hero.side, SEAM = 'rgba(40,5,12,.6)';
+const { el, reduced } = Kit;
 
 /* ---------- stitched pictures ---------- */
-const drawMotif = c => { const k = +c.dataset.k, s = Math.max(6, Math.floor(480 / k)); c.width = c.height = k * s; Stitch.patch(c.getContext('2d'), k, 0, 0, s); };
 const SCENE = {
   star: ['......Y......', '......Y......', '.....YYY.....', '.....YYY.....', 'YYYYYYYYYYYYY', '..YYYYWYYYY..', '...YYWWWYY...', '...YYYWYYY...', '..YYYYYYYYY..', '..YYYY.YYYY..', '.YYY.....YYY.', '.Y.........Y.', '.............'],
   lights: ['.............', 'K.....K.....K', '.K...K.K...K.', '..KKK...KKK..', '..K.K...K.K..', '.RRR.K.BBB.K.', '.RRR..KBBB..K', '.RRR.YYYB.GGG', '..R..YYY..GGG', '.....YYY..GGG', '......Y....G.', '.............', '.............'],
@@ -13,28 +11,7 @@ const SCENE = {
 const drawScene = c => { const rows = SCENE[c.dataset.scene], n = rows.length, s = Math.floor(480 / n), g = c.getContext('2d'); c.width = c.height = n * s;
   const map = { ...Stitch.THREAD, '.': c.dataset.scene === 'star' ? '#10385c' : '#fffaf5', G: '#1d8a63' };
   rows.forEach((r, y) => [...r].forEach((ch, x) => Stitch.stitch(g, x * s, y * s, s, map[ch]))); };
-$$('canvas[data-k]').forEach(drawMotif); $$('canvas[data-scene]').forEach(drawScene);
-
-/* ---------- the sampler: a real order-12 partridge tiling ---------- */
-const samp = $('#sampler'), fig = $('.sampler');
-const paintSampler = () => {
-  const s = Math.max(5, Math.min(15, Math.ceil(samp.clientWidth * Math.min(3, devicePixelRatio || 1) / N))); if (samp.width === N * s) return;
-  samp.width = samp.height = N * s; const g = samp.getContext('2d');
-  for (const [x, y, k] of tiles) Stitch.patch(g, k, x * s, y * s, s);
-  g.strokeStyle = SEAM; g.lineWidth = Math.max(1.5, s * .2); for (const [x, y, k] of tiles) g.strokeRect(x * s, y * s, k * s, k * s);
-};
-new ResizeObserver(paintSampler).observe(samp); paintSampler();
-const hit = ev => {                                   // forgiving for the tiny patches
-  const b = samp.getBoundingClientRect(), u = b.width / N, px = (ev.clientX - b.left) / u, py = (ev.clientY - b.top) / u;
-  let best = null, score = 1e9;
-  for (const t of tiles) { const [x, y, k] = t, dx = Math.max(x - px, 0, px - x - k), dy = Math.max(y - py, 0, py - y - k), d = Math.hypot(dx, dy) * u, v = d === 0 ? k : d < (k < 4 ? 11 : 0) ? k + d / 20 : 1e9; if (v < score) { score = v; best = t; } }
-  return best;
-};
-let lift = null;
-const raise = t => { lift?.remove(); lift = null; if (!t) return; const [x, y, k] = t, p = 100 / N; lift = el('canvas', { class: 'lift', 'data-k': k, style: `left:${x * p}%;top:calc(${y} * ${samp.clientHeight / N}px);width:${k * p}%` }); drawMotif(lift); fig.append(lift); };
-samp.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { const t = hit(e); if (t && lift?.dataset.t !== String(t)) { raise(t); lift.dataset.t = String(t); } } });
-samp.addEventListener('pointerleave', () => raise(null));
-samp.addEventListener('click', e => { const t = hit(e); if (t) { raise(t); location.hash = 'day-' + t[2]; } });
+$$('canvas[data-k]').forEach(Sampler.drawMotif); $$('canvas[data-scene]').forEach(drawScene);
 
 /* ---------- the fir tree ---------- */
 {
@@ -63,13 +40,13 @@ const show = id => {
   if (id === now) return; const page = id && document.getElementById(id), isDay = page?.classList.contains('day'); if (now === '' ) homeY = scrollY;
   cleanup?.(); cleanup = null; $$('.day').forEach(d => { d.hidden = d !== page; if (d !== page) $('.toy', d)?.replaceChildren(); }); $('#home').hidden = !!isDay; now = isDay ? id : '';
   document.title = isDay ? $('h1', page).textContent : 'The twelve days';
-  if (isDay) { scrollTo(0, 0); mount(page, page.dataset.key); $('h1', page).focus({ preventScroll: true }); } else { raise(null); scrollTo(0, homeY); paintSampler(); }
+  if (isDay) { Sampler.leave(); scrollTo(0, 0); mount(page, page.dataset.key); $('h1', page).focus({ preventScroll: true }); } else { Sampler.raise(null); scrollTo(0, homeY); Sampler.paint(); }
 };
 const go = () => {
   const id = location.hash.slice(1), k = id.match(/^day-(\d+)$/)?.[1];
-  if (!document.startViewTransition || reduced) { show(id); raise(null); return; }
-  const from = lift && lift.dataset.k === k ? lift : null; if (from) from.style.viewTransitionName = 'present';
-  const vt = document.startViewTransition(() => { if (from) from.style.viewTransitionName = ''; show(id); raise(null); const m = k && $('#day-' + k + ' .band canvas'); if (from && m) m.style.viewTransitionName = 'present'; });
+  if (!document.startViewTransition || reduced) { show(id); Sampler.raise(null); return; }
+  const from = Sampler.lift && Sampler.lift.dataset.k === k ? Sampler.lift : null; if (from) from.style.viewTransitionName = 'present';
+  const vt = document.startViewTransition(() => { if (from) from.style.viewTransitionName = ''; show(id); Sampler.raise(null); const m = k && $('#day-' + k + ' .band canvas'); if (from && m) m.style.viewTransitionName = 'present'; });
   vt.finished.finally(() => $$('.band canvas').forEach(c => { c.style.viewTransitionName = ''; })); vt.ready.catch(() => {});
 };
 addEventListener('hashchange', go); history.scrollRestoration = 'manual'; if (location.hash) show(location.hash.slice(1));

@@ -33,5 +33,10 @@ const patch = (g, k, x, y, s) => {               // the whole k x k patch
     const ch = m.px[r][c]; stitch(g, x + c * s, y + r * s, s, THREAD[ch === '.' ? m.bg : ch]);
   }
 };
-window.Stitch = { THREAD, MOTIF, stitch, patch, shade };
+const sprite = (m, px, swap = {}) => {           // motif number, or rows of letters, on a transparent ground; px = size of one stitch
+  const rows = typeof m === 'number' ? MOTIF[m].px : m, c = document.createElement('canvas'), g = c.getContext('2d');
+  c.width = rows[0].length * px; c.height = rows.length * px;
+  rows.forEach((r, y) => [...r].forEach((ch, x) => { if (ch !== '.') stitch(g, x * px, y * px, px, swap[ch] || THREAD[ch] || ch); })); return c;
+};
+window.Stitch = { THREAD, MOTIF, stitch, patch, shade, sprite };
 }
