@@ -36,7 +36,7 @@ const slider = (label, min, max, value, oninput, show = String, step = 1) => {
 const canvas = (ratio, draw, label = '') => {
   const e = el('canvas', label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': 'true' }), g = e.getContext('2d'); let w = 0, h = 0;
   const redraw = () => { if (!w) return; const d = Math.min(3, devicePixelRatio || 1); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h); draw(g, w, h); };
-  const size = () => { const nw = e.parentElement ? e.clientWidth : 0; if (!nw) return; const nh = Math.round(typeof ratio === 'function' ? ratio(nw) : nw * ratio);
+  const size = () => { const nw = e.parentElement ? e.clientWidth : 0; if (nw < 34) return; const nh = Math.round(typeof ratio === 'function' ? ratio(nw) : nw * ratio);
     if (nw === w && nh === h) return; w = nw; h = nh; const d = Math.min(3, devicePixelRatio || 1); e.style.height = h + 'px'; e.width = Math.round(w * d); e.height = Math.round(h * d); redraw(); };
   const ro = new ResizeObserver(size); ro.observe(e);
   return { el: e, redraw, resize: () => { w = 0; size(); }, stop: () => ro.disconnect(), get w() { return w; }, get h() { return h; },
