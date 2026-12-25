@@ -1,0 +1,2 @@
+Toys['09'] = (root, data, kit) => { root.append(kit.el('p', {}, 'toy goes here')); const c = kit.canvas(1, (g, w, h) => { g.fillStyle = kit.C.light; g.fillRect(0, 0, w, h); }); root.append(c.el, kit.btns(kit.button('One', () => {}), kit.button('Two', () => {}, 'alt'), kit.button('Gold', () => {}, 'gold')), kit.stepper('Board size', [5, 7, 9], 2, () => {})); return () => c.stop(); };
+Checks['09'] = async (data, say) => { await say('A thing that is right', true); await say('A thing that is wrong', false); };

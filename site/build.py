@@ -1,0 +1,39 @@
+#!/usr/bin/env python3
+"""Assemble the site. Plain text in, plain HTML out:
+   site/days.json + site/pages/*.html + days/*/data.json  ->  site/index.html, site/data/*.js
+   python3 site/build.py          rebuild
+   python3 site/build.py --pack   also write twelve-days.html, one self-contained file for offline use"""
+import json, pathlib, re, sys, base64, html
+S = pathlib.Path(__file__).resolve().parent; R = S.parent
+D = json.loads((S / 'days.json').read_text('utf8'))
+days, trim = D['days'], D['tree']
+allp = days + trim
+esc = html.escape
+dark = {'W': ('#fffaf5', '#2b1117'), 'Y': ('#f3b52f', '#2b1117'), 'I': ('#cde6ef', '#17303c'), 'R': ('#a30f27', '#fffaf5'), 'D': ('#7f0d22', '#fffaf5'), 'G': ('#14614a', '#fffaf5'), 'B': ('#235a85', '#fffaf5')}
+def pic(d): return f'<canvas data-k="{d["k"]}" aria-hidden="true"></canvas>' if 'k' in d else f'<canvas data-scene="{d["id"]}" aria-hidden="true"></canvas>'
+def verse(d): return f'<li><a href="#{d["id"]}">{pic(d)}<div><strong>{esc(d["title"])}</strong><span>{d["fact"]}</span></div></a></li>'
+def page(i, d):
+    body = S / 'pages' / (d['key'] + '.html'); text = body.read_text('utf8') if body.exists() else '<div class="text"><p>Coming.</p></div>'
+    b, on = dark[d['cloth']]; prev, nxt = allp[i - 1] if i else None, allp[i + 1] if i + 1 < len(allp) else None
+    turn = (f'<a href="#{prev["id"]}">Before<b>{esc(prev["title"])}</b></a>' if prev else '<a href="#">Back to<b>All the presents</b></a>') + (f'<a href="#{nxt["id"]}">Next<b>{esc(nxt["title"])}</b></a>' if nxt else '<a href="#">Back to<b>All the presents</b></a>')
+    return f'''<article class="day" id="{d["id"]}" data-key="{d["key"]}" hidden>
+<header class="band" style="--b:{b};--on:{on}"><div class="wrap"><a class="back" href="#">All the presents</a>
+<div class="row">{pic(d)}<div><p class="when">{esc(d["when"])}</p><h1 tabindex="-1">{esc(d["title"])}</h1></div></div></div></header>
+{text.strip()}
+<nav class="turn" aria-label="Other presents">{turn}</nav>
+</article>'''
+t = (S / 'template.html').read_text('utf8')
+t = t.replace('<!--VERSES-->', '\n'.join(map(verse, days))).replace('<!--TREE-->', '\n'.join(map(verse, trim))).replace('<!--DAYS-->', '\n\n'.join(page(i, d) for i, d in enumerate(allp)))
+(S / 'index.html').write_text(t, 'utf8')
+(S / 'data').mkdir(exist_ok=True)
+for d in allp:
+    f = R / 'days' / d['folder'] / 'data.json'
+    if f.exists(): (S / 'data' / (d['key'] + '.js')).write_text(f'Data[{json.dumps(d["key"])}] = {json.dumps(json.loads(f.read_text("utf8")), separators=(",", ":"), ensure_ascii=False)};\n', 'utf8')
+if '--pack' in sys.argv:
+    css = re.sub(r'url\(\.\./(fonts/[^)]+)\)', lambda m: 'url(data:font/woff2;base64,' + base64.b64encode((S / m[1]).read_bytes()).decode() + ')', (S / 'css/style.css').read_text('utf8'))
+    one = t.replace('<link rel="stylesheet" href="css/style.css">', '<style>' + css + '</style>')
+    lazy = {p: (S / p).read_text('utf8') for d in allp for p in (f'data/{d["key"]}.js', f'js/toys/{d["key"]}.js') if (S / p).exists()}
+    pack = '<script>window.PACK=' + json.dumps(lazy, ensure_ascii=False).replace('</', '<\\/') + '</script>\n'
+    one = re.sub(r'<script src="([^"]+)"></script>', lambda m: '<script>' + (S / m[1]).read_text('utf8').replace('</script', '<\\/script') + '</script>', one)
+    one = one.replace('<!--PACK-->', pack); (R / 'twelve-days.html').write_text(one, 'utf8'); print('packed', len(one) // 1024, 'KB')
+print('built', len(t) // 1024, 'KB,', sum((S / 'pages' / (d['key'] + '.html')).exists() for d in allp), 'pages')

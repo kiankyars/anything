@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.DS_Store
+# compiled helpers inside days/*/src
+*.o
+a.out
