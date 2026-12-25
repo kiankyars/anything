@@ -2,7 +2,7 @@
 
 What is proved here for **every** board size: the maximum 2n-2, two facts about all full dances, that the recipe always works
 (so the formulas are lower bounds for every n), and the "flip lemma" that makes complete searches on big boards possible.
-That the recipe misses nothing is *not* proved here for every n; it was checked by complete computer search for n <= NMAX.
+That the recipe misses nothing is *not* proved here for every n; it was checked by complete computer search for n <= 40.
 
 **Notation.** m = n-1. Squares are (r, c) with 0 <= r, c <= m, row 0 on top. The lines are the rows, the columns, the *sum* diagonals
 r+c = 0..2m and the *difference* diagonals r-c = -m..m: 6n-2 lines. A line with t >= 1 queens has exactly t-1 handholds on it.
@@ -111,8 +111,11 @@ rows 1..m, columns 1..m, where column 1 ends in row m-q, so x > q: one coin. []
 
 So: **if all normal full dances of an n x n board belong to the recipe (up to turning and flipping the board), then all full dances do.** Flips also leave the outermost queens of every border line in place, so of two mirror images it is
 enough to look at one. The program `src/flips.cpp` lists all normal full dances in this way. There are very few: k^2 with k = (n-3)/2 for odd n (one for each type and each p, q) and 2 for even n (3a with all coins "heads", and 3b); and in practice
-the number of cases the program has to try grows only like a power of n. It found that every normal full dance is in the recipe for all n <= NMAX.
+the number of cases the program has to try grows only like a power of n. It found that every normal full dance is in the recipe for all n <= 40.
 
-**Cover count.** The search also uses this identity, which follows from counting queens on diagonals as in Theorem 2. For 0 <= K < m/2 let E_s, X_s be the number of empty diagonals and of surplus queens on the 4(K+1) diagonals at distance <= K from
-a corner, and E_l, X_l the same for the 4K+2 diagonals at distance <= K from the two main ones. A queen whose distances to the nearest horizontal and to the nearest vertical side are, in increasing order, a <= b gets a mark if b-a <= K < a+b and a mark if m-a-b <= K. Then the
-number of marks is exactly E_s + X_l - E_l - X_s - 2, so never more than 4.
+**Cover count.** To stop hopeless cases early the search also uses the following identity. For 0 <= K < m/2 call the 4(K+1) diagonals at distance <= K from a
+corner *short*, and the 4K+2 diagonals at distance <= K from the two main ones *long*. Let E_s, E_l be the numbers of empty short and long diagonals, and X_s, X_l the numbers of handholds on
+them. Let a <= b be the distances of a queen to the nearest horizontal and to the nearest vertical side, put in order. Give her one mark if b-a <= K < a+b, and one mark if m-a-b <= K.
+Then the number of marks is E_s + X_l - E_l - X_s - 2, so it is never more than 4 in a full dance.
+*Proof.* One of her diagonals is at distance a+b from a corner and at distance m-a-b from a main diagonal; the other is at distance b-a from a main diagonal and at least m/2 from every corner. So her marks are
+(number of long diagonals through her) - (number of short ones). Now add up: the long diagonals carry 4K+2 - E_l + X_l queens, the short ones 4K+4 - E_s + X_s. And by the count in Theorem 2, X_l <= e-2 and E_s <= e <= 4. []

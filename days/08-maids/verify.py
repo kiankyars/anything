@@ -132,8 +132,9 @@ def main():
     row = {r["jugs"]: r["hardest"] for r in DATA["eight_pints_by_number_of_jugs"]}
     def choices(k, top=8): return [()] if k == 0 else [(c,) + r for c in range(1, top + 1) for r in choices(k - 1, c)]
     for k in (2, 3, 4, 5):
-        sets = choices(k - 1); best = max(max(distances((8,) + c, plain=True).values()) for c in sets)
-        check(best == row[k], "8 pints, %d jugs: all %d choices of sizes tried, hardest puzzle %d pours" % (k, len(sets), best))
+        sets = choices(k - 1); hard = [max(distances((8,) + c, plain=True).values()) for c in sets]; best = max(hard)
+        ok = best == row[k] and [hard.count(d) for d in range(18)] == DATA["eight_pints_histogram"][str(k)]
+        check(ok, "8 pints, %d jugs: all %d choices of sizes tried, hardest puzzle %d pours (and the histogram agrees)" % (k, len(sets), best))
 
     # 3. any number of jugs
     want = {p["n"]: p for p in DATA["any_number_of_jugs"]}; wanta = {a["n"]: a["pours"] for a in DATA["hardest_single_amount"]}

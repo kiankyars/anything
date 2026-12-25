@@ -285,6 +285,8 @@ if __name__ == "__main__":
     for n in sizes:
         p = trace(n, rule(n)); ok &= len(p) == len(rule(n)) == n*(2*n-1)//3 and is_snake(n, p, True) and is_snake(n, p[:-1], False)
     report(ok, "the rule 'empty when (j-2i) mod n is a multiple of 3' gives one ring of n(2n-1)/3 cells for n = 5, 8, ..., %d" % sizes[-1])
+    good = [a for a in range(11) for S in [{(i, j) for i in range(11) for j in range(11) if (j-a*i) % 11 % 3}] if is_snake(11, trace(11, S), True) and len(trace(11, S)) == len(S) == 77]
+    report(good == [2, 9], "11 x 11: moving each row by a squares gives one clean ring only for a = 2 and its mirror image a = 9")
     # 4
     ok = True
     for n in (5, 8, 11, 14):
@@ -324,6 +326,11 @@ if __name__ == "__main__":
         else: path = trace(n, (S|{(0, 2)})-{(1, 1), (1, 3)})
         ok &= is_snake(n, path, False) and len(path) == 2*n*(n-1)//3-1
     report(ok, "n = 7, 10, 13, ..., 61: an open snake of 2n(n-1)/3 - 1 cells exists (and a ring with one cell more when n is odd)")
+    ok = True
+    for n in range(16, 59, 6):
+        ring = trace(n, (second_rule(n)|{(2, 1), (3, 3), (4, 2)})-{(1, 0), (2, 2), (3, 1), (3, 2), (4, 3), (4, 4), (5, 3)})
+        ok &= is_snake(n, ring, True) and len(ring) == 2*n*(n-1)//3-4
+    report(ok, "n = 16, 22, ..., 58: a ring of 2n(n-1)/3 - 4 cells exists")
     best = lambda n: (2*n*(n-1) if n % 3 == 1 else n*(2*n-1))//3-1
     ok = all(r["open"] == best(n)+(n in (3, 4, 7)) for n, r in table.items() if r["open"] and r["openStatus"] != "at least")
     report(ok, "so the open recipe exists for every n >= 5; it is the exact maximum for every n in the table except 7 (and the tiny boards 3, 4)")

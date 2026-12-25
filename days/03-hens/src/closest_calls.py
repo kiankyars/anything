@@ -1,4 +1,5 @@
-a=[int(x) for x in open(__import__('sys').argv[1])   # one Poulet number per line, e.g. from OEIS b001567.txt]
+import sys
+a=[int(x.split()[-1]) for x in open(sys.argv[1]) if x.strip()]   # one Poulet number per line (or the OEIS b-file b001567.txt)
 N=len(a)
 # closest calls: consecutive triples with smallest |g2-g1|; also smallest relative |g2-g1|/max(g)
 best=[]

@@ -11,7 +11,7 @@ const TUNE = [7, 8, 7, 5, 3, 2, 3, 5, 3, 2, 0, -1, 0, 2, 3, 2, 0, -1, 0, null, n
 Toys['11'] = (root, data, kit) => {
   const { C, el, button, btns, stepper, choice, canvas, loop, sound, reduced } = kit, { THREAD, shade } = Stitch, B = read(data), sizes = Object.keys(B).map(Number).sort((a, b) => a - b);
   let n = sizes.includes(11) ? 11 : sizes[0], path = [], ring = false, example = 'snake', past = [];       // the snake: squares from tail to head
-  let shown = 0, speed = 0, m = 1, goal = 1, spin = .4, roll = 0, flow = 0, clock = 0, win = 9, bump = null, tongue = 0, music = false, note = 0, noteAt = 0, dirty = true, seen = true, met = false;
+  let shown = 0, speed = 0, m = 1, goal = 1, spin = .4, roll = 0, flow = 0, clock = 0, win = 9, bump = null, tongue = 0, music = false, note = 0, noteAt = 0, dirty = true, seen = true, met = false, lag = .016;
   const say = el('p', { class: 'say', 'aria-live': 'polite', style: 'min-height:2.9em' }), help = el('p', { class: 'dim', style: 'min-height:2.9em' });
   const tones = (hex, lo, hi, k = 12) => Array.from({ length: k }, (_, i) => shade(hex, lo + (hi - lo) * i / (k - 1)));
   const FIR = tones(C.light, .42, 1.12), NEEDLE = tones('#2f9a74', .42, 1.16), INSIDE = tones(C.deep, .7, 1.3), RED = tones(THREAD.R, .55, 1.25, 6), CREAM = tones(C.white, .62, 1, 6), GOLD = tones(C.gold, .6, 1.12, 6), EDGE = '#4a0716';
@@ -24,8 +24,8 @@ Toys['11'] = (root, data, kit) => {
   const curve = (A, turn, s) => { const i = Math.round(s), t = s - i + .5, c = mid(A, turn, i), p = (mid(A, turn, i - 1) + c) / 2, q = (mid(A, turn, i + 1) + c) / 2; return (1 - t) * (1 - t) * p + 2 * t * (1 - t) * c + t * t * q; };
   const at = s => [curve(X, turnsX, s), curve(Y, turnsY, s)], length = () => ring ? path.length : Math.max(0, path.length - 1);
   // cut the body into short pieces; f(three points in a row, colour band, thickness, distance from the tail)
-  const pieces = f => { const end = Math.min(shown, length()), closed = ring && shown >= length(), base = closed ? flow : 0, d = n > 14 ? .5 : .25; if (path.length && end <= 0) return;
-    let p = at(base); for (let s = 0; s < end - 1e-6; s += d) { const e = Math.min(end, s + d), q = at(base + e); f([p, at(base + (s + e) / 2), q], Math.floor(s * 2 + .01) & 1, Math.min(1, .4 + s * .45), s); p = q; } };
+  const pieces = f => { const end = Math.min(shown, length()), closed = ring && shown >= length(), base = closed ? flow : 0, d = n > 14 ? .5 : .25; if (end <= 0) return;
+    let p = at(base); for (let s = 0, e; s < end - 1e-6; s = e) { e = Math.min(end, s + (s < 1.5 ? .125 : d)); const q = at(base + e); f([p, at(base + (s + e) / 2), q], Math.floor(s * 2 + .01) & 1, Math.min(1, .36 + s * .43), s); p = q; } };
   const golden = s => { const b = B[n][ring ? 'ring' : 'snake']; return path.length >= b.best && !example && s > length() - win * path.length / .9; };
   const headAt = () => { const e = ring && shown >= length() ? flow : Math.min(shown, length()), [x, y] = at(e), [u, v] = path.length > 1 ? at(e - .2) : [x - 1, y]; return [x, y, x - u, y - v]; };
 
@@ -47,38 +47,45 @@ Toys['11'] = (root, data, kit) => {
       if (x > -RIM - .3 && x < n + RIM + .3 && y > -RIM - .3 && y < n + RIM + .3) all.push({ P: P.map(([X, Y]) => [o + (X - bx + dx) * u, o + (Y - by + dy) * u]), band, thick, s, ghost: dx || dy }); } });
     const line = ([p, q, r], c, t, cap = 'round', e = 0, d = 0) => { const k = e / (Math.hypot(r[0] - p[0], r[1] - p[1]) || 1), ex = (r[0] - p[0]) * k, ey = (r[1] - p[1]) * k; g.strokeStyle = c; g.lineWidth = t; g.lineCap = cap; g.beginPath(); g.moveTo(p[0] - ex - d, p[1] - ey - d); g.lineTo(q[0] - d, q[1] - d); g.lineTo(r[0] + ex - d, r[1] + ey - d); g.stroke(); };
     for (const p of all) line(p.P, EDGE, u * .66 * p.thick);
-    for (const p of all) line(p.P, p.band ? CREAM[p.ghost ? 1 : 5] : (golden(p.s) ? GOLD : RED)[p.ghost ? 1 : 4], u * .52 * p.thick, 'butt', .7);
+    for (const p of all) line(p.P, (golden(p.s) ? GOLD : RED)[p.ghost ? 1 : 4], u * .52 * p.thick);
+    for (const p of all) if (p.band) line(p.P, CREAM[p.ghost ? 1 : 5], u * .52 * p.thick, 'butt', .4);
     if (n < 15) for (const p of all) if (!p.ghost) line(p.P, 'rgba(255,255,255,.3)', u * .09 * p.thick, 'butt', 0, u * .1);
     if (path.length) { const [x, y, dx, dy] = headAt(), hx = mod(x, n), hy = mod(y, n); for (const ax of [0, -n, n]) for (const ay of [0, -n, n]) if (hx + ax > -1.2 && hx + ax < n + 1.2 && hy + ay > -1.2 && hy + ay < n + 1.2) { g.globalAlpha = ax || ay ? .5 : 1; drawHead(g, o + (hx + ax) * u, o + (hy + ay) * u, Math.atan2(dy, dx), u * .46, golden(length()), ring); } g.globalAlpha = 1; }
     g.restore(); g.strokeStyle = 'rgba(255,250,245,.55)'; g.lineWidth = 1.5; g.setLineDash([5, 5]); g.strokeRect(o, o, n * u, n * u); g.setLineDash([]); };
 
   // fir needles: where each one starts in its little patch, where it points, how high, how light
-  const dice = kit.rng(11), NEEDLES = Array.from({ length: 97 }, () => [.2 + .6 * dice(), .2 + .6 * dice(), dice() - .5, dice() * 1.5 - .75, .5 + dice(), Math.floor(dice() * 5) - 1]);
+  const dice = kit.rng(11), NEEDLES = Array.from({ length: 97 }, () => [.12 + .76 * dice(), .12 + .76 * dice(), dice() - .5, dice() * 1.5 - .75, .5 + dice(), Math.floor(dice() * 5) - 1]), SLICES = 64, TONES = [...FIR, ...INSIDE];
 
-  // ---- the same board in space: rolled up into a tube, then bent into a ring
-  const wreath = (g, w, h) => { const a = Math.max(.001, ease(clamp(m / .58))), b = Math.max(.001, ease(clamp((m - .36) / .64))), lean = ease(m), side = w * n / (n + 2 * RIM), D = 2.7 * w;
-    const rho = mix(side, TAU * w * .148, a) / TAU / a, R = mix(side, TAU * w * .302, b) / TAU / b, ma = Math.sin(Math.PI * a) / (Math.PI * a), mb = Math.sin(Math.PI * b) / (Math.PI * b), tilt = lean * (.62 + (reduced ? 0 : .12 * Math.sin(clock * .5))), yaw = lean * (reduced ? .15 : .2 * Math.sin(clock * .37));
+  // ---- the same board in space: rolled up into a tube, then bent into a ring. Everything is sorted into slices from far to near and painted in that order, many patches with one stroke of the brush.
+  let V = new Float32Array(0), quads = new Int32Array(SLICES * 24), nextQuad = V, fir = new Int32Array(SLICES * 12), nextFir = V, needles = 2;
+  const wreath = (g, w, h) => { const a = Math.max(.001, ease(clamp(m / .58))), b = Math.max(.001, ease(clamp((m - .36) / .64))), lean = ease(m), side = w * n / (n + 2 * RIM), D = 2.7 * w, zoom = 1 - .25 * Math.sin(Math.PI * b), midY = h * (.5 - .012 * lean);
+    const rho = mix(side, TAU * w * .145, a) / TAU / a, R = mix(side, TAU * w * .294, b) / TAU / b, ma = Math.sin(Math.PI * a) / (Math.PI * a), mb = Math.sin(Math.PI * b) / (Math.PI * b), tilt = lean * (.62 + (reduced ? 0 : .12 * Math.sin(clock * .5))), yaw = lean * (reduced ? .15 : .2 * Math.sin(clock * .37));
     const q0 = rho * ma * Math.sin(roll), z0 = rho * ma * Math.cos(roll), x0 = R * mb * Math.sin(spin), y0 = R * mb * Math.cos(spin), ct = Math.cos(tilt), st = Math.sin(tilt), cy = Math.cos(yaw), sy = Math.sin(yaw);
-    // place (x, y) of the board, lifted by up -> [across, down, towards us, magnification, how much the surface faces us, light]
-    const spot = (x, y, up) => { const A = TAU * a * (y / n - .5) + roll, F = TAU * b * (x / n - .5) + spin, sa = Math.sin(A), ca = Math.cos(A), sf = Math.sin(F), cf = Math.cos(F), q = (rho + up) * sa - q0, z = (rho + up) * ca - z0, px = (R + q) * sf - x0, py = (R + q) * cf - y0;
-      const v = py * st + z * ct, k = D / (D - (v * cy - px * sy)), nx = sa * sf, ny = sa * cf, nv = ny * st + ca * ct, nz = nv * cy - nx * sy, nX = nx * cy + nv * sy, nY = ny * ct - ca * st;
-      return [w / 2 + (px * cy + v * sy) * k, h / 2 + (py * ct - z * st) * k, v * cy - px * sy, k, nz, Math.max(0, -.42 * nX - .62 * nY + .66 * nz)]; };
-    const cut = Math.max(1, Math.ceil(30 / n)), N = n * cut, V = [], keys = [], items = []; g.lineJoin = 'round';
-    for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) V.push(spot(i / cut, j / cut, 0));
-    const add = (z, f) => { keys.push(Math.round((z + w) * 8) * 65536 + items.length); items.push(f); };
-    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const p = V[j * (N + 1) + i], q = V[j * (N + 1) + i + 1], r = V[(j + 1) * (N + 1) + i + 1], s = V[(j + 1) * (N + 1) + i], front = (r[0] - p[0]) * (s[1] - q[1]) - (s[0] - q[0]) * (r[1] - p[1]) > 0; if (!front && m > .999) continue;
-      const l = Math.min(11, (p[5] + r[5]) * 5.6 + ((i + j) & 1) * .8 | 0);
-      add((p[2] + r[2]) / 2, () => { const cx = (p[0] + r[0]) / 2, cy = (p[1] + r[1]) / 2; g.fillStyle = front ? FIR[l] : INSIDE[l]; g.beginPath();
-        for (const c of [p, q, r, s]) g.lineTo(c[0] + (c[0] > cx ? .5 : -.5), c[1] + (c[1] > cy ? .5 : -.5)); g.fill();
-        if (front) { g.strokeStyle = C.deep; g.lineWidth = 1.2; g.beginPath(); if (i % cut === 0) { g.moveTo(p[0], p[1]); g.lineTo(s[0], s[1]); } if (j % cut === 0) { g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); } g.stroke(); } });
-      if (front && lean > .5) for (let t = 0; t < 2; t++) { const [ax, ay, bx, by, up, tone] = NEEDLES[(j * 31 + i * 7 + t * 53) % 97], c = spot((i + ax) / cut, (j + ay) / cut, 0), e = spot((i + ax + bx) / cut, (j + ay + by) / cut, up * w * .035 * (lean - .5) * 2);
-        add((c[2] + e[2]) / 2 + 3, () => { g.strokeStyle = NEEDLE[Math.max(0, Math.min(11, l + tone))]; g.lineWidth = w * .0052 * c[3]; g.lineCap = 'round'; g.beginPath(); g.moveTo(c[0], c[1]); g.lineTo(e[0], e[1]); g.stroke(); }); } }
-    const fat = .56 * mix(side, TAU * w * .148, a) / n, gap = fat * 1.8;
-    pieces((P, band, thick, s) => { const bx = Math.floor(P[1][0] / n) * n, by = Math.floor(P[1][1] / n) * n, [p, o, q] = P.map(([x, y]) => spot(x - bx, y - by, fat * .5)), nz = o[4], z = o[2] + nz * gap; if (nz < -.32) return;
-      const t = fat * thick * o[3], l = Math.min(5, o[5] * 6 + .8 | 0), far = Math.abs(q[2] - p[2]), stroke = (c, wide, cap, d = 0) => { g.strokeStyle = c; g.lineWidth = wide; g.lineCap = cap; g.beginPath(); g.moveTo(p[0] - d, p[1] - d); g.lineTo(o[0] - d, o[1] - d); g.lineTo(q[0] - d, q[1] - d); g.stroke(); };
-      add(z, () => stroke(EDGE, t * 1.26, 'round')); add(z + far + fat * .55, () => stroke(band ? CREAM[l] : golden(s) ? GOLD[l] : RED[l], t, n > 14 ? 'round' : 'butt')); if (n < 15) add(z + far + fat * .8, () => stroke('rgba(255,255,255,.32)', t * .18, 'butt', t * .17)); });
-    if (path.length) { const [x, y, dx, dy] = headAt(), bx = Math.floor(x / n) * n, by = Math.floor(y / n) * n, l = Math.hypot(dx, dy) || 1, p = spot(x - bx, y - by, fat * .6), q = spot(x - bx + dx / l * .1, y - by + dy / l * .1, fat * .6); if (p[4] > -.25) add(p[2] + p[4] * gap + fat * 2.2, () => drawHead(g, p[0], p[1], Math.atan2(q[1] - p[1], q[0] - p[0]), fat * .86 * p[3], golden(length()), ring)); }
-    const order = Float64Array.from(keys).sort(); for (const k of order) items[k % 65536](); };
+    // around the tube by the angle with sine sa, around the ring by the angle with sine sf, lifted by up -> o: across, down, towards us, light, which way the surface faces (3 numbers), size
+    const put = (sa, ca, sf, cf, up, V, o) => { const q = (rho + up) * sa - q0, z = (rho + up) * ca - z0, px = (R + q) * sf - x0, py = (R + q) * cf - y0, v = py * st + z * ct, Z = v * cy - px * sy, k = zoom * D / (D - Z), nx = sa * sf, ny = sa * cf, nv = ny * st + ca * ct, nz = nv * cy - nx * sy, nX = nx * cy + nv * sy, nY = ny * ct - ca * st;
+      V[o] = w / 2 + (px * cy + v * sy) * k; V[o + 1] = midY + (py * ct - z * st) * k; V[o + 2] = Z; V[o + 3] = Math.max(0, .66 * nz - .42 * nX - .62 * nY); V[o + 4] = nX; V[o + 5] = nY; V[o + 6] = nz; V[o + 7] = k; };
+    const spot = (x, y, up) => { const A = TAU * a * (y / n - .5) + roll, F = TAU * b * (x / n - .5) + spin, o = []; put(Math.sin(A), Math.cos(A), Math.sin(F), Math.cos(F), up, o, 0); return o; };
+    const cut = Math.max(1, Math.ceil(30 / n)), N = n * cut, M = N + 1, slice = z => Math.max(0, Math.min(SLICES - 1, (z / w / 1.1 + .5) * SLICES | 0)); if (V.length !== M * M * 8) { V = new Float32Array(M * M * 8); nextQuad = new Int32Array(N * N); nextFir = new Int32Array(N * N * 2); }
+    const sinF = [], cosF = []; for (let i = 0; i < M; i++) { const F = TAU * b * (i / N - .5) + spin; sinF.push(Math.sin(F)); cosF.push(Math.cos(F)); }
+    for (let j = 0; j < M; j++) { const A = TAU * a * (j / N - .5) + roll, sa = Math.sin(A), ca = Math.cos(A); for (let i = 0; i < M; i++) put(sa, ca, sinF[i], cosF[i], 0, V, (j * M + i) * 8); }
+    quads.fill(-1); fir.fill(-1); const hair = lean > .5 ? needles : 0;
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const p = (j * M + i) * 8, r = p + M * 8 + 8, front = (V[r] - V[p]) * (V[r - 7] - V[p + 9]) - (V[r - 8] - V[p + 8]) * (V[r + 1] - V[p + 1]) > 0; if (!front && m > .999) continue;
+      const e = j * N + i, at = slice((V[p + 2] + V[r + 2]) / 2), light = Math.min(11, (V[p + 3] + V[r + 3]) * 5.6 + ((i + j) & 1) * .8 | 0), box = at * 24 + light + (front ? 0 : 12); nextQuad[e] = quads[box]; quads[box] = e;
+      if (front) for (let t = 0; t < hair; t++) { const f = at * 12 + Math.max(0, Math.min(11, light + NEEDLES[(j * 31 + i * 7 + t * 53) % 97][5])); nextFir[e * 2 + t] = fir[f]; fir[f] = e * 2 + t; } }
+    // the snake: outline, colour and a line of light for every piece
+    const fat = Math.min(.56 * mix(side, TAU * w * .145, a) / n, mix(w, w * .05, lean)), gap = fat * 1.8, body = [];
+    pieces((P, band, thick, s) => { const bx = Math.floor(P[1][0] / n) * n, by = Math.floor(P[1][1] / n) * n, [p, o, q] = P.map(([x, y]) => spot(x - bx, y - by, fat * .5)), nz = o[6], z = o[2] + nz * gap; if (nz < -.32) return;
+      const t = fat * thick * o[7], l = Math.min(5, o[3] * 6 + .8 | 0), far = Math.abs(q[2] - p[2]), short = Math.hypot(q[0] - p[0], q[1] - p[1]) < t * .7; body.push([z, EDGE, t * 1.26, 'round', p, o, q, 0], [z + far + fat * .55, (band ? CREAM : golden(s) ? GOLD : RED)[l], t, short || n > 14 ? 'round' : 'butt', p, o, q, 0]); if (n < 15) body.push([z + far + fat * .8, 'rgba(255,255,255,.32)', t * .18, 'butt', p, o, q, t * .17]); });
+    if (path.length) { const [x, y, dx, dy] = headAt(), bx = Math.floor(x / n) * n, by = Math.floor(y / n) * n, l = Math.hypot(dx, dy) || 1, p = spot(x - bx, y - by, fat * .6), q = spot(x - bx + dx / l * .1, y - by + dy / l * .1, fat * .6); if (p[6] > -.25) body.push([p[2] + p[6] * gap + fat * 2.2, null, fat * .86 * p[7], '', p, q]); }
+    body.sort((p, q) => p[0] - q[0]); let next = 0; g.lineJoin = 'round';
+    for (let at = 0; at < SLICES; at++) {
+      for (let t = 0; t < 24; t++) { let e = quads[at * 24 + t]; if (e < 0) continue; g.fillStyle = TONES[t]; g.beginPath(); for (; e >= 0; e = nextQuad[e]) { const p = ((e / N | 0) * M + e % N) * 8, q = p + 8, s = p + M * 8, r = s + 8, cx = (V[p] + V[r]) / 2, cy = (V[p + 1] + V[r + 1]) / 2; // half a pixel larger, so that no seams show
+        g.moveTo(V[p] + (V[p] > cx ? .5 : -.5), V[p + 1] + (V[p + 1] > cy ? .5 : -.5)); g.lineTo(V[q] + (V[q] > cx ? .5 : -.5), V[q + 1] + (V[q + 1] > cy ? .5 : -.5)); g.lineTo(V[r] + (V[r] > cx ? .5 : -.5), V[r + 1] + (V[r + 1] > cy ? .5 : -.5)); g.lineTo(V[s] + (V[s] > cx ? .5 : -.5), V[s + 1] + (V[s + 1] > cy ? .5 : -.5)); } g.fill(); }
+      g.strokeStyle = '#072a20'; g.lineWidth = mix(1, 1.7, lean); g.lineCap = 'butt'; g.beginPath(); for (let t = 0; t < 12; t++) for (let e = quads[at * 24 + t]; e >= 0; e = nextQuad[e]) { const i = e % N, j = e / N | 0, p = (j * M + i) * 8; if (i % cut === 0) { g.moveTo(V[p], V[p + 1]); g.lineTo(V[p + M * 8], V[p + M * 8 + 1]); } if (j % cut === 0) { g.moveTo(V[p], V[p + 1]); g.lineTo(V[p + 8], V[p + 9]); } } g.stroke();
+      if (hair) { g.lineWidth = w * .0052; g.lineCap = 'round'; const tall = w * .036 * (lean - .5) * 2; for (let t = 0; t < 12; t++) { let f = fir[at * 12 + t]; if (f < 0) continue; g.strokeStyle = NEEDLE[t]; g.beginPath(); for (; f >= 0; f = nextFir[f]) { const e = f >> 1, i = e % N, j = e / N | 0, p = (j * M + i) * 8, s = p + M * 8, [ax, ay, bx, by, up] = NEEDLES[(j * 31 + i * 7 + (f & 1) * 53) % 97], ux = V[p + 8] - V[p], uy = V[p + 9] - V[p + 1], vx = V[s] - V[p], vy = V[s + 1] - V[p + 1], x = V[p] + ux * ax + vx * ay, y = V[p + 1] + uy * ax + vy * ay;
+        g.moveTo(x, y); g.lineTo(x + ux * bx + vx * by + V[p + 4] * up * tall, y + uy * bx + vy * by + V[p + 5] * up * tall); } g.stroke(); } }
+      for (const end = at === SLICES - 1 ? 1e9 : ((at + 1) / SLICES - .5) * 1.1 * w; next < body.length && body[next][0] < end; next++) { const [, c, wide, cap, p, o, q, d] = body[next]; if (!c) { drawHead(g, p[0], p[1], Math.atan2(o[1] - p[1], o[0] - p[0]), wide, golden(length()), ring); g.lineJoin = 'round'; continue; }
+        g.strokeStyle = c; g.lineWidth = wide; g.lineCap = cap; g.beginPath(); g.moveTo(p[0] - d, p[1] - d); g.lineTo(o[0] - d, o[1] - d); g.lineTo(q[0] - d, q[1] - d); g.stroke(); } } };
   const picture = canvas(1, (g, w, h) => m > 0 ? wreath(g, w, h) : flat(g, w), 'The board with the snake');
 
   // ---- words
@@ -86,12 +93,12 @@ Toys['11'] = (root, data, kit) => {
     const limit = s.sure ? `The longest possible ${ring ? 'ring ' : ''}here is ${s.best}.` : `The longest found so far is ${s.best}.`;
     say.setAttribute('aria-live', done ? 'polite' : 'off');
     say.replaceChildren(...(!done && example ? [el('b', {}, `${Math.floor(shown) + 1} squares`), ' and growing …']
-      : example ? [best, ring ? ', and it bites its own tail. ' : ' long, and it never touches itself. ', s.sure ? 'Nothing longer fits here.' : 'The longest found so far.', ring && s.old && s.old !== s.best ? ` The encyclopedia says ${s.old}.` : '']
+      : example ? [best, ring ? ', and it bites its own tail. ' : ' long, and it never touches itself. ', s.sure ? 'Nothing longer fits here.' : 'The longest found so far.', ring && s.old && s.old !== s.best ? ` The encyclopedia says ${s.old}.` : goal || ring ? '' : ' Now draw your own.']
       : !long ? ['Put a finger on any square and draw a snake.']
       : bump ? ['There the snake would touch itself. ', best, ' so far.']
       : long >= s.best ? [best, long > s.best ? '! That is longer than any snake found so far.' : s.sure ? '! That is the longest possible. You charmed it.' : '! As long as the longest found so far.']
       : ring ? ['It bites its own tail: a ring of ', best, '. ', limit]
-      : stuck ? [best, ', and stuck. ', limit, ' Drag back and try another way.'] : [best, ' long. ', limit]));
+      : stuck ? [best, ' and stuck. ', limit, ' Drag back and try another way.'] : [best, '. ', limit]));
     help.textContent = music ? 'Now charm a snake and listen. No sound? Check the silent switch.' : goal ? 'Drag to turn the wreath. Tap it to roll it out and draw your own snake.' : 'Go out on the right and you come back on the left. A crossed square would touch the snake.';
     undo.disabled = !past.length; charmRing.disabled = !b.ring.path.length; dirty = true; };
   const pipe = (s, half, t, dur, gain = .06) => { const c = s.ctx, f = 440 * 2 ** (half / 12), a = c.createGain(), wob = c.createOscillator(), deep = c.createGain(); a.connect(c.out); a.gain.setValueAtTime(0, t); a.gain.linearRampToValueAtTime(gain, t + .025); a.gain.setValueAtTime(gain, t + Math.max(.03, dur - .03)); a.gain.linearRampToValueAtTime(0, t + dur + .04);
@@ -139,6 +146,7 @@ Toys['11'] = (root, data, kit) => {
     if (ring && shown >= length() && !reduced) { flow = mod(flow + dt * 1.6, path.length); dirty = true; }
     if (win < 1.2) { win += dt; dirty = true; } if (bump && clock - bump.t > 1.3) { bump = null; update(); }
     const out = reduced ? .6 : Math.max(0, Math.sin((t % 2.6) / .42 * Math.PI)) * (t % 2.6 < .42); if (Math.abs(out - tongue) > .04) { tongue = out; dirty = true; } else if (!goal && path.length && !reduced && !ring) dirty = true;
+    if (goal && m === 1 && dt) { lag = mix(lag, dt, .04); if (lag > .03 && needles && t > 3) { needles--; lag = .016; } } // a slow phone gets a smoother wreath with fewer needles
     if (dirty) { dirty = false; picture.redraw(); } });
   set(B[n].snake.path, false, 'snake'); shown = length(); update();
   return () => { stop(); eye.disconnect(); picture.stop(); };

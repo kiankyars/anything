@@ -50,7 +50,7 @@ Toys['10'] = (root, data, kit) => {
     if (u > 2.4) { g.fillStyle = 'rgba(122,74,43,.14)'; for (let r = 0; r < h.rows; r++) for (let c = 1 - r % 2; c < h.cols; c += 2) g.fillRect(c * u, r * u, u, u); } g.lineCap = 'round'; return { c, g, u, k }; };
   const unpick = () => { big = null; sewn = 0; dirty = true; };
   const spot = (q, u) => [(q % h.cols + .5) * u, ((q / h.cols | 0) + .5) * u];
-  const thread = (g, u, i, x, y, X, Y) => { const s = spools[(i * 6 * (h.n < 7 ? 1 : h.n < 10 ? 2 : 3) / total() | 0) % 6], t = Math.max(.8, Math.min(5.5, u * .2)); // a new colour now and then; dark edge, thread, and a light twist where there is room
+  const thread = (g, u, i, x, y, X, Y) => { const s = spools[(i * 6 * (h.n < 7 ? 1 : h.n < 10 ? 2 : 3) / total() | 0) % 6], t = Math.max(.8, Math.min(u * .2, Math.max(5.5, u * .13))); // a new colour now and then; dark edge, thread, and a light twist where there is room
     for (const [width, ink] of [[t * 1.75, s[0]], [t, s[1]], [t * .28, s[2]]]) { if (width < .5) continue; g.lineWidth = width; g.strokeStyle = ink; g.beginPath(); g.moveTo(x, y); g.lineTo(X, Y); g.stroke(); } };
   const sew = i => { for (const s of [big, small]) if (s) thread(s.g, s.u, i, ...spot(path[i], s.u), ...spot(path[i + 1], s.u)); };
   const most = () => Math.max(0, view.long - view.w);
@@ -66,10 +66,10 @@ Toys['10'] = (root, data, kit) => {
     // the close-up
     g.save(); g.beginPath(); g.rect(0, 0, w, v.cloth); g.clip(); g.fillStyle = C.white; g.fillRect(0, 0, w, v.cloth);
     g.drawImage(big.c, v.pad - cam, v.top, h.cols * v.u, h.rows * v.u);
-    const p = where(), hop = idle > 0 ? Math.abs(Math.sin(idle * Math.PI * 2)) : 0, home = spot(0, v.u), size = Math.max(Math.min(62, w * .13), Math.min(62, v.u * 1.6));
+    const p = where(), hop = idle > 0 ? Math.abs(Math.sin(idle * Math.PI * 2)) : 0, home = spot(0, v.u), size = Math.max(Math.min(62, w * .13), Math.min(62, v.u * 1.6), v.u * 1.15);
     if (at < path.length - 1 && p.t > 0) { const [x, y] = spot(path[at], v.u); thread(g, v.u, at, v.pad + x - cam, v.top + y, p.x, p.y); }
     const heartSize = Math.max(16, v.u * .62); g.drawImage(heart, v.pad + home[0] - cam - heartSize / 2, v.top + home[1] - heartSize / 2, heartSize, heartSize);
-    if (you && fly === 0) for (const q of open()) { const [x, y] = spot(q, v.u), s = Math.min(30, v.u * .84) * (1 + hop * .14), X = v.pad + x - cam, Y = v.top + y; Stitch.stitch(g, X - s / 2, Y - s / 2, s, T.Y); if (q === hint) g.drawImage(star, X - s * .32, Y - s * .32, s * .64, s * .64); else if (q === path[0]) g.drawImage(heart, X - s * .3, Y - s * .3, s * .6, s * .6); }
+    if (you && fly === 0) for (const q of open()) { const [x, y] = spot(q, v.u), s = Math.min(52, v.u * .84) * (1 + hop * .14), X = v.pad + x - cam, Y = v.top + y; Stitch.stitch(g, X - s / 2, Y - s / 2, s, T.Y); if (q === hint) g.drawImage(star, X - s * .32, Y - s * .32, s * .64, s * .64); else if (q === path[0]) g.drawImage(heart, X - s * .3, Y - s * .3, s * .6, s * .6); }
     const lift = Math.min(p.up * Math.min(34, v.u * h.n * .45) + hop * 7, Math.max(3, p.y - size * .52)), s = size * (1 + p.up * .12); g.save(); g.translate(p.x, p.y - lift); if (at % 7 === 4 && p.t > 0 && rate() < 9) g.rotate(2 * Math.PI * p.t * (2 - p.t)); g.drawImage(lord, -s / 2, -s / 2, s, s); g.restore();   // every seventh leap is a somersault
     if (v.all) { const s = Math.min(8, (v.top - 22) / 6), done = String(Math.min(total(), at + 1)), W = (done.length * 4 - 1) * s, x = w / 2 - 22 - W, y = (v.top - 5 * s) / 2 - 1; figure(g, done, x, y, s, T.R); figure(g, String(total()), w / 2 + 22, y, s, T.G); g.fillStyle = C.ink; g.font = `600 ${Math.max(15, s * 2.4)}px Schibsted Grotesk, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('of', w / 2, y + 2.6 * s);
       if (party <= 0) { const bottom = v.top + 3 * v.u, b = Math.min((w - 16) / 71, (v.cloth - bottom - 44) / 7); g.drawImage(border, w / 2 - 35.5 * b, bottom + (v.cloth - 20 - bottom - 7 * b) / 2, 71 * b, 7 * b); } }
@@ -124,7 +124,7 @@ Toys['10'] = (root, data, kit) => {
       : ways ? [el('b', {}, `${k} of ${all2} squares. `), k === total() ? 'Now home to the heart!' : ways === 1 ? 'One way to go on.' : `${ways} ways to go on.`] : [el('b', {}, k === total() ? `All ${all2} squares, ` : `Stuck after ${k} squares. `), k === total() ? 'but the heart is too far for one leap. Undo a few.' : 'Undo a few leaps, or ask for help.'];
     say.replaceChildren(...words);
     const sum = h.n === 1 ? '1 + 2' : h.n === 2 ? '1 + 2 + 3 + 4' : `1 + 2 + … + ${2 * h.n}`;
-    dim.textContent = you ? 'He starts on the heart. Green squares are used up. Help shows a good leap, or takes back the leaps that went wrong.' : `A hall that ends at the red mark, or before it, is always too short for him: ${sum} = ${h.short}. The first length that works is ${h.cols}${h.fresh ? ', and that is new' : ''}.`;
+    dim.textContent = you ? 'He starts on the heart. Green squares are used up. Help shows a good leap, or takes back the leaps that went wrong.' : `Any hall that ends at the red mark or before it is too short: ${sum} = ${h.short}. The first length that works is ${h.cols}${h.fresh ? ', and that is new' : ''}.`;
     buttons(); dirty = true;
   };
   const buttons = () => { go.textContent = going ? 'Pause' : at === total() ? 'Again' : 'Leap!'; done.disabled = at === total(); undo.disabled = clear.disabled = path.length < 2; hlp.disabled = you && at === total(); for (const [e, on] of [[watchRow, !you], [youRow, you], [watchSize, !you], [youSize, you], [tempo, !you]]) e.hidden = !on; };

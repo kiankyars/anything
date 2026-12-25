@@ -37,6 +37,14 @@ def recipe(n,ring):
         if n%2: p=order(n,S); return p if ring else p[:-1]
         if not ring: return order(n,(S|{(0,2)})-{(1,1),(1,3)})
         if n>=16: return order(n,(S|{(2,1),(3,3),(4,2)})-{(1,0),(2,2),(3,1),(3,2),(4,3),(4,4),(5,3)})
+def dial(n,a):
+    S={(i,j) for i in range(n) for j in range(n) if (j-a*i)%n%3}; bad=sum(sum(x in S for x in nb(n,c))!=2 for c in S); left=set(S); k=0
+    while left:
+        k+=1; st=[left.pop()]
+        while st:
+            for x in nb(n,st.pop()):
+                if x in left: left.discard(x); st.append(x)
+    return [bad,k]
 table=[]; snakes={"open":{},"closed":{}}
 for n in range(3,24):
     row={"n":n}
@@ -72,6 +80,7 @@ d={"slug":"11-pipers",
  "words":{"open":"longest snake with a head and a tail (induced path)","closed":"longest ring: snake biting its own tail (induced cycle)","Waste":"touching pairs of empty cells","Count":"number of longest snakes on the board; shifts, turns and mirror images counted separately","openCountUpToShifts":"openCount / n^2","Status":"'proved for every such n' and 'complete search' mean exactly the maximum; 'at least' means only that this long snake exists"},
  "headline":{"n":11,"ring":77,"ringPublishedBefore":73,"open":76},
  "rule":{"empty":"row i, column j is empty when (j - 2*i) mod n is a multiple of 3; all other cells are snake","plain":"every row is the row above moved two squares to the right","works":"n = 5, 8, 11, 14, ... gives the longest ring, n(2n-1)/3 cells, unique up to shifts, turns and mirror images"},
+ "dial":{"idea":"fill row 0 with .XX.XX. ... .XX.X (empty at 0,3,6,...) and move every row a squares further right than the row above; the number of snake squares is always the same","read":"dial[n][a] = [squares that do not have exactly 2 snake neighbours, number of separate pieces]; [0,1] is a perfect ring",**{str(n):{str(a):dial(n,a) for a in range(n)} for n in (5,8,11,14)}},
  "dance":{"sizes":[6,9,12,15,18],"cells":"n(2n-1)/3 - 1","start":"moves (R D) repeated n-2 times, then R: one staircase of 2n-3 moves","choices":"n/3 - 1 crossings, each S or T",
    "S":"straight on: if the last move was x and the other staircase direction is y, add x x x and then (y x) repeated n-2 times",
    "T":"turn: add x Y Y and then (X Y) repeated n-2 times (capitals = opposite directions); from now on the last move is Y and the other direction is X",
@@ -81,6 +90,7 @@ d={"slug":"11-pipers",
    "ring":{"n = 2 (mod 3), n >= 5":"n(2n-1)/3","n = 0 (mod 3), n >= 6, and n = 7, 13, 19, ...":"2n(n-1)/3","n = 16, 22, 28, ...":"2n(n-1)/3 - 4"},
    "meaning":"a snake this long exists for every such n (proved); exact for n = 2 (mod 3) (proved); for the rest see the Status fields"},
  "table":table,"snakes":snakes}
+assert all([a for a in range(n) if d["dial"][str(n)][str(a)]==[0,1]]==[2,n-2] for n in (5,8,11,14))
 assert [T[n]["openCountUpToShifts"] for n in (6,9,12,15,18)]==[8,16,32,64,128]
 s=json.dumps(d,separators=(",",":")); open(OUT,"w").write(s); print("%.1f KB"%(len(s)/1024))
 if __name__=="__main__":

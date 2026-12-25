@@ -194,9 +194,10 @@ Checks['05'] = async (data, say, kit) => {
   const gcd = (a, b) => b ? gcd(b, a % b) : a, names = s => [...s].map(x => x - 1), maps = five.groups.map(g => glue(names(g)));
   // the old wish: no bell in one place for more than two rows running. So a place left alone by one change must not be left alone by the next
   const alone = WAYS.map(w => [0, 1, 2, 3, 4].filter(p => !w.some(k => p === k || p === k + 1))), after = alone.map(a => all.slice(0, 7).filter(d => !alone[d].some(p => a.includes(p))));
-  const tidy = w => w.every((c, i) => after[c].includes(w[(i + 1) % w.length])), rings = five.rule_abiding_patterns.map(changes), starts = new Set();
-  for (const w of rings) for (const x of [w, [...w].reverse()]) for (let i = 0; i < x.length; i++) starts.add([...x.slice(i), ...x.slice(0, i)].join(''));
-  await say(`${rings.length} rings of 24 changes are in our file. Rung five times, each gives all 120 rows, none twice, and ends at 12345. And no bell stays in one place for more than two rows.`, rings.every(w => w.length === 24 && fair(rowsOf([...w, ...w, ...w, ...w, ...w]), 120) && tidy(w)));
+  const tidy = w => w.every((c, i) => after[c].includes(w[(i + 1) % w.length])), rings = five.rule_abiding_patterns.map(changes), starts = new Set(); let whole5 = true;
+  for (const w of rings) { whole5 &&= w.length === 24 && fair(rowsOf([...w, ...w, ...w, ...w, ...w]), 120) && tidy(w); await rest();
+    for (const x of [w, [...w].reverse()]) for (let i = 0; i < x.length; i++) starts.add([...x.slice(i), ...x.slice(0, i)].join('')); }
+  await say(`${rings.length} rings of 24 changes are in our file. Rung five times, each gives all 120 rows, none twice, and ends at 12345. And no bell stays in one place for more than two rows.`, whole5);
   const search = async (map, p) => { const found = [], way = []; const go = (v, free, a) => { for (const c of way.length ? after[way[way.length - 1]] : after.keys()) { const [t, k] = map[v][c];
       if (t === 0) { if (!free && gcd((a + k) % p, p) === 1 && after[c].includes(way[0])) found.push([...way, c].join('')); } else if (free >> t & 1) { way.push(c); go(t, free ^ 1 << t, a + k); way.pop(); } } };
     for (const c of after.keys()) { const [t, k] = map[0][c]; way.push(c); go(t, (1 << map.length) - 2 ^ 1 << t, k); way.pop(); await rest(); } return found; };

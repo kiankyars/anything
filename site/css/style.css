@@ -8,6 +8,12 @@
   --ok:light-dark(#0f6b4f,#83d6b4);--felt:#0f4737;--felt-deep:#0a3529;--felt-light:#1c6a54;--gold:#f3b52f;
   --title:"Jacquard 24","UnifrakturCook","Old English Text MT",serif;--text:"Schibsted Grotesk",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* the same colours for browsers from before 2024, which do not know light-dark() */
+@supports not (color:light-dark(red,red)){
+  :root{--ground:#fff;--ink:#2b1117;--muted:#6f4f56;--line:#ecdcde;--cloth:#a30f27;--deep:#7f0d22;--link:#a30f27;--ok:#0f6b4f}
+  @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ground:#1a0b0f;--ink:#f9eeee;--muted:#c7abb0;--line:#45262d;--cloth:#7f0c20;--deep:#560615;--link:#ff9fab;--ok:#83d6b4}}
+  :root[data-theme=dark]{--ground:#1a0b0f;--ink:#f9eeee;--muted:#c7abb0;--line:#45262d;--cloth:#7f0c20;--deep:#560615;--link:#ff9fab;--ok:#83d6b4}
+}
 
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}

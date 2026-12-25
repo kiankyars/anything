@@ -87,6 +87,14 @@ MORE = {11: (26, [11] * 8 + [5, 2], [2, 1, 1, 1, 1, 1, 1, 0, 2, 1]), 12: (32, [1
 # with the eight jugs 8,8,8,8,8,8,3,2 there are four different goals that take 17 pours (first jug first)
 GOALS17 = [[0, 1, 1, 1, 1, 1, 2, 1], [1, 1, 1, 1, 1, 0, 2, 1], [2, 1, 1, 1, 1, 1, 0, 1], [2, 1, 1, 1, 1, 0, 1, 1]]
 
+# "every_set k 8 8 all": for k jugs and 8 pints, how many choices of jug sizes have a hardest puzzle of 1, 2, 3, ... pours
+HISTOGRAM = {k: {int(a): int(b) for a, b in (x.split(":") for x in line.split())} for k, line in {
+    2: "1:8", 3: "1:1 2:7 3:6 4:8 5:3 6:7 7:3 8:1", 4: "1:1 2:2 3:14 4:14 5:20 6:21 7:21 8:9 9:12 10:4 11:2",
+    5: "1:1 2:2 3:11 4:24 5:43 6:47 7:44 8:59 9:42 10:23 11:22 12:4 13:2 14:3 15:2 16:1",
+    6: "1:1 2:2 3:15 4:18 5:60 6:65 7:143 8:111 9:141 10:94 11:70 12:34 13:18 14:14 15:5 16:1",
+    7: "1:1 2:2 3:19 4:19 5:75 6:78 7:177 8:315 9:321 10:269 11:160 12:140 13:72 14:51 15:15 16:2",
+    8: "1:1 2:2 3:23 4:20 5:102 6:80 7:211 8:382 9:776 10:645 11:489 12:311 13:183 14:140 15:52 16:14 17:1"}.items()}
+
 def main():
     table, champions = {}, {}
     for line in open(os.path.join(HERE, "tables.txt")):
@@ -100,6 +108,9 @@ def main():
                   "A puzzle names the jugs and a final arrangement that can be reached. Its difficulty is the smallest number of pours."],
         "headline": {"pints": 8, "hardest": 17, "jugs_needed": 8, "hardest_single_amount": 7},
         "eight_pints_by_number_of_jugs": row8, "eight_pints_any_more_jugs": 17,
+        "eight_pints_histogram": {str(k): [h.get(d, 0) for d in range(18)] for k, h in HISTOGRAM.items()},
+        "histogram_note": "eight_pints_histogram[k][d] = number of choices of sizes for k jugs whose hardest 8-pint puzzle takes d pours",
+       
         "any_number_of_jugs": [puzzle(c, g, M, n=n, jugs_needed=len(c)) for n, (M, c, g) in sorted(ANY.items())],
         "hardest_single_amount": [{"n": n, "pours": p, "amount": t, "capacities": c} for n, (p, t, c) in sorted(AMOUNT.items())],
         "more_milk_lower_bounds": [puzzle(c, g, m, n=n) for n, (m, c, g) in sorted(MORE.items())],

@@ -18,6 +18,11 @@ const vector<Nx>& nxt(u32 O,u32 D){
       if(!(O2&a&b&D)){ u32 one=O2&(a^b),zero=O2&~a&~b,must=zero&~D; if(pc(must)<=maxe) r.push_back({c,O2,must,(one&~D)|(zero&D)}); } }
     if(!M) break; M=(M-1)&E; }
   sort(r.begin(),r.end(),[](const Nx&x,const Nx&y){return x.c<y.c;}); tsize+=r.size(); return table_[key]=r; }
+bool cheap_start(u32 O,u32 D){                                             // is there a next row of cost c with n*c <= B ?
+  u32 E=full&~O,M=0;
+  while(true){ if(n*pc(M)<=B){ u32 O2=D|(E&~M); int c=pc(M)+gapw(O2);
+      if(n*c<=B&&O2!=full){ u32 a=lf(O2),b=rt(O2); if(!(O2&a&b&D)&&pc(O2&~a&~b&~D)<=maxe) return true; } }
+    if(M==E) return false; M=(M-E)&E; } }
 template<class F> void downs(u32 must,u32 may,int e,F f){                   // which cells are snake ends; the others go down
   e+=pc(must); if(e>maxe) return; u32 b=must|may; if(!(b&lf(b))) f(b,e);
   if(e<maxe){ vector<u32> cs; for(int j=0;j<n;j++) if(may>>j&1) cs.push_back(1u<<j);
@@ -66,10 +71,10 @@ int main(int ac,char**av){
     u32 allow=O&~(lf(O)&rt(O)),D=allow;
     while(true){ if(!(D&lf(D))&&pc(O&~lf(O)&~rt(O)&~D)<=maxe){ bool best=true;int same=0;
         for(int k=0;k<2&&best;k++){ u32 x=k?mirror(O):O,y=k?mirror(D):D; for(int i=0;i<n;i++){ if(x<O||(x==O&&y<D)){best=false;break;} same+=(x==O&&y==D); x=lf(x);y=lf(y);} }
-        if(best){ auto&v=nxt(O,D); if(!v.empty()&&n*v[0].c<=B) starts.push_back({O,D,2*n/same}); } }
-      if(!D) break; D=(D-1)&allow; } if(tsize>20000000){table_.clear();tsize=0;} }
+        if(best&&cheap_start(O,D)) starts.push_back({O,D,2*n/same}); }
+      if(!D) break; D=(D-1)&allow; } }
   int answer=999; vector<unsigned __int128> number(n+1,0); size_t live=0,biggest=0; auto key3=[&](u32 O,u32 D,int e){return ((u64)O<<32)|((u64)D<<2)|e;};
-  for(size_t si=part;si<starts.size();si+=parts){ u32 O0=starts[si].O,D0=starts[si].D; if(tsize>20000000){table_.clear();tsize=0;}
+  for(size_t si=part;si<starts.size();si+=parts){ u32 O0=starts[si].O,D0=starts[si].D; if(tsize>4000000){table_.clear();tsize=0;}
     vector<unordered_map<u64,int>> lay(n+1),back(n+1); lay[0][key3(O0,D0,0)]=0; bool dead=false;      // first pass: forget which strands belong together
     for(int i=1;i<=n&&!dead;i++){ int lim=i*B/n; for(auto&q:lay[i-1]){ u32 O=q.first>>32,D=(u32)q.first>>2; int e=q.first&3,f=q.second;
         for(auto&v:nxt(O,D)){ if(f+v.c>lim) break; if(i==n&&v.O2!=O0) continue; if(i==n-1&&((v.O2&O0)&~(v.must|v.may))) continue;

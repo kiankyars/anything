@@ -69,7 +69,7 @@ w, 1093w, 1093^2 w are all Poulet numbers **if and only if** w is a product of a
   The trio counts: `src/gp_dp.py` and `src/gp_count.py`; consecutive gaps: `src/closest_calls.py`.
 
 ## Reproduce
-- `python3 verify.py` (standard library, 15-25 s): 31 checks, one PASS/FAIL line each.
+- `python3 verify.py` (standard library, 15-30 s): 31 checks, one PASS/FAIL line each.
 - `src/make_data.py`, then `src/extras.py`, rebuild `data.json`; `src/pocklington.py` makes the certificates;
   `g++ -O3 -march=native src/pspgen.cpp -o pspgen; ./pspgen 100000000000` lists all Poulet numbers below 10^11.
 

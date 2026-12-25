@@ -17,7 +17,7 @@ const inspect = (tiles, twist = false) => { const n = max(...tiles.map(q => q[2]
   const wheel = new Set(beside).size < 4 ? 0 : beside.every((p, i) => p === corner[i]) ? 1 : beside.every((p, i) => p === corner[(i + 3) % 4]) ? -1 : 0; // which way do the four patches round the single stitch turn?
   const lines = [0, 1].map(d => sliced(tiles, T, d)), fewest = lines.map(l => min(...l)); return { n, T, tiles, twist, wheel, lines, fewest, cuts: fewest.filter(c => !c).length, good: good && own.every(i => i >= 0) && count.every((c, k) => c === k) }; };
 // The only two places that read data.json. First the results of the long searches; a sentence whose number is missing is left out.
-const facts = ({ results: r = {}, tube8_min_sliced: slices }) => ({ slices, few: r.smallest_n_above_1?.wreath, found: r.solutions_for_n_2_to_7?.wreath || [], tried: r.n7_search_positions?.wreath });
+const facts = ({ results: r = {}, tube8_min_sliced: slices } = {}) => ({ slices, few: r.smallest_n_above_1?.wreath, found: r.solutions_for_n_2_to_7?.wreath || [], tried: r.n7_search_positions?.wreath });
 // Then the patterns: wherever a list of [x, y, size] stands in the data, it is one. Smallest first, true wreaths before tubes before flat squares.
 const lists = (d, out = []) => { const n = Array.isArray(d) && d.length > 9 && d.every(q => Array.isArray(q) && q.length === 3 && q.every(Number.isInteger)) ? max(...d.map(q => q[2])) : 0; if (n > 4 && n < 13 && d.length > side(n) / 2 && d.length < side(n) * 2) out.push(d); else if (d && typeof d === 'object') Object.values(d).forEach(v => lists(v, out)); return out; };
 const read = d => { const all = lists(d).map(l => inspect(l)).filter(t => t.good), kind = t => t.n + '/' + t.cuts, has = new Set(all.map(kind)), ours = OURS.map(s => inspect(s.split(' ').map(q => q.split(',').map(Number)))).filter(t => !has.has(kind(t)));
@@ -137,7 +137,7 @@ Toys['01'] = (root, data, kit) => {
   const tell = () => { let a, b = '';
     if (job) { const m = job.all.length, got = job.all.filter(q => q.at).length; a = job.shown ? 'That is how they were.' : job.won ? job.own ? 'Every stitch is covered, and in your own way: it was different before!' : 'Every stitch is covered again. Well sewn!' : got ? `${Cap(got)} of ${WORD[m]} in place.` : `${Cap(m)} patches are out. Can you fit them back into the hole?`; b = live() ? 'Drag a patch into the hole, or tap it and then tap the place. Tap a patch in the hole to take it out again.' : `Ready for another hole, with ${WORD[level]} patches?`; }
     else if (fam === 1) { a = 'One partridge, a single stitch. The four patches around it turn like a pinwheel.'; b = 'They do so in every pattern. In a mirror the pinwheel turns the other way, so no pattern is its own mirror image.'; }
-    else if (fam) { const k = fam, s = side(k); a = `${Cap(k)} ${GIFT[k]}, ${by(k)} stitches each: ${kit.fmt(k ** 3)}. With all the smaller ones: ${kit.fmt(s * s)}\u00a0= ${by(s)}.`; b = 'Tap the same patch again to bring the others back.'; }
+    else if (fam) { const k = fam, s = side(k); a = `${Cap(k)} ${GIFT[k]} of ${by(k)} stitches make ${kit.fmt(k ** 3)}. With all smaller ones: ${kit.fmt(s * s)}\u00a0= ${by(s)}.`; b = 'Tap the same patch again to bring the others back.'; }
     else if (goal) { a = fresh ? `One patch of ${by(1)}, two of ${by(2)}, up to ${WORD[t.n]} of ${by(t.n)}. Drag the wreath sideways!` : 'Now it has no edges. Drag it sideways: the pattern runs round and round.'; b = fresh || !few ? 'The gold thread shows where the edges of the flat cloth were sewn together. Tap a patch to count its family.' : `Even without edges, 2 to ${few - 1} sizes never fit. You need\u00a0${few}. The gold thread shows where the edges were.`; }
     else { const c = told = cuts(); b = (least ? `It can never be none: this pattern fits only when ${t.cuts ? 'two of ' : ''}its edges are joined. ` : 'Tap a patch to count its family. ') + 'Can you find the single stitch? Tap it!';
       a = c > least ? `Laid flat, the edges cut through ${c} patches. Drag it: can you get down to ${least || 'none'}?` : c ? `Only ${c} patches are cut: the fewest possible in this pattern.${joy < 3 ? ' Well found!' : ''}` : `One patch of ${by(1)}, two of ${by(2)}, up to ${WORD[t.n]} of ${by(t.n)}: no gaps, no overlaps.`; }
@@ -154,7 +154,7 @@ Toys['01'] = (root, data, kit) => {
   const otherBtn = button('', () => job.won || job.shown ? curl() : takeOut(level)), main = btns(rollBtn, outBtn), game = btns(showBtn, otherBtn, button('Stop', quit, 'alt'));
   const size = stepper('Sizes', sizes, sizes.indexOf(t.n), v => open(all.find(q => q.n === v)), v => '1 to ' + v); size.append(nextBtn);
   root.append(say, E, main, game, size, help); say.style.minHeight = '2.9em';
-  const io = new IntersectionObserver(e => { seen = e.at(-1).intersectionRatio > .29; }, { threshold: .3 }); io.observe(E); // out of sight, nothing moves
+  const io = new IntersectionObserver(e => { seen = e[e.length - 1].intersectionRatio > .29; }, { threshold: .3 }); io.observe(E); // out of sight, nothing moves
   goal = 1; up = reduced ? 1 : -.25; open(t); run(); // the square cloth lies there for a moment, then it rolls itself up
   return () => { stop?.(); io.disconnect(); pic.stop(); };
 };

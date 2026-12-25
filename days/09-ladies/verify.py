@@ -7,7 +7,9 @@
      turning and flipping the board), they always form ONE single ring, and their number is the formula;
   3. random coin flips on big boards (up to 101 x 101): still legal, still one ring, and the empty and doubled
      diagonals are the ones announced in proof.md;
-  4. the dances stored in data.json for the 9 x 9 board are the complete list.
+  4. the dances stored in data.json for the 9 x 9 board are the complete list;
+  5. the "flip lemma" and the "cover count" of proof.md, which the search for the biggest boards (src/flips.cpp) relies on:
+     tested on every dance of the small boards and of the recipe.
 The complete searches for bigger boards are in src/ (C++), they take too long for this file.
 """
 import json, os, random, sys, time
@@ -170,7 +172,7 @@ def big_board_check(n, tries, rnd):
                 Q, table = odd_type1(n, p, q, bits), ([p, 2 * m], [m + q], [-m, q + 1 - m], [1 - p])
             else:
                 Q, table = odd_type2(n, p, q, bits), ([0, p + 1], [m - q + 1], [-m, m - q], [-p])
-        if not is_dance(Q, n) or ring_sizes(Q, n) != [2 * n - 2] or diagonal_table(Q, n) != table:
+        if not is_dance(Q, n) or ring_sizes(Q, n) != [2 * n - 2] or diagonal_table(Q, n) != table or not (theorem2(Q, n) and cover_count(Q, n)):
             return False
     return True
 
@@ -259,6 +261,42 @@ def theorem2(cells, n):
     return diagonal <= 2 and sum(min(i, j, n - 1 - i, n - 1 - j) for i, j in cells) <= n - 1
 
 
+def flips(cells, n):
+    """all dances reached from this one by a single flip (proof.md, section 5): lists (towards A, towards B)"""
+    s, m, to_a, to_b = set(cells), n - 1, [], []
+    for r0, c0, t in ((0, 0, m), (0, 0, m - 1), (0, 1, m - 1), (1, 0, m - 1), (1, 1, m - 1)):
+        sides = ([c - c0 for r, c in s if r == r0], [c - c0 for r, c in s if r == r0 + t],
+                 [r - r0 for r, c in s if c == c0], [r - r0 for r, c in s if c == c0 + t])
+        first, last = max(min(v, default=n) for v in sides), min(max(v, default=-1) for v in sides)
+        for x in range(1, (t + 1) // 2):
+            if first < x and last > t - x:
+                a = {(r0, c0 + x), (r0 + x, c0 + t), (r0 + t, c0 + t - x), (r0 + t - x, c0)}
+                b = {(r0, c0 + t - x), (r0 + t - x, c0 + t), (r0 + t, c0 + x), (r0 + x, c0)}
+                if b <= s: to_a.append(frozenset(s - b | a))
+                if a <= s: to_b.append(frozenset(s - a | b))
+    return to_a, to_b
+
+
+def cover_count(cells, n):
+    """number of marks = E_s + X_l - E_l - X_s - 2 for every K (proof.md, section 5)"""
+    m, sums, diffs = n - 1, {}, {}
+    for i, j in cells:
+        sums[i + j] = sums.get(i + j, 0) + 1
+        diffs[i - j] = diffs.get(i - j, 0) + 1
+    for K in range((m + 1) // 2):
+        short = [sums.get(x, 0) for x in range(2 * m + 1) if min(x, 2 * m - x) <= K] + [diffs.get(x, 0) for x in range(-m, m + 1) if m - abs(x) <= K]
+        long_ = [sums.get(x, 0) for x in range(2 * m + 1) if abs(x - m) <= K] + [diffs.get(x, 0) for x in range(-m, m + 1) if abs(x) <= K]
+        marks = 0
+        for i, j in cells:
+            a, b = sorted((min(i, m - i), min(j, m - j)))
+            marks += (b - a <= K < a + b) + (m - a - b <= K)
+        empty = lambda v: v.count(0)
+        extra = lambda v: sum(c - 1 for c in v if c)
+        if marks != empty(short) + extra(long_) - empty(long_) - extra(short) - 2 or marks > 4:
+            return False
+    return True
+
+
 def cube_check(m, x):
     """the 8 edge squares at distance x from the corners, joined by common lines, form a cube with exactly two perfect covers"""
     S = [(0, x), (0, m - x), (m, x), (m, m - x), (x, 0), (m - x, 0), (x, m), (m - x, m)]
@@ -284,6 +322,10 @@ def main():
         ok = ok and all(ring_sizes(s, n) == [2 * n - 2] for s in S)
         text += ", always one single ring"
         report(ok, text)
+        everything = {frozenset(s) for s in S}
+        moves = [f for s in S for side in flips(s, n) for f in side]
+        report(all(f in everything for f in moves) and all(cover_count(s, n) for s in S),
+               "n=%d: %d flips, each leads to another dance of the list; cover count right" % (n, len(moves)))
         if n == 9:
             path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data.json")
             with open(path) as f:
@@ -301,6 +343,13 @@ def main():
         ok = ok and (n not in KNOWN or KNOWN[n] == len(L))
         report(ok, "n=%d recipe: %d legal one-ring dances, all different, none symmetric = formula %s" % (
             n, len(L), "3*2^%d-%d" % ((n - 3) // 2, n) if n % 2 else "2^%d+1" % ((n - 8) // 2)))
+        if n < 20:
+            everything, normal, ok = {frozenset(s) for s in L}, 0, True
+            for s in L:
+                to_a, to_b = flips(s, n)
+                normal += not to_a
+                ok = ok and all(f in everything for f in to_a + to_b)
+            report(ok and normal == (((n - 3) // 2) ** 2 if n % 2 else 2), "n=%d recipe: flips never leave it; %d normal dances" % (n, normal))
     rnd = random.Random(9)
     for n in (30, 41, 64, 75, 100, 101):
         if time.time() - T0 > 50:

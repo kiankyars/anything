@@ -29,14 +29,8 @@ in 2011 and marked "more terms wanted". Martin Gardner wrote about the small one
 ## What is new
 
 * **A 16-pointed star has exactly 956,536,024 different magic fillings** (numbers 1 to 32, every line adds up to 66).
-  If turned and flipped copies are counted as well, that is 32 times as many: 30,609,152,768.
-
-This is the next number in the list above.
-
-Drawing them all, one star every second, day and night, would take a little over thirty years.
-
-Two things that come with it:
-
+  This is the next number in the list above. Drawing them all, one every second, day and night, would take a little over
+  thirty years. (If turned and flipped copies count as well, there are 32 times as many: 30,609,152,768.)
 * **A twin for free.** Join every tip to the sixth next one instead, {16/6}, and put the numbers on the tips and on the 16
   crossings next to them. Howroyd found in 2005 that such pairs of star types can be turned into each other, line by line.
   So this much spikier star has exactly 956,536,024 fillings as well.
@@ -85,7 +79,7 @@ is `P[i], P[i+2], Q[i], Q[i+1]` (indices go around).
 
 ## Honest caveats
 
-* This is a computer count, not a formula and not a short proof. Its certainty rests on the independent recounts above.
+* This is a computer count, not a formula. Its certainty rests on the independent recounts above.
 * "New" means: not in the OEIS and not on the usual pages about magic stars as of 25 December 2026, and I found no earlier
   publication. Somebody may have counted them privately.
 * Only stars of type {n/2} (and the twin above) are counted here, not {16/3}, {16/4}, {16/5} or {16/7}.

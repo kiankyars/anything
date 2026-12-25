@@ -210,12 +210,12 @@ Checks['07'] = async (data, say, kit) => {
         if (f.lakes.length === h && f.squares === n && f.pieces.length === 1) { all.push(name(r)); fixed += w === l ? 1 : 2; } else if (!waste) bad++; } } return { names: new Set(all), fixed, count: all.length, bad }; };
   const probe = [[1, 8], [2, 12]], again = []; for (const [h, n] of probe) again.push((await every(h, n)).fixed);
   await say(`The search that uses this theory is tested against the patient one, on islands with one square too many: ${list(probe.map(([h, n], i) => `${again[i]} with ${n} squares and ${h} ${h > 1 ? 'lakes' : 'lake'}`))}. Both agree.`, probe.every(([h, n], i) => again[i] === count[n][h]));
-  // 3. The table itself, as far as this device gets in a few seconds: sizes, numbers, and every picture. First the quick ones, then the islands that are the only one of their size, then the rest.
+  // 3. The table itself, as far as this device gets in a few seconds: sizes, numbers, and every picture. First the quick ones (1 to 12 lakes always, the rest until the time is over), then the islands that are the only one of their size, then the rest.
   const all = Object.keys(best).map(Number), alone = all.filter(k => best[k].different === 1), done = new Set(), tested = [], names = {}; let wrong = '', h = 1;
   const compare = async h => { const { n, different, fixed, pictures, all } = best[h], less = await every(h, n - 1), now = less && await every(h, n), known = new Set(pictures.map(name)); if (!now) return false;
     done.add(h); wrong = less.fixed ? `${h} lakes: there is a smaller island than the table says.` : now.bad ? `${h} lakes: the search drew an island that fails the flood test.` : now.names.size !== different || now.fixed !== fixed ? `${h} lakes: the table says ${different} islands of ${n} squares, ${fixed} with turned copies. The search finds ${now.names.size}, and ${now.fixed}.`
       : [...known].some(p => !now.names.has(p)) || all && known.size !== different ? `${h} lakes: the pictures do not match the search.` : ''; return !wrong; };
-  for (const k of new Set([...all.filter(k => k < 18), ...alone, ...all])) { end = k < 8 ? Infinity : begin + 8000; if (!await compare(k)) break; } while (done.has(h)) h++;
+  for (const k of new Set([...all.filter(k => k < 18), ...alone, ...all])) { end = k < 13 ? Infinity : begin + 8000; if (!await compare(k)) break; } while (done.has(h)) h++;
   await say(wrong || `Complete search for 1 to ${h - 1} lakes: no island is smaller than the table says, and the different smallest islands number ${list(all.filter(k => k < h).map(k => best[k].different))}. The table says the same.`, !wrong && h > 7);
   for (const k of alone) for (const r of best[k].pictures) names[name(r)] = k;
   const steps = [], more = alone.filter(k => k > h && done.has(k)); for (const k of all) { for (const r of best[k].pictures) { const b = names[name(twice(r))]; if (b > k) steps.push([k, b]); } await rest(); }

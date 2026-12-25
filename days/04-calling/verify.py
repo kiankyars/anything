@@ -2,14 +2,15 @@
 """Four calling birds: checks for "13 birds need 17 telephone lines".
 
     python3 verify.py          (standard library only, well under a minute)
-    python3 verify.py --long   (also re-proves "15 lines are not enough for 13 birds"; several minutes)
+    python3 verify.py --full   (also compiles src/schedules.cpp with g++ and repeats the whole search that rules
+                                out 16 lines for 13 birds; roughly 20 seconds more)
 
 The rules.  n birds each know one piece of news.  Time passes in rounds.  In a round every bird takes part in at
 most one call; a call shares everything both birds know.  Everybody must know everything after the smallest
 possible number of rounds.  A "line" joins two birds and can be used again in later rounds.
 Question: how few lines are enough?
 """
-import json, os, sys, time
+import json, os, subprocess, sys, tempfile, time
 from fractions import Fraction
 from itertools import combinations
 from math import factorial, gcd
@@ -429,11 +430,33 @@ def main():
     report(ok, "10 birds: 12 lines are never enough (%d networks tested)" % c)
     ok, c = nobody_can(13, 14)
     report(ok, "13 birds: 14 lines are never enough (%d networks tested)" % c)
-    if "--long" in sys.argv:
-        ok, c = nobody_can(13, 15)
-        report(ok, "13 birds: 15 lines are never enough (%d networks tested)" % c)
-    print("note: that 15 and 16 lines are not enough for 13 birds is the big search: see README.md and src/ (%.0f s here)" % (time.time() - t0))
+    if "--full" in sys.argv:
+        big_search()
+    else:
+        print("note: that 15 and 16 lines are not enough for 13 birds is the big search; run  python3 verify.py --full")
+    print("time: %.0f s" % (time.time() - t0))
     sys.exit(1 if failures else 0)
+
+
+def big_search():
+    """Compile method 2 and let it try every schedule for 13 birds, 5 rounds, at most 16 lines."""
+    with tempfile.TemporaryDirectory() as folder:
+        program = os.path.join(folder, "schedules")
+        subprocess.run(["g++", "-O3", "-march=native", "-Wno-psabi", "-o", program, os.path.join(HERE, "src", "schedules.cpp")], check=True)
+
+        def run(*args):
+            return subprocess.run([program] + [str(a) for a in args], stdout=subprocess.PIPE, universal_newlines=True, check=True).stdout
+        for n in (5, 6, 7, 8, 9, 10, 11, 12, 14):
+            T, m = least_rounds(n), table_lines(n)
+            report("WORKS" in run(n, T, m) and "WORKS" not in run(n, T, m - 1), "program schedules: %d birds need %d lines" % (n, m))
+        report("WORKS" in run(13, 5, 17, 48, 64), "program schedules: finds a way for 13 birds with 17 lines")
+        text = run(13, 5, 16)
+        report(text.count("-> impossible") == 64 and "WORKS" not in text and " 64 openings, 0 successful schedules" in text,
+               "program schedules: 13 birds with 16 lines or fewer: all 64 openings are impossible")
+
+
+def table_lines(n):
+    return [row["lines"] for row in DATA["table"] if row["n"] == n][0]
 
 
 def adjacency(n, rounds):

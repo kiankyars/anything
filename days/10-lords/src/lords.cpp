@@ -1,5 +1,8 @@
 // lords.cpp : search a closed tour of the {n,n+1}-leaper on a board with 2n+1 rows and N columns.
-//   g++ -O3 -march=native -o lords lords.cpp ;  ./lords n N seconds seed out.txt [temperature]
+//   g++ -O3 -march=native -o lords lords.cpp ;  ./lords n N seconds seed out.txt [temperature [x1 y1 x2 y2]]
+// The optional last four numbers force a link between two squares. If it is not a leap, the result is an open tour from
+// (x1,y1) to (x2,y2): this is how the tiles for longer halls were found, e.g. ./lords 3 22 20 1 tile.txt 0.25 4 19 1 21
+// Output: n N, start square (row, column), and the letters a..h of the leaps as explained in tours.json.
 // 1. Every square must get exactly two leaps ("2-factor"): found by bipartite matching (max flow).
 // 2. Leaps that are the same in every 2-factor are frozen; frozen runs are contracted to single links.
 // 3. The rest is a pile of loops. We flip "alternating rings" (used, unused, used, unused ... leaps): used and
@@ -12,17 +15,17 @@ static inline u64 rng(){u64 s1=rs[0],s0=rs[1];rs[0]=s0;s1^=s1<<23;rs[1]=s1^s0^(s
 static inline double rnd(){return (rng()>>11)*(1.0/9007199254740992.0);}
 int n,N,M,V;
 vector<array<int,4>> A;            // up to four neighbours of each square (-1 = none)
-vector<unsigned char> U,Fr;        // bit k: leap k is used / is free (not frozen)
+vector<unsigned char> U,Fr,Fo;        // bit k: leap k is used / is free (not frozen)
 vector<array<unsigned char,4>> bk; // index of the reverse leap in the neighbour's list
 static inline bool blk(int v){return ((v/N+v%N)&1)==0;}
 // ---------- 2-factor ----------
 vector<int> lev,itb;vector<char> need;
 bool bfs(){fill(lev.begin(),lev.end(),-1);vector<int>q;for(int v=0;v<V;v++)if(blk(v)&&need[v]>0){lev[v]=0;q.push_back(v);}bool ok=false;
-  for(size_t i=0;i<q.size();i++){int u=q[i];bool b=blk(u);for(int k=0;k<4;k++){int w=A[u][k];if(w<0||(bool)(U[u]>>k&1)==b)continue;if(lev[w]<0){lev[w]=lev[u]+1;if(!b||need[w]<=0)q.push_back(w);else ok=true;}}}return ok;}
+  for(size_t i=0;i<q.size();i++){int u=q[i];bool b=blk(u);for(int k=0;k<4;k++){int w=A[u][k];if(w<0||(Fo[u]>>k&1)||(bool)(U[u]>>k&1)==b)continue;if(lev[w]<0){lev[w]=lev[u]+1;if(!b||need[w]<=0)q.push_back(w);else ok=true;}}}return ok;}
 bool dfs(int u){bool b=blk(u);if(!b&&need[u]>0){need[u]--;return true;}
-  for(int&k=itb[u];k<4;k++){int w=A[u][k];if(w<0||(bool)(U[u]>>k&1)==b||lev[w]!=lev[u]+1)continue;if(dfs(w)){U[u]^=1<<k;U[w]^=1<<bk[u][k];return true;}}return false;}
-int factor(){lev.assign(V,0);itb.assign(V,0);need.assign(V,2);
-  for(int v=0;v<V;v++)if(blk(v)){int o=rng()&3;for(int kk=0;kk<4;kk++){int k=(kk+o)&3,w=A[v][k];if(w>=0&&need[v]>0&&need[w]>0){U[v]|=1<<k;U[w]|=1<<bk[v][k];need[v]--;need[w]--;}}}
+  for(int&k=itb[u];k<4;k++){int w=A[u][k];if(w<0||(Fo[u]>>k&1)||(bool)(U[u]>>k&1)==b||lev[w]!=lev[u]+1)continue;if(dfs(w)){U[u]^=1<<k;U[w]^=1<<bk[u][k];return true;}}return false;}
+int factor(){lev.assign(V,0);itb.assign(V,0);need.assign(V,2);for(int v=0;v<V;v++)need[v]-=__builtin_popcount(Fo[v]);
+  for(int v=0;v<V;v++)if(blk(v)){int o=rng()&3;for(int kk=0;kk<4;kk++){int k=(kk+o)&3,w=A[v][k];if(w>=0&&!(Fo[v]>>k&1)&&need[v]>0&&need[w]>0){U[v]|=1<<k;U[w]|=1<<bk[v][k];need[v]--;need[w]--;}}}
   while(bfs()){fill(itb.begin(),itb.end(),0);for(int v=0;v<V;v++)if(blk(v))while(need[v]>0&&dfs(v))need[v]--;}
   int d=0;for(int v=0;v<V;v++)d+=need[v];return d;}
 // ---------- loops on the contracted graph ----------
@@ -38,14 +41,17 @@ int main(int argc,char**argv){
   int dx[8]={r,r,-r,-r,s,s,-s,-s},dy[8]={s,-s,s,-s,r,-r,r,-r};
   A.assign(V,{-1,-1,-1,-1});bk.resize(V);U.assign(V,0);Fr.assign(V,0);
   for(int x=0;x<M;x++)for(int y=0;y<N;y++){int c=0;for(int k=0;k<8;k++){int a=x+dx[k],b=y+dy[k];if(a>=0&&a<M&&b>=0&&b<N)A[x*N+y][c++]=a*N+b;}}
+  Fo.assign(V,0);int vu=-1,vv=-1;
+  auto slot=[&](int a,int b,bool&virt){for(int k=0;k<4;k++)if(A[a][k]==b){virt=false;return k;}for(int k=0;k<4;k++)if(A[a][k]<0){A[a][k]=b;virt=true;return k;}printf("no slot\n");exit(7);};
+  for(int i=7;i+3<argc;i+=4){int a=atoi(argv[i])*N+atoi(argv[i+1]),b=atoi(argv[i+2])*N+atoi(argv[i+3]);bool v1,v2;int k1=slot(a,b,v1),k2=slot(b,a,v2);Fo[a]|=1<<k1;Fo[b]|=1<<k2;U[a]|=1<<k1;U[b]|=1<<k2;if(v1){vu=a;vv=b;}}
   for(int v=0;v<V;v++)for(int k=0;k<4;k++)if(A[v][k]>=0)for(int j=0;j<4;j++)if(A[A[v][k]][j]==v)bk[v][k]=j;
   int d=factor();if(d){printf("n=%d N=%d no 2-factor (missing %d)\n",n,N,d);return 1;}
   {// frozen leaps: endpoints in different strongly connected components of the residual digraph
    vector<int> comp(V,-1),idx(V,-1),low(V),st,it(V,0),cs;vector<char>on(V,0);int cnt=0,nc=0;
    for(int v0=0;v0<V;v0++)if(idx[v0]<0){cs.assign(1,v0);idx[v0]=low[v0]=cnt++;st.push_back(v0);on[v0]=1;
-    while(!cs.empty()){int u=cs.back();bool b=blk(u),ps=false;while(it[u]<4){int k=it[u]++;int w=A[u][k];if(w<0||(bool)(U[u]>>k&1)==b)continue;if(idx[w]<0){idx[w]=low[w]=cnt++;st.push_back(w);on[w]=1;cs.push_back(w);ps=true;break;}else if(on[w])low[u]=min(low[u],idx[w]);}
+    while(!cs.empty()){int u=cs.back();bool b=blk(u),ps=false;while(it[u]<4){int k=it[u]++;int w=A[u][k];if(w<0||(Fo[u]>>k&1)||(bool)(U[u]>>k&1)==b)continue;if(idx[w]<0){idx[w]=low[w]=cnt++;st.push_back(w);on[w]=1;cs.push_back(w);ps=true;break;}else if(on[w])low[u]=min(low[u],idx[w]);}
      if(ps)continue;cs.pop_back();if(!cs.empty())low[cs.back()]=min(low[cs.back()],low[u]);if(low[u]==idx[u]){int w;do{w=st.back();st.pop_back();on[w]=0;comp[w]=nc;}while(w!=u);nc++;}}}
-   for(int v=0;v<V;v++)for(int k=0;k<4;k++)if(A[v][k]>=0&&comp[v]==comp[A[v][k]])Fr[v]|=1<<k;}
+   for(int v=0;v<V;v++)for(int k=0;k<4;k++)if(A[v][k]>=0&&!(Fo[v]>>k&1)&&comp[v]==comp[A[v][k]])Fr[v]|=1<<k;}
   vector<int> fv;for(int v=0;v<V;v++)if(Fr[v])fv.push_back(v);
   // contract frozen used runs
   lk.assign(V,-1);long long covered=0;for(int v:fv){covered++;unsigned m=U[v]&~Fr[v];if(__builtin_popcount(m)>1){printf("unexpected\n");return 9;}
@@ -94,7 +100,7 @@ int main(int argc,char**argv){
   }
   el=chrono::duration<double>(chrono::steady_clock::now()-t0).count();
   printf("  loops=%d best=%d tries=%lld flips=%lld time=%.1fs\n",nl,best,it,acc,el);if(nl!=1)return 3;
-  string t;int u=0,pr=-1;do{int k=-1;for(int kk=0;kk<4;kk++)if((U[u]>>kk&1)&&A[u][kk]!=pr){k=kk;break;}int w=A[u][k];int X=w/N-u/N,Y=w%N-u%N;for(int j=0;j<8;j++)if(dx[j]==X&&dy[j]==Y)t+=char('a'+j);pr=u;u=w;}while(u!=0);
-  if((int)t.size()!=V){printf("not one loop?! %zu\n",t.size());return 4;}
-  FILE*o=fopen(out,"w");fprintf(o,"%d %d %s\n",n,N,t.c_str());fclose(o);printf("  tour written to %s\n",out);fflush(stdout);
+  int st=vu>=0?vu:0;string t;int u=st,pr=vu>=0?vv:-1;long long cnt=0;do{int k=-1;for(int kk=0;kk<4;kk++)if((U[u]>>kk&1)&&A[u][kk]!=pr){k=kk;break;}int w=A[u][k];if(u==vv&&w==st)break;int X=w/N-u/N,Y=w%N-u%N;for(int j=0;j<8;j++)if(dx[j]==X&&dy[j]==Y)t+=char('a'+j);pr=u;u=w;cnt++;}while(u!=st&&cnt<=V);
+  if((int)t.size()!=V-(vu>=0)){printf("not one loop?! %zu\n",t.size());return 4;}
+  FILE*o=fopen(out,"w");fprintf(o,"%d %d %d %d %s\n",n,N,st/N,st%N,t.c_str());fclose(o);printf("  tour written to %s\n",out);fflush(stdout);
 }
