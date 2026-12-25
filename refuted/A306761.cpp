@@ -12,5 +12,6 @@ void rec(int i0,int k,u64 v){
    if(!ok) break; f[k]=P[i];
    for(u64 w=v*P[i]; w<=LIM; ){ rec(i+1,k+1,w); if(w>LIM/P[i])break; w*=P[i]; }
  } }
-int main(int c,char**v){ int w=atoi(v[1]); LIM=strtoull(v[2],0,10); W=w; int B=atoi(v[3]); vector<char>s(B+1,0); for(int i=2;i<=B;i++){ if(!s[i]){P.push_back(i); for(long long j=(long long)i*i;j<=B;j+=i)s[j]=1;} }
+// Compile: g++ -O2 -std=c++20 A306761.cpp ; without arguments: all numbers up to 1069808930190 with exactly ten prime factors, primes below 200000 (that covers every case).
+int main(int c,char**v){ int w=c>3?atoi(v[1]):10; LIM=c>3?strtoull(v[2],0,10):1069808930190ull; W=w; int B=c>3?atoi(v[3]):200000; vector<char>s(B+1,0); for(int i=2;i<=B;i++){ if(!s[i]){P.push_back(i); for(long long j=(long long)i*i;j<=B;j+=i)s[j]=1;} }
  rec(0,0,1); sort(hits.begin(),hits.end()); printf("omega=%d lim=%llu candidates=%llu hits=%zu\n",W,LIM,cnt,hits.size()); for(size_t i=0;i<hits.size()&&i<5;i++) printf("  %llu mod54=%llu\n",hits[i],hits[i]%54); }

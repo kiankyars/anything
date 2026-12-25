@@ -11,7 +11,7 @@
 
 Polynomials, closed forms and generating functions are turned into a recurrence plus initial values. `Settled/Method.lean` proves the principle behind step 4 in Lean; the C++ program itself is not verified in Lean. `recheck.py` repeats steps 3 and 4 with plain integers and shares no code with the engine.
 
-`verify.sh FAMILY` does all of this again from scratch. A few entries printed "for n mod m = r" are handled by separate scripts in `families/`, and `verify.sh` reports them as not reproduced.
+`verify.sh FAMILY` does all of this again from scratch. About 200 sequences need another mode of the program or a helper script from `families/helpers/`, for example lattice point counts or formulas "for n mod m = r"; `verify.sh` reports them as not reproduced, and `verify_extras.sh` proves them again.
 
 ## Other families
 

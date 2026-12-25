@@ -1,6 +1,6 @@
 # Conjectures settled one by one
 
-77 conjectures printed in the OEIS: 49 proved, 28 disproved. Each has a proof checked by the Lean kernel (`Settled/`) or, for a counterexample too heavy for Lean, a short program (`refuted/`). Most of them are easy once looked at; the level is given for each one. "Nothing found" means that a short search found no earlier proof, not that none exists. No mathematician has reviewed this file.
+74 conjectures printed in the OEIS: 46 proved, 28 disproved. Each has a proof checked by the Lean kernel (`Settled/`) or, for a counterexample too heavy for Lean, a short program (`refuted/`). Most of them are easy once looked at; the level is given for each one. "Nothing found" means that a short search found no earlier proof, not that none exists. No mathematician has reviewed this file.
 
 | Sequence | Result | In one sentence |
 |---|---|---|
@@ -22,9 +22,13 @@
 | [A340991](#a340991) | proved | Mikhail Kurkov asked whether a simple recursion gives the row polynomials of the triangle whose k-th column is the k-fold self-convolution of the primes, and whether it works for other sequences. It does, for every starting sequence with values in a commutative ring. |
 | [A364919](#a364919) | proved | The sequence starts with a(0) = 1, and a(n) is then the smallest unused positive integer whose prime factors all lie in the set of primes selected by the binary digits of n. The entry conjectured that it is a permutation of the natural numbers; it is now proved that every positive integer appears exactly once. |
 | [A389000](#a389000) | proved | Asked: for n = 9m+5, is 199...9 (a 1 followed by 2m+1 nines) the smallest positive k such that n divides the digit sums of both k and k^2? Yes, for every m >= 0. |
+| [A129455](#a129455) | proved | Build a triangle like Pascal's, but with factorials replaced by the products of gcd(i,j,k) over all i, j, k up to n. It is now proved that every entry is divisible by the ordinary binomial coefficient C(n,k) and that the quotient is always a perfect sixth power; that the entries are whole numbers was already known from a 2025 paper. |
 | [A178375](#a178375) | false | The records were expected to run through all primes in order. At n = 411 the prime 1231 divides both Lucas(411)-1 and Perrin(411), so the record jumps from 409 straight to 1231 and skips 419 and many others. |
+| [A226838](#a226838) | proved | Paul D. Hanna asked in 2013 whether the numbers a(n) defined by exp(x + x^4/2^2 + x^9/3^3 + ...) = sum of a(n)*x^n/n! always leave remainder 1 when divided by 6, and why; he had checked n up to 1024. They do for every n >= 0, because a(0) = 1 and a(n+1) always differs from a(n) by a multiple of 6. |
+| [A354062](#a354062) | false | Jianing Song conjectured in 2022 that a(n), the sum of j^(2^n)/3^j over j >= 1, is divisible by the Fermat number 2^(2^k)+1 for every k >= 0 and every n >= 2^max(k,1). This is false: for k = 5 and n = 32, a(32) is not divisible by 641, which is a prime factor of 2^32+1. |
 | [A370461](#a370461) | false | Put n points on a circle and allow two step sizes. With the best choice of steps, a(n) is the number of steps needed to reach the hardest point. The comment says this number is always one of two values given by a simple formula. I tried every pair of step sizes for every n up to 470. The formula works each time except for n = 3, which the comment already excludes, and n = 463, where the best possible is 38 but the formula allows only 36 or 37. So the comment is wrong. Network researchers had already published larger numbers that break it, for example 2176 and 3316, so this is a correction and not a new discovery. |
 | [A376360](#a376360) | false | Among numbers whose base-of-squares representation ends in 3, a gap of 12 was believed never to occur. It first occurs between 336391 and 336403, and the gaps grow without bound. |
+| [A384350](#a384350) | proved | Count the subsets of {1..n} in which some element is a sum of distinct numbers missing from the subset. The conjecture was that this equals the number of subsets whose elements can be written, in more than one way, as sums of distinct positive integers with no number used twice overall. This is now proved for every n, and the two conditions in fact pick out exactly the same subsets. |
 | [A398259](#a398259) | false | The author checked the first million terms, found 26 zeros and guessed there are no more. There are more: the 27th zero comes at position 700000442, because the term before it, 699999999, has digit sum 78 and 78 had never appeared in the sequence. More zeros follow, at least 127 by position 1000000631. So the list in A398307 is incomplete too. |
 | [A026002](#a026002) | proved | J. M. Bergot conjectured that an array with n(n-1)+1 in its first row and column, filled by the rule west + north-west + north, has this sequence (the Delannoy numbers two steps off the diagonal) on its main diagonal. This is now proved for all n >= 1: the array is the average of two shifted Delannoy arrays. |
 | [A103528](#a103528) | proved | Mikhail Kurkov conjectured that the sum of 2^(k-1) over all k < n with n == k (mod 2^k) equals (b(n) - b(n-1) - 1)/2 for n > 1, where b(n) adds up the numbers n-k rounded down to multiples of 2^k for k = 0 to floor(log2 n). This is now proved as an exact identity, with no truncated subtraction or division. |
@@ -45,7 +49,9 @@
 | [A382074](#a382074) | false | The refutation stands. If a prime p equals q + 2^k with q an odd prime, then x = 2q and 2p - x = 2^(k+1) always solve phi(x) + phi(2p - x) = phi(2p). The conjecture amounts to saying that primes p > 2 not of that form have no solution at all. That holds for the first 49 such primes after 2 but fails at p = 3697, where 959 + 6435 = 7394 and 816 + 2880 = 3696. It is not a one-off: 115 of the 1245 such primes between 2 and 10^5 fail. The author would very likely accept this, because his own published table already lists a(7394) = 1. It is a real but modest result: a numerical pattern that breaks once the numbers get larger, not a deep statement. |
 | [A403966](#a403966) | false | The conjecture says that from n = 7 on, no a(n) is divisible by the square of a prime. That is false: a(1589), a number with 4469 digits, is divisible by 1709 squared, and a(1590) has the same value. I confirmed this with a separate program built only from the definition. The failure is real but not very surprising. The conjecture was five days old, and the published table stops at n = 450. A rough probability estimate, not a proof, also suggests that such square factors should turn up occasionally as n grows. The related entry A403965 has a similar conjecture, which this example does not settle. |
 | [A084199](#a084199) | false | The conjecture says every prime appears as a value. The prime 5 never can, because whenever 5 would qualify, the smaller prime 2 qualifies as well. This is certain and machine-checked, but very easy. |
+| [A163617](#a163617) | proved | The sequence with a(2n) = 2a(n) and a(2n+1) = 2a(n) + 2 + (-1)^n is the bitwise OR of n and 2n. It is now proved that for every n >= 0 it equals the binary Gray code of n plus 3n/2 rounded up, as conjectured in 2016. |
 | [A211516](#a211516) | proved | Velin Yanev conjectured a closed formula, using only the integer parts of sqrt(n) and sqrt(2n), for the number of triples (w,x,y) with entries from 1 to n and w^2 = x + y. It is now proved for every n >= 0. |
+| [A221018](#a221018) | proved | The question was whether k must end in 0, 2 or 8 whenever the k-th Fibonacci number is divisible by k-1, k and k+1. This is now proved for every such k, and all three endings really occur (for example 6480, 14930352 and 108). |
 | [A339147](#a339147) | false | The observed inequality for primes p >= 19 fails first at p = 1367. The term just before is 5, itself a prime, so the next term drops to 2, which equals the number of divisors of 1367. |
 | [A339979](#a339979) | false | A coreful divisor of a number is a divisor that contains all of the number's primes. The conjecture says that two properties always go together: all coreful divisors can be split into two groups with equal sums, and the same works when the number itself is left out. For 3375 the second holds, because the smaller coreful divisors split into 1335 and 1335. The first fails, because with 3375 included the total is 6045, an odd number that cannot be halved. The conjecture is therefore false. The reason is a simple odd-even argument, and even numbers such as 6750 break it too. |
 | [A345993](#a345993) | false | The refutation holds. The rule for a(n) = 3 allows 3 times a prime of the form 6k-1 but forgets odd powers of such primes. The first missed case is 375 = 3*5*5*5. The same wrong rule also stands in the sister entry A345992. With 'odd powers of primes' instead of 'primes', the rule is correct for every n above 3 and has a short proof. |
@@ -60,27 +66,18 @@
 | [A285129](#a285129) | false | Take the endless 0/1 word built by repeatedly replacing 0 with 10 and 1 with 0000, and list where the zeros stand: 2, 4, 6, 8, 9, ... The conjecture says the n-th zero always stands less than 1 away from n times 1.3903. The second zero already breaks this: it stands at 4, but 2 times 1.3903 is only 2.78. This is not just a slip at the start. Among the first 833,049 zeros, only the 1st and the 8th obey the rule, and the gap keeps growing without limit (about 651 at n = 448,894 and about 1,589 at n = 2,948,041). Neither a different constant nor a wider fixed margin can rescue the statement. It is an easy refutation, because the failure is visible in the first few listed terms. |
 | [A390088](#a390088) | proved | The question was which numbers cannot be written with only prime digits in any base. They are exactly 0, 1, 4, 6 and 9: every even number from 8 on is "22" and every odd number from 11 on is "23" in a suitable base, while 2, 3, 5 and 7 are single digits. |
 | [A173644](#a173644) | proved | Let a(n) be the smallest positive integer m such that n^2 + 7m is a perfect square (n = 1, 2, 3, ...); the OEIS entry states as a conjecture that a(n) = 2a(n-7) - a(n-14). This is now proved for every n >= 15, the full range in which the formula makes sense for this entry, by a short elementary argument modulo 7: n^2 + 7a(n) = (n+d)^2, where the step d depends only on n mod 7, so 7a(n) = d(2n+d). |
+| [A203299](#a203299) | proved | Take the first n terms of 2,2,3,3,4,4,5,5,..., multiply every pair of terms at different positions and add up the products. R. J. Mathar had guessed an explicit fourth-degree formula for this sum from the data, and it is now proved for every n. |
+| [A254074](#a254074) | proved | Chai Wah Wu conjectured in 2017 that if k and k^2 both have smallest digit 5 and largest digit 9, then k is never a multiple of 5. This is true by a one-line argument: such a k would have to end in 5, so its square would end in 25 and contain the digit 2. |
 | [A285127](#a285127) | false | The statement is false and cannot be repaired: the positions of the ones drift further and further from any straight line. But it already fails at the second number printed in the entry, so it was probably never checked. It is a correct but very minor find. |
 | [A285140](#a285140) | false | The entry claims that a(n) stays within 1 of n*r. This already fails at n = 2, where the difference is about 1.15, and it keeps failing for about one n in twelve. |
 | [A288999](#a288999) | false | The suggested rounding formula is right for the first ten terms and wrong at the eleventh, then wrong again for roughly one term in twelve. A slightly different floor formula fits the tested terms. |
+| [A292273](#a292273) | proved | Mats Granvik conjectured in 2024 that the sequence equal to 0 at odd n and -mu(n) at even n is the real part of mu(n)*i^n. This is true for every n >= 1 and follows almost directly from the definition: the real part is 0 for odd n, i^n = -1 when n is twice an odd number, and mu(n) = 0 when 4 divides n. |
+| [A324017](#a324017) | false | The entry (Davis Smith, 2019) conjectured that for m > 1 the power tower of height m with base 2n-1, reduced modulo (2n)^(m+1), already equals the table value A(m+1,n), which is defined by the tower one storey higher. This is false: 3^3 = 27 leaves 27 modulo 64 while A(3,2) = 59, and 5^5 = 3125 leaves 101 modulo 216 while A(3,3) = 29. |
+| [A394343](#a394343) | proved | Consider the integers k >= 2 that cannot be written as (x*y + gcd(x-1,y-1) + 1)/2 with x, y >= 3. It was observed up to 10000, and is now proved, that every such k greater than 5 leaves remainder 2 on division by 6. |
 | [A025060](#a025060) | proved | Jon Perry asked whether every integer has the form i*j + j*k + k*i once i, j, k may be negative but must stay nonzero and distinct. The answer is yes: take i = &#124;N&#124;+3, j = -(&#124;N&#124;+2), k = N + (&#124;N&#124;+3)(&#124;N&#124;+2). Since i + j = 1, this is a one-line identity. |
 | [A114213](#a114213) | proved | The question was whether the inverse of this 0-1 triangle, a modulo 2 variant of Pascal's triangle, has first row sum 1 and all other row sums 0. Yes, simply because the first column of the triangle consists of ones. |
 | [A131418](#a131418) | proved | The entry asked whether every number n whose digit sum equals the digit sum of n + (digit sum of n) is a multiple of 9. It is: the condition forces n and 2n to leave the same remainder modulo 9. |
 | [A337949](#a337949) | proved | For n >= 1 let a(n) = 2^(n(n-1)/2) + 2^(n(n+1)/2). The entry conjectures that the remainders of a(1), a(2), a(3), ... modulo 3 repeat in the pattern 0, 1, 0, 2, and this is now proved by an easy parity argument. |
-| [A049473](#a049473) | proved | Take a(n), the integer nearest to n/sqrt(2). Cutting the series 1/1^3 + 1/2^3 + ... after a(n) terms always leaves a remainder below 1/n^2, while stopping one term earlier always leaves one above 1/n^2. Also, a(n) only ever grows by 0 or 1 per step: by 0 exactly when n is a term floor((j+1/2)*(2+sqrt(2))) of A001954, and by 1 exactly when n is a term floor((j+1/2)*sqrt(2)) of A001953. |
-| [A129455](#a129455) | proved | Build a Pascal-like triangle from the products of gcd(i,j,k) over all i,j,k up to n, in the way Pascal's triangle is built from factorials. Every entry is a whole number, it is divisible by the ordinary binomial coefficient C(n,k), and the quotient is always a perfect sixth power. |
-| [A163617](#a163617) | proved | The sequence with a(2n) = 2a(n) and a(2n+1) = 2a(n) + 2 + (-1)^n equals the binary Gray code of n plus 3n/2 rounded up. This is proved for all n >= 0, the range of the sequence and of A003188; the entry's name also mentions negative n, which is not covered. |
-| [A203299](#a203299) | proved | The sum of all products of two different terms among the first n terms of 2,2,3,3,4,4,5,5,... is given by Mathar's explicit formula for every n. This is a routine closed form, proved by induction. |
-| [A221018](#a221018) | proved | If the Fibonacci number F(k) is divisible by k, k+1 and k-1, then k always ends in the digit 0, 2 or 8. The proof uses only gcd(F(m), F(k)) = F(gcd(m, k)): 5 &#124; F(k) forces 5 &#124; k, and 4 &#124; F(k) forces 6 &#124; k. |
-| [A226838](#a226838) | proved | Every coefficient of the exponential generating function exp(x + x^4/2^2 + x^9/3^3 + ...) is an integer that leaves remainder 1 when divided by 6, for all n >= 0. The reason is that a(n+1) equals a(n) plus terms that each contain a multiple of 6, and a(0) = 1. |
-| [A254074](#a254074) | proved | If k and k^2 both have smallest digit 5 and largest digit 9, then k is never a multiple of 5. Such a k would have to end in 5, and then its square would end in 25 and contain the digit 2. |
-| [A292273](#a292273) | proved | The sequence that is 0 at odd n and -mu(n) at even n equals the real part of mu(n)*i^n for every n >= 1. Odd powers of i have real part 0, i^n = -1 when n is twice an odd number, and mu(n) = 0 when 4 divides n. |
-| [A321770](#a321770) | proved | In the tree that generates all primitive Pythagorean triples from (3,4,5), the first, middle and last hypotenuse of row n are the centered square number 2n(n+1)+1, the (n+1)-th number s for which 2s^2-1 is a square, and 4n^2+1. All three formulas are proved for every row; the middle one includes a proof that the listed numbers s are all of them, in order. |
-| [A324017](#a324017) | false | The claim was that a power tower of height m with base 2n-1 already has the same last m+1 base-2n digits as the tower one storey higher. This is false already for m = 2, n = 3: 5^5 = 3125 leaves remainder 101 modulo 6^3 = 216, but 5^(5^5) leaves 29, which is also the value A(3,3) printed in the entry's own table. |
-| [A352425](#a352425) | proved | Write n in every possible way as a sum of an odd number of consecutive positive integers and count all the summands used. The total is exactly the sum of those odd divisors d of n for which 1+2+...+d is at most n, because each such divisor gives exactly one such sum, with d summands. |
-| [A354062](#a354062) | false | The polylogarithm values a(n) = Li(-2^n, 1/3) are not always divisible by the Fermat numbers as conjectured. The claim fails at k = 5, n = 32: a(32) is not divisible by 641, which is a prime factor of 2^32+1. |
-| [A384350](#a384350) | proved | A subset of {1..n} contains an element that is a sum of distinct non-elements exactly when its elements can be split into pairwise disjoint strict partitions in more than one way. So the two ways of counting subsets give the same sequence for every n. |
-| [A394343](#a394343) | proved | The numbers that cannot be written as (x*y + gcd(x-1,y-1) + 1)/2 with x, y >= 3 all leave remainder 2 on division by 6, apart from 3, 4 and 5. For every other remainder an explicit representation with x = 3 or x = 4 is given. |
 
 ### A225577
 
@@ -499,6 +496,21 @@ Nothing smaller works: let 0 < k < K have both digit sums divisible by n. Then s
 - Does the check match the printed statement? Yes, for all m >= 0, including the convention a(n) = -1 when no k exists. One thing is made explicit: k must be positive. The entry does not say so, but its data show it is meant (k = 0 would satisfy the condition trivially). The entry's other open question (does digsum(a(n))/n depend only on n mod 9) is not treated.
 
 
+### A129455
+
+[A129455](https://oeis.org/A129455): An analog of Pascal's triangle based on A129454. T(n, k) = A129454(n+1)/(A129454(n-k+1)*A129454(k+1)).
+
+> It appears that the T(n,k) are always integers. This would follow from the conjectured prime factorization given in A129454. Calculation suggests that the binomial coefficients C(n,k) divide T(n,k) and that T(n,k)/C(n,k) are perfect sixth powers.
+>
+> Peter Bala, Apr 16 2007 (author of the entry; the comment itself is unsigned)
+
+**Proved.** Build a triangle like Pascal's, but with factorials replaced by the products of gcd(i,j,k) over all i, j, k up to n. It is now proved that every entry is divisible by the ordinary binomial coefficient C(n,k) and that the quotient is always a perfect sixth power; that the entries are whole numbers was already known from a 2025 paper.
+
+- Check: [`Settled/A129455.lean`](Settled/A129455.lean)
+- Earlier proof: nothing found in a short search
+- Partly known before, or close to known work: PART ONLY (the first sentence, 'T(n,k) are always integers'): Wanli Ma, 'Generalized factorials characterized by Dirichlet convolution', arXiv:2509.13354 (Sep 2025), https://arxiv.org/abs/2509.13354, linked from A092287. Page 7 extends the gcd-product formula to every q >= 1: the product of gcd(j1,...,jq) over 1 <= j1,...,jq <= n equals the product over primes p of p^(sum_i floor(n/p^i)^q). Theorem 2.5 shows that such generalized factorials have integer binomial coefficients. The case q = 3 is the integrality of T(n,k), and also the factorisation conjectured in A129454.
+
+
 ### A178375
 
 [A178375](https://oeis.org/A178375): The greatest common prime divisor of A000032(n)-1 and A001608(n), or 1 if no such divisor exists.
@@ -513,6 +525,34 @@ Nothing smaller works: let 0 < k < K have both digit sums divisible by n. Then s
 
 - Check: [`refuted/A178375.py`](refuted/A178375.py)
 - Earlier disproof: nothing found in a short search
+
+
+### A226838
+
+[A226838](https://oeis.org/A226838): E.g.f.: exp( Sum_{n>=1} x^(n^2) / n^n ).
+
+> a(n) == 1 (mod 6) (conjecture - valid up to n=1024; if true for n>=0, why?).
+>
+> Paul D. Hanna, Jun 19 2013 (the line is unsigned; he is the author of the entry)
+
+**Proved.** Paul D. Hanna asked in 2013 whether the numbers a(n) defined by exp(x + x^4/2^2 + x^9/3^3 + ...) = sum of a(n)*x^n/n! always leave remainder 1 when divided by 6, and why; he had checked n up to 1024. They do for every n >= 0, because a(0) = 1 and a(n+1) always differs from a(n) by a multiple of 6.
+
+- Check: [`Settled/A226838.lean`](Settled/A226838.lean)
+- Earlier proof: nothing found in a short search
+
+
+### A354062
+
+[A354062](https://oeis.org/A354062): a(n) = Li(-2^n, 1/3), where Li(n, z) is the polylogarithm function.
+
+> Conjecture: for k >= 0, a(n) is divisible by 2^2^k+1 = A000215(k) for all n >= 2^max{k,1}.
+>
+> Jianing Song, May 17 2022
+
+**False.** Jianing Song conjectured in 2022 that a(n), the sum of j^(2^n)/3^j over j >= 1, is divisible by the Fermat number 2^(2^k)+1 for every k >= 0 and every n >= 2^max(k,1). This is false: for k = 5 and n = 32, a(32) is not divisible by 641, which is a prime factor of 2^32+1.
+
+- Check: [`Settled/A354062.lean`](Settled/A354062.lean)
+- Earlier proof: nothing found in a short search
 
 
 ### A370461
@@ -545,6 +585,20 @@ Nothing smaller works: let 0 < k < K have both digit sums divisible by n. Then s
 
 - Check: [`Settled/A376360_refuted.lean`](Settled/A376360_refuted.lean)
 - Earlier disproof: nothing found in a short search
+
+
+### A384350
+
+[A384350](https://oeis.org/A384350): Number of subsets of {1..n} containing at least one element that is a sum of distinct non-elements.
+
+> Conjecture: Also the number of subsets of {1..n} such that it is possible in more than one way to choose a disjoint family of strict integer partitions, one of each element.
+>
+> unsigned in the entry; entry author Gus Wiseman, Jun 05 2025
+
+**Proved.** Count the subsets of {1..n} in which some element is a sum of distinct numbers missing from the subset. The conjecture was that this equals the number of subsets whose elements can be written, in more than one way, as sums of distinct positive integers with no number used twice overall. This is now proved for every n, and the two conditions in fact pick out exactly the same subsets.
+
+- Check: [`Settled/A384350.lean`](Settled/A384350.lean)
+- Earlier proof: nothing found in a short search
 
 
 ### A398259
@@ -793,6 +847,7 @@ For n = 1 the sum is empty, and a(1) = 0 because row 1 begins with 0.
 - Check: [`Settled/A266982.lean`](Settled/A266982.lean)
 - Level: easy
 - Earlier proof: nothing found in a short search
+- Partly known before, or close to known work: No proof of the whole statement was found. The number-theory half is known: A006218 has the comment 'a(n) always has the same parity as floor(sqrt(n)) = A000196(n): see A211264 (proof in Diophante link). - Bernard Schott, Feb 13 2021'. What remains is the description of the Rule 81 rows. Not checked: the 492-problem list of the OEIS Open benchmark (arXiv 2608.11941), because its GitHub repositories were not accessible from this session; the paper's text does not name this sequence.
 - Does the check match the printed statement? Yes. The automaton runs on the whole integer line from rule number 81, row k is read at cells -k..k, and the formula is proved for a(0) = 1 and all n > 0. For n = 1 the entry's sum runs from 1 to -1 and Lean's from 1 to 0; both are empty. The entry's side remark that Rule 113 gives the same triangle is not part of the conjecture and is not covered.
 
 
@@ -961,6 +1016,7 @@ So a(p) = 2 + 3(-1)^h (mod p). If p = 1 (mod 4), h is even and a(p) = 5. If p = 
 - Check: [`Settled/A372420.lean`](Settled/A372420.lean)
 - Level: easy
 - Follows from a known theorem: Zhi-Wei Sun, 'Binomial coefficients, Catalan numbers and Lucas quotients', Sci. China Math. 53 (2010) 2473-2488, https://arxiv.org/abs/0909.5648, Corollary 1.1: sum_{k=0}^{p-1} binomial(2k,k)/2^k = (-1)^((p-1)/2) (mod p^2) for every odd prime p. Put this into the first formula printed in the entry, a(n) = binomial(2*n,n) + 3*Sum_{k=0..n-1} 2^(n-k-1)*binomial(2*k,k), and use binomial(2p,p) = 2 (mod
+- Partly known before, or close to known work: No proof of this conjecture was found, but its key step is published: Zhi-Wei Sun, 'Binomial coefficients, Catalan numbers and Lucas quotients', https://arxiv.org/abs/0909.5648 (2009; Sci. China Math. 53, 2010) determines Sum_{k<p} C(2k,k)/m^k modulo p^2 (I read only the abstract). For m = 2 this gives the Legendre symbol (-1/p) modulo p (my specialisation). With the entry's own formula a(n) = binomial(2n,n) + 3*Sum_{k=0..n-1} 2^(n-k-1)*binomial(2k,k) and C(2p,p) == 2 (mod p) one gets a(p) == 2 + 3*(-1/p) (mod p), which is the conjecture.
 - Does the check match the printed statement? Yes, both conjectures, for every prime of the two kinds. The sequence is defined as the coefficients of the generating function in the title, with lemmas confirming that the two series used really are 1/(1-2x) and 1/sqrt(1-4x). The prime 2 belongs to neither class, in the entry or in the file.
 
 
@@ -1024,6 +1080,20 @@ The computation takes about a second. The full 4469-digit integer a(1589), compu
 - Earlier disproof: nothing found in a short search
 
 
+### A163617
+
+[A163617](https://oeis.org/A163617): a(2*n) = 2*a(n), a(2*n + 1) = 2*a(n) + 2 + (-1)^n, for all n in Z.
+
+> Conjecture: a(n) = A003188(n) + (6*n + 1 - (-1)^n)/4.
+>
+> Velin Yanev, Dec 17 2016
+
+**Proved.** The sequence with a(2n) = 2a(n) and a(2n+1) = 2a(n) + 2 + (-1)^n is the bitwise OR of n and 2n. It is now proved that for every n >= 0 it equals the binary Gray code of n plus 3n/2 rounded up, as conjectured in 2016.
+
+- Check: [`Settled/A163617.lean`](Settled/A163617.lean)
+- Earlier proof: nothing found in a short search
+
+
 ### A211516
 
 [A211516](https://oeis.org/A211516): Number of ordered triples (w,x,y) with all terms in {1,...,n} and w^2=x+y.
@@ -1035,6 +1105,20 @@ The computation takes about a second. The full 4469-digit integer a(1589), compu
 **Proved.** Velin Yanev conjectured a closed formula, using only the integer parts of sqrt(n) and sqrt(2n), for the number of triples (w,x,y) with entries from 1 to n and w^2 = x + y. It is now proved for every n >= 0.
 
 - Check: [`Settled/A211516.lean`](Settled/A211516.lean)
+- Earlier proof: nothing found in a short search
+
+
+### A221018
+
+[A221018](https://oeis.org/A221018): Number k such that Fibonacci(k) is divisible by k, k + 1 and k - 1.
+
+> a(n) % 10 == 0, 2, or 8 (conjectured). - _Chai Wah Wu_, Aug 06 2026
+>
+> Chai Wah Wu, Aug 06 2026
+
+**Proved.** The question was whether k must end in 0, 2 or 8 whenever the k-th Fibonacci number is divisible by k-1, k and k+1. This is now proved for every such k, and all three endings really occur (for example 6480, 14930352 and 108).
+
+- Check: [`Settled/A221018.lean`](Settled/A221018.lean)
 - Earlier proof: nothing found in a short search
 
 
@@ -1344,6 +1428,35 @@ Each of these contains a digit 0 or 1. So a(k) = 0 exactly for 0, 1, 4, 6, 9.
 - Earlier proof: nothing found in a short search
 
 
+### A203299
+
+[A203299](https://oeis.org/A203299): Second elementary symmetric function of the first n terms of (2,2,3,3,4,4,5,5...).
+
+> Empirical: a(n) = n^3/3 +25*n^2/32 -23*n/24 -11/64 +n^4/32 +(-1)^n* (-n^2/32 -n/8 +11/64). - _R. J. Mathar_, Oct 01 2016
+>
+> R. J. Mathar, Oct 01 2016
+
+**Proved.** Take the first n terms of 2,2,3,3,4,4,5,5,..., multiply every pair of terms at different positions and add up the products. R. J. Mathar had guessed an explicit fourth-degree formula for this sum from the data, and it is now proved for every n.
+
+- Check: [`Settled/A203299.lean`](Settled/A203299.lean)
+- Earlier proof: not searched
+- Partly known before, or close to known work: I found no published proof of this exact formula, but it is only a small step from a known one. Sela Fried, 'On A203246' (Dec 22 2024, https://oeis.org/A203246/a203246.pdf, linked in the sibling entry A203246) proves Mathar's matching formula for 1,1,2,2,3,3,... and says: 'The same method should apply to the analogue sequences A203298 and A203299.' The formula here also follows from Fried's in one line: a(n) = A203246(n+2) - 1 - 2*(sum of the first n terms of 2,2,3,3,...), which I checked on all 39 listed terms. If this result is reported, credit that note and do not present it as a discovery.
+
+
+### A254074
+
+[A254074](https://oeis.org/A254074): Numbers k such that the decimal expansions of both k and k^2 have 5 as the digit with the smallest value and 9 as the digit with the largest value.
+
+> Conjecture: no term is a multiple of 5.
+>
+> Chai Wah Wu, Sep 10 2017
+
+**Proved.** Chai Wah Wu conjectured in 2017 that if k and k^2 both have smallest digit 5 and largest digit 9, then k is never a multiple of 5. This is true by a one-line argument: such a k would have to end in 5, so its square would end in 25 and contain the digit 2.
+
+- Check: [`Settled/A254074.lean`](Settled/A254074.lean)
+- Earlier proof: nothing found in a short search
+
+
 ### A285127
 
 [A285127](https://oeis.org/A285127): Positions of 1 in A285125; complement of A285126.
@@ -1392,6 +1505,48 @@ Each of these contains a digit 0 or 1. So a(k) = 0 exactly for 0, 1, 4, 6, 9.
 - Earlier disproof: nothing found in a short search
 
 
+### A292273
+
+[A292273](https://oeis.org/A292273): For odd n: a(n) = 0, and for even n: a(n) = -mu(n), where mu is Moebius function (A008683).
+
+> Conjecture: a(n) = Re(A008683(n)*(i^n)).
+>
+> Mats Granvik, Jul 06 2024
+
+**Proved.** Mats Granvik conjectured in 2024 that the sequence equal to 0 at odd n and -mu(n) at even n is the real part of mu(n)*i^n. This is true for every n >= 1 and follows almost directly from the definition: the real part is 0 for odd n, i^n = -1 when n is twice an odd number, and mu(n) = 0 when 4 divides n.
+
+- Check: [`Settled/A292273.lean`](Settled/A292273.lean)
+- Earlier proof: nothing found in a short search
+
+
+### A324017
+
+[A324017](https://oeis.org/A324017): Square array A(m,n) (m>=1, n>=1) read by antidiagonals: A(m,n) = (2*n - 1)^^m mod (2*n)^m (see Comments for definition of ^^).
+
+> Conjecture: For m > 1, where (2*n - 1)^^m == j (mod (2*n)^(m + 1)), A(m + 1,n) = j. For example, A(6,3) = 563 and A(6,4) = 16115; 11^^3 == 563 (mod 12^3) and 11^^3 == 16115 (mod 12^4).
+>
+> Davis Smith, Mar 28 2019 (author of the entry; the comment itself is unsigned)
+
+**False.** The entry (Davis Smith, 2019) conjectured that for m > 1 the power tower of height m with base 2n-1, reduced modulo (2n)^(m+1), already equals the table value A(m+1,n), which is defined by the tower one storey higher. This is false: 3^3 = 27 leaves 27 modulo 64 while A(3,2) = 59, and 5^5 = 3125 leaves 101 modulo 216 while A(3,3) = 29.
+
+- Check: [`Settled/A324017_3.lean`](Settled/A324017_3.lean)
+- Earlier proof: nothing found in a short search
+
+
+### A394343
+
+[A394343](https://oeis.org/A394343): Numbers k >= 2 not expressible as (x*y + gcd(x-1,y-1) + 1)/2 with x, y >= 3.
+
+> Empirically every term k > 5 also satisfies k == 2 (mod 6) (checked to 10000).
+>
+> Sam Rocket Muirhead, May 31 2026 (author of the entry; the comment itself is unsigned)
+
+**Proved.** Consider the integers k >= 2 that cannot be written as (x*y + gcd(x-1,y-1) + 1)/2 with x, y >= 3. It was observed up to 10000, and is now proved, that every such k greater than 5 leaves remainder 2 on division by 6.
+
+- Check: [`Settled/A394343.lean`](Settled/A394343.lean)
+- Earlier proof: nothing found in a short search
+
+
 ### A025060
 
 [A025060](https://oeis.org/A025060): Numbers of the form i*j + j*k + k*i, where 1 <= i < j < k.
@@ -1438,6 +1593,7 @@ Nothing else about the triangle is used: every lower triangular matrix with firs
 - Check: [`Settled/A114213.lean`](Settled/A114213.lean)
 - Level: one-line
 - Earlier proof: nothing found in a short search
+- Partly known before, or close to known work: Not confirmed. Shallit and Spiegelhofer, Continuants, Run Lengths, and Barry's Modified Pascal Triangle (https://www.combinatorics.org/ojs/index.php/eljc/article/view/v26i1p32), cite as reference [2]: "P. Barry, Notes on A114213. Unpublished manuscript, October 31, 2017." I could not read that manuscript. The paper itself does not mention the inverse. Barry's 2006 paper (https://cs.uwaterloo.ca/journals/JIS/VOL9/Barry/barry91.pdf, Corollary 28) proves the same property for a related family of triangles, not for this one.
 - Does the check match the printed statement? Equivalent, not literally the same. (1) Lean states it for the first N rows and columns, for every N, instead of for the infinite matrix; for lower triangular matrices the N by N corner of the inverse is the inverse of the N by N corner, so nothing is lost. (2) The inverse is taken over the rational numbers (its entries are integers). The entry does not say whether it means this or the inverse modulo 2; the argument covers both.
 
 
@@ -1485,216 +1641,6 @@ N = 4n+4: u = (2n+2)(4n+3) and v = (2n+2)(4n+5) are both even, so a(N) = 1 + 1 =
 - Level: one-line
 - Earlier proof: nothing found in a short search
 - Does the check match the printed statement? Yes: all three congruences, for all n >= 0, with a(0) = 1 as in the entry (the statement does not touch a(0)).
-
-
-### A049473
-
-[A049473](https://oeis.org/A049473): Nearest integer to n/sqrt(2).
-
-> Let s(n) = zeta(3) - Sum_{k=1..n} 1/k^3. Conjecture: for n >=1, s(a(n)) < 1/n^2 < s(a(n)-1), and the difference sequence of A049473 consists solely of 0's and 1, in positions given by the nonhomogeneous Beatty sequences A001954 and A001953, respectively.
->
-> Clark Kimberling, Oct 05 2014
-
-**Proved.** Take a(n), the integer nearest to n/sqrt(2). Cutting the series 1/1^3 + 1/2^3 + ... after a(n) terms always leaves a remainder below 1/n^2, while stopping one term earlier always leaves one above 1/n^2. Also, a(n) only ever grows by 0 or 1 per step: by 0 exactly when n is a term floor((j+1/2)*(2+sqrt(2))) of A001954, and by 1 exactly when n is a term floor((j+1/2)*sqrt(2)) of A001953.
-
-- Check: [`Settled/A049473.lean`](Settled/A049473.lean)
-- Earlier proof: not searched
-- A second agent has not yet compared the Lean statement with the printed text
-
-
-### A129455
-
-[A129455](https://oeis.org/A129455): An analog of Pascal's triangle based on A129454. T(n, k) = A129454(n+1)/(A129454(n-k+1)*A129454(k+1)).
-
-> It appears that the T(n,k) are always integers. This would follow from the conjectured prime factorization given in A129454. Calculation suggests that the binomial coefficients C(n,k) divide T(n,k) and that T(n,k)/C(n,k) are perfect sixth powers.
->
-> Peter Bala, Apr 16 2007 (author of the entry; the comment itself is unsigned)
-
-**Proved.** Build a Pascal-like triangle from the products of gcd(i,j,k) over all i,j,k up to n, in the way Pascal's triangle is built from factorials. Every entry is a whole number, it is divisible by the ordinary binomial coefficient C(n,k), and the quotient is always a perfect sixth power.
-
-- Check: [`Settled/A129455.lean`](Settled/A129455.lean)
-- Earlier proof: not searched
-- A second agent has not yet compared the Lean statement with the printed text
-
-
-### A163617
-
-[A163617](https://oeis.org/A163617): a(2*n) = 2*a(n), a(2*n + 1) = 2*a(n) + 2 + (-1)^n, for all n in Z.
-
-> Conjecture: a(n) = A003188(n) + (6*n + 1 - (-1)^n)/4.
->
-> Velin Yanev, Dec 17 2016
-
-**Proved.** The sequence with a(2n) = 2a(n) and a(2n+1) = 2a(n) + 2 + (-1)^n equals the binary Gray code of n plus 3n/2 rounded up. This is proved for all n >= 0, the range of the sequence and of A003188; the entry's name also mentions negative n, which is not covered.
-
-- Check: [`Settled/A163617.lean`](Settled/A163617.lean)
-- Earlier proof: not searched
-- A second agent has not yet compared the Lean statement with the printed text
-
-
-### A203299
-
-[A203299](https://oeis.org/A203299): Second elementary symmetric function of the first n terms of (2,2,3,3,4,4,5,5...).
-
-> Empirical: a(n) = n^3/3 +25*n^2/32 -23*n/24 -11/64 +n^4/32 +(-1)^n* (-n^2/32 -n/8 +11/64). - _R. J. Mathar_, Oct 01 2016
->
-> R. J. Mathar, Oct 01 2016
-
-**Proved.** The sum of all products of two different terms among the first n terms of 2,2,3,3,4,4,5,5,... is given by Mathar's explicit formula for every n. This is a routine closed form, proved by induction.
-
-- Check: [`Settled/A203299.lean`](Settled/A203299.lean)
-- Earlier proof: not searched
-- A second agent has not yet compared the Lean statement with the printed text
-
-
-### A221018
-
-[A221018](https://oeis.org/A221018): Number k such that Fibonacci(k) is divisible by k, k + 1 and k - 1.
-
-> a(n) % 10 == 0, 2, or 8 (conjectured). - _Chai Wah Wu_, Aug 06 2026
->
-> Chai Wah Wu, Aug 06 2026
-
-**Proved.** If the Fibonacci number F(k) is divisible by k, k+1 and k-1, then k always ends in the digit 0, 2 or 8. The proof uses only gcd(F(m), F(k)) = F(gcd(m, k)): 5 | F(k) forces 5 | k, and 4 | F(k) forces 6 | k.
-
-- Check: [`Settled/A221018.lean`](Settled/A221018.lean)
-- Earlier proof: not searched
-- A second agent has not yet compared the Lean statement with the printed text
-
-
-### A226838
-
-[A226838](https://oeis.org/A226838): E.g.f.: exp( Sum_{n>=1} x^(n^2) / n^n ).
-
-> a(n) == 1 (mod 6) (conjecture - valid up to n=1024; if true for n>=0, why?).
->
-> Paul D. Hanna, Jun 19 2013 (the line is unsigned; he is the author of the entry)
-
-**Proved.** Every coefficient of the exponential generating function exp(x + x^4/2^2 + x^9/3^3 + ...) is an integer that leaves remainder 1 when divided by 6, for all n >= 0. The reason is that a(n+1) equals a(n) plus terms that each contain a multiple of 6, and a(0) = 1.
-
-- Check: [`Settled/A226838.lean`](Settled/A226838.lean)
-- Earlier proof: not searched
-- A second agent has not yet compared the Lean statement with the printed text
-
-
-### A254074
-
-[A254074](https://oeis.org/A254074): Numbers k such that the decimal expansions of both k and k^2 have 5 as the digit with the smallest value and 9 as the digit with the largest value.
-
-> Conjecture: no term is a multiple of 5.
->
-> Chai Wah Wu, Sep 10 2017
-
-**Proved.** If k and k^2 both have smallest digit 5 and largest digit 9, then k is never a multiple of 5. Such a k would have to end in 5, and then its square would end in 25 and contain the digit 2.
-
-- Check: [`Settled/A254074.lean`](Settled/A254074.lean)
-- Earlier proof: not searched
-- A second agent has not yet compared the Lean statement with the printed text
-
-
-### A292273
-
-[A292273](https://oeis.org/A292273): For odd n: a(n) = 0, and for even n: a(n) = -mu(n), where mu is Moebius function (A008683).
-
-> Conjecture: a(n) = Re(A008683(n)*(i^n)).
->
-> Mats Granvik, Jul 06 2024
-
-**Proved.** The sequence that is 0 at odd n and -mu(n) at even n equals the real part of mu(n)*i^n for every n >= 1. Odd powers of i have real part 0, i^n = -1 when n is twice an odd number, and mu(n) = 0 when 4 divides n.
-
-- Check: [`Settled/A292273.lean`](Settled/A292273.lean)
-- Earlier proof: not searched
-- A second agent has not yet compared the Lean statement with the printed text
-
-
-### A321770
-
-[A321770](https://oeis.org/A321770): Consider the tree of triples P(n, k) with n > 0 and 0 < k <= 3^(n-1), such that P(1, 1) = [3; 4; 5] and each triple t on some row branches to the triples A*t, B*t, C*t on the next row (with A = [1, -2, 2; 2, -1, 2; 2, -2, 3], B = [1, 2, 2; 2, 1, 2; 2, 2, 3] and C = [-1, 2, 2; -2, 1, 2; -2, 2, 3]); T(n, k) is the third component of P(n, k).
-
-> Empirically: - T(n, 1) = A001844(n), - T(n, (3^(n-1) + 1)/2) = A001653(n+1), - T(n, 3^(n-1)) = A053755(n).
->
-> unsigned in the entry; entry author Rémy Sigrist, Nov 18 2018
-
-**Proved.** In the tree that generates all primitive Pythagorean triples from (3,4,5), the first, middle and last hypotenuse of row n are the centered square number 2n(n+1)+1, the (n+1)-th number s for which 2s^2-1 is a square, and 4n^2+1. All three formulas are proved for every row; the middle one includes a proof that the listed numbers s are all of them, in order.
-
-- Check: [`Settled/A321770.lean`](Settled/A321770.lean)
-- Earlier proof: not searched
-- A second agent has not yet compared the Lean statement with the printed text
-
-
-### A324017
-
-[A324017](https://oeis.org/A324017): Square array A(m,n) (m>=1, n>=1) read by antidiagonals: A(m,n) = (2*n - 1)^^m mod (2*n)^m (see Comments for definition of ^^).
-
-> Conjecture: For m > 1, where (2*n - 1)^^m == j (mod (2*n)^(m + 1)), A(m + 1,n) = j. For example, A(6,3) = 563 and A(6,4) = 16115; 11^^3 == 563 (mod 12^3) and 11^^3 == 16115 (mod 12^4).
->
-> Davis Smith, Mar 28 2019 (author of the entry; the comment itself is unsigned)
-
-**False.** The claim was that a power tower of height m with base 2n-1 already has the same last m+1 base-2n digits as the tower one storey higher. This is false already for m = 2, n = 3: 5^5 = 3125 leaves remainder 101 modulo 6^3 = 216, but 5^(5^5) leaves 29, which is also the value A(3,3) printed in the entry's own table.
-
-- Check: [`Settled/A324017_3.lean`](Settled/A324017_3.lean)
-- Earlier proof: not searched
-- A second agent has not yet compared the Lean statement with the printed text
-
-
-### A352425
-
-[A352425](https://oeis.org/A352425): Irregular triangle read by rows in which row n lists the partitions of n into an odd number of consecutive parts.
-
-> Conjecture: the total number of parts in all partitions of n into an odd number of consecutive parts equals the sum of odd divisors of n that are <= A003056(n). In other words: row n has A341309(n) terms.
->
-> Omar E. Pol, Mar 15 2022 (author of the entry; the comment itself is unsigned; also stated in A341309, signed Mar 16 2022)
-
-**Proved.** Write n in every possible way as a sum of an odd number of consecutive positive integers and count all the summands used. The total is exactly the sum of those odd divisors d of n for which 1+2+...+d is at most n, because each such divisor gives exactly one such sum, with d summands.
-
-- Check: [`Settled/A352425.lean`](Settled/A352425.lean)
-- Earlier proof: not searched
-- A second agent has not yet compared the Lean statement with the printed text
-
-
-### A354062
-
-[A354062](https://oeis.org/A354062): a(n) = Li(-2^n, 1/3), where Li(n, z) is the polylogarithm function.
-
-> Conjecture: for k >= 0, a(n) is divisible by 2^2^k+1 = A000215(k) for all n >= 2^max{k,1}.
->
-> Jianing Song, May 17 2022
-
-**False.** The polylogarithm values a(n) = Li(-2^n, 1/3) are not always divisible by the Fermat numbers as conjectured. The claim fails at k = 5, n = 32: a(32) is not divisible by 641, which is a prime factor of 2^32+1.
-
-- Check: [`Settled/A354062.lean`](Settled/A354062.lean)
-- Earlier proof: not searched
-- A second agent has not yet compared the Lean statement with the printed text
-
-
-### A384350
-
-[A384350](https://oeis.org/A384350): Number of subsets of {1..n} containing at least one element that is a sum of distinct non-elements.
-
-> Conjecture: Also the number of subsets of {1..n} such that it is possible in more than one way to choose a disjoint family of strict integer partitions, one of each element.
->
-> unsigned in the entry; entry author Gus Wiseman, Jun 05 2025
-
-**Proved.** A subset of {1..n} contains an element that is a sum of distinct non-elements exactly when its elements can be split into pairwise disjoint strict partitions in more than one way. So the two ways of counting subsets give the same sequence for every n.
-
-- Check: [`Settled/A384350.lean`](Settled/A384350.lean)
-- Earlier proof: not searched
-- A second agent has not yet compared the Lean statement with the printed text
-
-
-### A394343
-
-[A394343](https://oeis.org/A394343): Numbers k >= 2 not expressible as (x*y + gcd(x-1,y-1) + 1)/2 with x, y >= 3.
-
-> Empirically every term k > 5 also satisfies k == 2 (mod 6) (checked to 10000).
->
-> Sam Rocket Muirhead, May 31 2026 (author of the entry; the comment itself is unsigned)
-
-**Proved.** The numbers that cannot be written as (x*y + gcd(x-1,y-1) + 1)/2 with x, y >= 3 all leave remainder 2 on division by 6, apart from 3, 4 and 5. For every other remainder an explicit representation with x = 3 or x = 4 is given.
-
-- Check: [`Settled/A394343.lean`](Settled/A394343.lean)
-- Earlier proof: not searched
-- A second agent has not yet compared the Lean statement with the printed text
 
 
 ## Settled on paper only
@@ -2636,6 +2582,20 @@ If k is even, it is a multiple of 54. By computer: 7210 multiples of 54 up to K 
 - Does the check match the printed statement? The program tests exactly the definition in the entry (exactly n different prime factors, equal digit sums for k and every k/p). Differences: (1) only Conjecture 2 is refuted. Conjecture 1 (a(n) == 0 mod 54 for n > 1) is not settled; it holds at n = 10. (2) The search limits are command-line arguments and the file does not record the run. For a complete search it needs 10 prime factors, limit 1069808930190 and a prime bound of at least 4795. (3) The small check script confirms that K qualifies a
 
 
+### A049473
+
+[A049473](https://oeis.org/A049473): Nearest integer to n/sqrt(2).
+
+> Let s(n) = zeta(3) - Sum_{k=1..n} 1/k^3. Conjecture: for n >=1, s(a(n)) < 1/n^2 < s(a(n)-1), and the difference sequence of A049473 consists solely of 0's and 1, in positions given by the nonhomogeneous Beatty sequences A001954 and A001953, respectively.
+>
+> Clark Kimberling, Oct 05 2014
+
+**Proved.** Kimberling asked in 2014 whether, for every n >= 1 and a(n) the integer nearest n/sqrt(2), the remainder of the series 1/1^3 + 1/2^3 + ... is below 1/n^2 after a(n) terms but above 1/n^2 after a(n)-1 terms, and whether a(n+1)-a(n) is always 0 or 1, being 0 exactly when n is in A001954 and 1 exactly when n is in A001953. All of this is true, but it was already proved in Lean by someone else in August 2026.
+
+- Check: [`Settled/A049473.lean`](Settled/A049473.lean)
+- Earlier work: Both halves already have a public Lean proof: https://github.com/KitaKen1/oeis-a049473-zeta3-beatty (commit b3a74bf, 2026-08-21), theorem oeis_a049473_conjecture_solved in lean/OeisA49473FC.lean, lines 667-673. Google DeepMind's formal-conjectures repository lists the conjecture as solved and links to that proof: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/OEIS/49473.lean, tagged 'category research solved ... formal_proof using lean4 at' that URL. Its statement is: for n >= 1, s(a n) < 1/n^2 and 1/n^2 < s(a n - 1); and the difference a n - a(n-1) is 0 iff 
+
+
 ### A248802 (Conjecture 6)
 
 [A248802](https://oeis.org/A248802): Smallest prime factor of 2^(2^n+2) + 3.
@@ -2650,6 +2610,20 @@ If k is even, it is a multiple of 54. By computer: 7210 multiples of 54 up to K 
 
 - Check: [`refuted/A248802.py`](refuted/A248802.py)
 - Earlier work: YES, already published. Deep Bhattacharjee, preprints.org 202612.0981 (https://www.preprints.org/manuscript/202612.0981). The v1 abstract (9 Dec 2026) says: 'We prove three more, show that the remaining two are false, and prove corrected forms of both.' The v2 abstract (10 Dec 2026, 'Proof of a Progression Law for the Least Prime Factors of Fermat-Type Numbers') says this settles all seven formulas of Chai Wah Wu: 'five hold, and two fail and are corrected'. I read both abstracts through Crossref. The full text was behind a bot check, so I have not seen which counterexamples it gives. The abst
+
+
+### A321770
+
+[A321770](https://oeis.org/A321770): Consider the tree of triples P(n, k) with n > 0 and 0 < k <= 3^(n-1), such that P(1, 1) = [3; 4; 5] and each triple t on some row branches to the triples A*t, B*t, C*t on the next row (with A = [1, -2, 2; 2, -1, 2; 2, -2, 3], B = [1, 2, 2; 2, 1, 2; 2, 2, 3] and C = [-1, 2, 2; -2, 1, 2; -2, 2, 3]); T(n, k) is the third component of P(n, k).
+
+> Empirically: - T(n, 1) = A001844(n), - T(n, (3^(n-1) + 1)/2) = A001653(n+1), - T(n, 3^(n-1)) = A053755(n).
+>
+> unsigned in the entry; entry author Rémy Sigrist, Nov 18 2018
+
+**Proved.** In the three-way tree that generates all primitive Pythagorean triples from (3,4,5), the hypotenuses at the left end, the middle and the right end of row n are 2n(n+1)+1, the (n+1)-th number s for which 2s^2-1 is a square, and 4n^2+1. The OEIS entry lists these only as observations, but they were already known; the Lean file is a correct formal proof of them.
+
+- Check: [`Settled/A321770.lean`](Settled/A321770.lean)
+- Earlier work: Janickova and Csokasi, 'Metric properties in Berggren tree of primitive Pythagorean triples', arXiv:2304.05230 (April 2023), https://arxiv.org/abs/2304.05230. First entry: Lemma 2.4 proves A^(n-1)(3,4,5) = (2n+1, 2n^2+2n, 2n^2+2n+1). Last entry: the proof of Prop. 3.7 gives C^n(3,4,5) = (4n^2+8n+3, 4n+4, 4n^2+8n+5). Middle entry: the proof of Prop. 3.6 gives the hypotenuse of B^n(3,4,5) as ((5*sqrt2-7)(3-2*sqrt2)^n + (5*sqrt2+7)(3+2*sqrt2)^n)/(2*sqrt2), the usual closed form of A001653(n+2). The middle formula is also stated as fact in A001653, which the entry cites (Stuart E Anderson, Feb 05 
 
 
 ### A363798
@@ -2931,6 +2905,20 @@ Result: the odd primes and the numbers 4p (never squares), that is, the sequence
 
 - Check: [`refuted/A258454.py`](refuted/A258454.py)
 - Earlier work: Yes, long known, and stated in the entry itself. Directly below the conjecture, A258454 has: 'This is not correct: the first non-Fermat prime term is 83623937 = 2^18*11*29 + 1. - Joerg Arndt, Oct 11 2015'. It is also older than the conjecture. A232720 (Michel Marcus, Nov 28 2013) says its 6th term, 83623937, 'is prime but is not a Fermat number'. A074057 has a comment by Marcus from the same day that the corresponding conjecture there 'appears to be false' because of 83623937. A050474 traces the solution x = 83623935 of 2*phi(x) = x+1 back to D. H. Lehmer (1932). Web searches turned up the sam
+
+
+### A352425
+
+[A352425](https://oeis.org/A352425): Irregular triangle read by rows in which row n lists the partitions of n into an odd number of consecutive parts.
+
+> Conjecture: the total number of parts in all partitions of n into an odd number of consecutive parts equals the sum of odd divisors of n that are <= A003056(n). In other words: row n has A341309(n) terms.
+>
+> Omar E. Pol, Mar 15 2022 (author of the entry; the comment itself is unsigned; also stated in A341309, signed Mar 16 2022)
+
+**Proved.** Write n in every possible way as a sum of an odd number of consecutive positive integers and count all the summands used. The total equals the sum of the odd divisors d of n with 1+2+...+d at most n; OEIS still lists this as a conjecture, but it follows directly from a theorem published by Robert Guy in 1982.
+
+- Check: [`Settled/A352425.lean`](Settled/A352425.lean)
+- Earlier work: Robert Guy, 'Sums of Consecutive Integers', Fibonacci Quarterly 20 (Feb 1982), pp. 36-38, Theorem 1, https://www.mathstat.dal.ca/FQ/Scanned/20-1/guy.pdf : 'C_o(n) is the number of odd divisors d of n such that d(d+1)/2 <= n', where C_o(n) counts representations of n as a sum of an odd number of consecutive positive integers. I read the printed page. The proof shows that the number of terms b is itself the odd divisor, and that the first term a = n/b - (b-1)/2 is fixed by b. Adding up b instead of counting gives the conjecture, because d(d+1)/2 <= n means d <= A003056(n). OEIS also has it in pi
 
 
 ### A379907

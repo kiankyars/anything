@@ -1,14 +1,14 @@
 # Settled
 
-The [On-Line Encyclopedia of Integer Sequences](https://oeis.org) (OEIS) prints many formulas that somebody guessed from the first few terms and nobody proved. This repository proves 24,082 of them for every n, and confirms the order of 5,240 further recurrences whose coefficients sit in linked files. Together this covers 17,551 entries. It also settles 77 single conjectures one by one, and lists 542 printed lines that need a correction.
+The [On-Line Encyclopedia of Integer Sequences](https://oeis.org) (OEIS) prints many formulas that somebody guessed from the first few terms and nobody proved. This repository proves 24,082 of them for every n, and confirms the order of 5,240 further recurrences whose coefficients sit in linked files. Together this covers 17,551 entries. It also settles 74 single conjectures one by one, and lists 546 printed lines that need a correction.
 
 | What | How many | How it was checked | Where |
 |---|---|---|---|
 | Guessed formulas proved in bulk | 24,082 formulas and 5,240 recurrence orders, in 17,551 entries | exact computer proof for every n, see below | [`bulk/proved.csv`](bulk/proved.csv), [`bulk/`](bulk) |
-| Single conjectures proved | 49 | proof accepted by the Lean kernel | [`RESULTS.md`](RESULTS.md), [`Settled/`](Settled) |
+| Single conjectures proved | 46 | proof accepted by the Lean kernel | [`RESULTS.md`](RESULTS.md), [`Settled/`](Settled) |
 | Single conjectures shown false | 28 | explicit counterexample, in Lean or a short program | [`RESULTS.md`](RESULTS.md), [`refuted/`](refuted) |
-| Statements proved on paper only | 24 | read and tested by a second agent, not in Lean | [end of `RESULTS.md`](RESULTS.md#settled-on-paper-only) |
-| Printed lines that need a correction | 542 in 520 entries | exact computation | [`ERRATA.md`](ERRATA.md), [`bulk/errata.csv`](bulk/errata.csv) |
+| Statements settled on paper only | 24 | read and tested by a second agent, not in Lean | [end of `RESULTS.md`](RESULTS.md#settled-on-paper-only) |
+| Printed lines that need a correction | 546 in 524 entries | exact computation | [`ERRATA.md`](ERRATA.md), [`bulk/errata.csv`](bulk/errata.csv) |
 
 ## A few of the results
 
@@ -35,7 +35,7 @@ For a sequence of this kind a guessed recurrence is either true for every n or f
 ## How far it was checked
 
 - Every machine had to reproduce all published terms of its sequence before anything was proved with it.
-- The counting programs were run again from scratch after the review: 8,467 of 8,559 sequences were proved again. The others ran into the time limit, or are formulas for single residue classes that a separate script handles. Agents also recomputed 1,049 sequences from all families with programs of their own.
+- The counting programs were run again from scratch after the review, on all 11,944 sequences whose own entry has a guessed formula: every one was proved again. The second and third wave (columns of tables, generating functions) use the same programs. Agents also recomputed 1,049 sequences from all families with programs of their own.
 - A sample of 116 sequences was also proved again by a separate Python program that shares no code with the engine: 114 came out proved, 2 undecided, none wrong.
 - One agent per family tried to break the results, and three more attacked the engine, its arithmetic and the reading of the formulas. Two proofs were withdrawn because they rested on a formula that is itself unproved (A124352, A176126). About fifty lines had been marked as proved too generously: a generating function that is right only after shifting the index, a range that starts too early, or a side remark that was only compared with the data. These now carry a `correction` in the result files. The loopholes found in the tools affected no recorded result and are closed.
 - Every Lean file in `Settled/` compiles, uses only the three standard axioms, and contains no `sorry` or `native_decide`.
@@ -45,6 +45,7 @@ For a sequence of this kind a guessed recurrence is either true for every n or f
 ```
 lake exe cache get && lake build      # all Lean proofs (downloads Mathlib)
 bulk/verify.sh avoid_hv_1             # proves one family again, then re-proves a sample with a second program
+bulk/verify_extras.sh                 # proves again the sequences that need an extra step (also needs numpy)
 python3 refuted/A231548.py            # one counterexample
 ```
 

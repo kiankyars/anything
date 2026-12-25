@@ -6,7 +6,8 @@ Conjecture (Davis Smith, Mar 28 2019, third of three in the entry), verbatim fro
    A(6,3) = 563 and A(6,4) = 16115; 11^^3 == 563 (mod 12^3) and 11^^3 == 16115 (mod 12^4)."
 Result: DISPROVED
 Idea of the proof: The claim says that the tower of height m already has the right last m+1 digits in
-  base 2n.  In general only the last m digits are right.  The smallest counterexample is m = 2, n = 3:
+  base 2n.  In general only the last m digits are right.  A counterexample is m = 2, n = 3 (and there is
+  a smaller one, m = 2, n = 2: 3^^2 = 27, but A(3,2) = 3^27 mod 64 = 59):
   5^^2 = 5^5 = 3125 leaves the remainder 101 modulo 6^3 = 216, but A(3,3) = 5^(5^5) mod 216 = 29
   (this 29 is also what the table of the entry shows).  The remainders 101 and 29 agree modulo 6^2 only.
 -/
