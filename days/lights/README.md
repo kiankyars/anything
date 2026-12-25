@@ -18,6 +18,11 @@ a perfect player ever needs for a solvable n x n pattern: OEIS [A353071](https:/
 - A353071 lists a(1..22) (by Boyles), says 239 <= a(23) <= 305, and records conjectured formulas
   for boards of nullity 4, 6, 8 and 10. The nullity is the dimension of the space of "quiet
   patterns" (press sets that change nothing), OEIS [A159257](https://oeis.org/A159257).
+- All these formulas are proved since December 2026, for every board to which they apply, by a
+  contributor who signs as csjune: [a proof checked by computer](https://github.com/lefttosolve2/open-math-agents/pull/202610)
+  (in the language Lean, sent on 6 December, accepted on 21 December; [statement](https://lefttosolve.com/p/oeis-a353071)).
+  So a(24) = 375, a(29) = 443, a(34) = 763, a(35) = 721, a(44) = 1287, a(49) = 1397 and a(50) = 1344.
+  I had proved part of this by hand, four days too late, and found the other proof only in a last search.
 
 ## What is new
 1. **a(19) = 197 is wrong.** The 19 x 19 board has nullity 16, so every solvable puzzle has
@@ -25,17 +30,17 @@ a perfect player ever needs for a solvable n x n pattern: OEIS [A353071](https:/
    cell is pressed in exactly half of them. So the solutions average at most 360/2 + 1 = 181
    presses, and the best one uses at most 181. A sharper argument (peeling, below) gives **a(19) <= 174**.
    We found a puzzle (178 lamps lit) whose best solution needs **164** presses; all 65536
-   solutions were checked. So **164 <= a(19) <= 174**. (197 is what the conjectured nullity-8
+   solutions were checked. So **164 <= a(19) <= 174**. (197 is what the nullity-8
    formula 60k^2 - 20k - 3 gives at k = 2, but nullity 8 does not apply here.)
 2. **a(23): 261 <= a(23) <= 265** (was 239 <= a(23) <= 305).
-3. **New exact terms:** a(24) = 375, a(34) = 763, a(35) = 721 and a(44) = 1287 (a(41) = 1191
-   is already in Boyles' paper). a(29) is 443 or 444. Also 521 <= a(33) <= 538, and upper
-   bounds a(30) <= 441, a(32) <= 503, a(39) <= 746. The other n <= 41 have nullity 0, so a(n) = n^2.
-4. **The conjectured formulas in A353071, proved for the board sizes they name:**
-   if n = 5k - 1 has nullity 4, then a(n) = 17k^2 - 10k; if n = 12k - 1 has nullity 6, then
-   a(n) = 88k^2 - 24k + 1. If n = 10k - 1 or 17k - 1 has nullity 8, or n = 30k - 1 has nullity
-   10, the conjectured formula is a proved lower bound and the truth is at most 1 more. (The other
-   half of each conjecture, that these nullities occur only at these sizes, is not addressed.)
+3. **First limits for the next boards that follow none of the formulas:** 521 <= a(33) <= 538,
+   a(30) <= 441, a(32) <= 503, a(39) <= 746. (19 and 23 are the first two such boards. All other
+   n <= 41 are covered: by nullity 0, where a(n) = n^2, or by a formula.)
+
+Not new, but a second road to it: a short proof by hand of two of the formulas (see below). If
+n = 5k - 1 has nullity 4, then a(n) = 17k^2 - 10k; if n = 12k - 1 has nullity 6, then
+a(n) = 88k^2 - 24k + 1. For the formulas of nullity 8 and 10 the same road ends one step short: it
+shows that the formula is right or one too low. The computer-checked proof shows that it is right.
 
 ## How it was found
 - The solutions of a puzzle are one solution plus any quiet pattern, so a(n) is the *covering
@@ -88,6 +93,7 @@ a perfect player ever needs for a solvable n x n pattern: OEIS [A353071](https:/
   may exist. The upper bounds are proofs. Peeling alone can never beat 174 for 19 x 19: counting
   type sizes mod 2 shows that at most 14 of its layers can have an odd number of cells.
 - Our own tools give 37..38 for 9 x 9 and 124..125 for 16 x 16. The exact values 37 and 124
-  are Boyles' and fit both ranges; we did not re-prove them. Peeling cannot close these gaps:
+  are Boyles' (csjune's proof covers them too) and fit both ranges; we did not re-prove them. Peeling cannot close these gaps:
   the same parity count caps the number of odd layers at 6 for these boards.
-- Novelty: not in the OEIS as of 25 Dec 2026, and I found no earlier publication (OEIS, arXiv, web).
+- Novelty: the three things under "What is new" are not in the OEIS as of 25 Dec 2026, and I found no
+  earlier publication (OEIS, arXiv, the proof named above and its reviews, web).

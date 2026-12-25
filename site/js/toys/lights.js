@@ -88,7 +88,7 @@ Toys.lights = (root, data, kit) => {
   const say = el('p', { class: 'say', 'aria-live': 'polite', style: 'min-height:2.9em' }), presses = v => v + (v === 1 ? ' press' : ' presses'), b = t => el('b', {}, t);
   const nightfall = () => { dark = 0; dusk = performance.now(); night(); }, dawn = () => { dark = -1; stars = []; const old = [...sky.keys()]; sky = new Map(); if (part) old.forEach(put); };
   // Stop. A quiet pattern is finished first: whatever is left of it is pressed at once, and every lamp is as it was.
-  const quit = () => { const { calm, todo } = auto || {}; auto = null; if (calm) { const left = all(todo); x ^= left; lit ^= flips(n, left); if (!lit) nightfall(); } mark([]); calm ? tell(b('Nothing has changed. '), `Those ${calm} presses are a quiet pattern.`) : tell(); };
+  const quit = () => { const { calm, todo } = auto || {}; auto = null; if (calm) { const left = all(todo); x ^= left; lit ^= flips(n, left); if (!lit) nightfall(); } mark([]); calm ? tell(b('Nothing has changed. '), `${calm} presses, and every lamp is as it was.`) : tell(); };
   const tell = (...t) => { const idle = lit && !auto; say.setAttribute('aria-live', auto ? 'off' : 'polite'); say.replaceChildren(...(t.length ? t : !lit ? done() : used ? [`${presses(used)} so far. Best possible: ${need}.`] : title));
     watch.textContent = auto && !auto.calm ? 'Stop' : 'Watch it go out'; hush.textContent = auto?.calm ? 'Stop' : 'Quiet pattern'; hint.disabled = !idle; hint.textContent = idle && stage ? stage === 1 ? 'Show all' : Q.length ? 'Another' : 'Hide' : 'Hint'; };
   const done = () => watched ? [b(`Dark after ${presses(used)}. `), used > need ? `The best possible is ${need}.` : Q.length ? `None of the ${fmt(2 ** Q.length)} solutions is shorter.` : 'There is no other solution.']
@@ -98,7 +98,8 @@ Toys.lights = (root, data, kit) => {
   const mark = (list, st = 0, many = list.length > 1) => { const old = marks; marks = new Set(list); dots = many && size > 2; stage = st; pulse = 0; if (part) for (const q of [...old, ...marks]) if (q < N) around(q, k >> 1, put); run(); };
   const begin = (sol, words) => { auto = null; first = x = sol.x; need = sol.need; lit = flips(n, x); used = 0; watched = false; dawn(); mark([]); title = words;
     late = late.map((_, q) => ((q / n | 0) + q % n) * .4 / n); if (reduced) { late.fill(0); now = now.map((_, q) => wants(q)); board.redraw(); } tell(); run(); };
-  const next = () => { const p = invent(n, Q, Math.min(level, known.hardest(n).need)); begin(p, [b('A new puzzle. '), `Best possible: ${presses(p.need)}.`]); }, again = () => begin({ x: first, need }, title);
+  // not the puzzle just played again, nor a part of it (on the smallest boards there is sometimes no other)
+  const next = () => { let p, tries = 0; do p = invent(n, Q, Math.min(level, known.hardest(n).need)); while (!(p.x & ~first) && ++tries < 6); begin(p, [b('A new puzzle. '), `Best possible: ${presses(p.need)}.`]); }, again = () => begin({ x: first, need }, title);
   const hardest = () => { const h = known.hardest(n), name = `The hardest ${n} × ${n}`; begin({ x: h.press, need: h.need }, h.need === N ? [b(name + '. '), `Every single lamp has to be pressed: ${presses(N)}.`]
     : h.most > h.need ? [b(`${name} found so far: ${presses(h.need)}. `), `None can need more than ${h.most}.`] : [b(name + '. '), `Even a perfect player needs ${presses(h.need)}.`]); };
   // first tap: one lamp of a shortest solution. Second tap: all of them. After that: other solutions, as many as you like, if there are any.
@@ -118,7 +119,7 @@ Toys.lights = (root, data, kit) => {
   for (const e of root.children) e.style.cssText += ';width:100%;max-width:clamp(20rem,100vh - 20rem,34rem);margin-inline:auto';   // on a wide screen the board and its buttons still fit in one view
   const press = q => { if (auto) return quit(); if (!lit) { if (performance.now() - dusk < 700) return; return watched || used > need ? again() : next(); }   // a double tap must not skip the stars
     const extra = stage === 2 && !marks.has(q); if (stage < 2) mark([]); flip(q); if (extra) mark([...marks, q], 2, true);   // a press that is not in the shown solution has to be taken back, so it gets a mark
-    fresh && lit ? tell('1 press flips a lamp and the ones it is wired to. ', `Best possible: ${need}.`) : tell(); fresh = false; };
+    fresh && lit && !stage && used === 1 && shortest(n, x, Q).need < need ? tell(b('Good start. '), `Can you find the other ${need > 2 ? presses(need - 1) : 'one'}?`) : tell(); fresh = false; };
   const point = q => { const old = here; here = q; if (part) for (const p of [old, q]) if (p >= 0) around(p, k >> 1, put); };
   board.el.addEventListener('click', e => { const [X, Y] = board.at(e), f = v => Math.max(0, Math.min(n - 1, Math.floor(((v * g.canvas.width / board.w - off) / s - m) / k))); point(-1); press(f(Y) * n + f(X)); });
   // on a computer: the arrow keys move a golden ring, Enter or the space bar presses the lamp in it
@@ -155,13 +156,13 @@ Checks.lights = async (data, say, kit) => {
   // 1. Small boards from scratch. The quiet patterns already differ in their first few lamps, so every puzzle has exactly one solution y that leaves those lamps alone; compare it with all the others.
   const worst = [], puzzles = []; let fine = true; for (let a = 1; a <= 5; a++) { const P = [0]; for (const q of quiet(a).map(Number)) P.push(...P.map(p => p ^ q)); const step = P.length, end = 2 ** (a * a), part = 2 ** 18; fine &&= new Set(P.map(p => p & step - 1)).size === step; let most = 0;
     for (let y = 0; y < end; y += part) { most = Math.max(most, worstOf(P, y, Math.min(end, y + part))); await breathe(); } worst.push(most); puzzles.push(end / step); }
-  await say(`Solved every puzzle on the small boards, ${fmt(puzzles[4])} of them on 5 by 5. The hardest need ${worst.slice(0, 4).join(', ')} and ${worst[4]} presses, as the encyclopedia says.`, fine && worst.every((v, i) => v === D.value(i + 1)));
+  await say(`Solved every puzzle on the boards from 1 by 1 to 5 by 5, ${fmt(puzzles[4])} of them on the last one. The hardest need ${worst.slice(0, 4).join(', ')} and ${worst[4]} presses, as the encyclopedia says.`, fine && worst.every((v, i) => v === D.value(i + 1)));
   // 2. The big board: the stored puzzle, all quiet patterns, all solutions
-  const lamps = cells(h.press).length; await say(`${n} by ${n}: pressing the ${lamps} stored lamps lights exactly the stored puzzle of ${cells(h.lamps).length} lamps.`, lamps === h.need && flips(n, h.press) === h.lamps);
+  const lamps = cells(h.press).length; await say(`The hardest ${n} by ${n} puzzle found has ${cells(h.lamps).length} lamps on. Pressing ${lamps} lamps switches all of them off.`, lamps === h.need && flips(n, h.press) === h.lamps);
   const press = Int32Array.from({ length: n }, (_, r) => Number(h.press >> BigInt(r * n) & BigInt(full))), row = new Int32Array(n), times = new Uint32Array(n * n); let patterns = 0, min = 1e9;
   for (let top = 0; top <= full; top++) { if (!(top & 4095)) await breathe(); if (chase(n, top, row)) continue; patterns++; min = Math.min(min, tally(n, row, press, times)); }
   await say(`Tried all ${fmt(full + 1)} ways to press the top row. Exactly ${fmt(patterns)} of them continue to a quiet pattern, so every puzzle that can be solved has ${fmt(patterns)} solutions.`, patterns === D.solutions);
-  await say(`Counted all ${fmt(patterns)} solutions of the stored puzzle: the shortest takes ${min} presses.`, min === h.need);
+  await say(`Counted the presses in all ${fmt(patterns)} solutions of that puzzle. The shortest takes ${min}.`, min === h.need);
   const half = times.filter(v => v * 2 === patterns).length, fixed = n * n - half, mean = half / 2 + fixed;
   await say(`${half} lamps are in exactly half of the quiet patterns, so they are pressed in half of the solutions of any puzzle. ${fixed === 1 ? 'One lamp is' : fixed + ' lamps are'} in none. So a solution has at most ${half} / 2 + ${fixed} = ${mean} presses on average, and the best is never worse than the average. The ${D.old} in the encyclopedia is impossible.`, mean === D.average && mean < D.old && times.every(v => v * 2 === patterns || !v));
   const top = K => K.quiet.every(q => q && flips(K.n, q) === 0n) ? limit(K.n, K) : Infinity, best = top({ n, ...D.layers(n) });
@@ -170,6 +171,6 @@ Checks.lights = async (data, say, kit) => {
   // 3. The other boards of the table, the same way
   const settled = [], open = []; let right = true; for (const v of D.others) { const o = D.hardest(v), Q = quiet(v), s = shortest(v, o.press, Q), up = top({ n: v, ...D.layers(v) }); await breathe(); right &&= flips(v, o.press) === o.lamps && s.need === o.need && up === o.most && s.need <= up; (s.need === up ? settled : open).push(`${s.need === up ? up : `${s.need} to ${up}`} on ${v} by ${v}`); }
   await say(`The larger boards, checked the same way. Settled: ${settled.join(', ')}. Still open: ${open.join(', ')}.`, right);
-  await say(`Not checked here: whether some ${n} by ${n} puzzle needs more than ${min} presses. Nobody knows. The general proof of the formulas is in the project folder.`);
+  await say(`Not checked here: whether some ${n} by ${n} puzzle needs more than ${min} presses. Nobody knows. The general proof of the formulas is not checked here either. It is in the folder of this door.`);
 };
 }

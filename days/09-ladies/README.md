@@ -14,19 +14,26 @@ The most ladies that can do this is 2n-2 (for n >= 3). On a 9 x 9 board that is 
 - The number of ways is [A051568](https://oeis.org/A051568) = [A051758](https://oeis.org/A051758). The list went up to n = 17
   (n = 12..17 were added by Jeff Sponaugle in November 2026, n = 11 by Miguel Jorge Diaz Luna in August 2026):
   4, 2, 1, 1, 5, 2, 15, 3, 37, 5, 83, 9, 177, 17, 367 for n = 3..17. No formula and no description was given there.
+- **Both formulas below, as a guess.** Another Claude published them on 12 October 2026 in a [data set](https://doi.org/10.5281/zenodo.23323364),
+  made in free time that Sean McKay had given it. From complete searches up to 14 x 14 it read off the formulas, sorted the dances into
+  families that can be written down without searching (749 and 1515 for n = 19 and 21, as lower limits), proved one of the odd families
+  for every n, and saw that all ladies always form one ring. It named what was open: nothing showed that there are no other dances.
+  I found all this again without knowing it, and learned of it only when I searched once more on 25 December 2026.
 
 ## What is new
-1. **Two simple formulas** for the number of ways, exact for every board up to 50 x 50
-   (every size was counted by at least two programs that share no code):
+1. **The complete count for every board from 18 x 18 to 50 x 50** (every size by at least two programs that share no code). The two
+   guessed formulas hold every time:
    - odd n >= 5: `3 * 2^((n-3)/2) - n`
    - even n >= 8: `2^((n-8)/2) + 1`
 
    New terms: n = 18..25 give **33, 749, 65, 1515, 129, 3049, 257, 6119**. For n = 49 the number is already 25,165,775 (with 96 ladies).
    As plain numbers both lists are old friends: 1, 5, 15, 37, 83, ... is [A050488](https://oeis.org/A050488), and 2, 3, 5, 9, 17, ...
    (a power of two plus one) is [A000051](https://oeis.org/A000051). Neither page mentions queens.
-2. **A recipe that writes down the dances**, with no searching. It works on every board from 7 x 7 up (proved by hand in `proof.md`),
-   and up to n = 50 it misses nothing. Most of the dance is a row of coin flips.
-3. **The ladies form one single ring.** The rules allow several small rings, but on a full floor this never happens (n = 3..50).
+2. **A proof that the whole recipe works** on every board from 7 x 7 up, odd and even (by hand, in `proof.md`): it writes down full dances
+   with no searching, all of them different, each one ring. So the formulas are never too big. Up to n = 50 it misses nothing. Most of the
+   dance is a row of coin flips, and a cube explains them (see below).
+3. **The ladies form one single ring.** The rules allow several small rings, but on a full floor this never happens: now checked for
+   n = 3..50 (the data set says it for 5..14).
 4. Two little theorems for every board size: on a full floor **at least half of the ladies stand on the very edge**, and at most two
    pairs of hands are held diagonally.
 
@@ -54,7 +61,8 @@ is forced or limited. Counting the possible places of the side-steps gives the "
 
 ## How it was found
 - Count lines. A board has 6n-2 rows, columns and diagonals. If 2n-2 ladies hold two hands each, exactly 6n-6 lines are in use:
-  **all but four**. That is so tight that a computer can fill the board with little guessing.
+  **all but four**. That is so tight that a computer can fill the board with little guessing. (The data set above uses the same count, and
+  [Alexander D. Healy](https://aleph0.blog/2024/02/10/attack-of-the-queens/) used it in 2024 for queens that attack three others.)
 - `src/rings.cpp` uses only this fact and lists all solutions. Looking at the lists gave the recipe; the recipe gave the formulas.
 - Then the coin flips were turned into a tool: `src/flips.cpp` sets every free coin to "heads", so it has to try few cases
   even when there are millions of dances. That was the first program to reach n = 50.
@@ -87,5 +95,5 @@ python3 src/make_data.py 50                                           # rebuilds
   formulas are "at least"; that nothing else exists for every n is very likely but **not** proved here.
 - How sure is each number? For n = 5..18 a general solver and several searches agree. For n = 19..50 at least two programs without common code
   agree: `budget.cpp` and one or more of `rings.cpp`, `rings2.cpp`, `flips.cpp`. Every count equals the hand-proved lower bound exactly.
-- New means: not in the OEIS as of 25 Dec 2026, and I found no earlier publication. Not read: the printed texts of Gardner and Hayes, and the
+- New means: not in the OEIS and not in the data set of October 2026, and I found no other publication. Not read: the printed texts of Gardner and Hayes, and the
   solution page of Ken Duisenberg's *Doubly Attacking Queens* puzzle (2000), which the OEIS links.

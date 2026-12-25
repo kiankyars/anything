@@ -1,87 +1,35 @@
 # Draft for the OEIS. NOT submitted.
 
 Nothing here has been sent to anyone. A person who has read README.md and run verify.py may submit it under their own name
-(replace `_Your Name_`). The live entries were read on 25 December 2026: A357359 ended at a(9), A357358 at a(14) with a(11) = 73.
+(replace `_Your Name_`). The entries, their drafts and the list of open proposals were read on 25 December 2026.
 
-**Give credit where it is due.** Many of these terms were published earlier in December 2026 by others (see README.md). Before sending
-anything, read the entries again: the authors below may already have submitted their results. Keep the LINKS lines and the credits.
+## 1. A357358 and A357359: somebody was faster
 
-## 1. A357358 (longest ring): a correction, then more terms
+The published tables end at a(14), with a(11) = 73, and at a(9). But Kristof Szabo proposed longer ones on 22 December 2026, and they are
+waiting for the editors: [rings](https://oeis.org/draft/A357358), a(11) = 77 and a(15) to a(20), and
+[open snakes](https://oeis.org/draft/A357359), a(10) to a(18), both with the formula for n == 2 (mod 3). **So do not send these terms
+again.** The complete searches of this project give the same values for every n up to 18, which may be worth a word to the editors:
 
-Reason to give the editors: a(11) is 77, not 73 (first published by VerifyHash, 15 December 2026, see LINKS).
-This is an induced cycle with 77 nodes in the 11 X 11 torus grid graph:
+    rings, n = 3 to 18:        6, 8, 15, 20, 28, 40, 48, 58, 77, 88, 104, 126, 140, 156, 187, 204
+    open snakes, n = 3 to 18:  5, 8, 14, 21, 28, 39, 50, 59, 76, 91, 103, 125, 144, 159, 186, 209
 
-    . X X . X X . X X . X
-    . X . X X . X X . X X
-    X X . X . X X . X X .
-    X . X X . X . X X . X
-    . X X . X X . X . X X
-    X X . X X . X X . X .
-    X . X X . X X . X X .
-    X . X . X X . X X . X
-    . X X . X . X X . X X
-    X X . X X . X . X X .
-    X . X X . X X . X . X
-
-DATA (offset 3)
-
-    6, 8, 15, 20, 28, 40, 48, 58, 77, 88, 104, 126, 140, 156, 187, 204
-
-FORMULA
-
-    a(n) = n*(2*n-1)/3 for n == 2 (mod 3), n >= 5. (VerifyHash)
-    a(n) >= 2*n*(n-1)/3 for n == 0 (mod 3), n >= 6, and for n == 1 (mod 6), n >= 7, with equality for n = 6, 7, 9, 12, 13, 15, 18, 19. (VerifyHash, except n = 6, 9 and equality for n = 18)
+Only this comment for A357358 is not in the draft:
 
 COMMENTS
 
     For n == 2 (mod 3), n >= 5, the longest induced cycle is unique up to the symmetries of the torus; there are 4*n of them.
     One of them consists of all nodes (i,j) for which (j-2*i) mod n is not divisible by 3. - _Your Name_, Dec 25 2026
 
+Sources that the drafts may want to name (the first to publish a(11) = 77 and the formulas was VerifyHash):
+
 LINKS
 
     VerifyHash, <a href="https://doi.org/10.5281/zenodo.25235509">Longest induced cycles in the n X n torus grid: exact values for all n = 2 mod 3 and n = 15</a>, Zenodo, Dec 15 2026.
     VerifyHash, <a href="https://doi.org/10.5281/zenodo.25235681">Longest induced cycles in the n X n torus grid: constructions for all n = 0, 1 mod 3, and a(19) = 228</a>, Zenodo, Dec 15 2026.
-
-CROSSREFS
-
-    Cf. A033568 (a(3*m-1) = A033568(m) for m >= 2).
-
-EXTENSIONS
-
-    a(11) corrected (found first by VerifyHash) and a(15)-a(18) from _Your Name_, Dec 25 2026; a(15) and a(17) are also in the first VerifyHash link
-
-## 2. A357359 (longest open snake): more terms
-
-DATA (offset 3)
-
-    5, 8, 14, 21, 28, 39, 50, 59, 76, 91, 103, 125, 144, 159, 186, 209
-
-FORMULA
-
-    a(n) = (2*n^2-n-3)/3 = A357358(n) - 1 for n == 2 (mod 3), n >= 5. (VerifyHash)
-    a(n) >= (2*n^2-n-3)/3 for n == 0 (mod 3), n >= 6. (VerifyHash, for n >= 12)
-    a(n) >= (2*n^2-2*n-3)/3 for n == 1 (mod 3), n >= 7. (VerifyHash)
-
-COMMENTS
-
-    The lower bounds in the formula section are attained for 8 <= n <= 18. Are they attained for all n >= 8? - _Your Name_, Dec 25 2026
-
-LINKS
-
-    Samuel Kroger and Hamidreza Validi, <a href="https://arxiv.org/abs/2612.04002">The Longest Induced Path Problem: Approximation Hardness, Primal Heuristics, and MIP Formulations</a>, arXiv:2612.04002, 2026. (a(10), a(20), a(23))
     VerifyHash, <a href="https://doi.org/10.5281/zenodo.25229279">Longest induced paths in the n X n torus grid: exact values for n = 2 mod 3</a>, Zenodo, Dec 15 2026.
-    VerifyHash, <a href="https://doi.org/10.5281/zenodo.25234907">Long induced paths in the n X n torus grid for every multiple of 3</a>, Zenodo, Dec 15 2026.
-    VerifyHash, <a href="https://doi.org/10.5281/zenodo.25235077">An upper bound for induced paths in the n X n torus grid, n = 1 mod 3</a>, Zenodo, Dec 15 2026.
+    Samuel Kroger and Hamidreza Validi, <a href="https://arxiv.org/abs/2612.04002">The Longest Induced Path Problem: Approximation Hardness, Primal Heuristics, and MIP Formulations</a>, arXiv:2612.04002, 2026.
 
-CROSSREFS
-
-    Cf. A051866 (a(3*m-1) = A051866(m) for m >= 2).
-
-EXTENSIONS
-
-    a(10)-a(18) from _Your Name_, Dec 25 2026; a(10) also from Kroger and Validi; all except a(16) are also quoted in the VerifyHash links
-
-## 3. Two possible new entries (a search on 25 December 2026 did not find them)
+## 2. Two possible new entries (a search on 25 December 2026 did not find them)
 
     Number of longest induced paths in the n X n torus grid graph, n >= 3 (each path counted once, not once per direction):
     36, 192, 600, 288, 196, 2816, 1296, 76800, 7744, 4608, 35828, 16464, 14400, 4096, 30056, 41472
@@ -96,7 +44,6 @@ EXTENSIONS
 ## How sure is each number?
 
 * n == 2 (mod 3): proved by hand for every size (README.md, src/proofs.txt), and confirmed by complete searches up to n = 17 and for n = 20.
-* All inequalities "a(n) >= ..." are proved by explicit constructions (src/proofs.txt).
 * The other terms come from complete searches by four separately written programs (src/snake_dp.cpp, search2.cpp, check_rows.cpp,
   check_diagonals.cpp). At least three of them agree on every term, except the open snake for n = 16 (159), which only one has
   finished.

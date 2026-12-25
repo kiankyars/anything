@@ -5,23 +5,20 @@ const side = n => n * (n + 1) / 2, mod = (a, m) => ((a % m) + m) % m, ease = t =
 const WORD = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'], Cap = n => WORD[n][0].toUpperCase() + WORD[n].slice(1);
 const GIFT = ['', '', 'turtle doves', 'French hens', 'calling birds', 'gold rings', 'geese', 'swans', 'maids', 'ladies', 'lords', 'pipers', 'drummers'];
 const BOW = ['.RRR.......RRR.', 'RRRRR.....RRRRR', 'RDDRRR...RRRDDR', 'RDDDRRRRRRRDDDR', 'RRDDDRDDDRDDDRR', '.RRRRRDRDRRRRR.', '...RRRDDDRRR...', '...RRR.R.RRR...', '..RRR.....RRR..', '..RRR.....RRR..', '.RRR.......RRR.', '.RR.........RR.'];
-// Patterns found for this toy, used where the data has none of their kind: (x,y,size) in a sheet of side 1 + 2 + ... + n.
-const OURS = ['0,0,4 4,0,4 0,4,4 4,4,4 0,8,8 8,9,7 15,9,6 21,9,3 24,9,6 21,12,3 30,9,6 15,15,8 23,15,8 31,15,5 0,16,8 31,20,5 8,16,7 8,23,8 0,24,1 1,24,7 16,23,7 23,23,8 31,25,6 16,30,7 23,31,6 29,31,7 0,31,5 5,31,5 10,31,6 8,0,2 10,1,3 8,2,2 13,1,8 8,4,5 21,1,8 29,2,7', '0,0,7 7,0,6 7,6,3 10,6,3 13,7,8 21,7,7 28,7,7 35,7,6 5,7,2 5,9,4 9,9,4 35,13,7 6,13,5 11,13,2 21,14,8 29,14,6 11,15,3 14,15,7 6,18,4 10,18,4 29,20,8 1,20,5 6,22,8 1,25,5 14,22,8 22,22,7 29,28,8 22,29,1 23,29,6 1,30,6 7,30,6 13,30,5 18,30,5 13,35,8 21,35,8 29,0,7'];
 // how many patches does each upright (d = 0) or level (d = 1) line of the sheet cut through?
 const sliced = (tiles, T, d) => Array.from({ length: T }, (_, a) => tiles.filter(q => { const i = mod(a - q[d], T); return i > 0 && i < q[2]; }).length);
 // Look at one list of [x, y, size]: do one 1 x 1, two 2 x 2, ... cover every stitch of the sheet exactly once when opposite edges are joined?
-// twist: the right edge meets the left one upside down, as on a ribbon with half a turn in it. cuts: 2 = opens into a flat square, 1 = into a tube, 0 = never.
-const inspect = (tiles, twist = false) => { const n = max(...tiles.map(q => q[2])), T = side(n), own = new Int32Array(T * T).fill(-1), count = Array(n + 1).fill(0); let good = tiles.length === T;
-  tiles.forEach(([x, y, k], i) => { count[k]++; for (let c = 0; c < k * k; c++) { const X = x + c % k, Y = y + floor(c / k), p = mod(twist && X >= T ? T - 1 - Y : Y, T) * T + X % T; if (own[p] >= 0) good = false; own[p] = i; } });
+// cuts: 2 = opens into a flat square, 1 = into a tube, 0 = never.
+const inspect = tiles => { const n = max(...tiles.map(q => q[2])), T = side(n), own = new Int32Array(T * T).fill(-1), count = Array(n + 1).fill(0); let good = tiles.length === T;
+  tiles.forEach(([x, y, k], i) => { count[k]++; for (let c = 0; c < k * k; c++) { const p = mod(y + floor(c / k), T) * T + mod(x + c % k, T); if (own[p] >= 0) good = false; own[p] = i; } });
   const [x, y] = tiles.find(q => q[2] === 1) || [0, 0], at = (a, b) => own[mod(y + b, T) * T + mod(x + a, T)], beside = [at(1, 0), at(0, 1), at(-1, 0), at(0, -1)], corner = [at(1, 1), at(-1, 1), at(-1, -1), at(1, -1)];
   const wheel = new Set(beside).size < 4 ? 0 : beside.every((p, i) => p === corner[i]) ? 1 : beside.every((p, i) => p === corner[(i + 3) % 4]) ? -1 : 0; // which way do the four patches round the single stitch turn?
-  const lines = [0, 1].map(d => sliced(tiles, T, d)), fewest = lines.map(l => min(...l)); return { n, T, tiles, twist, wheel, lines, fewest, cuts: fewest.filter(c => !c).length, good: good && own.every(i => i >= 0) && count.every((c, k) => c === k) }; };
+  const lines = [0, 1].map(d => sliced(tiles, T, d)), fewest = lines.map(l => min(...l)); return { n, T, tiles, wheel, lines, fewest, cuts: fewest.filter(c => !c).length, good: good && own.every(i => i >= 0) && count.every((c, k) => c === k) }; };
 // The only two places that read data.json. First the results of the long searches; a sentence whose number is missing is left out.
-const facts = ({ results: r = {}, tube8_min_sliced: slices } = {}) => ({ slices, few: r.smallest_n_above_1?.wreath, found: r.solutions_for_n_2_to_7?.wreath || [], tried: r.n7_search_positions?.wreath });
+const facts = ({ results: r = {}, tube8_min_sliced: slices, tube8_min_sliced_above_ring: above } = {}) => ({ slices, above, few: r.smallest_n_above_1?.wreath, wreath: r.solutions_for_n_2_to_7?.wreath || [], ribbon: r.solutions_for_n_2_to_7?.ribbon || [], long: Object.values(r.n7_programs?.ribbon || {}) });
 // Then the patterns: wherever a list of [x, y, size] stands in the data, it is one. Smallest first, true wreaths before tubes before flat squares.
 const lists = (d, out = []) => { const n = Array.isArray(d) && d.length > 9 && d.every(q => Array.isArray(q) && q.length === 3 && q.every(Number.isInteger)) ? max(...d.map(q => q[2])) : 0; if (n > 4 && n < 13 && d.length > side(n) / 2 && d.length < side(n) * 2) out.push(d); else if (d && typeof d === 'object') Object.values(d).forEach(v => lists(v, out)); return out; };
-const read = d => { const all = lists(d).map(l => inspect(l)).filter(t => t.good), kind = t => t.n + '/' + t.cuts, has = new Set(all.map(kind)), ours = OURS.map(s => inspect(s.split(' ').map(q => q.split(',').map(Number)))).filter(t => !has.has(kind(t)));
-  return [...all, ...ours].sort((a, b) => a.n - b.n || a.cuts - b.cuts).map((t, id) => { const [x0, y0] = t.lines.map(l => max(0, l.indexOf(0))); return { id, n: t.n, cuts: t.cuts, flat: t.cuts === 2, tiles: t.tiles.map(([x, y, k]) => [mod(x - x0, t.T), mod(y - y0, t.T), k]) }; }); };
+const read = d => lists(d).map(inspect).filter(t => t.good).sort((a, b) => a.n - b.n || a.cuts - b.cuts).map((t, id) => { const [x0, y0] = t.lines.map(l => max(0, l.indexOf(0))); return { id, n: t.n, cuts: t.cuts, flat: t.cuts === 2, tiles: t.tiles.map(([x, y, k]) => [mod(x - x0, t.T), mod(y - y0, t.T), k]) }; });
 
 const blank = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 // one k x k patch with its seam, s pixels to a stitch
@@ -66,6 +63,7 @@ Toys['01'] = (root, data, kit) => {
       else if (up < 1) { g.fillStyle = Stitch.shade('#fffaf5', .45 + .4 * max(0, lit)); g.fillRect(-.55, -.55, 1.1, 1.1); } } // the back of the cloth is plain linen
     g.setTransform(d, 0, 0, d, 0, 0);
     if (b > .8) { const y1 = L * cx - r * cy * sx, k = D / (D - r), W = w * .3 * ease((b - .8) / .2); knot = [r * sy * k + w / 2 - W / 2, y1 * k + w / 2 - W * .32, W]; g.drawImage(bow, knot[0], knot[1], W, W * .8); }
+    if (up > .2 && up < 1) { const tube = up < .66, q = tube ? (up - .2) / .46 : (up - .66) / .34; g.globalAlpha = clamp(sin(PI * q) * 2.5); g.fillStyle = C.white; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '600 18px "Schibsted Grotesk", sans-serif'; g.fillText(tube ? 'Two edges joined: a tube' : 'All four joined: a wreath', w / 2, 20); g.globalAlpha = 1; }
   };
 
   /* ---------- the puzzle: some patches are out and lie in the tray under the sheet ---------- */
@@ -136,7 +134,7 @@ Toys['01'] = (root, data, kit) => {
   const by = k => `${k}\u00a0×\u00a0${k}`;
   const tell = () => { let a, b = '';
     if (job) { const m = job.all.length, got = job.all.filter(q => q.at).length; a = job.shown ? 'That is how they were.' : job.won ? job.own ? 'Every stitch is covered, and in your own way: it was different before!' : 'Every stitch is covered again. Well sewn!' : got ? `${Cap(got)} of ${WORD[m]} in place.` : `${Cap(m)} patches are out. Can you fit them back into the hole?`; b = live() ? 'Drag a patch into the hole, or tap it and then tap the place. Tap a patch in the hole to take it out again.' : `Ready for another hole, with ${WORD[level]} patches?`; }
-    else if (fam === 1) { a = 'One partridge, a single stitch. The four patches around it turn like a pinwheel.'; b = 'They do so in every pattern. In a mirror the pinwheel turns the other way, so no pattern is its own mirror image.'; }
+    else if (fam === 1) { a = 'One partridge, a single stitch. The four patches around it turn like the sails of a windmill.'; b = 'They always do. In a mirror the windmill turns the other way, so none of these patterns is its own mirror image.'; }
     else if (fam) { const k = fam, s = side(k); a = `${Cap(k)} ${GIFT[k]} of ${by(k)} stitches: ${kit.fmt(k ** 3)}. With all smaller ones: ${kit.fmt(s * s)}\u00a0= ${by(s)}.`; b = 'Tap the same patch again to bring the others back.'; }
     else if (goal) { a = fresh ? `One patch of ${by(1)}, two of ${by(2)}, up to ${WORD[t.n]} of ${by(t.n)}. Drag the wreath sideways!` : 'Now it has no edges. Drag it sideways: the pattern runs round and round.'; b = fresh || !few ? 'The gold thread shows where the edges met. Tap a patch to count its family.' : `Even without edges, 2 to ${few - 1} sizes never fit. You need\u00a0${few}. The gold thread marks the old edges.`; }
     else { const c = told = cuts(); b = (least ? `It can never be none: this pattern fits only when ${t.cuts ? 'two of ' : ''}its edges are joined. ` : 'Tap a patch to count its family. ') + 'Find the single stitch and tap it!';
@@ -159,40 +157,82 @@ Toys['01'] = (root, data, kit) => {
   return () => { stop?.(); io.disconnect(); pic.stop(); };
 };
 
-// Every way to put one 1 x 1, two 2 x 2, ... n n x n on a sheet of side T whose opposite edges are joined. row[y] has a 1 for every bare cell.
-const hunt = async (n, rest) => {
-  const T = side(n), full = 2 ** T - 1, row = new Int32Array(T).fill(full), left = Array.from({ length: n + 1 }, (_, k) => k), turn = (v, s) => s ? (v << s | v >>> T - s) & full : v;
-  let area = T * T, found = 0, steps = 0, begun = 0, clock = performance.now();
-  const fits = (x, y, k) => { const m = turn(2 ** k - 1, x); for (let j = 0; j < k; j++) if ((row[(y + j) % T] & m) !== m) return false; return true; };
-  const lay = (x, y, k, d) => { const m = turn(2 ** k - 1, x); for (let j = 0; j < k; j++) row[(y + j) % T] ^= m; left[k] -= d; area -= d * k * k; };
-  const fill = function* () { // a generator, so that the page can breathe in the middle of it
-    steps++; if (!(steps & 255) && performance.now() - clock > 40) yield; if (!area) { found++; return; }
-    let sums = 1, few = 99, X, Y, right, low, sizes; for (let k = 1; k <= n; k++) for (let i = 0; i < left[k]; i++) sums |= sums << k; // bit w: the patches left can make a row of width w
-    for (let y = 0; y < T; y++) if (row[y]) for (let o = 0; o < 4; o++) { // a bare cell with covered cells beside it and above (or below) it is a corner: its patch must have its own corner there
-      const r = o & 1, l = o & 2, edge = row[y] & ~row[l ? (y + 1) % T : (y + T - 1) % T];
-      for (let c = edge & ~turn(row[y], r ? T - 1 : 1); c; c &= c - 1) { const x = 31 - Math.clz32(c & -c), e = turn(edge, r ? T - 1 - x : (T - x) % T), run = r ? Math.clz32(~(e << 32 - T)) : 31 - Math.clz32(~e & e + 1), shut = !(row[y] >> (r ? x - run + T : x + run) % T & 1);
-        if (shut && !(sums >> run & 1)) return; let count = 0, set = 0; // walls on both sides: the patches in this gap must add up to its width
-        for (let k = n; k; k--) if (left[k] && (!shut || k <= run && sums >> run - k & 1) && fits(r ? (x - k + 1 + T) % T : x, l ? (y - k + 1 + T) % T : y, k)) { count++; set |= 1 << k; }
-        if (!count) return; if (count < few) { few = count; X = x; Y = y; right = r; low = l; sizes = set; } } }
-    for (let k = n; k; k--) if (sizes >> k & 1) { const x = right ? (X - k + 1 + T) % T : X, y = low ? (Y - k + 1 + T) % T : Y; lay(x, y, k, 1); yield* fill(); lay(x, y, k, -1); } };
-  lay(0, 0, 1, 1); // the single stitch; around it always a pinwheel of four patches (the other way round is its mirror image); of each pinwheel and its quarter turns we need only one
-  for (let a = n; a > 1; a--) for (let b = a; b > 1; b--) for (let c = a; c > 1; c--) for (let d = a; d > 1; d--) { const ring = [a, b, c, d], turned = i => [...ring.slice(i), ...ring.slice(0, i)].join() > ring.join(); if (turned(1) || turned(2) || turned(3)) continue;
-    const four = [[1, 0, a], [T + 1 - b, 1, b], [T - c, T + 1 - c, c], [0, T - d, d]], laid = [];
-    for (const [x, y, k] of four) if (left[k] && fits(x % T, y % T, k)) { lay(x % T, y % T, k, 1); laid.push([x % T, y % T, k]); } if (laid.length === 4) { begun++; for (const pause of fill()) { await rest(); clock = performance.now(); } } for (const q of laid.reverse()) lay(...q, -1); }
-  return { found, steps, begun }; };
+// ---------- the search behind "Check it here" ----------
+// Fills a sheet of W x H stitches whose opposite edges are joined, with left[k] patches of size k, in every possible way. With twin, the sheet is a ribbon with half a twist,
+// H - 1 high and seen for two laps: every patch shows a second time, half of W further on and upside down, and the last level line is the wall.
+const sewing = (W, H, left, twin = false) => {
+  // Lines 0 .. H-1 are level, H .. H+W-1 upright. bare[i]: one bit for every bare stitch of line i; gaps[g], gaps[64 + g]: how many level, upright bare stretches have length g
+  const n = left.length - 1, copies = twin ? 2 : 1, bare = new Int32Array(H + W), gaps = new Int32Array(128), known = new Map(), fullW = 2 ** W - 1, fullH = 2 ** H - 1, S = { steps: 0, found: 0, begun: 0 };
+  bare.fill(fullW, 0, H); bare.fill(twin ? fullH >> 1 : fullH, H); if (twin) bare[H - 1] = 0; gaps[W] = twin ? H - 1 : H; gaps[64 + (twin ? H - 1 : H)] = W;
+  // lost[i]: a patch of size k is n - k short of the biggest one. A line that loses more than n in all needs one patch more; allow: how many of those there may be, level and upright
+  const lost = new Int32Array(H + W), price = Int32Array.from({ length: 200 }, (_, v) => max(0, ceil(v / n) - 1)), paid = [0, 0], allow = [1e9, 1e9];
+  const turn = (v, s, w, full) => s ? (v << s | v >>> w - s) & full : v, up = v => 31 - Math.clz32(~v & v + 1), down = (v, w) => Math.clz32(~(v << 32 - w)); // turn a line round; bare stitches at its lower, at its upper end
+  const weight = left.map((_, k) => left.slice(0, k).reduce((a, b) => a * (b + 1), 1)); let miss = 0, key = 0, a = null; left.forEach((c, k) => { miss += copies * c * k; key += c * weight[k]; });
+  // a[g]: at least how many of the patches left fill a stretch of length g? (99: impossible)
+  const least = () => { a = known.get(key); if (a) return; known.set(key, a = new Uint8Array(64).fill(99)); a[0] = 0; for (let k = 1; k <= n; k++) for (let i = left[k] * copies; i; i--) for (let g = 63; g >= k; g--) a[g] = min(a[g], a[g - k] + 1); };
+  const cover = (i, w, full, h, p, k, c) => { const m = turn(2 ** k - 1, p, w, full), v = bare[i] | m; bare[i] ^= m; paid[h >> 6] -= price[lost[i]]; paid[h >> 6] += price[lost[i] += c * (n - k)];
+    if (v === full) { gaps[h + w] -= c; gaps[h + w - k] += c; } // a stretch falls apart into two (c = 1) or grows together again (c = -1)
+    else { const d = down(turn(v, p ? w - p : 0, w, full), w), u = up(turn(v, (2 * w - p - k) % w, w, full)); gaps[h + d + k + u] -= c; gaps[h + d] += c; gaps[h + u] += c; } };
+  const one = (x, y, k, c) => { for (let j = 0; j < k; j++) { cover((y + j) % H, W, fullW, 0, x, k, c); cover(H + (x + j) % W, H, fullH, 64, y, k, c); } };
+  const put = (x, y, k, c) => { one(x, y, k, c); if (twin) one((x + W / 2) % W, H - 1 - y - k, k, c); left[k] -= c; miss -= copies * c * k; key -= c * weight[k]; least(); };
+  const fits = (x, y, k) => { const m = turn(2 ** k - 1, x, W, fullW); for (let j = 0; j < k; j++) if ((bare[(y + j) % H] & m) !== m) return false;
+    let p = paid[0], q = paid[1]; for (let j = 0; j < k; j++) { const r = lost[(y + j) % H], c = lost[H + (x + j) % W]; p += price[r + n - k] - price[r]; q += price[c + n - k] - price[c]; } return p <= allow[0] && q <= allow[1]; };
+  // The counting trick: the patches left cross `miss` lines in each direction, and the bare stretches need at least `sum`. Too few? Then there is no hope.
+  const hope = () => { for (let d = 0; d < 2; d++) { let sum = 0; for (let g = d ? H : W; g; g--) if (gaps[64 * d + g]) sum += gaps[64 * d + g] * a[g]; if (sum > miss) return false; } return true; };
+  const X = new Int32Array(99), Y = new Int32Array(99), O = new Int32Array(99), todo = new Int32Array(99), at = new Int32Array(99); let depth = -1;
+  // A bare stitch with covered ones beside it and above (or below) it is a corner: its patch must have its own corner there. Which corner leaves the fewest choices?
+  const look = () => { S.steps++; const D = ++depth; todo[D] = at[D] = 0; if (!miss) { S.found++; return; } let few = 99;
+    for (let y = 0; y < H; y++) { const v = bare[y]; if (v) for (let l = 0; l < 2; l++) { const edge = v & ~bare[l ? (y + 1) % H : (y + H - 1) % H]; if (edge) for (let r = 0; r < 2; r++) for (let c = edge & ~turn(v, r ? W - 1 : 1, W, fullW); c; c &= c - 1) {
+      const x = 31 - Math.clz32(c & -c), g = r ? down(turn(edge, W - 1 - x, W, fullW), W) : up(turn(edge, (W - x) % W, W, fullW)), shut = !(v >> (r ? x - g + W : x + g) % W & 1); // shut: walls on both sides, so the patches must add up to g
+      let count = 0, set = 0; for (let k = shut ? min(g, n) : n; k; k--) if (left[k] && (!shut || a[g - k] < 99) && fits(r ? (x - k + 1 + W) % W : x, l ? (y - k + 1 + H) % H : y, k)) { count++; set |= 1 << k; }
+      if (!count) { todo[D] = 0; return; } if (count < few) { few = count; X[D] = x; Y[D] = y; O[D] = l * 2 + r; todo[D] = set; if (count === 1) return; } } } } };
+  const lift = patches => { for (let i = patches.length; i--;) put(...patches[i], -1); };
+  return { S, allow, lift, bareLine: i => bare[i] > 0,
+    lay: patches => { least(); for (let i = 0; i < patches.length; i++) { const [x, y, k] = patches[i]; if (left[k] && fits(x, y, k)) put(x, y, k, 1); else { lift(patches.slice(0, i)); return false; } } return true; }, // false: they do not even fit
+    begin: () => { S.begun++; if (hope()) look(); },
+    go: more => { for (const end = S.steps + more; depth >= 0;) { const D = depth, r = O[D] & 1, l = O[D] & 2, place = (k, c) => put(r ? (X[D] - k + 1 + W) % W : X[D], l ? (Y[D] - k + 1 + H) % H : Y[D], k, c); // at most so many steps; true when every way has been tried
+      if (at[D]) { place(at[D], -1); at[D] = 0; } if (S.steps >= end) return false; if (!todo[D]) { depth--; continue; } const k = 31 - Math.clz32(todo[D]); todo[D] ^= 1 << k; place(at[D] = k, 1); if (hope()) look(); } return true; } }; };
+// the single stitch at (0, y) with its windmill of four patches
+const mill = ([a, b, c, d], y, W, H) => [[0, y, 1], [1, y, a], [W + 1 - b, y + 1, b], [W - c, y + 1 - c, c], [0, y - d, d]].map(([x, z, k]) => [x % W, mod(z, H), k]);
+const mills = function* (n) { for (let a = n; a > 1; a--) for (let b = n; b > 1; b--) for (let c = n; c > 1; c--) for (let d = n; d > 1; d--) yield [a, b, c, d]; };
 
 Checks['01'] = async (data, say, kit) => {
-  const known = facts(data), by = k => `${k}\u00a0×\u00a0${k}`, all = lists(data).map(l => { const t = inspect(l); return t.good ? t : inspect(l, true); }), bad = all.filter(t => !t.good).length, bent = all.filter(t => t.good && t.twist).length;
-  if (bad) await say(`${bad} of the ${all.length} patterns in the data ${bad > 1 ? 'have' : 'has'} a gap, an overlap or a wrong patch!`, false);
-  const shown = read(data).map(t => inspect(t.tiles)); for (const n of new Set(shown.map(t => t.n))) { const list = shown.filter(t => t.n === n), T = side(n), some = c => list.filter(t => t.cuts === c), start = l => l.length === 1 ? 'One of them' : Cap(l.length) + ' of them';
-    await say(`Sizes 1 to ${n}, ${list.length > 1 ? list.length + ' patterns: in each,' : 'one pattern:'} every one of the ${kit.fmt(T * T)} stitches is covered exactly once, by one patch of ${by(1)}, two of ${by(2)}, and so on up to ${WORD[n]} of ${by(n)}.`, list.every(t => t.good));
-    const wreath = some(0), tube = some(1); if (wreath.length) await say(`${start(wreath)} can never be opened without cutting a patch: each of the ${T} upright and ${T} level lines goes through at least ${WORD[min(...wreath.flatMap(t => t.fewest))]}.`, true);
-    if (tube.length) { const c = min(...tube.map(t => max(...t.fewest))); await say(`${start(tube)} can be opened into a tube, but no further: each of the ${T} cuts along the tube goes through at least ${WORD[c]} patches.`, n !== 8 || !known.slices || c === known.slices); } }
-  const turn = d => shown.filter(t => t.wheel === d).length; await say(`In ${shown.length > 1 ? `all ${shown.length} patterns` : 'it'} the four patches around the single stitch form a pinwheel: ${turn(1)} turn one way, ${turn(-1)} the other. A mirror would swap the two, so none is its own mirror image.`, !turn(0));
-  if (bent) await say(`${bent} more ${bent > 1 ? 'patterns fit' : 'pattern fits'} on a ribbon with half a twist in it, again with every stitch covered exactly once.`, true);
-  await say('Now from scratch: which wreaths are possible with fewer sizes? The four patches around the single stitch always form a pinwheel, so we try every pinwheel and fill the rest in every possible way.');
-  let last = 0, times = 0; for (let n = 2; n <= 6; n++) { const r = await hunt(n, () => kit.wait(0)); times = round(r.steps / last); last = r.steps; await say(`Sizes 1 to ${n}: ${kit.fmt(r.begun)} pinwheel${r.begun === 1 ? '' : 's'}, ${kit.fmt(r.steps)} step${r.steps === 1 ? '' : 's'}, ${r.found ? kit.fmt(r.found) + ' wreaths' : 'no wreath'}.`, r.found === (known.found[n - 2] ?? 0)); }
-  await say('Every flat square and every tube can be bent into a wreath, so these sizes fail there too.');
-  await say(`Not checked here: sizes 1 to 7. ` + (known.tried ? `That search went through ${kit.fmt(known.tried)} positions on a larger computer and found ${known.found[5] ? kit.fmt(known.found[5]) + ' wreaths' : 'no wreath'}.` : `The last step up took ${kit.fmt(times)} times as much work, and the next one is steeper still.`));
+  const known = facts(data), by = k => `${k}\u00a0×\u00a0${k}`, sum = (a, f = v => v) => a.reduce((s, v) => s + f(v), 0), F = kit.fmt, many = (c, one, more = one + 's') => `${F(c)} ${c === 1 ? one : more}`;
+  const all = lists(data).map(inspect), bad = all.filter(t => !t.good).length; if (bad || !all.length) await say(all.length ? `${bad} of the ${all.length} patterns in the data ${bad > 1 ? 'have' : 'has'} a gap, an overlap or a wrong patch!` : 'There is no pattern in the data!', false);
+  // 1. the patterns of this page
+  const shown = read(data).map(t => inspect(t.tiles)); for (const n of new Set(shown.map(t => t.n))) { const list = shown.filter(t => t.n === n), T = side(n), some = c => list.filter(t => t.cuts === c), start = l => l.length === 1 ? 'One of them' : Cap(l.length) + ' of them', [wreath, tube] = [some(0), some(1)];
+    await say(`Sizes 1 to ${n}, ${list.length > 1 ? list.length + ' patterns: in each,' : 'one pattern:'} every one of the ${F(T * T)} stitches is covered exactly once, by one patch of ${by(1)}, two of ${by(2)}, and so on up to ${WORD[n]} of ${by(n)}.`, list.every(t => t.good));
+    if (wreath.length) await say(`${start(wreath)} can never be opened without cutting a patch: each of the ${T} upright and ${T} level lines goes through at least ${WORD[min(...wreath.flatMap(t => t.fewest))]}.`, wreath.every(t => min(...t.fewest) > 0));
+    if (tube.length) { // level lines that cut nothing split a tube into rings; a ring can be turned by itself
+      const c = min(...tube.map(t => max(...t.fewest))), rings = min(...tube.map(({ tiles, lines }) => { const d = lines[0].includes(0) ? 0 : 1, zero = lines[d].flatMap((c, i) => c ? [] : [i]); return max(...zero.map((z, i) => min(...sliced(tiles.filter(q => mod(q[d] - z, T) < (zero[i + 1] ?? zero[0] + T) - z), T, 1 - d)))); }));
+      await say(`${start(tube)} can be opened into a tube, but no further: each of the ${T} cuts along the tube goes through at least ${WORD[c]} patches, or ${WORD[rings]} if you turn its rings against each other first.`, rings > 0 && (n !== 8 || c === (known.slices ?? c) && rings === (known.above ?? rings))); } }
+  const turn = d => shown.filter(t => t.wheel === d).length; await say(`In ${shown.length > 1 ? `all ${shown.length} patterns` : 'it'} the four patches around the single stitch form a windmill: ${turn(1)} turn one way, ${turn(-1)} the other. A mirror would swap the two, so none is its own mirror image.`, shown.length > 0 && !turn(0));
+  // 2. small cases from scratch: every windmill to begin with, the rest in every possible way
+  let clock = performance.now(); const rest = async () => { if (performance.now() - clock > 50) { await kit.wait(0); clock = performance.now(); } };
+  const tryAll = async (S, starts) => { for (const p of starts) { if (S.lay(p)) { S.begin(); while (!S.go(500)) await rest(); S.lift(p); } await rest(); } return S.S; }, upTo = n => Array.from({ length: n + 1 }, (_, k) => k);
+  const first = r => [1, 2, 3].every(i => [...r.slice(i), ...r.slice(0, i)].join('') <= r.join('')), wreath = (T, left, all) => tryAll(sewing(T, T, left), [...mills(left.length - 1)].filter(r => all || first(r)).map(r => mill(r, 0, T, T))); // quarter turns of a windmill need no second try
+  const test = await wreath(16, [0, 1, 0, 3, 2, 3, 2, 1], true); await say(`Now a search from scratch. First a test that it can find something: one patch of size 1, three of 3, two of 4, three of 5, two of 6 and one of 7 do fit on a wreath of ${by(16)}. It finds ${many(test.found, 'way')}, not counting mirror images.`, test.found > 0);
+  const none = found => found ? `${many(found, 'solution')}!` : 'no solution', and = a => a.join(', ').replace(/, ([^,]+)$/, ' and $1'), small = []; for (let n = 2; n <= 6; n++) small.push(await wreath(side(n), upTo(n)));
+  await say(`Wreaths of 2, 3, 4, 5 and 6 sizes: ${and(small.map(r => r.begun))} windmills to begin with, then every possible way to go on. That takes ${F(sum(small, r => r.steps))} steps and gives ${none(sum(small, r => r.found))}.`, small.every((r, i) => r.found === known.wreath[i]));
+  // 3. seven sizes on the wreath
+  const n = 7, T = side(n), m = v => mod(v, T), squares = upTo(n).slice(1).map(k => k * k), S1 = sewing(T, T, upTo(n)), one = []; S1.allow[1] = 0; // no upright line may cross more than five
+  for (const [b, s, t, d] of [[6, 7, 7, 7], [7, 6, 7, 7]]) for (let i = 0; i < s; i++) for (let j = 0; j < t; j++) one.push([[0, 0, 1], [m(1 - b), 1, b], [m(-i), 1 + b, s], [m(-j), 1 + b + s, t], [0, T - d, d]]);
+  await say(`Seven sizes, ${by(T)} stitches. A patch of size k lies on k upright lines of stitches. So the ${T} upright lines cross ${squares.join(' + ')} = ${sum(squares)} patches, ${sum(squares) / T} each on average. Fewer than ${T / n} is impossible, and ${T / n} means four patches of ${by(7)}.`, sum(squares) === 5 * T);
+  const r1 = await tryAll(S1, one); await say(`Case 1: every upright line crosses exactly five. Then the line of the single stitch is 1 + 6 + 7 + 7 + 7. ${F(one.length)} ways to begin, ${many(r1.steps, 'step')}: ${none(r1.found)}. If every level line crosses exactly five, turn the wreath by a quarter: the same case.`, !r1.found && r1.begun === one.length);
+  await say(`Case 2: some upright line and some level line cross four patches of ${by(7)} each. They share one, so all seven lie in a cross. This takes a few seconds.`);
+  const ways = [], S2 = sewing(T, T, upTo(n)); for (let a = -6; a < 7; a++) for (let b = -6; b < 7; b++) for (let c = -6; c < 7; c++) if (max(0, a, b, c) - min(0, a, b, c) < 7) ways.push([a, b, c]); // how far the other three of a line are shifted against the shared one
+  const id = ([a, b, c]) => (a * 13 + b) * 13 + c, flips = ways.map(([a, b, c]) => [[a, b, c], [-a, -b, -c], [c, b, a], [-c, -b, -a]].map(id)), pair = (p, q) => p * 1e4 + q; let crosses = 0;
+  for (let i = 0; i < ways.length; i++) { const u = ways[i], U = flips[i], post = [[0, 0, 7], [m(u[0]), 7, 7], [m(u[1]), 14, 7], [m(u[2]), 21, 7]]; S2.lay(post);
+    for (let j = 0; j < ways.length; j++) { const v = ways[j], V = flips[j], me = pair(U[0], V[0]); // of a cross and its mirror images and turns we need only one; a level ring without a step can be turned by itself
+      if (V[0] ? !U[0] || max(pair(U[1], V[2]), pair(U[2], V[1]), pair(U[3], V[3]), pair(V[0], U[0]), pair(V[2], U[1]), pair(V[1], U[2]), pair(V[3], U[3])) > me : u[0] || max(id([0, -u[1], -u[2]]), id([0, u[1] - u[2], -u[2]]), id([0, u[2] - u[1], u[2]])) > U[0]) continue;
+      crosses++; const beam = [[7, m(v[0]), 7], [14, m(v[1]), 7], [21, m(v[2]), 7]]; if (!S2.lay(beam)) continue;
+      for (const d of [0, 1]) { S2.allow[d] = 0; for (let q = 0; q < T; q++) if (!S2.bareLine(d * T + q)) S2.allow[d]++; } // each line of four pays for one patch above five on another line
+      S2.begin(); while (!S2.go(500)) await rest(); S2.lift(beam); } S2.lift(post); await rest(); }
+  const r2 = S2.S; await say(`${F(crosses)} crosses, ${F(r2.begun)} of them possible, ${many(r2.steps, 'step')}: ${none(r2.found)}.${r1.found + r2.found ? '' : ' So seven sizes never fit on a wreath.'}`, !r2.found && r1.found + r2.found === known.wreath[5]);
+  await say('A flat cloth or a tube that fits can always be closed into a wreath. So up to seven sizes never fit there either.', !r1.found && !r2.found);
+  // 4. the ribbon with half a twist
+  let turns = 0, hits = 0, upto = 5; for (let n = 2; n <= upto; n++) { const T = side(n), starts = []; for (let y = 1; 2 * y < T; y++) for (const r of mills(n)) if (y + r[0] <= T && y + 1 + r[1] <= T && y + 1 >= r[2] && y >= r[3]) starts.push(mill(r, y, 2 * T, T + 1)); const r = await tryAll(sewing(2 * T, T + 1, upTo(n), true), starts); turns += r.begun; hits += r.found; }
+  await say(`Ribbons with half a twist, of 2, 3, 4 and 5 sizes: ${F(turns)} windmills to begin with, ${none(hits)}.`, hits === sum(known.ribbon.slice(0, upto - 1)));
+  await say(`Not checked here: six and seven sizes on the ribbon. ${known.long.length > 1 ? `For seven, ${WORD[known.long.length]} separate programs on a larger computer tried ${and(known.long.sort((a, b) => a - b).map(v => F(round(v / 1e6))))} million positions and found ${known.ribbon[5] ? many(known.ribbon[5], 'solution') : 'nothing'}.` : ''}`);
 };
 }

@@ -1,7 +1,7 @@
 // Seven swans a-swimming: every swan wants a lake of its own. What is the smallest island with n lakes, and how many are there?
 {
-// The only two places that know the layout of data.json.
-// read(data)[7] = { n: squares, different: islands, fixed: islands if turned and mirrored copies count too, boxes, pictures: [rows, ...], all: is that every one? }
+// The only two functions that know the layout of data.json.
+// read(data)[7] = { n: squares, different: islands, fixed: islands if turned and mirrored copies count too, boxes: counts for every size of box, as in the data, pictures: [rows, ...], all: is that every one? }
 const read = data => Object.fromEntries(data.table.map(r => [r.lakes, { n: r.squares, different: r.islands, fixed: r.fixed, boxes: r.boxes, all: !!data.islands[r.lakes], pictures: (data.islands[r.lakes] || data.samples[r.lakes] || []).map(p => p.split('/')) }]));
 // The endless families of islands that are the only ones of their size, each the double of the one before: [[lakes, rows], ...]
 const families = data => [data.family, data.family.older_family, data.family.third_family].map(f => f.pictures.map((p, i) => [f.lakes[i], p.split('/')]));
@@ -25,6 +25,8 @@ const test = r => { const N = Math.max(r.length, r[0].length), land = new Uint8A
 const crop = (N, land) => { const q = [...land.keys()].filter(q => land[q]), xs = q.map(q => q % N), x = Math.min(...xs), y = q[0] / N | 0, rows = []; for (let r = y; r <= (q.at(-1) / N | 0); r++) rows.push([...land.slice(r * N + x, r * N + Math.max(...xs) + 1)].map(v => v ? '#' : '.').join('')); return { rows, x, y }; };
 // Doubling: every square moves twice as far, land fills the gaps next to land, and a lake opens between every four squares.
 const twice = r => Array.from({ length: 2 * r.length - 1 }, (_, y) => Array.from({ length: 2 * r[0].length - 1 }, (_, x) => !(x % 2 && y % 2) && (r[y >> 1][x >> 1] === '#' || r[y + 1 >> 1][x + 1 >> 1] === '#') ? '#' : '.').join(''));
+// Cut off the two squares beside a missing corner: one lake less, two squares less. All the ways to do it, for each corner of the box.
+const trim = r => { const out = []; for (let k = 0; k < 4; k++, r = turn(r)) if (r[0][0] !== '#' && r[0][1] === '#' && r[1][0] === '#' && r[1][1] !== '#') out.push(['..' + r[0].slice(2), '.' + r[1].slice(1), ...r.slice(2)]); return out; };
 const won = {}, displayed = new Set(); let feast = false;                   // golden swans: won[lakes] = names of the islands you built; the names of those you were shown; was there a feast for all seven?
 
 /* ---------- needlework ---------- */
@@ -156,6 +158,8 @@ Toys['07'] = (root, data, kit) => {
   const more = button('', () => { fresh = false; show(by === 'us' ? nr + 1 : Math.max(0, nr)); }, 'gold'), larger = button('Double it', double, 'alt'); more.style.cssText = 'flex:1;padding-inline:8px'; larger.style.cssText = 'padding-inline:14px';
   const clear = button('Clear', () => { fresh = big = false; finish(); place(['.'], 9); by = 'you'; sweep(); update(); label(); }, 'alt'); clear.style.cssText = 'margin-left:auto';
   const label = () => { more.textContent = by !== 'us' ? `Smallest with ${many(h, 'lake')}` : best[h].pictures.length > 1 ? `Another with ${many(h, 'lake')}` : 'Turn it around'; const r = seen.squares && crop(N, land).rows; larger.disabled = !r || side(r) < 2; };
+  // Not every number of lakes has a picture in the data. Doubling and trimming gives some more, tested like everything else: one of the 46,890,392 with 60 lakes, for example.
+  for (const k of [10, 11, 12, 13, 14, 15]) for (const p of pages(k)) if (!stays(p)) break; else for (const r of [twice(p), ...trim(twice(p))]) { const f = test(r), b = best[f.lakes.length]; if (b && !b.pictures.length && small(f)) b.pictures.push(r); }
   const numbers = Object.keys(best).map(Number).filter(k => best[k].pictures.length), pick = stepper('Lakes', numbers, h - 1, v => { h = v; fresh = false; show(0); }), acts = btns(more, larger); pick.append(clear); acts.style.maxWidth = pick.style.maxWidth = '27rem';
   root.append(say, sea.el, acts, pick, el('p', { class: 'dim' }, 'Tap or drag to raise or sink land. Corners do not join land, but they do stop water. Build a smallest island yourself to win its golden swan.'));
   show(0); if (all() && !feast) parade();
@@ -173,37 +177,49 @@ Toys['07'] = (root, data, kit) => {
   return () => { stop(); eye.disconnect(); sea.stop(); };
 };
 
-// Every island in a box of w x l squares that leaves `sea` squares of the box to the sea and wastes nothing, or exactly `waste` (the check explains this).
-// The box is filled square by square. c remembers the last square of each column: 0 sea, no land yet; 1 sea under land; 2 lake; 3, 4, ... land, equal numbers are joined. Yields null now and then: time for a pause.
-function* build(w, l, sea, waste = 0) {
-  let steps = 0;
-  const dead = Array.from({ length: w * l }, () => new Set()), tidy = c => { let k = 3, out = ''; const name = {}; for (const v of c) out += v < 3 ? v : name[v] ??= k++; return out; };
-  const walk = function* (at, box, c, met, sea, waste) {
-    if (at === w * l) { if (!sea && !waste && /^[13]*3[13]*$/.test(c)) yield box.match(new RegExp(`.{${w}}`, 'g')); return; }
-    const key = c + met + sea + '.' + waste; if (dead[at].has(key)) return; if (++steps % 1000 === 0) yield null;
-    const x = at % w, up = +c[x], left = x ? +c[x - 1] : 0, end = x === w - 1, put = (row, v) => tidy(row.slice(0, x) + v + row.slice(x + 1)); let some = false;
-    const land = (up === 1) + (left < 2 && met) + (up > 2 && up === left), pond = (up === 2) + (left === 2), alone = up > 2 && c.indexOf(up) === c.lastIndexOf(up);
-    if (land <= waste) for (const r of walk(at + 1, box + '#', put(up > 2 && left > 2 ? c.replaceAll(left, up) : c, up > 2 ? up : left > 2 ? left : 9), !end, sea, waste - land)) { if (r) some = true; yield r; }
-    if (!alone && up > 1 && left > 1 && !end && at < w * l - w && pond <= waste) for (const r of walk(at + 1, box + 'o', put(c, 2), met, sea, waste - pond)) { if (r) some = true; yield r; }
-    if (!alone && sea && up !== 2 && left !== 2 && (met || !end)) for (const r of walk(at + 1, box + '.', put(c, up ? 1 : 0), met && !end, sea - 1, waste)) { if (r) some = true; yield r; }
-    if (!some) dead[at].add(key);
-  };
-  yield* walk(0, '', '0'.repeat(w), false, sea, waste);
-}
+// Every island in a box of w x l squares that leaves `sea` squares of the box to the sea and wastes nothing, or exactly `waste` (the check explains this), as strings of w x l signs.
+// The box is filled square by square. A situation is c, the last square of each column (0 sea, no land yet; 1 sea under land; 2 lake; 3, 4, ... land, equal numbers are joined),
+// whether this row has met land, and the sea and the waste that are left. Equal situations are kept only once. pause() lets the page breathe; if it returns true, the time is over.
+const build = async (w, l, sea, waste, pause) => {
+  if (w > 13) throw new Error('this box is too wide for the short search');  // the keys below would no longer fit into 53 bits
+  const size = w * l, layers = [[{ c: Array(w).fill(0), met: 0, sea, waste, to: [], ok: false }]]; let steps = 0;
+  for (let q = 0; q < size; q++) {
+    const x = q % w, end = x === w - 1, known = new Map(), next = []; layers.push(next);
+    for (const v of layers[q]) {
+      if (++steps % 256 === 0 && await pause()) return null;
+      const c = v.c, met = v.met, up = c[x], left = x ? c[x - 1] : 0;
+      const put = (sign, now, old, join, met, sea, waste) => {               // square x becomes `now`, and the land that was called `old` is called `join`; then the pieces get the names 3, 4, ... from left to right
+        const row = Array(w), names = [0, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0]; let k = 3, key = 0;
+        for (let i = 0; i < w; i++) { let a = i === x ? now : c[i]; if (a === old) a = join; if (a > 2) a = names[a] ||= k++; row[i] = a; key = key * 11 + a; }
+        if (end) met = 0; key = ((key * 2 + met) * 64 + sea) * 2 + waste; let n = known.get(key); if (!n) { n = { c: row, met, sea, waste, to: [], ok: false }; known.set(key, n); next.push(n); } v.to.push([sign, n]); };
+      const land = (up === 1) + (left < 2 && met > 0) + (up > 2 && up === left), pond = (up === 2) + (left === 2);   // waste: land again after the sea, a ring of land, two lake squares side by side
+      if (land <= v.waste) put('#', up > 2 ? up : left > 2 ? left : 10, up > 2 && left > 2 ? left : -1, up, 1, v.sea, v.waste - land);
+      if (up > 2 && c.indexOf(up) === c.lastIndexOf(up)) continue;            // water here would cut a piece of land off
+      if (up > 1 && left > 1 && !end && q < size - w && pond <= v.waste) put('o', 2, -1, 0, met, v.sea, v.waste - pond);
+      if (v.sea && up !== 2 && left !== 2 && (met || !end)) put('.', up ? 1 : 0, -1, 0, met, v.sea - 1, v.waste);
+    }
+    for (const v of layers[q]) v.c = null;
+  }
+  for (const v of layers[size]) v.ok = !v.sea && !v.waste && v.c.includes(3) && v.c.every(a => a === 1 || a === 3);   // one piece of land, and no open lake at the lower edge
+  for (let q = size; q--;) { for (const v of layers[q]) v.ok = v.to.some(m => m[1].ok); if (await pause()) return null; }
+  const found = [], walk = (v, box) => { if (box.length === size) found.push(box); else for (const [sign, n] of v.to) if (n.ok) walk(n, box + sign); }; if (layers[0][0].ok) walk(layers[0][0], ''); return found;
+};
 Checks['07'] = async (data, say, kit) => {
   const best = read(data), last = Math.max(...Object.keys(best).map(Number)), { fmt, wait } = kit, begin = performance.now(); let t = begin;
   const rest = async () => { if (performance.now() > t + 40) { await wait(0); t = performance.now(); } }, list = a => a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : `${a[0]}`;
 
-  // 1. No theory: grow every island square by square. An island of n squares with j joined sides and p grid points has 1 + 3n - j - p lakes (Euler).
-  const M = 14, W = 2 * M + 3, PARTS = 60, taken = new Uint8Array(W * (M + 2)), land = taken.slice(), used = new Uint8Array((W + 1) * (M + 3)), count = Array.from({ length: M + 1 }, () => []), first = W + M + 1, open = [first];
-  let part = 0, turnOf = 0, drawn = 0; for (let q = 0; q <= first; q++) taken[q] = 1; for (let y = 0; y < M + 2; y++) taken[y * W] = taken[y * W + W - 1] = 1;   // the first square is the leftmost one of the top row
-  const grow = (i, n, joins, points) => {
+  // 1. No theory: grow every island square by square. An island of n squares with j joined sides and p grid points has 1 + 3n - j - p lakes (Euler). So one more square changes the number of lakes by gain().
+  const M = 14, W = 2 * M + 3, PARTS = 60, taken = new Uint8Array(W * (M + 2)), land = taken.slice(), used = new Uint8Array((W + 1) * (M + 3)), count = Array.from({ length: M + 1 }, () => new Int32Array(9)), first = W + M + 1, open = [first];
+  let part = 0, turnOf = 0; for (let q = 0; q <= first; q++) taken[q] = 1; for (let y = 0; y < M + 2; y++) taken[y * W] = taken[y * W + W - 1] = 1;   // the first square is the leftmost one of the top row
+  const gain = q => { const a = q + (q / W | 0), b = a + W + 1; return 3 - land[q - 1] - land[q + 1] - land[q - W] - land[q + W] - (used[a] ? 0 : 1) - (used[a + 1] ? 0 : 1) - (used[b] ? 0 : 1) - (used[b + 1] ? 0 : 1); };
+  const reach = p => { if (!taken[p]) { taken[p] = 1; open.push(p); } }, touch = (q, by) => { const a = q + (q / W | 0), b = a + W + 1; used[a] += by; used[a + 1] += by; used[b] += by; used[b + 1] += by; };
+  const grow = (i, n, lakes) => {                                           // open[i] becomes square number n
     if (n === 7 && turnOf++ % PARTS !== part) return;                       // the work is cut into parts so that the page stays awake
-    const q = open[i], a = q + (q / W | 0), four = [a, a + 1, a + W + 1, a + W + 2], size = open.length; joins += land[q - 1] + land[q + 1] + land[q - W] + land[q + W]; for (const p of four) if (!used[p]++) points++;
-    if (n > 6 || !part) { const h = 1 + 3 * n - joins - points; count[n][h] = (count[n][h] || 0) + 1; drawn++; }
-    if (n < M) { land[q] = 1; for (const p of [q - 1, q + 1, q - W, q + W]) if (!taken[p]) { taken[p] = 1; open.push(p); } for (let k = i + 1; k < open.length; k++) grow(k, n + 1, joins, points); while (open.length > size) taken[open.pop()] = 0; land[q] = 0; }
-    for (const p of four) used[p]--; };
-  for (; part < PARTS; part++) { turnOf = 0; grow(0, 1, 0, 0); await wait(0); }
+    const q = open[i], size = open.length; lakes += gain(q); if (n > 6 || !part) count[n][lakes]++;
+    land[q] = 1; touch(q, 1); reach(q - 1); reach(q + 1); reach(q - W); reach(q + W);
+    if (n < M - 1) for (let k = i + 1; k < open.length; k++) grow(k, n + 1, lakes); else for (let k = i + 1; k < open.length; k++) count[M][lakes + gain(open[k])]++;
+    while (open.length > size) taken[open.pop()] = 0; land[q] = 0; touch(q, -1); };
+  for (; part < PARTS; part++) { turnOf = 0; grow(0, 1, 1); await wait(0); } const drawn = count.reduce((a, c) => a + c.reduce((x, y) => x + y), 0);
   const few = [1, 2, 3].map(h => { const n = count.findIndex(c => c[h]); return [h, n, count[n]?.[h]]; });
   await say(`No theory, only patience: this device drew every island of up to ${M} squares, ${fmt(drawn)} of them, turned and mirrored copies included. One lake takes ${few[0][1]} squares (${few[0][2]} islands), two take ${few[1][1]} (${few[1][2]}), three take ${few[2][1]} (${few[2][2]}). The table says the same.`, few.every(([h, n, c]) => best[h].n === n && best[h].fixed === c));
 
@@ -211,11 +227,11 @@ Checks['07'] = async (data, say, kit) => {
   //    So 4n >= 2(n - 1) + 2(w + l) + 4h, that is n >= w + l - 1 + 2h. Whatever is above that is waste: a ring of joined squares, a dent in the coast, or a lake of two squares.
   const m = best[7].n - 1, S = m + 1 - 14, a = S >> 1, b = S - a;
   await say(`Why 7 lakes need ${m + 1} squares. Counting sides shows: an island with 7 lakes that fills a box of w by l squares has at least w + l + 13. With ${m} squares, w + l is at most ${S}, so the box has at most ${a} × ${b} = ${a * b} squares. But ${m} squares of land and 7 lakes need ${m + 7}.`, a * b < m + 7);
-  let end = Infinity; const late = () => performance.now() > end;
+  let end = Infinity; const pause = async () => { await rest(); return performance.now() > end; };
   const every = async (h, n) => {                                           // all islands of n squares with h lakes: every box that is possible, with or without one waste; null when the time is over
     const all = []; let fixed = 0, bad = 0; for (let waste = 0, T = n + 1 - 2 * h; waste < T; waste++) for (let w = 3; 2 * w <= T - waste; w++) { const l = T - waste - w, room = w * l - n - h; if (room < 0) continue; if (waste > 1) throw new Error('this box is too roomy for the short search');
-      for (const sea of waste ? [room, room - 1] : [room]) if (sea >= 0) for (const r of build(w, l, sea, waste)) { await rest(); if (late()) return null; if (!r) continue; const N = Math.max(w, l), land = new Uint8Array(N * N); r.forEach((row, y) => [...row].forEach((c, x) => { land[y * N + x] = +(c === '#'); })); const f = flood(N, land);
-        if (f.lakes.length === h && f.squares === n && f.pieces.length === 1) { all.push(name(r)); fixed += w === l ? 1 : 2; } else if (!waste) bad++; } } return { names: new Set(all), fixed, count: all.length, bad }; };
+      for (const sea of waste ? [room, room - 1] : [room]) if (sea >= 0) { const found = await build(w, l, sea, waste, pause); if (!found) return null; for (const box of found) { if (await pause()) return null; const r = box.match(new RegExp(`.{${w}}`, 'g')), f = test(r);
+        if (f.lakes.length === h && f.squares === n && f.pieces.length === 1) { all.push(name(r)); fixed += w === l ? 1 : 2; } else if (!waste) bad++; } } } return { names: new Set(all), fixed, count: all.length, bad }; };
   const probe = [[1, 8], [2, 12]], again = []; for (const [h, n] of probe) again.push((await every(h, n)).fixed);
   await say(`A faster search builds on this. Tested on islands with one square too many, it finds as many as the patient one: ${probe.map(([h, n], i) => `${again[i]} with ${n} squares and ${h} ${h > 1 ? 'lakes' : 'lake'}`).join(', ')}.`, probe.every(([h, n], i) => again[i] === count[n][h]));
   // 3. The table itself: sizes, numbers and pictures. First 1 to 12 lakes, then the numbers on the way of the endless families, then the rest until the time is over.
@@ -229,7 +245,7 @@ Checks['07'] = async (data, say, kit) => {
   await say(wrong || `Complete search for 1 to ${early.length} lakes: nothing is smaller than the table says, and the numbers of smallest islands are ${counts(early)}. The table says the same.`, !wrong && early.length > 7);
   if (!wrong) { const more = await search(way, begin + 14000), ones = alone.filter(k => done.has(k));
     await say(wrong || `${more.length ? `The same search for ${list(more)} lakes finds ${counts(more)}. ` : ''}In the whole table, only ${list(alone)} lakes have a single smallest island. ${ones.length === alone.length ? 'All of these are searched now.' : `Searched here: ${list(ones)}.`}`, !wrong && ones.length > 0); }
-  if (!wrong) { const more = await search(all, begin + 8000); if (wrong || more.length) await say(wrong || `In the rest of 8 seconds: for ${list(more)} lakes there ${more.length > 1 ? 'are' : 'is'} ${counts(more)}. The table says the same.`, !wrong); }
+  if (!wrong) { const more = await search(all.filter(k => best[k].n + 1 - 2 * k < 28), begin + 8000); if (wrong || more.length) await say(wrong || `In the rest of 8 seconds: for ${list(more)} lakes there ${more.length > 1 ? 'are' : 'is'} ${counts(more)}. The table says the same.`, !wrong); }
   // 4. The endless families: double the first island again and again. bound() is the count of sides from step 2, for any number of lakes.
   const least = k => best[k]?.n ?? bound(k), fine = (r, k, n) => { const f = test(r); return f.pieces.length === 1 && f.lakes.length === k && f.squares === n; }, chain = [kin[0][0][1]]; while (chain.length < 5) chain.push(twice(chain.at(-1)));
   const sizes = chain.map(r => { const f = test(r); return [f.lakes.length, f.squares]; }), [seed, ...doubles] = sizes;

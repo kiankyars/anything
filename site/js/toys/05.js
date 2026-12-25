@@ -12,7 +12,7 @@ const NEXT = ROWS.map(r => WAYS.map(w => { const q = [...r]; for (const k of w) 
 // paths[n] = the same without coming home; up to n = known this was known before; parts = loops[n] split by the row in the middle.
 const read = d => ({ loops: ['0', ...d.counts.closed], paths: ['0', ...d.counts.open], known: d.counts.known_terms,
   pieces: d.touches.map(t => t.list.split(' ')), parts: d.closed_by_halfway_row,
-  five: d.five_parts, six: d.six_parts,                                     // all 120 rows from one ring of 24 (or 20) changes, rung 5 (or 6) times
+  five: d.five_parts, named: d.five_parts.named_rings.rings,                // all 120 rows from one ring of 24 changes, rung 5 times; 112 of them have names
   changes: digits => [...digits].map(x => WAYS.findIndex(w => w.join() === d.changes[x].swaps.map(s => s[0]).join())) });
 
 // Old favourites, written as changes (numbers into WAYS). Stedman printed his in 1677, in one of the first two books on ringing.
@@ -41,13 +41,14 @@ const BELL = ['......N......', '.....NNN.....', '....YYYYO....', '...YWYYYYO...'
 const bell = n => Stitch.sprite(BELL.map((r, y) => [...r].map((c, x) => x > 4 && x < 8 && y > 3 && y < 9 && DIGIT[n][(y - 4) * 3 + x - 5] === 'K' ? 'D' : c).join('')), 14);
 
 Toys['05'] = (root, data, kit) => {
-  const { C, el, button, btns, stepper, slider, canvas, loop, sound, fmt, reduced } = kit, { loops, known, five, changes } = read(data), last = loops.length - 1;
+  const { C, el, button, choice, slider, canvas, loop, sound, fmt, reduced } = kit, { loops, known, five, named, changes } = read(data), last = loops.length - 1;
   const TUNE = [3 / 2, 4 / 3, 5 / 4, 9 / 8, 1].map(r => r * 392), GAP = .9;  // so fa mi re do, in pure tuning; GAP = the breath ringers leave before every second row
   const ALL = [0, 1, 2, 3, 4], bells = ALL.map(bell), clapper = Stitch.sprite(['KKK', 'KKK', '.K.'], 14), stitch = hex => Stitch.sprite(['x'], 40, { x: hex });
   const gold = stitch(C.gold), white = stitch(C.white), bare = stitch(C.light), rand = kit.rng(Date.now());
   // equal = five equal parts: one ring of 24 changes, rung five times
   // piece = the rows, piece[end] = the row in which the bells stand now, mine = the bell with the blue line
-  let piece = [0], end = 0, own = false, yours = [0], best = 0, mine = 0, speed = 48, heard = false, equal = false;
+  // title = the name that ringers gave to this ring, if they have one
+  let piece = [0], end = 0, title = '', own = false, yours = [0], best = 0, mine = 0, speed = 48, heard = false, equal = false;
   // peal = the ringing that is going on; struck = how many bells of the last row have sounded; paper = the row at the foot of the list, while it scrolls
   let peal = null, stop = null, struck = 5, paper = 0, party = -1, greet = -1, warn = null;
   const from = [...ALL], to = [...ALL], since = [0, 0, 0, 0, 0], angle = [0, 0, 0, 0, 0], push = [0, 0, 0, 0, 0], hoops = [];
@@ -125,13 +126,14 @@ Toys['05'] = (root, data, kit) => {
   const say = text => { if (text !== said) line.replaceChildren(...(said = text).split('**').map((t, i) => i % 2 ? el('b', {}, t) : t)); };
   const away = k => { const far = home(new Set(piece.slice(1, k + 1))); return 1 + Math.min(...NEXT[piece[k]].map(v => far[v])); };  // steps home from row k
   const words = () => { const n = piece.length - 1, count = `**${fmt(loops[n] || 0)}**`, off = `**${n} rows**, ${n === 120 ? 'every order once. No piece can be longer.' : `off the chart: our count ends at ${last} rows.`}`;
-    if (peal?.all) return end < 3 ? '“Look to! Treble’s going. She’s gone!” The treble is bell 1, the smallest.' : equal && end >= 24 ? `Part **${Math.min(5, 1 + (end / 24 | 0))}** of 5: the same 24 changes, but the bells have swapped roles.` : 'Watch the gold tile below: it shows how the bells cross next.';
+    if (peal?.all) return end < 3 ? '“Look to! Treble’s going. She’s gone!” The treble is bell 1, the smallest.' : equal && end >= 24 ? `Part **${Math.min(5, 1 + (end / 24 | 0))}** of 5: the same 24 changes, but the bells have swapped roles.`
+      : equal ? `Part **1** of 5. ${title ? `Ringers call this ring **${title}**.` : 'This ring has no name in the ringers’ library.'}` : 'Watch the gold tile below: it shows how the bells cross next.';
     if (end < n) return `Stopped at row **${end}** of ${n}. Ring again, or ${end ? 'find your own way home' : 'tap a tile to go your own way'}.`;
     if (closed() && peal) return 'Here comes **12345** again …';
     if (closed() && own) return `${best && n > best ? 'New record!' : 'That’s all!'} ${n > last ? off : `One of ${n < 4 ? 'only ' : ''}${count} pieces with ${n} rows.${n > 22 ? '' : ` Can you reach ${n < 10 ? 10 : n < 20 ? 20 : 30}?`}`}`;
     if (closed() && heard && equal) return `That’s all **120**! One of **${fmt(five.total)}** ways to do it in five equal parts.`;
     if (closed() && heard) return `That’s all! ${n > last ? off : n > known ? `One of ${count} that long, counted for this present.` : `One of ${count} pieces with ${n} rows. Make your own, or try **all 120**!`}`;
-    if (equal) return '**All 120 rows** from one ring of 24 changes, rung five times. Press **Ring**.';
+    if (equal) return `**All 120 rows**: ring the same 24 changes five times. This is one of **${fmt(five.total)}** ways.`;
     if (!own) return OLD[n] ? OLD[n][1] : `**${n} rows**, invented this moment: one of ${count} that long.`;
     if (!end) return 'Your turn! Tap a tile to ring that row next. Find your way back to **12345**.';
     const d = away(end), was = away(end - 1);
@@ -149,35 +151,36 @@ Toys['05'] = (root, data, kit) => {
       for (const b of [...ALL].sort((p, q) => (p === mine) - (q === mine))) { const p = PLACE[at][b], q = PLACE[v][b]; g.strokeStyle = g.fillStyle = b === mine ? Stitch.THREAD.B : C.ink; g.lineWidth = b === mine ? 4.4 : 2.4;
         g.globalAlpha = b === mine || p !== q ? 1 : .35; g.beginPath(); g.moveTo(X(p), 3); g.lineTo(X(q), 21); g.stroke(); g.globalAlpha = 1; g.fillText(b + 1, X(q), 37); } }); };
   const paint = () => { go.textContent = peal?.all ? 'Stop' : 'Ring'; undo.disabled = !end || !!peal?.all; lamps(); say(words()); pic.redraw(); };
-  const make = rows => { piece = yours = rows; own = true; equal = false; heard = false; warn = null; party = -1; size.set(0); };  // from now on it is your own piece
+  const make = rows => { piece = yours = rows; own = true; equal = false; heard = false; warn = null; party = -1; size.set(5); };  // from now on it is your own piece
   const tap = c => { if (peal && !peal.all && closed() && peal.t < .6 * second()) return;  // a double tap must not throw away the piece that came home a moment ago
     halt(); if (closed()) { make([0]); end = paper = 0; }                    // the last piece is finished: begin a new one
     const v = NEXT[piece[end]][c], i = v ? piece.slice(0, end + 1).indexOf(v) : -1;
     if (i > 0) { paint(); warn = { i, age: 0 }; say(`No row twice! **${NAME[v]}** has been rung already, as row ${i}.`); run(); return; }
     make([...piece.slice(0, end + 1), v]); ring(end + 1, end + 1, .17); };
-  const load = n => { halt(); own = !n; heard = false; warn = null; party = -1; equal = n === 120; const rings = five.rule_abiding_patterns, w = changes(rings[rand() * rings.length | 0]);
+  const load = n => { halt(); own = !n; heard = false; warn = null; party = -1; equal = n === 120; const any = list => list[rand() * list.length | 0], known5 = rand() < .6 && any(named), w = changes(known5 ? known5.block : any(five.random_examples)); title = known5 ? known5.name : '';
     piece = !n ? yours : equal ? rowsOf([...w, ...w, ...w, ...w, ...w]) : OLD[n] ? rowsOf(OLD[n][0]) : wander(n, rand); end = piece.length - 1; paper = Math.max(0, end - 12); paint(); run(); };
   const tiles = WAYS.map((w, c) => el('button', { type: 'button', style: 'padding:6px 0;display:grid;place-items:center', 'aria-label': 'Swap places ' + w.map(k => `${k + 1} and ${k + 2}`).join(', and '), onclick: () => tap(c) },
     el('canvas', { 'aria-hidden': 'true', style: 'width:44px;height:40px' })));
   const go = button('Ring', () => { const on = peal?.all; halt(); if (on) { paint(); return; } paper = 0; ring(0, piece.length - 1, .55); }, 'gold');
   const undo = button('Undo', () => { halt(); make(piece.slice(0, end)); end--; paint(); run(); });
-  const size = stepper('rows', [0, ...new Set([10, last, 40, 60, 120])].sort((a, b) => a - b), 1, load, n => n === 120 ? 'all 120' : n ? n + ' rows' : 'Yours');
-  const pace = slider('Speed', 20, 90, speed, v => { speed = v; }, v => v + ' rows a minute'); pace.style.cssText = 'display:flex;align-items:center;gap:14px'; pace.firstChild.style.flex = 'none';
+  const size = choice(['10 rows', last, '40', '60', 'all 120', 'yours'], 0, i => load([10, last, 40, 60, 120, 0][i])); size.style.cssText = 'flex-wrap:nowrap;gap:5px';
+  for (const b of size.children) b.style.cssText = 'flex:1 1 auto;padding:9px 3px';
+  const pace = slider('Speed', 20, 120, speed, v => { speed = v; }, () => ''); pace.style.cssText = 'display:flex;align-items:center;gap:8px;flex:1 1 0;margin-left:4px'; pace.firstChild.style.flex = 'none';
   pic.el.addEventListener('click', e => { const [x, y] = pic.at(e), { left, cell, x0, cw, crown, base, step } = box, p = Math.floor((x - x0) / cw), low = y > crown - 10;
     if (x >= left - 4) { const q = Math.floor((y - 3) / cell), s = Math.max(0, Math.min(4, Math.floor((x - left) / cell))) * 24 + q, r = equal ? piece[s] : s, i = piece.slice(0, end + 1).indexOf(r);
       if (q >= 0 && q < 24 && !peal) say(`That stitch is the order **${NAME[r]}**. ${i < 0 ? 'It has not been rung yet.' : i ? `It was row ${i}.` : 'Every piece starts there.'}`); return; }
     if (p < 0 || p > 4) return; mine = ROWS[piece[low ? end : Math.max(0, Math.min(end, Math.round(paper - (base - y) / step)))]][p];  // follow this bell from now on
     if (low && !peal) { const s = sound(); s?.bell(TUNE[mine], s.now, .18); kick(mine, true); run(); } lamps(); pic.redraw(); });
-  root.append(line, pic.el, el('div', { role: 'group', 'aria-label': 'Rows that can come next', style: 'display:grid;grid-template-columns:repeat(7,1fr);gap:3px' }, ...tiles), btns(go, undo, size.lastChild), pace,
-    el('p', { class: 'dim' }, 'Tap a bell to follow its line. Every stitch on the right is one order of the five bells: gold ones have been rung. No sound? Check the silent switch.'));
+  root.append(line, pic.el, el('div', { role: 'group', 'aria-label': 'Rows that can come next', style: 'display:grid;grid-template-columns:repeat(7,1fr);gap:3px' }, ...tiles), el('div', { class: 'btns', style: 'flex-wrap:nowrap' }, go, undo, pace), size,
+    el('p', { class: 'dim' }, 'Tap a bell to follow its line. Every stitch on the right is one order of the five bells: gold ones have been rung. Tap 24 or all 120 again for a new piece.'));
   load(10); document.fonts?.ready.then(() => { lamps(); pic.redraw(); });
   const eye = new IntersectionObserver(e => { if (!e[0].isIntersecting) return; eye.disconnect(); if (!peal && !reduced) { greet = 0; run(); } }, { threshold: .7 }); eye.observe(pic.el);  // the bells nod when you find them
   return () => { halt(); stop?.(); stop = null; eye.disconnect(); pic.stop(); };
 };
 
 Checks['05'] = async (data, say, kit) => {
-  const { fmt, wait } = kit, { loops, paths, known, pieces, parts, five, six, changes } = read(data), last = loops.length - 1, all = ROWS.map((_, r) => r), begun = performance.now(); let t = begun;
-  const early = s => performance.now() - begun < s * 1000;                   // slow phones leave out a few of the longer recounts
+  const { fmt, wait } = kit, { loops, paths, known, pieces, parts, five, named, changes } = read(data), last = loops.length - 1, all = ROWS.map((_, r) => r), begun = performance.now(); let t = begun;
+  const early = s => performance.now() - begun < s * 1000;                   // slow phones leave out one of the longer recounts
   const rest = async () => { if (performance.now() - t > 40) { await wait(0); t = performance.now(); } };   // let the page breathe
   const same = (text, ok) => say(`${text} ${ok ? 'The same as in our list.' : 'Our list says something else!'}`, ok);
 
@@ -187,69 +190,69 @@ Checks['05'] = async (data, say, kit) => {
 
   const fair = (p, n) => p.length === n + 1 && p[0] === 0 && p[n] === 0 && new Set(p).size === n && p.every((r, i) => !i || near(p[i - 1], r));
   // 2. FIVE EQUAL PARTS. After one part the bells have changed names: bell b now does what another bell did before. Rows that differ only by
-  //    such a change of names g become one town, so the map of 120 rows shrinks to 24 towns (20 for six parts), and a part visits every town once.
+  //    such a change of names g become one town, so the map of 120 rows shrinks to 24 towns, and a part visits every town once.
   //    glue(g)[town][change] = [the next town, how many times the names have turned]
   const glue = g => { const town = [], turn = [], first = []; for (const r of all) if (town[r] === undefined) { let q = r, k = 0; do { town[q] = first.length; turn[q] = k++; q = ID.get(ROWS[q].map(b => g[b]).join('')); } while (q !== r); first.push(r); }
     return first.map(r => NEXT[r].map(v => [town[v], turn[v]])); };
-  const gcd = (a, b) => b ? gcd(b, a % b) : a, names = s => [...s].map(x => x - 1), maps = five.groups.map(g => glue(names(g)));
-  // the old wish: no bell in one place for more than two rows running. So a place left alone by one change must not be left alone by the next
+  const rename = (g, r) => ID.get(ROWS[r].map(b => ROWS[g][b]).join('')), turns = g => { const p = [g]; while (p[p.length - 1]) p.push(rename(g, p[p.length - 1])); return p; };  // g once, twice, … until all is as before
+  const groups = [...new Set(all.map(turns).filter(p => p.length === 5).map(p => Math.min(...p.slice(0, 4))))], maps = groups.map(g => glue(ROWS[g]));
+  //    is map F, seen from its town 0, the first map seen from its town u? Follow equal changes side by side and compare
+  const alike = (F, u) => { const twin = [u], seen = [0]; for (const x of seen) for (let c = 0; c < 7; c++) { const a = F[x][c][0], b = maps[0][twin[x]][c][0]; if (twin[a] === undefined) { twin[a] = b; seen.push(a); } else if (twin[a] !== b) return false; }
+    return new Set(twin).size === 24; };
+  await say(`After one part the bells have swapped roles. There are ${maps.length} kinds of swaps that take five parts to undo. Each shrinks the map of 120 rows to 24 towns, and it is always the same map, seen from another town. A round trip can start in any town, so it is enough to count for one kind.`,
+    maps.length === 6 && maps.every(F => F.length === 24 && all.slice(0, 24).some(u => alike(F, u))));
+
+  // 3. ALL rings on one small map. Cut a ring in the middle: two walks of 12 changes from town 0 that end in the same town and share no other. So count
+  //    walks first. For every set of towns (one bit for each of the other 23) and every last town in it, keep how many walks there are, sorted by how far
+  //    the names have turned. These five counts stay below 1024 on the map we use, so they are written as one number in base 1024.
+  const everyRing = async map => {
+    const M = 23, W = [0, 1, 2, 3, 4, 5].map(i => 1024 ** i), many = Array(13).fill(0), ones = new Uint8Array(4096), rank = new Uint16Array(4096);
+    for (let i = 0; i < 4096; i++) rank[i] = many[ones[i] = ones[i >> 1] + (i & 1)]++;   // sets with k towns are numbered in order, by their upper 11 and lower 12 bits
+    const size = s => ones[s >> 12] + ones[s & 4095], first = k => { let n = 0; return Int32Array.from({ length: 2049 }, (_, h) => { const at = n; n += many[k - ones[h]] || 0; return at; }); };
+    const each = async (k, visit) => { for (let s = (1 << k) - 1, row = 0; s < 1 << M; row += k) { visit(s, row); const c = s & -s, r = s + c; s = ((r ^ s) >>> 2) / c | r; if (!(row & 1023)) await rest(); } };
+    let now = new Float64Array(first(11)[2048] * 11), next = new Float64Array(first(10)[2048] * 10); const y = new Float64Array(M * 5 + 1), into = new Uint8Array(M * 35).fill(M * 5), n = Array(M).fill(0);
+    map.forEach((roads, u) => roads.forEach(([v, k]) => { if (!v--) return; if (!u) now[v] += W[k]; else { for (let a = 0; a < 5; a++) into[(v * 5 + a) * 7 + n[v]] = (u - 1) * 5 + (k - a + 5) % 5; n[v]++; } }));
+    const town = t => (31 - Math.clz32(t & -t)) * 5;                         // the lowest town of a set, times 5
+    for (let k = 1; k < 11; k++) { const at = first(k + 1);                  // one step further: y holds the counts of one set, turned 0 to 4 times
+      await each(k, (s, row) => { for (let t = s; t; t &= t - 1) { const i = town(t), x = now[row++]; for (let j = 0; j < 5; j++) { const q = Math.floor(x / W[5 - j]); y[i + j] = (x - q * W[5 - j]) * W[j] + q; } }
+        for (let v = 0; v < M; v++) if (!(s >> v & 1)) { const t = s | 1 << v; let sum = 0; for (let e = v * 35; e < v * 35 + 7; e++) sum += y[into[e]]; next[(at[t >> 12] + rank[t & 4095]) * (k + 1) + size(t & (1 << v) - 1)] = sum; }
+        y.fill(0); }); [now, next] = [next, now]; }
+    let sum = 0; const at = first(11), B = new Float64Array(5);              // the middle: a town w with 11 towns on one side and the other 11 on the other side
+    await each(11, (s, row) => { for (let t = s; t; t &= t - 1) { const i = town(t); let x = now[row++]; for (let j = 0; j < 5; j++) { const q = Math.floor(x / 1024); y[i + (5 - j) % 5] = x - q * 1024; x = q; } }
+      for (let w = 0; w < M; w++) { const o = (1 << M) - 1 ^ s ^ 1 << w; if (s >> w & 1 || o < s) continue; const line = (at[o >> 12] + rank[o & 4095]) * 11, from = w * 35; let b = 0; B.fill(0);
+        for (let e = from; e < from + 7; e++) { const i = into[e], u = i / 5 | 0; if (u < M && o >> u & 1) { let x = now[line + size(o & (1 << u) - 1)], j = i % 5; for (let d = 0; d < 5; d++) { const q = Math.floor(x / 1024); B[j] += x - q * 1024; b += x - q * 1024; x = q; if (++j === 5) j = 0; } } }
+        for (let d = 0; d < 5; d++) { let a = 0; for (let e = from + 7 * d; e < from + 7 * d + 7; e++) a += y[into[e]]; sum += a * (b - B[d]); } }   // the names must have turned: so leave out equal turns
+      y.fill(0); });
+    return 2 * sum; };                                                       // each pair of halves was seen once, and can be rung in either direction
+  await say('Now every ring on this map is counted, from nothing. That takes a few seconds …');
+  const one = await everyRing(maps[groups.findIndex(g => NAME[g] === '24153')]), total = maps.length * one, right = total === +five.total;
+  await say(`${fmt(one)} for one kind, and ${maps.length} times as many for all kinds: ${fmt(total)} ways. ${right ? 'That is the big number of this present.' : `But our list says ${fmt(five.total)}!`}`, right);
+
+  // 4. the rings in our file, and the old wish: no bell in one place for more than two rows running. So a place left alone by one change must not be left alone by the next
+  const five5 = w => [...w, ...w, ...w, ...w, ...w], polite = five.rule_abiding_patterns.map(changes), stored = [...polite, ...named.map(r => changes(r.block)), ...five.random_examples.map(changes)]; let true5 = true;
+  for (const w of stored) { true5 &&= w.length === 24 && fair(rowsOf(five5(w)), 120); await rest(); }
+  await say(`${stored.length} rings are stored in our file, ${named.length} of them with the names that ringers gave them. We rang each one five times: all 120 rows, none twice, and home at 12345.`, true5);
   const alone = WAYS.map(w => [0, 1, 2, 3, 4].filter(p => !w.some(k => p === k || p === k + 1))), after = alone.map(a => all.slice(0, 7).filter(d => !alone[d].some(p => a.includes(p))));
-  const tidy = w => w.every((c, i) => after[c].includes(w[(i + 1) % w.length])), rings = five.rule_abiding_patterns.map(changes), starts = new Set(); let whole5 = true;
-  for (const w of rings) { whole5 &&= w.length === 24 && fair(rowsOf([...w, ...w, ...w, ...w, ...w]), 120) && tidy(w); await rest();
-    for (const x of [w, [...w].reverse()]) for (let i = 0; i < x.length; i++) starts.add([...x.slice(i), ...x.slice(0, i)].join('')); }
-  await say(`${rings.length} rings of 24 changes are in our file. Rung five times, each gives all 120 rows, none twice, and ends at 12345. And no bell stays in one place for more than two rows.`, whole5);
-  const search = async (map, p) => { const found = [], way = []; const go = (v, free, a) => { for (const c of way.length ? after[way[way.length - 1]] : after.keys()) { const [t, k] = map[v][c];
-      if (t === 0) { if (!free && gcd((a + k) % p, p) === 1 && after[c].includes(way[0])) found.push([...way, c].join('')); } else if (free >> t & 1) { way.push(c); go(t, free ^ 1 << t, a + k); way.pop(); } } };
+  const starts = new Set(), smallest = w => { const x = [w, [...w].reverse()].flatMap(v => v.map((_, i) => [...v.slice(i), ...v.slice(0, i)].join(''))); x.forEach(v => starts.add(v)); return x.sort()[0]; };
+  const smith = new Set(polite.map(w => { const a = smallest(w), b = smallest(w.map(c => [3, 2, 1, 0, 6, 5, 4][c])); return a < b ? a : b; })).size;   // a pattern and its mirror image count as one
+  const search = async map => { const found = [], way = []; const go = (v, free, a) => { for (const c of way.length ? after[way[way.length - 1]] : after.keys()) { const [t, k] = map[v][c];
+      if (t === 0) { if (!free && (a + k) % 5 && after[c].includes(way[0])) found.push([...way, c].join('')); } else if (free >> t & 1) { way.push(c); go(t, free ^ 1 << t, a + k); way.pop(); } } };
     for (const c of after.keys()) { const [t, k] = map[0][c]; way.push(c); go(t, (1 << map.length) - 2 ^ 1 << t, k); way.pop(); await rest(); } return found; };
-  let hits = 0, listed = true; for (const map of maps) { const f = await search(map, 5); hits += f.length; listed &&= f.every(w => starts.has(w)); }
-  listed &&= hits === starts.size && hits === +five.rule_abiding;
-  await say(`We looked for all rings with this good manner on the small map of 24 towns: ${fmt(hits)}, counting every start and both directions.${listed ? ` They are the ${rings.length} rings of the file and no others.` : ' That is not what the file says!'}`, listed);
+  let hits = 0, listed = true; for (const map of maps) { const f = await search(map); hits += f.length; listed &&= f.every(w => starts.has(w)); }
+  listed &&= hits === starts.size && hits === +five.rule_abiding && smith === 101;   // 101 is Richard Smith's number, published in August 2006
+  await say(`Rings in which no bell stays in one place for more than two rows: a search finds ${fmt(hits)} ways. ${listed ? `They come from the ${polite.length} patterns in our file and no others. With mirror images counted once, these are ${smith}, as many as Richard Smith found in 2006.` : 'That does not fit our file!'}`, listed);
 
-  //    tours(map, p, begin) = all rings that begin with these changes, with or without manners. Each is cut in the middle:
-  //    ways[(set of towns seen, last town) and turn of the names], for the half after the beginning and for the half that comes home
-  const tours = async (map, p, begin = []) => { let at = 0, turn = 0; const seen = new Set([0]); for (const c of begin) { const [t, k] = map[at][c]; if (seen.has(t)) return 0; seen.add(t); at = t; turn += k; }
-    const free = map.map((_, t) => t).filter(t => !seen.has(t)), m = free.length, full = 1 << m, size = new Uint8Array(full), slot = new Int32Array(full), many = Array(m + 1).fill(0);
-    for (let s = 0; s < full; s++) { size[s] = size[s >> 1] + (s & 1); slot[s] = many[size[s]]++; }
-    const roads = t => map[t].flatMap(([u, k]) => free.includes(u) ? [free.indexOf(u), k] : []), out = free.map(roads);
-    const half = async (from, steps) => { let ways = new Uint32Array(many[1] * m * p); const r = roads(from); for (let e = 0; e < r.length; e += 2) ways[(slot[1 << r[e]] * m + r[e]) * p + r[e + 1]]++;
-      for (let n = 1; n < steps; n++) { const next = new Uint32Array(many[n + 1] * m * p);
-        for (let s = 0; s < full; s++) { if (!(s & 4095)) await rest(); if (size[s] !== n) continue;
-          for (let v = 0; v < m; v++) if (s >> v & 1) { const i = (slot[s] * m + v) * p, r = out[v];
-            for (let e = 0; e < r.length; e += 2) { const t = r[e]; if (s >> t & 1) continue; const j = (slot[s | 1 << t] * m + t) * p; for (let a = 0, b = r[e + 1]; a < p; a++) { next[j + b] += ways[i + a]; if (++b === p) b = 0; } } } }
-        ways = next; } return ways; };                                       // no overflow: 10 steps have at most 7^10 ways
-    const h = m + 1 >> 1, A = await half(at, h), B = at ? await half(0, m - h + 1) : A; let sum = 0;
-    for (let s = 0; s < full; s++) { if (!(s & 4095)) await rest(); if (size[s] === h) for (let v = 0; v < m; v++) if (s >> v & 1) { const i = (slot[s] * m + v) * p, j = (slot[full - 1 ^ s | 1 << v] * m + v) * p;
-      for (let a = 0; a < p; a++) if (A[i + a]) for (let b = 0; b < p; b++) if (gcd((turn + a - b + p) % p, p) === 1) sum += A[i + a] * B[j + b]; } }
-    return sum; };
-  const begins = Object.entries(five.begin4), adds = begins.reduce((s, [, x]) => s + BigInt(x), 0n) === BigInt(five.total);
-  await say(`With or without manners there are ${fmt(five.total)} ways. Our list sorts them by their first four changes into ${fmt(begins.length)} parts, and the parts ${adds ? 'add up' : 'do not add up'}.`, adds);
-  const pieceOf = Object.entries(five.probe.by_group), [turned, listedAs] = pieceOf[0], again5 = await tours(glue(names(turned)), 5, changes(five.probe.begin));
-  await same(`A piece of one of these parts, counted again from nothing: ${fmt(again5)} ways begin with the first four changes of Plain Hunt and have ${turned} or a further turn of it after one part.`,
-    again5 === +listedAs && pieceOf.reduce((s, [, x]) => s + +x, 0) === +five.begin4[five.probe.begin] && changes(five.probe.begin).join('') === OLD[10][0].slice(0, 4));
-  // the whole number by luck: walk at random to towns not yet seen. Every trip that comes home stands for as many as there were roads to choose from
-  const rand = kit.rng(Date.now()), pick = new Int8Array(7), hope = async (map, p, tries) => { let sum = 0, squares = 0;
-    for (let i = 0; i < tries; i++) { let v = 0, free = (1 << map.length) - 2, turn = 0, worth = 1;
-      while (free && worth) { const road = map[v]; let k = 0; for (let c = 0; c < 7; c++) if (free >> road[c][0] & 1) pick[k++] = c; worth *= k; if (k) { const to = road[pick[rand() * k | 0]]; v = to[0]; turn += to[1]; free ^= 1 << v; } }
-      if (worth) worth *= map[v].filter(([t, k]) => t === 0 && gcd((turn + k) % p, p) === 1).length;
-      sum += worth; squares += worth * worth; if (!(i & 1023)) await rest(); }
-    const mean = sum / tries; return [mean, Math.sqrt((squares / tries - mean * mean) / tries)]; };
-  const big = x => x < 1e12 ? `${(x / 1e9).toFixed(x < 1e11 ? 1 : 0)} billion` : `${(x / 1e12).toFixed(x < 1e13 ? 2 : x < 1e14 ? 1 : 0)} trillion`, fits = (m, e, x) => Math.abs(m - x) < 5 * e;
-  const [m5, e5] = (await hope(maps[0], 5, 200000)).map(x => x * maps.length), by24 = BigInt(five.total) % 24n === 0n;  // the 6 groups of names count the same: they differ only in the names
-  await say(`The whole number ${fmt(five.total)}: 200,000 random tries point to ${big(m5)}, give or take ${Math.ceil(500 * e5 / m5)}%${fits(m5, e5, +five.total) ? '' : ': that does not fit'}. A ring can start at any of its 24 changes, so the number must divide by 24, and it does${by24 ? '' : ' not'}.`, fits(m5, e5, +five.total) && by24);
-  if (early(5)) { const sixth = await tours(glue([1, 0, 3, 4, 2]), 6) * 10;  // there are 10 such groups of names
-    await same(`Six equal parts of 20 changes, this time counted completely: ${fmt(sixth)} ways.`, sixth === +six.total); }
-
-  // 3. pieces of any length: every step allowed, no row twice, home at the end
+  // 5. pieces of any length: every step allowed, no row twice, home at the end
   const famous = Object.entries(OLD), ours = pieces.map(p => [...p.map(r => ID.get([...r].map(x => x - 1).join(''))), 0]);
   await say(`The ${famous.length} famous pieces of this toy and the ${ours.length} pieces in our file: every step is allowed, no row comes twice, and each ends at 12345.`, famous.every(([n, o]) => fair(rowsOf(o[0]), +n)) && ours.every((p, i) => fair(p, pieces[i].length)));
 
-  // 3. walk through every piece of up to 10 rows, one by one
+  // 6. walk through every piece of up to 10 rows, one by one
   const home10 = Array(11).fill(0), open10 = Array(11).fill(0), used = new Uint8Array(120); used[0] = home10[1] = 1;
   const dash = (v, n) => { open10[n]++; for (const w of NEXT[v]) if (w === 0) home10[n]++; else if (n < 10 && !used[w]) { used[w] = 1; dash(w, n + 1); used[w] = 0; } };
   open10[1] = 1; for (const a of NEXT[0]) { used[a] = 1; open10[2]++; home10[2]++; for (const b of NEXT[a]) if (!used[b]) { used[b] = 1; dash(b, 3); used[b] = 0; await rest(); } used[a] = 0; }
   await same(`Every piece of up to 10 rows, walked one by one: ${home10.slice(2).map(fmt).join(', ')}.`, home10.every((x, n) => x === +loops[n]) && open10.every((x, n) => x === +paths[n]));
 
-  // 4. longer pieces are cut in the middle: two halves from rounds to the same far row x that have no other row in common.
+  // 7. longer pieces are cut in the middle: two halves from rounds to the same far row x that have no other row in common.
   //    halves(x, s) = the rows in between, for every way from rounds to x in s changes, one after the other
   const halves = async (x, s) => { const far = home(new Set(), x), way = [], out = [], open = (w, k) => !used[w] && w !== x && far[w] < s - k;
     const go = (v, k) => { if (k === s - 1) { if (far[v] === 1) out.push(...way); return; } for (const w of NEXT[v]) if (open(w, k)) { used[w] = 1; way[k] = w; go(w, k + 1); used[w] = 0; } };
@@ -264,19 +267,18 @@ Checks['05'] = async (data, say, kit) => {
     return na * nb - clash; };
   // by symmetry (read backwards, mirrored) 44 of the 119 far rows are enough; share(x) = how many rows x stands for
   const undo = r => ID.get(PLACE[r].join('')), mirror = r => ID.get([...ROWS[r]].reverse().map(b => 4 - b).join('')), twins = r => new Set([r, undo(r), mirror(r), mirror(undo(r))]), share = r => twins(r).size, far = all.filter(r => r && Math.min(...twins(r)) === r);
-  let sure = 10, bag = [];
-  for (let n = 11; n < 15 || n === 15 && early(6); n++) { let sum = 0; for (const x of far) { sum += share(x) * await apart(x, n >> 1, n - (n >> 1)); await rest(); }
-    bag.push(sum); if (n >= 14) { await same(`${n > 14 ? n : '11 to 14'} rows, cut in the middle and counted again: ${bag.map(fmt).join(', ')}.`, bag.every((s, i) => s === +loops[n - bag.length + 1 + i])); bag = []; } sure = n; }
+  const bag = []; for (let n = 11; n < 15; n++) { let sum = 0; for (const x of far) { sum += share(x) * await apart(x, n >> 1, n - (n >> 1)); await rest(); } bag.push(sum); }
+  await same(`11 to 14 rows, cut in the middle and counted again: ${bag.map(fmt).join(', ')}.`, bag.every((s, i) => s === +loops[11 + i]));
 
-  // 5. the new counts of pieces come in parts, one for each kind of row in the middle: add the parts up, and count one part again
+  // 8. the new counts of pieces come in parts, one for each kind of row in the middle: add the parts up, and count one part again
   const fresh = all.slice(known + 1, last + 1), at = parts.first_n, split = fresh.filter(n => parts.table[far[0]][n - at]), sum = n => far.reduce((s, x) => s + BigInt(share(x)) * BigInt(parts.table[x][n - at]), 0n);
   const whole = split.length > 0 && far.every(x => NAME[x] === parts.row[x]) && split.every(n => sum(n) === BigInt(loops[n]));
   await say(`The counts for ${split[0]} to ${split[split.length - 1]} rows are new. Each was put together from ${far.length} parts, one for every kind of row that can stand in the middle. The parts add up${whole ? '.' : ' to something else!'}`, whole);
-  if (early(7)) { const small = far.reduce((a, b) => +parts.table[b][0] < +parts.table[a][0] ? b : a), again = await apart(small, at >> 1, at - (at >> 1));
+  if (early(9)) { const small = far.reduce((a, b) => +parts.table[b][0] < +parts.table[a][0] ? b : a), again = await apart(small, at >> 1, at - (at >> 1));
     await same(`One of these parts, counted again from nothing: ${fmt(again)} pieces of ${at} rows have ${NAME[small]} in the middle.`, again === +parts.table[small][0]); }
 
-  // 6. all the rest: glue short random walks together, see how often a true piece comes out, and estimate the count from that
-  const short = {}, mark = new Int32Array(120); let round = 0;
+  // 9. all the rest: glue short random walks together, see how often a true piece comes out, and estimate the count from that
+  const rand = kit.rng(Date.now()), short = {}, mark = new Int32Array(120); let round = 0;
   const strolls = s => { if (short[s]) return short[s]; const o = { any: [], to: all.map(() => []) }, way = [];
     const go = v => { if (way.length === s) { o.any.push([...way]); o.to[v].push([...way]); return; } NEXT[v].forEach((w, c) => { if (!used[w]) { used[w] = 1; way.push(c); go(w); way.pop(); used[w] = 0; } }); }; go(0); return short[s] = o; };
   const guess = async (steps, back, tries) => { const k = Math.ceil(steps / 5), walks = Array.from({ length: k }, (_, i) => strolls(Math.floor((steps + i) / k))); let sum = 0, squares = 0;
@@ -285,11 +287,12 @@ Checks['05'] = async (data, say, kit) => {
         const s = list[rand() * list.length | 0]; for (let c = 0; c < s.length; c++) { v = NEXT[v][s[c]]; if (mark[v] === round && !(end && c === s.length - 1)) { worth = 0; break; } mark[v] = round; } }
       sum += worth; squares += worth * worth; if (!(i & 4095)) await rest(); }
     const mean = sum / tries; return [mean, Math.sqrt((squares / tries - mean * mean) / tries)]; };
-  for (const n of fresh) { const [m, e] = await guess(n, true, 200000), ok = fits(m, e, +loops[n]), q = n / gcd(n, 60), d = q % 2 ? 2 * q : q, divides = BigInt(loops[n]) % BigInt(d) === 0n;
-    // a round trip can start at any of its rows and be rung backwards: so the count is even, and 60 times the count can be shared out among n rows
-    await say(`${n} rows: our count is ${fmt(loops[n])}. 200,000 random tries point to ${big(m)}, give or take ${Math.ceil(500 * e / m)}%${ok ? '' : ': that does not fit'}.${d > 2 ? ` By symmetry the count must divide by ${d}, and it does${divides ? '' : ' not'}.` : ''}`, ok && divides); }
+  const big = x => String(+(x / 1e12).toPrecision(3)), fits = (m, e, x) => Math.abs(m - x) < 5 * e, gcd = (a, b) => b ? gcd(b, a % b) : a, seen = []; let fit = true, wide = 0;
+  // a round trip can start at any of its rows and be rung backwards: so the count is even, and 60 times the count can be shared out among n rows
+  for (const n of fresh) { const [m, e] = await guess(n, true, 200000), q = n / gcd(n, 60); fit &&= fits(m, e, +loops[n]) && BigInt(loops[n]) % BigInt(q % 2 ? 2 * q : q) === 0n; wide = Math.max(wide, Math.ceil(500 * e / m)); seen.push(big(m)); }
+  await say(`Random tries for ${fresh[0]} to ${last} rows point to ${seen.join(', ')} million million pieces, give or take ${wide} percent. ${fit ? 'Our counts fit, and they can be divided as symmetry demands.' : 'Our counts do not fit!'}`, fit);
   const long = all.slice(known + 1, paths.length); let fine = true; for (const n of long) { const [m, e] = await guess(n - 1, false, 50000); fine &&= fits(m, e, +paths[n]); }
   await say(`Pieces that do not come home, ${long[0]} to ${long[long.length - 1]} rows: the random tries ${fine ? 'fit these counts as well' : 'do not fit these counts'}.`, fine);
-  await say(`Not proved here: all of ${fmt(five.total)} and the full counts for more than ${sure} rows. That would take this device too long. How they were found is told in the folder of this present, days/05-rings.`);
+  await say(`Not proved here: the exact counts for ${fresh[0]} to ${last} rows. That would take this device too long. How they were found and checked is told in the folder of this present, days/05-rings.`);
 };
 }

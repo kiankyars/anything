@@ -13,8 +13,8 @@ const dances = n => { const m = n / 3 - 1, all = []; if (n % 3 || n < 6) return 
     for (let j = 0; j < m; j++) { if (i >> j & 1) { word += x + BACK[y] + BACK[y]; [x, y] = [BACK[y], BACK[x]]; } else word += x + x + x; word += (y + x).repeat(n - 2); }
     if (word > [...word].reverse().map(c => BACK[c]).join('')) { const path = [0]; for (const c of word) path.push(near(n, path[path.length - 1])['RDLU'.indexOf(c)]); all.push(path); } } return all; };
 // every picture that shifting, turning and mirroring makes out of some snakes, each written as a row of 0 and 1
-const pictures = (n, snakes) => { const all = new Set(); for (const path of snakes) for (let f = 0; f < 8; f++) for (let a = 0; a < n; a++) for (let b = 0; b < n; b++) { const board = new Uint8Array(n * n);
-  for (const q of path) { let r = q / n | 0, c = q % n; if (f & 1) r = n - 1 - r; if (f & 2) c = n - 1 - c; if (f & 4) [r, c] = [c, r]; board[(r + a) % n * n + (c + b) % n] = 1; } all.add(board.join('')); } return all; };
+const pictures = (n, snakes) => { const all = new Set(), draw = (path, f, a, b) => { const board = new Uint8Array(n * n); for (const q of path) { let r = q / n | 0, c = q % n; if (f & 1) r = n - 1 - r; if (f & 2) c = n - 1 - c; if (f & 4) [r, c] = [c, r]; board[(r + a) % n * n + (c + b) % n] = 1; } return board.join(''); };
+  for (const path of snakes) if (!all.has(draw(path, 0, 0, 0))) for (let f = 0; f < 8; f++) for (let a = 0; a < n; a++) for (let b = 0; b < n; b++) all.add(draw(path, f, a, b)); return all; };
 const TUNE = [7, 8, 7, 5, 3, 2, 3, 5, 3, 2, 0, -1, 0, 2, 3, 2, 0, -1, 0, null, null, -5, null, null, 7, 8, 11, 12, 11, 8, 7, 8, 7, 5, 3, 2, 3, 2, 0, -1, 0, 2, 0, null, null, null, null, null], SCALE = [0, 2, 3, 5, 7, 8, 11, 12]; // half tones above A
 
 Toys['11'] = (root, data, kit) => {
@@ -22,7 +22,7 @@ Toys['11'] = (root, data, kit) => {
   let n = sizes.includes(11) ? 11 : sizes[0], path = [], ring = false, example = 'ring', past = [];       // the snake: squares from tail to head
   let shown = 0, speed = 0, m = 1, goal = 1, spin = .4, roll = 0, flow = 0, clock = 0, win = 9, bump = null, tongue = 0, music = false, note = 0, noteAt = 0, dirty = true, seen = true, met = false, lag = .016, swayed = 0;
   const say = el('p', { class: 'say', 'aria-live': 'polite', style: 'min-height:2.9em;text-wrap:balance' }), help = el('p', { class: 'dim', style: 'min-height:2.9em;text-wrap:balance' }), record = {}, known = {}; let which = 0; // record: the person's best on every board; which: the staircase dance shown now
-  const more = () => known[n] ||= { dances: dances(n), alone: B[n].ring.sure === 2 || B[n].ring.ways === pictures(n, [B[n].ring.path]).size }; // alone: every longest ring is a picture of this one
+  const more = () => known[n] ||= { dances: dances(n), alone: B[n].ring.sure === 2 || B[n].ring.ways <= 8 * n * n && B[n].ring.ways === pictures(n, [B[n].ring.path]).size }; // alone: every longest ring is a picture of this one (sure 2: that is proved, too)
   const tones = (hex, lo, hi, k = 12) => Array.from({ length: k }, (_, i) => shade(hex, lo + (hi - lo) * i / (k - 1)));
   const FIR = tones(C.light, .42, 1.12), NEEDLE = tones('#2f9a74', .42, 1.16) /* the fir tree of the front page */, INSIDE = tones(C.deep, .7, 1.3), RED = tones(THREAD.R, .55, 1.25, 6), CREAM = tones(C.white, .62, 1, 6), GOLD = tones(C.gold, .6, 1.12, 6), EDGE = shade(THREAD.D, .58), LINE = shade(C.deep, .74), DARK = shade(C.light, .66);
 
@@ -177,15 +177,19 @@ Toys['11'] = (root, data, kit) => {
 const right = (n, path, ring) => { const k = path.length, at = new Map(path.map((q, i) => [q, i])); if (at.size !== k || !path.every(q => Number.isInteger(q) && q >= 0 && q < n * n)) return false;
   return path.every((q, i) => { const want = ring ? [mod(i - 1, k), mod(i + 1, k)] : [i - 1, i + 1].filter(j => j >= 0 && j < k), got = near(n, q).filter(p => at.has(p)).map(p => at.get(p)); return got.length === want.length && want.every(j => got.includes(j)); }); };
 // All snakes (or rings) of k or more squares, by a complete search that tries every way to grow from square 0. All squares are alike, so that is enough. The first step goes right and
-// the first turn goes down, because the other cases are mirror images. It gives up a branch for two reasons only:
+// the first turn goes down, because the other cases are mirror images. It gives up a branch for three reasons only:
 // 1. Waste. Count the sides between snake squares and empty squares in two ways: a ring of k squares leaves exactly 2n² - 3k pairs of empty squares side by side, a snake with two ends one less.
 //    Once more pairs than that are certain to stay empty, the branch is dead.
-// 2. Fair share, for rings. Look at one step of the snake: on its left and on its right lie two squares side by side; count the sides where both are empty. Every wasted pair is seen by at most two steps,
+// 2. Dead ends. A square with fewer than two ways in and out can never be part of a ring, and one without any way in never part of a snake. It is certain to stay empty, too.
+// 3. Fair share, for rings. Look at one step of the snake: on its left and on its right lie two squares side by side; count the sides where both are empty. Every wasted pair is seen by at most two steps,
 //    so all steps together see at most twice the waste. No ring can be above its own average all the way round: it has a square from which the count never gets ahead of the average. We may start there.
-const hunt = async (n, k, ring, rest) => { const all = n * n, spare = 2 * all - 3 * k - (ring ? 0 : 1), found = [], row = () => new Int32Array(all + 3); let len = 2, steps = 0, clock = performance.now(); if (spare < 0) return { found, steps };
+const hunt = async (n, k, ring, rest) => { const all = n * n, spare = 2 * all - 3 * k - (ring ? 0 : 1), need = ring ? 2 : 1, found = [], row = () => new Int32Array(all + 3); let len = 2, steps = 0, clock = performance.now(); if (spare < 0) return { found, steps };
   const side = new Int32Array(all * 4), is = new Uint8Array(all), path = row(), way = row(), tried = row(), waste = row(), seen = row(), marks = row(), straight = row(), gone = row(); // is: 0 open, 1 snake, 2 certain to stay empty (listed in gone)
   for (let q = 0; q < all; q++) near(n, q).forEach((p, i) => { side[q * 4 + i] = p; }); path[1] = is[0] = is[1] = straight[2] = 1;
-  const shut = (q, len) => { let top = marks[len], sum = waste[len]; for (let i = q * 4, e = i + 4; i < e; i++) { const p = side[i]; if (!is[p]) { is[p] = 2; gone[top++] = p; for (let j = p * 4, f = j + 4; j < f; j++) if (is[side[j]] === 2) sum++; } } marks[len + 1] = top; waste[len + 1] = sum; };
+  const empty = q => { const j = q * 4; return (is[side[j]] === 2) + (is[side[j + 1]] === 2) + (is[side[j + 2]] === 2) + (is[side[j + 3]] === 2); };
+  const shut = (q, len) => { let top = marks[len], sum = waste[len], g = top; for (let i = q * 4, e = i + 4; i < e; i++) { const p = side[i]; if (!is[p]) { sum += empty(p); is[p] = 2; gone[top++] = p; } } // the snake has passed q: all open squares beside it stay empty
+    while (g < top && sum <= spare) for (let i = gone[g++] * 4, e = i + 4; i < e; i++) { const p = side[i]; if (!is[p]) { const c = empty(p); if (4 - c < need) { sum += c; is[p] = 2; gone[top++] = p; } } } // and so do the dead ends this makes
+    marks[len + 1] = top; waste[len + 1] = sum; };
   const open = (from, to) => { while (to > from) is[gone[--to]] = 0; }; if (!ring) shut(0, 1);
   const go = len => { for (let t = 1; t <= 65536; t++) { const head = path[len - 1], i = tried[len]++; // some thousand steps at a time, so that the page stays awake
     if (i > 3) { if (len === 2) { steps += t; return 0; } open(marks[len - 1], marks[len]); is[path[--len]] = 0; continue; }
@@ -202,7 +206,7 @@ const hunt = async (n, k, ring, rest) => { const all = n * n, spare = 2 * all - 
   return { found, steps }; };
 
 Checks['11'] = async (data, say, kit) => {
-  const { fmt, wait } = kit, B = read(data), sizes = Object.keys(B).map(Number), by = n => `${n} × ${n}`, list = a => a.length < 2 ? a.join() : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1], rest = () => wait(0), same = (a, b) => a.size === b.size && [...a].every(x => b.has(x)), top = s => Math.max(s.best, s.path.length);
+  const { fmt, wait } = kit, start = performance.now(), B = read(data), sizes = Object.keys(B).map(Number), by = n => `${n} × ${n}`, list = a => a.length < 2 ? a.join() : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1], rest = () => wait(0), same = (a, b) => a.size === b.size && [...a].every(x => b.has(x)), top = s => Math.max(s.best, s.path.length);
   let ok = true, count = 0, squares = 0; for (const n of sizes) for (const what of ['snake', 'ring']) { const s = B[n][what]; count++; squares += s.path.length; ok &&= right(n, s.path, what === 'ring') && s.path.length === s.best; }
   await say(`Walked along all ${count} stored snakes and rings, from ${by(sizes[0])} to ${by(sizes[sizes.length - 1])}, ${fmt(squares)} squares in all. ${ok ? 'Every square touches the one before and the one after and nothing else, also across the edges, and the lengths are the ones in the table.' : 'At least one of them touches itself, is broken or has the wrong length.'}`, ok);
 
@@ -221,8 +225,11 @@ Checks['11'] = async (data, say, kit) => {
 
   // how many longest snakes and rings there are on the small boards
   const line = async (ns, what) => { let good = true; const t = []; for (const n of ns) { const s = B[n][what], { found } = await hunt(n, top(s), what === 'ring', rest), ways = pictures(n, found).size; good &&= found.length > 0 && found.every(p => p.length === s.best) && ways === s.ways; t.push(`${s.best} (${fmt(ways)})`); } return { good, t: t.join(', ') }; };
-  const a = await line([3, 4, 5, 6, 7, 8, 9], 'snake'); await say(`Longest snakes from ${by(3)} to ${by(9)}, and how many there are, counted from scratch: ${a.t}. ${a.good ? 'As in the table.' : 'NOT as in the table.'}`, a.good);
-  const c = await line([3, 4, 5, 6, 7, 8], 'ring'); await say(`The same for rings, ${by(3)} to ${by(8)}: ${c.t}. ${c.good ? 'As in the table.' : 'NOT as in the table.'}`, c.good);
-  await say('Not checked here: the single ring on 17 × 17 and beyond, which rests on a proof, and that nothing longer fits for the other rings from 9 × 9 on and for snakes from 10 × 10 on. That rests on proofs or on longer searches by a larger computer.');
+  const up9 = [3, 4, 5, 6, 7, 8, 9], a = await line(up9, 'snake'); await say(`Longest snakes from ${by(3)} to ${by(9)}, and in brackets how many there are, counted from scratch: ${a.t}. ${a.good ? 'As in the table.' : 'NOT as in the table.'}`, a.good);
+  const c = await line(up9, 'ring'); await say(`The same for rings: ${c.t}. ${c.good ? 'As in the table.' : 'NOT as in the table.'}`, c.good);
+  // the largest job: listing all longest snakes on 11 × 11 takes 27 million steps. A slow device only looks for a longer one, which takes 2 million.
+  const quick = performance.now() - start < 2500, e = B[11].snake, x = await hunt(11, top(e) + (quick ? 0 : 1), false, rest), ways = pictures(11, x.found).size, fits = quick ? x.found.length > 0 && x.found.every(p => p.length === e.best) && ways === e.ways : !x.found.length && x.steps < 1.5e8;
+  await say(`${by(11)}: a complete search ${fits ? `finds no snake with a head and a tail longer than ${e.best} squares${quick ? `, and ${fmt(ways)} ways to lay one of ${e.best}` : ''}` : 'for snakes with a head and a tail does NOT agree with the table'}. ${fmt(x.steps)} steps.${quick ? '' : ` To count all snakes of ${e.best} squares as well would take too long on this device.`}`, fits);
+  await say('Not checked here: the single ring on 17 × 17 and beyond, and that nothing longer fits on the other large boards. The first rests on a proof, the second on proofs or on long searches by a larger computer.');
 };
 }

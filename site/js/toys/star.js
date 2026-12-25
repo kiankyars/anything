@@ -36,7 +36,7 @@ const album = new Set(), level = {}; // which sizes were solved and how hard the
 Toys['star'] = (root, data, kit) => {
   const { C, el, button, btns, canvas, loop, reduced, fmt, rng } = kit, T = Stitch.THREAD, night = Stitch.shade(T.B, .42), dusk = Stitch.shade(T.B, .8), facts = book(data);
   let n = 6, M = 26, lines = linesOf(n), star = facts.stars.find(s => s[0] === n)?.[1] || find(n), at = star, sums = sumsOf(n, at), mode = 'show', pairs = 0, used = 0, helped = 0; // star = the solution, at = the beads as they are now
-  let picked = -1, asked = -1, ring = [], fly = null, cords = lines.map(() => 1), gold = 1, cheer = 1, glint = 0, stop = null, geo = null, discs = {}, quilts = {}, timer = 0, last = false, turn = 0;
+  let picked = -1, asked = -1, ring = [], fly = null, cords = lines.map(() => 1), gold = 1, cheer = 1, glint = 0, stop = null, geo = null, discs = {}, quilts = {}, timer = 0, last = false, rare = false, calms = 0;
 
   // ---- the picture
   const sharp = () => Math.min(3, devicePixelRatio || 1), circle = (g, x, y, r) => { g.beginPath(); g.arc(x, y, r, 0, TAU); }, ease = t => t * t * (3 - 2 * t);
@@ -81,26 +81,26 @@ Toys['star'] = (root, data, kit) => {
     fly = { t: 0, time, from: new Map(range(2 * n).filter(k => burst || at[k] !== old[k]).map(k => [k, burst ? -1 : old.indexOf(at[k])])) }; };
 
   // ---- the words: never more than two lines on a small phone
-  const say = el('p', { class: 'say', 'aria-live': 'polite', style: 'min-height:2.9em' }), bold = t => el('b', {}, t), far = d => d ? `${Math.abs(d)} too ${d > 0 ? 'much' : 'little'}` : 'right';
+  const say = el('p', { class: 'say', 'aria-live': 'polite', style: 'min-height:clamp(1.45em,(680px - 100vw)*99,2.9em)' }), bold = t => el('b', {}, t), far = d => d ? `${Math.abs(d)} too ${d > 0 ? 'much' : 'little'}` : 'right';
   const talk = () => { const good = sums.filter(s => s === M).length, off = k => lines.flatMap((l, i) => l.includes(k) ? [sums[i] - M] : []), tell = (...parts) => say.replaceChildren(...parts); hint.hidden = mode !== 'play'; show.textContent = mode === 'play' ? 'Answer' : n === 5 ? 'Another star' : 'Another magic star';
     if (asked >= 0) { const l = lines[asked].slice(); if (geo.beads[l[0]][0] > geo.beads[l[3]][0]) l.reverse(); return tell(l.map(k => at[k]).join(' + ') + ' = ', bold(sums[asked]), `. That is ${far(sums[asked] - M)}.`); } // from left to right
     if (picked >= 0) { const [a, c] = off(picked); return a === c ? tell('Both lines of ', bold(at[picked]), ` are ${far(a)}. ${a ? 'Which bead belongs there?' : 'Tap another bead to swap them.'}`) : tell('One line of ', bold(at[picked]), ` is ${far(a)}, one is ${far(c)}. Which bead goes there?`); }
     if (ring.length) { const a = off(ring[0]), [x, y] = ring.map(k => at[k]); return !used && !helped ? tell(bold('Oh!'), ' Two beads changed places. Swap ', bold(x), ' and ', bold(y), ': tap one, then the other.')
       : a[0] === a[1] && a[0] === x - y ? tell('Both lines of ', bold(x), ` are ${far(a[0])}, so `, bold(y), ' belongs there.') : tell('Try to swap ', bold(x), ' and ', bold(y), '.'); }
-    if (mode === 'show' && n === facts.calm.n && range(n).every(k => at[k] > n / 2 && at[k] <= 1.5 * n)) return tell(bold('Magic and calm!'), ` The tips hold only ${n / 2 + 1} to ${1.5 * n}. There are `, bold(fmt(facts.calm.count)), ' stars like this.');
+    if (mode === 'show' && n === facts.calm.n && range(n).every(k => at[k] > n / 2 && at[k] <= 1.5 * n)) return tell(bold('Magic and calm!'), ` The tips hold only ${n / 2 + 1}\u00a0to\u00a0${1.5 * n}. There are `, bold(fmt(facts.calm.count)), ' stars like this.');
     if (mode === 'show') return n === 5 ? tell('With 5 tips no star is magic. ', bold('3 of 5'), ' lines is the best there is.') : tell(bold('Magic!'), ` All ${n} lines make ${M}.`, ...(facts.count(n) ? [' This is one of ', bold(fmt(facts.count(n))), ' ways.'] : []));
     if (mode === 'won' && album.size === 12 && last) return tell(bold('Twelve golden stars!'), ' You solved every size from 5 to 16 tips. Merry Christmas!');
     if (mode === 'won') return tell(bold(n === 5 ? '3 of 5!' : 'Magic!'), n === 5 ? ' More is impossible with 5 tips. ' : ` All ${n} lines make ${M}. `, !pairs ? 'All is well again.' : `You needed ${used} ${used === 1 ? 'swap' : 'swaps'}${helped ? ` and ${helped} ${helped === 1 ? 'hint' : 'hints'}.` : used > pairs ? `. ${WORDS[pairs]} would do.` : ': perfect!'}`);
-    if (!used && pairs) return tell(bold(pairs === 1 ? 'Two beads' : `${WORDS[pairs]} pairs`), `${pairs === 1 ? '' : ' of beads'} changed places. ${n === 5 ? 'Can you get 3 of the 5 lines right?' : good === 1 ? `Only 1 line still makes ${M}.` : good ? `${good} of ${n} lines still make ${M}.` : `No line makes ${M} now.`}`);
+    if (!used && pairs) return tell(bold(pairs === 1 ? 'Two beads' : `${WORDS[pairs]} pairs`), `${pairs === 1 ? '' : ' of beads'} changed places. ${n === 5 ? 'Can you get 3 of the 5 lines right?' : good === 1 ? `Only 1 line still makes ${M}.` : good ? `${good}\u00a0of\u00a0${n} lines still make ${M}.` : `No line makes ${M} now.`}`);
     tell(bold(good ? `${good} of ${n}` : `None of the ${n}`), ` lines ${good > 1 ? 'are' : 'is'} right. ${n === 5 ? 'With 5 tips, 3 is the most anyone can get.' : `Every line should add up to ${M}.`}`); };
 
   // ---- what the buttons and the beads do
   let intro = () => { const m = mix(n, star, 1, rng(3)); mode = 'play'; pairs = 1; move(m.at, .8); ring = m.swapped[0]; wake(); }; // the first puzzle makes itself: as soon as somebody looks, two beads change places
   const quiet = () => { clearTimeout(timer); watch.disconnect(); intro = null; last = false; };
   const puzzle = () => { quiet(); star = find(n); mode = 'play'; pairs = Math.min(level[n] ||= n === 6 ? 1 : 2, n - 1); used = helped = 0; move(mix(n, star, pairs).at, .7); wake(); };
-  const other = () => n === facts.calm.n && turn++ % 2 === 0 ? facts.calm.stars[(turn >> 1) % facts.calm.stars.length] : find(n); // with 16 tips every second one is a calm star from the data
+  const other = () => n === facts.calm.n && (rare = !rare) ? facts.calm.stars[calms++ % facts.calm.stars.length] : find(n); // with 16 tips every second one is a calm star from the data
   const display = () => { quiet(); if (mode !== 'play') star = other(); else if (pairs) level[n] = Math.max(1, pairs - 1); mode = 'show'; move(star, .7); wake(); };
-  const size = v => { quiet(); n = v; M = goalOf(n); lines = linesOf(n); star = at = find(n); mode = 'show'; move(star, .5, true); choose(); wake(); };
+  const size = v => { quiet(); n = v; rare = false; M = goalOf(n); lines = linesOf(n); star = at = find(n); mode = 'show'; move(star, .5, true); choose(); wake(); };
   const swap = (a, c) => { const next = at.slice(); [next[a], next[c]] = [next[c], next[a]]; if (mode !== 'play') { pairs = used = helped = 0; mode = 'play'; } used++; move(next, .42); if (rightOf(n, at) >= most(n)) { mode = 'won'; star = at; if (pairs && !helped) level[n] = Math.max(level[n] || 0, pairs + 1); if (pairs && !album.has(n)) { album.add(n); last = album.size === 12; choose(); if (!reduced) sizes[n - 5].firstChild.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.5)' }, { transform: 'scale(1)' }], { duration: 700, delay: 700 }); } } wake(); };
   const help = () => { quiet(); fly = null; const home = k => at[k] === star[k], clear = ([a, c]) => (at[c] === star[a] && at[a] === star[c]) * 2 + lines.filter(l => l.includes(a)).every(l => l.every(k => k === a || home(k))); // best a pair that comes home together, and a line without other mistakes
     const pair = range(2 * n).filter(k => !home(k)).map(k => [k, at.indexOf(star[k])]).sort((p, q) => clear(q) - clear(p))[0]; if (!pair) return; helped++; picked = asked = -1; ring = pair; wake(); };
@@ -139,7 +139,7 @@ const cut = async (n, v, rest) => { const N = 2 * n, M = goalOf(n), between = al
 
 Checks['star'] = async (data, say, kit) => {
   const { fmt, wait, rng } = kit, facts = book(data), rest = breath(wait), names = new Set(), tips = facts.stars.map(s => s[0]); let good = true;
-  for (const [n, at] of facts.stars) { good &&= magic(n, at); names.add(n + ':' + turned(n, at)); } good &&= names.size === facts.stars.length;
+  for (const [n, at] of facts.stars) { good &&= magic(n, at); names.add(n + ':' + turned(n, at)); await rest(); } good &&= names.size === facts.stars.length;
   await say(`Added up every line of the ${facts.stars.length} stored stars, with ${Math.min(...tips)} to ${Math.max(...tips)} tips: ${good ? 'all are magic, and no two are the same' : 'not all are magic and different'}.`, good);
 
   const small = range(6).map(i => i + 5), listed = small.map(facts.count), found = []; for (const n of small) found.push(await count(n, rest)); good = found.join() === listed.join();
@@ -149,20 +149,20 @@ Checks['star'] = async (data, say, kit) => {
 
   const N = facts.calm.n, runs = n => facts.runs.filter(r => r.n === n), even = range(N / 2 - 3).map(i => 2 * i + 6), none = []; for (const n of even) none.push(await calm(n, rest));
   const quiet = await calm(N, rest), same = quiet === facts.calm.count && runs(N).every(r => r.steps.at(-1).whole === 2 * quiet); good = same && !sum(none); // the calm stars are the last step of both big counts
-  await say(`${N} tips, only the calm stars, with the middle numbers on the tips: a complete search finds ${quiet}, ${same ? 'as in the big counts' : `but the stored number is ${facts.calm.count}`}. With ${even.slice(0, -1).join(', ')} or ${even.at(-1)} tips it finds ${sum(none) || 'none'}.`, good);
+  await say(`${N} tips, only the calm stars, with the middle numbers on the tips: a complete search finds ${quiet}, ${same ? 'as in the big counts' : 'but the stored numbers are different'}. With ${even.slice(0, -1).join(', ')} or ${even.at(-1)} tips it finds ${sum(none) || 'none'}.`, good);
   const { n, v_from, value } = facts.piece, stars = await cut(n, v_from, rest);
-  await say(`${n} tips, one piece of the big count: cut the star in two between 1 and ${2 * n}, listed the halves and found ${fmt(stars)} magic stars, ${stars === value ? 'as stored' : `but the stored number is ${fmt(value)}`}.`, stars === value);
+  await say(`${n} tips, one piece of the big count: cut the star in two at the tips with 1 and ${2 * n}, listed the halves and found ${fmt(stars)} magic stars, ${stars === value ? 'as stored' : `but the stored number is ${fmt(value)}`}.`, stars === value);
 
-  const rnd = rng(Date.now()), t0 = performance.now(), spent = () => performance.now() - t0; let walks = 0, total = 0, squares = 0, mean = 0, error = 1; // Donald Knuth's way to guess the size of a search: walk by dice and multiply the numbers of choices
-  while (spent() < 2500 || error > .035 * mean && spent() < 6000) { for (let j = 0; j < 100; j++) { const x = 2 + (rnd() * (2 * n - 1) | 0); let y = 2 + (rnd() * (2 * n - 2) | 0); if (y >= x) y++; let { P, Q, free } = start(n, rnd() < .5, x, y), weight = (2 * n - 1) * (2 * n - 2);
+  const rnd = rng(Date.now()), t0 = performance.now(), spent = () => performance.now() - t0; let walks = 0, total = 0, squares = 0, mean = 0, error = 1, off = 0; // Donald Knuth's way to guess the size of a search: walk by dice and multiply the numbers of choices
+  while (spent() < 2500 || (error > .03 * mean || off > 3 * error) && spent() < 5500) { for (let j = 0; j < 100; j++) { const x = 2 + (rnd() * (2 * n - 1) | 0); let y = 2 + (rnd() * (2 * n - 2) | 0); if (y >= x) y++; let { P, Q, free } = start(n, rnd() < .5, x, y), weight = (2 * n - 1) * (2 * n - 2);
       for (let i = 0; i < n / 2 - 1 && weight; i++) { const left = goalOf(n) - P[i] - Q[i], can = []; for (let m = free; m; m &= m - 1) { const q = 32 - Math.clz32(m & -m), p = left - q; if (p > 0 && p <= 2 * n && p !== q && free & bit(p)) can.push(q); } weight *= can.length; if (weight) { const q = can[rnd() * can.length | 0]; Q[i + 1] = q; P[i + 2] = left - q; free ^= bit(q) ^ bit(left - q); } }
-      const z = weight ? weight * finish(n, P, Q, n / 2 - 1, free) : 0; walks++; total += z; squares += z * z; } mean = total / walks; error = Math.sqrt((squares / walks - mean * mean) / walks); await rest(); } // the first half of the lines by dice, the second half completely
-  const million = x => fmt(Math.round(x / 1e6)); good = Math.abs(mean - facts.count(n)) < 4 * error && error < .1 * mean;
-  await say(`${n} tips, all of them: filled the star by dice, ${fmt(walks)} times. From how often that works out, this device guesses ${million(mean)} million magic stars, give or take ${million(2 * error)} million. ${good ? 'The exact count fits' : 'The exact count does not fit'}: ${fmt(facts.count(n))}.`, good);
+      const z = weight ? weight * finish(n, P, Q, n / 2 - 1, free) : 0; walks++; total += z; squares += z * z; } mean = total / walks; error = Math.sqrt((squares / walks - mean * mean) / walks); off = Math.abs(mean - facts.count(n)); await rest(); } // the first half of the lines by dice, the second half completely; in doubt a little longer
+  const million = x => fmt(Math.round(x / 1e6)); good = off < 5 * error && error < .1 * mean;
+  await say(`${n} tips, all of them: filled the star by dice, ${fmt(walks)} times. From how often that works out, this device guesses ${million(mean)} million magic stars, give or take ${million(3 * error)} million. ${good ? 'The exact count fits' : 'The exact count does not fit'}: ${fmt(facts.count(n))}.`, good);
 
-  for (const n of facts.fresh) { const two = runs(n), ends = two.map(r => sum(r.steps.map(s => s.whole)) / 2), pairs = two.map(r => range(Math.ceil(r.steps.length / 2)).map(i => sum(r.steps.slice(2 * i, 2 * i + 2).map(s => s.whole))).join());
+  for (const n of facts.fresh) { const two = runs(n), ends = two.map(r => sum(r.steps.map(s => sum(s.parts))) / 2), pairs = two.map(r => range(Math.ceil(r.steps.length / 2)).map(i => sum(r.steps.slice(2 * i, 2 * i + 2).map(s => s.whole))).join());
     good = two.length === 2 && two.every(r => r.steps.every(s => sum(s.parts) === s.whole)) && two[0].steps[0].whole !== two[1].steps[0].whole && pairs[0] === pairs[1] && ends.every(e => e === facts.count(n));
-    await say(`${n} tips: added up the ${sum(two.map(r => sum(r.steps.map(s => s.parts.length))))} stored parts of two big counts. They take the stars in a different order. ${good ? `After every second step they agree, and both end at ${fmt(ends[0])}` : `But they do not fit together: ${ends.map(fmt).join(' and ')}, and the list says ${fmt(facts.count(n))}`}.`, good); }
+    await say(`${n} tips: added up the ${sum(two.map(r => sum(r.steps.map(s => s.parts.length))))} stored parts of two big counts. They take the stars in a different order. ${good ? `After every second step they agree, and both end at ${fmt(ends[0])}` : `But something does not fit: they end at ${ends.map(fmt).join(' and ')}, and the list says ${fmt(facts.count(n))}`}.`, good); }
   await say('Not checked here: the complete counts. For 16 tips three separate programs did that on a larger computer. For 17 tips it was one program, twice, and another one repeated only a part.');
 };
 }

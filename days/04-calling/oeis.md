@@ -21,4 +21,4 @@ Notes for the submitter
 - New is the lower bound a(13) >= 17 (16 edges are not enough) and the count 294. The upper bound a(13) <= 17 follows from Fertin's recipe.
 - a(13) was found by exhaustive computer search with two different programs, and a referee's separate program agrees. All three list the same 294 networks; see README.md.
 - The network counts for n = 5..14 were found by both programs. For n = 12 and 14 every node needs degree >= 3 (counting argument in verify.py), so only the 85 and 509 connected cubic graphs have to be tested.
-- a(17) <= 20 is certain. Two programs say a(17) = 20, but they test a graph in the same way and are not in this folder. Do not submit a(17) before an independent check.
+- a(17) <= 20 is certain. Two complete searches found no graph with 19 edges. One takes the graphs from geng, the other builds them from 2-cores plus layers of pendant nodes. But both decide in the same way whether a graph works, and they are not in this folder. Do not submit a(17) before an independent check.

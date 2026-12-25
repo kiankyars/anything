@@ -30,7 +30,7 @@ const formula = n => n % 2 ? 3 * 2 ** ((n - 3) / 2) - n : 2 ** ((n - 8) / 2) + 1
 // the only place that knows how data.json is laid out
 const book = data => { const all = { ...data.boards, 9: data.nine, ...data.big_examples };
   return { count: n => data.counts.find(c => c.n === n)?.different, top: data.exhaustively_checked_to, two: data.found_by_two_programs_to, known: Math.max(...data.counts.filter(c => !c.new).map(c => c.n)),
-    stored: Object.keys(all).map(Number), dances: n => all[n].map(d => d.rings.map(ring => ring.map(([r, c]) => r * n + c))) }; };
+    stored: Object.keys(all).map(Number), complete: n => n === 9 || n in data.boards, dances: n => all[n].map(d => d.rings.map(ring => ring.map(([r, c]) => r * n + c))) }; };
 // the floors 3, 4 and 6 are too small for the recipe; their dances come from the data
 const SMALL = [3, 4, 6], TOP = 25, listOf = (facts, n) => SMALL.includes(n) ? facts.dances(n).map(d => ({ given: d.flat(), free: 0 })) : recipe(n), squaresOf = (n, d) => d.given || place(n, d);
 // a dance as one long number, the same for all its turned and mirrored copies: the smallest of the eight pictures
@@ -98,9 +98,10 @@ Toys['09'] = (root, data, kit) => {
 
   const dance = button('Dance', () => { if (dancing) { rest(); update(); return; } if (music) player = sound(); go(); if (at >= 0) update('follow the lady in blue. One ring takes her to every place.'); }, 'gold');
   const tune = button('Music', () => { music = !music; tune.setAttribute('aria-pressed', music); if (music) { player = sound(); if (dance.disabled) say.replaceChildren('The music starts when everybody holds exactly two hands.'); else if (!dancing) dance.click(); } }, 'alt'); tune.setAttribute('aria-pressed', 'false');
+  const size = stepper('Floor', range(3, TOP), n - 3, v => { n = v; list = listOf(facts, n); coin = 0; at < 0 ? clear() : showDance(0); }, v => v + ' × ' + v); size.querySelector('output').style.minWidth = '4.1em';
   root.append(say, el('div', { style: 'display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-start' }, el('div', { style: 'flex:3 1 324px;max-width:500px' }, floor.el), el('div', { style: 'flex:1 1 200px;display:grid;gap:14px' },
     btns(...[dance, button('Flip a coin', flipCoin), button('Next dance', () => showDance(at + 1))].map(b => { b.style.cssText = 'flex:1 1 auto;padding-inline:10px'; return b; })),
-    stepper('Floor', range(3, TOP), n - 3, v => { n = v; list = listOf(facts, n); coin = 0; at < 0 ? clear() : showDance(0); }, v => v + ' × ' + v),
+    size,
     btns(tune, button('Clear the floor', clear, 'alt')),
     el('p', { class: 'dim' }, 'Every lady takes the hand of the first lady she sees in each direction. A number tells how many hands she holds if it is not two.'))));
   list = listOf(facts, n); showDance(0);
@@ -111,7 +112,7 @@ Toys['09'] = (root, data, kit) => {
 // how many rings there are if Q is a full dance on an n x n floor; 0 if it is none
 const legal = (n, Q) => { const set = new Set(Q); if (set.size !== 2 * n - 2 || Q.length !== set.size || Q.some(q => !(q >= 0 && q < n * n))) return 0; const h = hands(n, set); for (const v of h.values()) if (v.length !== 2) return 0; return rings(n, h).length; };
 // every way to put ladies on a tiny floor, 2^(n*n) in all: the largest dances among them
-const everyWay = n => { let best = [[]]; for (let bits = 1; bits < 2 ** (n * n); bits++) { const Q = range(0, n * n - 1).filter(q => bits >> q & 1); if (Q.length < best[0].length) continue;
+const everyWay = async (n, breathe) => { let best = [[]]; for (let bits = 1; bits < 2 ** (n * n); bits++) { if (!(bits & 1023)) await breathe(); const Q = range(0, n * n - 1).filter(q => bits >> q & 1); if (Q.length < best[0].length) continue;
   if ([...hands(n, Q).values()].every(near => near.length === 2)) { if (Q.length > best[0].length) best = []; best.push(Q); } } return best; };
 // ALL full dances on an n x n floor (up to turning and mirroring), by complete search. It knows neither the recipe nor the coins, only three facts, proved in proof.md:
 //  1. The 2n-2 ladies leave exactly four of the 6n-2 rows, columns and diagonals empty.
@@ -132,7 +133,7 @@ const search = async (n, wait) => {
   const spend = (b, t, stop) => { for (; t <= stop; t++) { if (!b[LEFT + t]) { b[DEAD] = 1; return; } if (!--b[LEFT + t]) b[NEWS] = 1; } };
   const shut = (b, q) => { b[q] = 0; for (let i = 4 * q; i < 4 * q + 4; i++) { const l = of[i]; if (!--b[OPEN + l] && !b[HIT + l]) { if (++b[EMPTY] > 4) b[DEAD] = 1; else spend(b, from[l], to[l]); } } };
   const calm = (b, q) => { for (let d = 0; d < 8; d++) if (!(b[SEES + q] >> d & 1)) for (let i = cut[8 * q + d]; i < cut[8 * q + d + 1]; i++) if (b[ray[i]]) shut(b, ray[i]); }; // she has two hands: nobody else may come into her sight
-  const put = (b, q) => { if (b[LADIES] === N) { b[DEAD] = 1; return; } b[LIST + b[LADIES]++] = q; b[NEWS] = 1;
+  const put = (b, q) => { if (b[LADIES] === N || !b[q]) { b[DEAD] = 1; return; } b[LIST + b[LADIES]++] = q; b[NEWS] = 1;
     spend(b, near[q] + 1, far[q]); if (b[HIT + of[4 * q + 2]]) spend(b, 1, near[q]); if (b[HIT + of[4 * q + 3]]) spend(b, far[q] + 1, m); if (b[DEAD]) return;
     for (let i = 4 * q; i < 4 * q + 4; i++) b[HIT + of[i]]++; shut(b, q); b[SEES + q] |= 256;
     for (let d = 0; d < 8; d++) for (let i = cut[8 * q + d]; i < cut[8 * q + d + 1]; i++) { const x = ray[i], bit = 1 << (d ^ 4); if (b[SEES + x] & bit) break; const now = b[SEES + x] |= bit, k = ones[now & 255];
@@ -162,16 +163,16 @@ Checks['09'] = async (data, say, kit) => {
     for (const d of all) { const Q = d.flat(); if (d.length !== 1 || legal(n, Q) !== 1) continue; const h = hands(n, new Set(Q)); if (Q.every((q, i) => h.get(q).includes(Q[(i + 1) % Q.length]))) seen.add(turned(n, Q)); }
     wrong += all.length - seen.size; }
   await say(wrong ? `${wrong} of the ${looked} dances stored with this page ${wrong === 1 ? 'is' : 'are'} wrong.` : `All ${looked} dances stored with this page are right: every lady holds exactly two hands, every floor is full, and it is always one single ring.`, !wrong);
-  // 2. every dance of the recipe: legal, one ring, no dance twice, and as many as the formula and the table say
-  wrong = 0; for (let n = 5; n <= TOP; n++) if (!SMALL.includes(n)) { const seen = lists[n] = new Set(), all = recipe(n); made += all.length;
+  // 2. every dance of the recipe: legal, one ring, no dance twice, as many as the formula and the table say, and in keeping with the stored dances
+  wrong = 0; for (let n = 5; n <= TOP; n++) if (!SMALL.includes(n)) { const stored = [...lists[n] || []], seen = lists[n] = new Set(), all = recipe(n); made += all.length;
     for (const d of all) { const Q = place(n, d); if (legal(n, Q) === 1) seen.add(turned(n, Q)); await breathe(); }
-    if (seen.size !== all.length || seen.size !== formula(n) || seen.size !== facts.count(n)) wrong = n; }
-  await say(wrong ? `The recipe and the numbers on this page do not agree for ${by(wrong)}.` : `The recipe wrote down ${fmt(made)} dances, on all floors up to ${by(TOP)}: all right, all different, each one single ring, and as many as the formulas say.`, !wrong);
+    if (seen.size !== all.length || seen.size !== formula(n) || seen.size !== facts.count(n) || stored.some(x => !seen.has(x)) || facts.complete(n) && stored.length !== seen.size) wrong = n; }
+  await say(wrong ? `The recipe and the numbers on this page do not agree for ${by(wrong)}.` : `The recipe wrote down ${fmt(made)} dances, for floors up to ${by(TOP)}: all right, all different, each one single ring, and as many as the formulas say.`, !wrong);
   // 3. did the recipe miss one? First every way at all on 4 by 4, then the search, floor after floor, as far as we get in about ten seconds
   const same = (all, n) => { const found = new Set(all.map(Q => turned(n, Q))); return found.size === facts.count(n) && found.size === lists[n].size && [...found].every(x => lists[n].has(x)); };
-  const tiny = everyWay(4); await say(`Tried all ${fmt(2 ** 16)} ways to put ladies on a floor of ${by(4)}: ${tiny[0].length} is the most that can dance, and there are ${facts.count(4)} full dances.`, tiny[0].length === 2 * 4 - 2 && same(tiny, 4));
+  const tiny = await everyWay(4, breathe); await say(`Tried all ${fmt(2 ** 16)} ways to put ladies on a floor of ${by(4)}: ${tiny[0].length} is the most that can dance, and there are ${facts.count(4)} full dances.`, tiny[0].length === 2 * 4 - 2 && same(tiny, 4));
   let n = 3, last = 0, some = [];
-  for (; n <= TOP; n++) { const t = performance.now(); if (n > facts.known + 2 && t - began + 1.5 * last > 1e4) break;
+  for (; n <= TOP; n++) { const t = performance.now(); if (n > facts.known + 1 && t - began + 1.5 * last > 1e4) break;
     const good = same(await search(n, wait), n); last = performance.now() - t; if (!good) some = null; else some?.push(facts.count(n));
     if (!good) await say(`${by(n)}: the full dances that the search finds are not the ones on this page.`, false);
     else if (n > facts.known) await say(`${by(n)}: ${fmt(facts.count(n))} full dances, exactly those of the recipe. A new number.`, true);

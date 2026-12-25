@@ -19,8 +19,13 @@ Gluing removes walls, so the squares get more freedom. Is 8 still the smallest n
   [Erich Friedman's page](https://erich-friedman.github.io/mathmagic/0802.html),
   [Partridge Numbers](https://erich-friedman.github.io/papers/partridge/partridge.html) by Hamlyn and Friedman, and
   [OEIS A381976](https://oeis.org/A381976) by Danila Potapov.
-* No flat solution is symmetric. Matthew Scroggs [wrote](https://www.mscroggs.co.uk/blog/119) that turns are easy to rule out,
-  and conjectured the same for mirrors. Danila P. sketched a proof for mirrors in the comments there.
+* No flat solution is symmetric. Danila Potapov [gave the reasons](https://habr.com/ru/articles/889410/comments/#comment_28034910)
+  for turns and for mirrors in March 2025 (in Russian). Matthew Scroggs [conjectured](https://www.mscroggs.co.uk/blog/119) the same
+  in September 2025, and Potapov answered in the comments there.
+* Rolled sheets are an old playground, with other sets of squares. If all squares have different sizes, a tube or a wreath needs at
+  least nine, and a twisted ribbon only two (S. J. Chapman, [Duke Math. J. 72](https://doi.org/10.1215/S0012-7094-93-07217-1), 1993, as
+  quoted in its review). And Patrick Hamlyn put a cousin of the partridge puzzle, with bent pieces of three squares, on a twisted ribbon
+  [in 2007](https://erich-friedman.github.io/mathmagic/0607.html).
 
 ## What is new
 

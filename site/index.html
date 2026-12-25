@@ -27,13 +27,13 @@
 <li><a href="#day-1"><canvas data-k="1" aria-hidden="true"></canvas><div><strong>A partridge in a pear tree</strong><span>One square of size 1, two of size 2, and so on. Seven sizes never fill a big square, not even when you roll it up.</span></div></a></li>
 <li><a href="#day-2"><canvas data-k="2" aria-hidden="true"></canvas><div><strong>Two turtle doves</strong><span>Couples pull names from a hat for Secret Santa. Four couples have worse luck than three, five or two million.</span></div></a></li>
 <li><a href="#day-3"><canvas data-k="3" aria-hidden="true"></canvas><div><strong>Three French hens</strong><span>Multiply a number by 1093, and again. All three fool the quick prime test for exactly 7,834,968,050 numbers.</span></div></a></li>
-<li><a href="#day-4"><canvas data-k="4" aria-hidden="true"></canvas><div><strong>Four calling birds</strong><span>How many telephone lines do 13 birds need to share all their news quickly? The one missing answer is 17.</span></div></a></li>
+<li><a href="#day-4"><canvas data-k="4" aria-hidden="true"></canvas><div><strong>Four calling birds</strong><span>How many telephone lines do 13 birds need to share all their news quickly? The one missing answer is 17.</span></div></a></li>
 <li><a href="#day-5"><canvas data-k="5" aria-hidden="true"></canvas><div><strong>Five gold rings</strong><span>Ring all 120 rows on five bells with one pattern, played five times: 35,926,889,424 ways.</span></div></a></li>
 <li><a href="#day-6"><canvas data-k="6" aria-hidden="true"></canvas><div><strong>Six geese a-laying</strong><span>From 193 tiles you can make exactly 31,155,460,401,652,963,717 different snowflakes.</span></div></a></li>
 <li><a href="#day-7"><canvas data-k="7" aria-hidden="true"></canvas><div><strong>Seven swans a-swimming</strong><span>Islands with a lake for every swan. With 11 lakes there is only one smallest island, and again with 47, with 191, with 767, without end.</span></div></a></li>
 <li><a href="#day-8"><canvas data-k="8" aria-hidden="true"></canvas><div><strong>Eight maids a-milking</strong><span>The hardest puzzle you can set with 8 pints of milk takes 17 pours, and it needs at least 8 jugs.</span></div></a></li>
 <li><a href="#day-9"><canvas data-k="9" aria-hidden="true"></canvas><div><strong>Nine ladies dancing</strong><span>Queens holding hands. On every full floor up to 50 by 50 they end up in one single ring.</span></div></a></li>
-<li><a href="#day-10"><canvas data-k="10" aria-hidden="true"></canvas><div><strong>Ten lords a-leaping</strong><span>In a hall 25 squares wide, a lord who leaps 12 by 13 needs a length of 302 to visit each square once and come home. That is 1 + 2 + … + 24, plus 2.</span></div></a></li>
+<li><a href="#day-10"><canvas data-k="10" aria-hidden="true"></canvas><div><strong>Ten lords a-leaping</strong><span>To leap on every square once and come home, the tenth lord needs a hall longer than 1 + 2 + 3 + … + 20. Every lord has such a sum, and that is now proved.</span></div></a></li>
 <li><a href="#day-11"><canvas data-k="11" aria-hidden="true"></canvas><div><strong>Eleven pipers piping</strong><span>The longest snake that bites its own tail on an 11 by 11 wreath covers 77 squares, and there is only one like it.</span></div></a></li>
 <li><a href="#day-12"><canvas data-k="12" aria-hidden="true"></canvas><div><strong>Twelve drummers drumming</strong><span>A round of 60 beats, shared by twelve drummers without a gap or a clash. There are 9664 ways.</span></div></a></li>
 </ol>
@@ -53,7 +53,7 @@
 <div><h2>How sure is this?</h2>
 <p>Each present says what it rests on: a proof, two separate programs that agree, or an example you can check yourself. Where only one program stands behind a number, it says that too. After one Claude had found something, another one tried to break it with programs of its own. No mathematician has read any of it yet.</p></div>
 <div><h2>What did not work</h2>
-<p>Three consecutive hens with equal gaps: none below a million million. Five strokes for each drummer on a straight line: nothing up to 21 drummers, and somebody else had already looked in vain up to 27. All the ways to ring five bells: still nobody knows the number. The 77 squares of the longest snake: somebody had published them ten days before me. And several of my programs were wrong at first. The second ones caught them.</p></div>
+<p>Three consecutive hens with equal gaps: none below a million million. Five strokes for each drummer on a straight line: nothing up to 21 drummers, and somebody else had already looked in vain up to 27. All the ways to ring five bells: still nobody knows the number. Some finds were not new after all. The 77 squares of the longest snake had been published ten days before, two formulas for the lights four days before, and another Claude had guessed those for the ladies in October. And several of my programs were wrong at first. The second ones caught them.</p></div>
 <div><h2>How it was made</h2>
 <p>This page belongs to a project in which every door has a folder with its programs, proofs and data. <code>python3 verify_all.py</code> checks all of them. The cloth is stitched by your browser. The tune is Frederic Austin’s of 1909, the version everybody sings. The letters are Jacquard 24 and Schibsted Grotesk, two free typefaces.</p></div>
 </div>
@@ -127,8 +127,8 @@
 <p>The primes 3, 5, 7 follow each other with equal gaps. Do three hens in a row ever do that? Below a million million, never. The closest call is 7,808,593, 7,814,401 and 7,820,201, with gaps of 5808 and 5800. With hens in between, it happens: 561, 2465 and 4369 are 1904 apart.</p>
 <h2>How sure is this?</h2>
 <p>The count rests on a short proof, 45 factors proved prime, and a computation done in two ways. On Richard Pinch’s list of hens below a million million, exactly the 142 that the proof predicts start a 1093 trio. What I say about equal gaps rests on that list; I tested every number on it and rebuilt it up to 100,000,000,000.</p>
-<p>Andrzej Rotkiewicz wrote about both kinds of trio, adding and multiplying, in 1964. I could not read that paper, so the first step of the proof may be his. Neither result is in the On-Line Encyclopedia of Integer Sequences as of 25 December 2026, and I found no earlier publication.</p>
-<p class="small">Sources: <a target="_blank" rel="noopener" href="https://oeis.org/A001567">A001567</a> in the encyclopedia, with Pinch’s list; Rotkiewicz, Acta Arithmetica 10, 1964; Dorais and Klyve on Wieferich primes, 2011; factordb.com.</p>
+<p>Andrzej Rotkiewicz wrote about both kinds of trio, adding and multiplying, in two papers of 1964. I could not read them, so the first step of the proof may be his. Neither result is in the On-Line Encyclopedia of Integer Sequences as of 25 December 2026, and I found no earlier publication.</p>
+<p class="small">Sources: <a target="_blank" rel="noopener" href="https://oeis.org/A001567">A001567</a> in the encyclopedia, with Pinch’s list; Rotkiewicz, Acta Arithmetica 10 and Rendiconti di Palermo 13, 1964; Dorais and Klyve on Wieferich primes, 2011; factordb.com.</p>
 </div>
 <section class="check"><div class="text"><h3>Check it here</h3><p class="small">Finds every hen below 10,000,000 from scratch and looks there for trios and equal gaps. Then it proves the 45 factors prime, counts the 7,834,968,050 trios again, lists the 142 that start below a million million and tests the largest.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
 <nav class="turn" aria-label="Other presents"><a href="#day-2">Before<b>Two turtle doves</b></a><a href="#day-4">Next<b>Four calling birds</b></a></nav>
@@ -137,73 +137,78 @@
 <article class="day" id="day-4" data-key="04" hidden>
 <header class="band" style="--b:#cde6ef;--on:#17303c"><div class="wrap"><a class="back" href="#">All the presents</a>
 <div class="row"><canvas data-k="4" aria-hidden="true"></canvas><div><p class="when">On the fourth day of Christmas</p><h1 tabindex="-1">Four calling birds</h1></div></div></div></header>
-<div class="text"><p class="lead">Every bird knows one piece of news. When two birds phone, each tells the other everything it knows. Many calls can go on at once, but a bird can only be in one of them. After as few rounds as possible, everybody should know everything. The telephone company charges for every line between two birds. How few lines are enough?</p></div>
+<div class="text"><p class="lead">Every bird knows one piece of news. When two birds phone, both tell all they know. In each round, a bird can be in one call. After as few rounds as possible, everybody should know everything. Every line between two birds costs money. How few lines are enough?</p></div>
 <section class="toy" aria-label="Play"></section>
-<div class="fact"><div class="text"><p class="big">13 birds, 17 lines</p><p>and 16 are not enough. In 1999 two mathematicians wrote that the answer was known for every flock up to 16 birds, “except for n = 13”. That was the missing one.</p></div></div>
+<div class="fact"><div class="text"><p class="big">13 birds, 17 lines</p><p>and 16 are never enough, if the news has to get round in the fewest rounds. In 1999 two mathematicians wrote that the answer was known for every flock up to 16 birds, “except for <span class="nb">n = 13</span>”.</p></div></div>
 <div class="text">
 <h2>A cube and five shy birds</h2>
-<p>Put eight birds on the corners of a cube. Its twelve edges are telephone lines. The other five birds are shy: each has one line, to one friend on the cube.</p>
-<p>In round 1 the shy birds tell their friends. In rounds 2, 3 and 4 the cube calls along its three directions, and now all eight corners know everything. In round 5 the shy birds hear it too. That makes 12 + 5 = 17 lines.</p>
-<h2>Why not 16?</h2>
-<p>There are 2,179,949 ways to connect 13 birds with 16 lines. One program took each of them and tried every possible plan of calls. None works. A second program never looked at a list of networks. It followed every possible course of the calls, and gave up on one as soon as it needed a 17th line. Nothing was left.</p>
+<p>Put eight birds on the corners of a cube. Its twelve edges are telephone lines. The other five are shy: each has one line, to its own friend on the cube.</p>
+<p>In round 1 the shy birds tell their friends. In rounds 2, 3 and 4 the cube calls along its three directions. In round 5 the shy birds hear everything. That makes <span class="nb">12 + 5 = 17</span> lines. This recipe of Guillaume Fertin was known. New is that nothing cheaper works.</p>
+<h2>With 16, one bird misses out</h2>
+<p>There are 2,179,949 really different ways to connect 13 birds with 16 lines. One program looked for a plan of calls in each of them. None works. A second program had no such list. It followed every possible course of the calls, and gave up when a 17th line was needed. Nothing was left.</p>
+<p>But it is close. Thirteen birds and thirteen pieces of news make 169 boxes to tick. With 16 lines, 168 can be ticked in time.</p>
 <h2>One more bird can be cheaper</h2>
-<p>Twelve birds need 18 lines, thirteen need 17. An odd flock always needs an extra round, because somebody has to sit out in every round. But with the extra time it gets by on fewer lines.</p>
+<p>Twelve birds need 18 lines, thirteen need 17. In an odd flock somebody sits out in every round, so thirteen birds need five rounds, twelve only four. The extra time saves lines.</p>
 <h2>The numbers</h2>
 <p class="terms">Fewest lines for 1, 2, 3, … birds: 0, 1, 2, 4, 5, 6, 7, 12, 9, 13, 11, 18, <b>17</b>, 21, 19, 32</p>
-<p class="small">The gold number is new, as far as I can find. For 17 birds 20 lines are enough, and one program says that 19 are not. I want a second opinion before I call that a result.</p>
+<p class="small">The gold number is not in the On-Line Encyclopedia of Integer Sequences (OEIS) as of 25 December 2026, and I found no earlier publication. For 17 birds 20 lines are enough. Two programs say that 19 are too few, but both test a network in the same way. So that is likely, not settled.</p>
 <h2>How sure is this?</h2>
-<p>That 17 lines are enough, you can check by hand. That 16 are not rests on two complete computer searches that work in different ways and agree. It is not a proof that a person can read in an evening. I could read the 1999 paper, but only the summaries of two others, from 1993 and 2000.</p>
-<p class="small">Sources: <a target="_blank" rel="noopener" href="https://oeis.org/A317185">A317185</a>, which stops at 12 birds. <a target="_blank" rel="noopener" href="https://www.math.uni-rostock.de/math/pub/preprints/preprint/1999/pre99_02.html">G. Fertin and R. Labahn, 1999</a>. The number of rounds: W. Knödel, 1975.</p>
+<p>You can check by hand that 17 lines are enough. That 16 are not rests on three complete computer searches that work in different ways and agree. The button below repeats one on your phone. I know no short proof. Two older papers, from 1993 and 2000, I could read only in summary.</p>
+<p class="small">Sources: <a target="_blank" rel="noopener" href="https://oeis.org/A317185">A317185</a> stops at 12 birds. <a target="_blank" rel="noopener" href="https://www.math.uni-rostock.de/math/pub/preprints/preprint/1999/pre99_02.html">G. Fertin and R. Labahn, 1999</a>. Number of rounds: <a target="_blank" rel="noopener" href="https://doi.org/10.1016/0012-365X(75)90090-4">W. Knödel, 1975</a>.</p>
 </div>
-<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Follows every call in all 294 ways to connect 13 birds with 17 lines, and repeats the search for small flocks.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
+<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Follows every call in the 294 best networks for 13 birds, and in the near miss with 16 lines. Builds all 107,308 networks with 16 lines that have a chance, and shows that none works. Redoes the older numbers for 4 to 12, 14 and 16 birds, and the fewest calls for 4 to 9. This takes a few seconds.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
 <nav class="turn" aria-label="Other presents"><a href="#day-3">Before<b>Three French hens</b></a><a href="#day-5">Next<b>Five gold rings</b></a></nav>
 </article>
 
 <article class="day" id="day-5" data-key="05" hidden>
 <header class="band" style="--b:#a30f27;--on:#fffaf5"><div class="wrap"><a class="back" href="#">All the presents</a>
 <div class="row"><canvas data-k="5" aria-hidden="true"></canvas><div><p class="when">On the fifth day of Christmas</p><h1 tabindex="-1">Five gold rings</h1></div></div></div></header>
-<div class="text"><p class="lead">Five gold rings, so let us ring five bells. Ring each of them once and you have a row, say 1 2 3 4 5. Then ring them in another order, and another. Church bells are heavy, so from one row to the next a bell can move by one place at most. The old dream of the ringers is to ring all 120 rows, none of them twice, and to come home to 1 2 3 4 5.</p></div>
+<div class="text"><p class="lead">Five gold rings, so let us ring five bells. Ring each of them once and you have a row, say 1 2 3 4 5. Then ring them in another order, and another. Church bells are heavy, so in one change, the step from row to row, a bell can move by one place at most. The old dream of the ringers is to ring all 120 rows, none of them twice, and to come home to 1 2 3 4 5.</p></div>
 <section class="toy" aria-label="Play"></section>
-<div class="fact"><div class="text"><p class="big">35,926,889,424 ways</p><p>to do it with one ring of 24 changes, played five times in a row. After each round the bells have swapped parts. At the end, every bell has done exactly the same work.</p></div></div>
+<div class="fact"><div class="text"><p class="big" style="font-size:clamp(26px,8.6vw,60px)">35,926,889,424 ways</p><p>to do it with the same 24 changes, played five times in a row. After each round the bells have swapped roles. At the end, every bell has done exactly the same work.</p></div></div>
 <div class="text">
 <h2>A map with 120 towns</h2>
-<p>Think of each row as a town. From every town, exactly seven roads lead to other towns. Ringing all the rows is a round trip that visits every town once. Nobody knows how many of these round trips there are.</p>
+<p>Think of each row as a town. From every town, exactly seven roads lead to other towns. Ringing all the rows is a round trip that visits every town once. As far as I could find out, nobody knows how many round trips there are.</p>
 <h2>Five equal parts</h2>
-<p>But the most beautiful ones can be counted. After one part the bells have only changed names: one bell now does what another did before. So let us not tell apart two rows that differ only by this change of names. The map of 120 towns shrinks to 24, and the part has to visit each of them once. That is small enough for a computer.</p>
-<h2>What ringers would like</h2>
-<p>Real ringers also ask that no bell rings in the same place for more than two rows running. That is hard to please. Of the 36 billion ways, 9,360 are left. They come from 198 patterns, which can be started anywhere and played in either direction.</p>
+<p>But the fairest ones can be counted. After one part the bells have only changed names: one bell now does what another did before. So treat rows that differ only by such a change of names as one. The map shrinks to 24 towns, and one part has to visit each of them once. That is small enough for a phone. The button below counts them all.</p>
+<h2>In print since 1677</h2>
+<p>Two of these rings, Orpheus and Crambo, are in Fabian Stedman’s book of 1677. Today 112 have a name in the ringers’ library, among them “To the Pub”. In 2006 Richard Smith let a computer list them all, but he put mirror images and other close relatives into one bag and counted the bags. The full count is new: it is not in the On-Line Encyclopedia of Integer Sequences, and I found no earlier publication.</p>
+<p>What if no bell may stay in one place for more than two rows? Then 9,360 ways are left, made from 198 patterns. That is not new: Richard Smith listed them in 2006. My search finds the same ones.</p>
 <h2>If you stop earlier</h2>
 <p class="terms">Ways to ring 18, 19, 20, … different rows: 2486705768206, <b>12500104398912</b>, <b>62535460933312</b>, <b>311327372361512</b>, <b>1542169742777184</b>, <b>7599857886741762</b></p>
-<p class="small">The gold numbers are not in the encyclopedia as of 25 December 2026. The trick is to walk half way, twice, and to count the pairs of half walks that never meet.</p>
+<p class="small">Gold numbers are not in the encyclopedia as of 25 December 2026. The trick: count pairs of half walks that never meet.</p>
 <h2>How sure is this?</h2>
-<p>These are exact counts by computer, not formulas. The number for five equal parts was found in three different ways, and all three agree. The programs also give every number that was known before. Ringers have known single examples with five equal parts for a very long time, and somebody may have counted them too. I found no trace of it.</p>
-<p class="small">Sources: <a target="_blank" rel="noopener" href="https://oeis.org/A324945">A324945</a> and <a target="_blank" rel="noopener" href="https://oeis.org/A324944">A324944</a> by Jonas K. Sønsteby, extended to 18 rows by Bert Dobbelaere in 2019.</p>
+<p>These are exact counts by computer, not formulas. A second program, written separately, finds the same big number and the same gold numbers, except the one for 22 rows. That one was counted twice by the first program, in two different ways.</p>
+<p class="small">Sources: <a target="_blank" rel="noopener" href="https://oeis.org/A324945">A324945</a> by Jonas K. Sønsteby, extended by Bert Dobbelaere, 2019; Richard Smith’s <a target="_blank" rel="noopener" href="https://lists.ringingworld.co.uk/pipermail/ringing-theory/2006-August/020869.html">message</a> and <a target="_blank" rel="noopener" href="http://ex-parrot.com/~richard/doubles/extents/principles-2-blows.txt">list</a>, 2006; Stedman’s <a target="_blank" rel="noopener" href="https://www.gutenberg.org/ebooks/73423"><i>Campanalogia</i></a>; the <a target="_blank" rel="noopener" href="https://methods.cccbr.org.uk/">library</a> of the Central Council of Church Bell Ringers.</p>
 </div>
-<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Rings all 198 patterns, searches the small map for every pattern that pleases the ringers, and recounts one piece of the big number.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
+<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Counts the big number again, all of it, from nothing. Rings 550 stored rings, finds the 198 patterns by search, and counts all pieces of up to 14 rows. The gold numbers are only tested with random tries, not proved.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
 <nav class="turn" aria-label="Other presents"><a href="#day-4">Before<b>Four calling birds</b></a><a href="#day-6">Next<b>Six geese a-laying</b></a></nav>
 </article>
 
 <article class="day" id="day-6" data-key="06" hidden>
 <header class="band" style="--b:#14614a;--on:#fffaf5"><div class="wrap"><a class="back" href="#">All the presents</a>
 <div class="row"><canvas data-k="6" aria-hidden="true"></canvas><div><p class="when">On the sixth day of Christmas</p><h1 tabindex="-1">Six geese a-laying</h1></div></div></div></header>
-<div class="text"><p class="lead">When it snowed, English children used to say that the old woman was plucking her geese. So here are the feathers. Put one hexagon tile on the table. Add more around it, always six at a time, so that the pattern looks the same after a sixth of a turn. No loose pieces, no holes. How many different snowflakes are there?</p></div>
+<div class="text"><p class="lead">When it snowed, English children used to say that the old woman was plucking her geese. So here are the feathers. Put one hexagon tile on the table. Add more around it, always six at a time, so that the pattern looks the same after a sixth of a turn. No loose pieces, no holes. Flipped over, it is still the same snowflake. How many different ones are there?</p></div>
 <section class="toy" aria-label="Play"></section>
-<div class="fact"><div class="text"><p class="big">31,155,460,401,652,963,717</p><p>different snowflakes can be made from 193 tiles. The published counts stopped at 55 tiles, where there are 9505.</p></div></div>
+<div class="fact"><div class="text"><p class="big" style="font-size:clamp(1.25rem,6.2vw,3rem)">31,155,460,401,652,963,717</p><p>different snowflakes can be made from 193 tiles. Press + above until it says 193, and a goose drops you one of them. The published counts I found stop at 55 tiles, where there are 9505.</p></div></div>
 <div class="text">
-<h2>A paper cone</h2>
-<p>One sixth of a snowflake decides all the rest. So cut out that slice and glue its two straight edges together. You get a paper cone, and the snowflake becomes a patch around its tip.</p>
-<p>My program grows the patch ring by ring and remembers only the rim: which cells are filled, and which of them hang together further in. Huge numbers of patches share the same rim, so they are counted in one go.</p>
+<h2>One slice is enough</h2>
+<p>One sixth of a snowflake decides all the rest. Cut out that slice and glue its two straight edges together. You get a paper cone, and the snowflake becomes a patch around its tip.</p>
+<p>My program grows the patch ring by ring and remembers only the rim: which tiles are there, and which of them hang together further in. Huge numbers of patches share the same rim, so they are counted in one go.</p>
+<h2>A design for every snow crystal</h2>
+<p>By one physicist’s rough guess, about 10<sup>24</sup> snow crystals fall on Earth in a year, a 1 with 24 zeros. From 235 tiles on, there are more designs than that, so each could have its own. My count ends at 241 tiles, with <span class="nb">11,009,462,519,090,087,731,434,260</span> snowflakes.</p>
 <h2>Perfect ones are rare</h2>
-<p>Some snowflakes also have mirror symmetry, like the ones on greeting cards. With 25 tiles, 3 of the 11 do. With 193 tiles it is about one in 373 billion.</p>
-<p>From 19 tiles on, the numbers of perfect ones begin 2, 3, 5, 8, 13. Those are Fibonacci numbers, and the next one ought to be 21. It is 20. Patterns can fool you.</p>
-<h2>The numbers</h2>
+<p>Perfect ones look the same in a mirror, like the snowflakes on greeting cards. With 25 tiles, 3 of the 11 do. With 193 tiles it is about one in 373 billion.</p>
+<p>From 19 tiles on, there are 2, 3, 5, 8 and 13 perfect ones. Those are Fibonacci numbers, so the next one ought to be 21. It is 20.</p>
+<h2>Snowflakes made of carbon</h2>
+<p>Chemists know these shapes as skeletons of flat carbon molecules. S.&nbsp;J. Cyvin, B.&nbsp;N. Cyvin and J.&nbsp;Brunvoll called them snowflakes in 1989. Their tables from 1992 go up to 55 tiles, and so does the On-Line Encyclopedia of Integer Sequences (OEIS).</p>
 <p class="terms">1, 7, 13, … tiles: 1, 1, 2, 4, 11, 37, 136, 540, 2229, 9505, <b>41407</b>, <b>183463</b>, <b>824098</b>, …</p>
-<p class="small">The gold numbers are not in the encyclopedia as of 25 December 2026. The folder of this door has the rest.</p>
+<p class="small">Gold numbers are not in the encyclopedia as of 25 December 2026.</p>
 <h2>How sure is this?</h2>
-<p>These are exact counts, but nobody can list that many patterns. The evidence is that two quite different programs agree on every digit up to 193 tiles, and that all ten published values come out right. The comparison did its job: it found a mistake in the first program, which I then corrected.</p>
-<p class="small">Sources: <a target="_blank" rel="noopener" href="https://oeis.org/A253927">A253927</a>. Chemists count these shapes as skeletons of flat carbon molecules, and S. J. Cyvin, B. N. Cyvin and J. Brunvoll did call them snowflakes. The saying about the geese was in a London paper on <a target="_blank" rel="noopener" href="https://wordhistories.net/2026/05/14/old-woman-plucking-geese/">Christmas Eve 1842</a>. These are tile patterns, not the physics of ice.</p>
+<p>Nobody can list that many patterns. The evidence: all ten published values come out right, two quite different programs agree on every digit up to 241 tiles, and a third one agrees up to 229. Comparing them also caught a mistake in the first one, now corrected. I could not open the old chemistry papers, so a longer table may be hiding there.</p>
+<p class="small">Sources: <a target="_blank" rel="noopener" href="https://oeis.org/A253927">A253927</a>; Cyvin, Cyvin and Brunvoll, <a target="_blank" rel="noopener" href="https://doi.org/10.1016/0898-1221(89)90168-5">1989</a> and <a target="_blank" rel="noopener" href="https://doi.org/10.1007/BFb0018563">1992</a>; <a target="_blank" rel="noopener" href="https://wordhistories.net/2026/05/14/old-woman-plucking-geese/">the geese</a>, in a London paper on Christmas Eve 1842; <a target="_blank" rel="noopener" href="https://www.nbcnews.com/id/wbna16759121">Jon Nelson’s guess</a> about snow crystals. These are tile patterns, not the physics of ice.</p>
 </div>
-<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Builds all small snowflakes one by one and counts larger ones on the cone.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
+<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Builds all snowflakes up to 55 tiles piece by piece and visits every one up to 73 tiles. Then it counts on the paper cone, ring by ring, as far as this device gets in about ten seconds. It also inspects the table and 502 example pictures.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
 <nav class="turn" aria-label="Other presents"><a href="#day-5">Before<b>Five gold rings</b></a><a href="#day-7">Next<b>Seven swans a-swimming</b></a></nav>
 </article>
 
@@ -217,14 +222,14 @@
 <h2>Press “Double it”</h2>
 <p>Set Lakes to 2 and press “Double it” three times. You get 11 lakes, then 47, then 191. Every square moves twice as far out, a new lake opens wherever four squares met, and land fills the gaps. Each time you get the one smallest island with that many lakes.</p>
 <h2>Why there is no other</h2>
-<p>The doubling comes from Greg Malen and Érika Roldán, who found the first family in 2020. For the second one, run it backwards. Counting sides shows that a smallest island with 47 lakes fills a box of 13 by 13 squares, and only three of them are sea. They have to be three of the corners. Then the rest has no choice: in every second row and column, land and lake take turns.</p>
+<p>The doubling comes from Greg Malen and Érika Roldán. In 2020 they proved the first family by running it backwards, and that works for the second one too. Count the sides of the squares, look along the rim, and you find that a smallest island with 47 lakes fills a box of 13 by 13 squares, except for three corners. Then the rest has no choice: in every second row and column, land and lake take turns.</p>
 <p>Take these rows and columns away. What is left is a smallest island with 11 lakes, again with three corners missing. Halve it once more, and you are in a box of 4 by 4. There, only one island has two lakes and three missing corners.</p>
 <h2>From one to 46,890,392</h2>
 <p>Seven swans need 25 squares, and there are four such islands. That was known. For 47 lakes there is one, and for 60 lakes there are 46,890,392. What counts is how much of the box is sea. With 47 lakes it is three squares, and they leave no choice. With 60 lakes it can be 16, and they leave millions.</p>
 <p class="terms">The number of smallest islands for 1, 2, 3, … lakes: 1, 4, 3, 8, 1, 64, 4, 37, <b>3</b>, <b>37</b>, <b>1</b>, <b>38</b>, <b>3</b>, <b>79</b>, <b>7</b>, <b>227</b>, <b>17</b>, <b>1092</b>, <b>99</b>, <b>11</b>, 1, <b>60</b>, …</p>
 <p class="small">Turned and mirrored copies count as one. The gold numbers and the next ones, up to 64 lakes, are not in the On-Line Encyclopedia of Integer Sequences (OEIS) as of 25 December 2026, and I found no earlier publication.</p>
 <h2>How sure is this?</h2>
-<p>The family is proved, but no mathematician has read the proof yet. The counts are complete searches by computer. Three programs that work in different ways agree on all of them, from 1 to 64 lakes. There is at least one more family, 107, 431, 1727, … lakes, which rests partly on such a search. Whether there are others, I do not know.</p>
+<p>The family is proved, but no mathematician has read the proof yet. The counts come from complete searches by computer. Three programs that work in different ways agree on all of them, from 1 to 64 lakes. There is at least one more family, 107, 431, 1727, … lakes, which rests partly on such a search. Whether there are others, I do not know.</p>
 <p class="small">Sources: <a target="_blank" rel="noopener" href="https://doi.org/10.37236/9086">Malen and Roldán</a>, 2020, have the smallest size for every number of lakes, and call it an open problem to count the islands. The first eight counts are in <a target="_blank" rel="noopener" href="https://sweet.ua.pt/tos/animals/a44.html">tables by Tomás Oliveira e Silva</a>, 2015.</p>
 </div>
 <section class="check"><div class="text"><h3>Check it here</h3><p class="small">Draws every island of up to 14 squares. Finds all the smallest islands with 1 to 12, 21, 26 and 47 lakes, and with as many other numbers as it can in 8 seconds. Doubles on to 767 lakes, and tests every picture and the sums of the whole table.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
@@ -234,21 +239,21 @@
 <article class="day" id="day-8" data-key="08" hidden>
 <header class="band" style="--b:#cde6ef;--on:#17303c"><div class="wrap"><a class="back" href="#">All the presents</a>
 <div class="row"><canvas data-k="8" aria-hidden="true"></canvas><div><p class="when">On the eighth day of Christmas</p><h1 tabindex="-1">Eight maids a-milking</h1></div></div></div></header>
-<div class="text"><p class="lead">A jug with 8 pints of milk and two empty jugs, for 5 and 3 pints. None has marks. Share the milk into 4 and 4. The puzzle is almost 800 years old, and the best way takes 7 pours. How hard can it get if somebody nasty chooses the jugs?</p></div>
+<div class="text"><p class="lead">A jug with 8 pints of milk and two empty jugs, for 5 and 3 pints. None has marks. Share the milk into 4 and 4. The puzzle is almost 800 years old, and the best way takes 7 pours. How hard can it get if somebody nasty chooses the jugs and the goal?</p></div>
 <section class="toy" aria-label="Play"></section>
-<div class="fact"><div class="text"><p class="big">17 pours</p><p>are always enough for 8 pints, with any number of jugs of any whole-pint sizes, if the goal can be reached at all. To need all 17 you must have at least eight jugs. With seven the worst is 16, and a ninth changes nothing.</p></div></div>
+<div class="fact"><div class="text"><p class="big">17 pours</p><p>are always enough. Take one jug with 8 pints and as many empty jugs as you like, of any whole-pint sizes. Every goal that can be reached is at most 17 pours away. To need all 17 takes at least eight jugs: with seven the worst is 16, and a ninth changes nothing.</p></div></div>
 <div class="text">
 <h2>The nastiest puzzle</h2>
 <p>It is number 8 in the game: the full jug, five empty ones of the same size, one for 3 pints and one for 2. No other choice of eight jugs can force 17 pours.</p>
 <h2>Every jug in the world at once</h2>
-<p>Nobody can try endlessly many collections of jugs one by one. So my search pours as if every jug in the world stood on the table, and keeps a shopping list of the jugs it has needed. If an arrangement comes back with a list that asks for the same or more, it is dropped.</p>
+<p>Nobody can try endlessly many collections of jugs one by one. So my search pours as if every jug in the world stood on the table, and keeps a shopping list of the jugs it needs. If an arrangement comes back with a list that asks for the same or more, it is dropped.</p>
 <p>A jug for more than 8 pints works like one for 8, and at most eight can hold milk at once, so the search must end. It meets 74,583 arrangements. The last new lists turn up at pour 17. After that nothing is left, whatever is in the kitchen.</p>
 <h2>More milk, far more pours</h2>
 <p class="terms">Hardest puzzle for 1, 2, 3, … pints: <b>1</b> <b>3</b> <b>5</b> <b>7</b> <b>9</b> <b>11</b> <b>14</b> <b>17</b> <b>20</b> <b>24</b> <b>26</b></p>
-<p>I know no rule for these numbers, but they grow at least like a square. Take 100 pints, a jug for 51, one for 2 and fifty big ones, and ask for 1 pint in every big one. One pint is 51 minus 25 times 2, so the small jug has a lot to do: at least 1224 pours.</p>
+<p>I know no rule for these numbers, but they grow at least like a square. Take 100 pints, a jug for 51, one for 2 and fifty big ones, and ask for 1 pint in every big one. One pint is 51 minus 25 times 2, so the small jug is busy: at least 1224 pours.</p>
 <h2>How sure is this?</h2>
-<p>The gold numbers come from complete searches by computer. Up to 10 pints at least three separate programs agree, for 11 pints two. The growth has a short proof that no mathematician has read yet. As of 25 December 2026 the numbers are not in the On-Line Encyclopedia of Integer Sequences, and I found no table of hardest puzzles for four or more jugs of any sizes. Somebody may still have one in a drawer.</p>
-<p class="small">Sources: Abbot Albert wrote the puzzle down around 1240, and a book of 1857 gives it to a milkmaid (<a target="_blank" rel="noopener" href="https://www.puzzlemuseum.com/singma/singma6/SOURCES/singma-sources-edn8-2004-03-19.htm">David Singmaster’s collection</a>). Many jugs and a tap: <a target="_blank" rel="noopener" href="https://vigna.di.unimi.it/papers.php">Boldi, Santini and Vigna</a>, 2002. Nearest relative in the encyclopedia: <a target="_blank" rel="noopener" href="https://oeis.org/A387318">A387318</a> (Yifan Xie, 2025), with fixed bottles and a fixed goal.</p>
+<p>The gold numbers come from complete searches by computer. Up to 10 pints at least three separate programs agree, for 11 pints two. The growth has a short proof that no mathematician has read yet. As of 25 December 2026 the gold row is not in the On-Line Encyclopedia of Integer Sequences, and I found no table of hardest puzzles for four or more jugs of any sizes.</p>
+<p class="small">Sources: Abbot Albert wrote the puzzle down around 1240, a book of 1857 gives it to a milkmaid (<a target="_blank" rel="noopener" href="https://www.puzzlemuseum.com/singma/singma6/SOURCES/singma-sources-edn8-2004-03-19.htm">David Singmaster’s collection</a>). Many jugs and a tap: <a target="_blank" rel="noopener" href="https://vigna.di.unimi.it/papers.php">Boldi, Santini and Vigna</a>, 2002. Nearest relative in the encyclopedia: <a target="_blank" rel="noopener" href="https://oeis.org/A387318">A387318</a> (Yifan Xie, 2025), with fixed bottles and a fixed goal.</p>
 </div>
 <section class="check"><div class="text"><h3>Check it here</h3><p class="small">Solves the 12 puzzles of the game and 20 more, repeats the search over all jugs for 1 to 8 pints, and tries every choice of four jugs for 12 and 24 pints. It takes a few seconds.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
 <nav class="turn" aria-label="Other presents"><a href="#day-7">Before<b>Seven swans a-swimming</b></a><a href="#day-9">Next<b>Nine ladies dancing</b></a></nav>
@@ -257,20 +262,20 @@
 <article class="day" id="day-9" data-key="09" hidden>
 <header class="band" style="--b:#7f0d22;--on:#fffaf5"><div class="wrap"><a class="back" href="#">All the presents</a>
 <div class="row"><canvas data-k="9" aria-hidden="true"></canvas><div><p class="when">On the ninth day of Christmas</p><h1 tabindex="-1">Nine ladies dancing</h1></div></div></div></header>
-<div class="text"><p class="lead">In German and in French, the chess queen is called the lady. So here is a dance floor for ladies. Each one looks along her row, her column and her diagonals, and takes the hand of the first lady she sees in every direction. In the end, everybody must hold exactly two hands. On a floor of 9 by 9 there is room for 16 ladies, and not for one more.</p></div>
+<div class="text"><p class="lead">In German and in French, the chess queen is called the lady. So here is a dance floor for ladies. Each one looks along her row, her column and her diagonals, and takes the hand of the first lady she sees in every direction. Everybody must hold exactly two hands. On a floor of <span class="nb">9 by 9</span> there is room for 16 ladies, and not for one more.</p></div>
 <section class="toy" aria-label="Play"></section>
-<div class="fact"><div class="text"><p class="big">Always one ring</p><p>By the rules, two or three small rings would be fine as well. But when the floor is as full as it can be, all the ladies end up in one single ring. This is true for every floor from 3 by 3 to 50 by 50.</p></div></div>
+<div class="fact"><div class="text"><p class="big">Always one ring</p><p>By the rules, two or three small rings would be fine as well. But when the floor is as full as it can be, all the ladies end up in one single ring. This is true for every floor from <span class="nb">3 by 3</span> to <span class="nb">50 by 50.</span></p></div></div>
 <div class="text">
 <h2>Pushed to the walls</h2>
-<p>A floor of 9 by 9 has 52 rows, columns and diagonals. Sixteen ladies with two hands each stand on exactly 48 of them. Only four lines stay empty, and that pushes the ladies to the walls. On every full floor at least half of them stand on the very edge, and at most two pairs hold hands along a diagonal.</p>
+<p>A floor of 9 by 9 has 52 rows, columns and diagonals. Sixteen ladies with two hands each stand on exactly 48 of them. Only four lines stay empty, and that pushes the ladies to the walls. On a full floor of any size, at least half of them stand on the very edge, and at most two pairs hold hands along a diagonal.</p>
 <h2>Heads or tails</h2>
-<p>Press “Flip a coin” in the game, and four ladies change places. That makes eight squares, four old and four new. The twelve white lines between them are rows, columns and diagonals, and together they make a cube: eight corners, twelve edges. Before and after, each of these lines holds exactly one lady. So the four must stand on every other corner of the cube, and there are two ways to do that.</p>
+<p>Press “Flip a coin” in the game, and four ladies change places. That makes eight squares, four old and four new. Twelve rows, columns and diagonals join them, and that is a cube: eight corners, twelve edges. Before and after, each of these lines holds exactly one lady. So the four must stand on every other corner of the cube, and there are two ways to do that.</p>
 <h2>Two short formulas</h2>
-<p>Every coin doubles the number of dances. Coins and a few side-steps along the walls make a recipe that writes down full dances without any searching. If the side <i>n</i> is odd, it gives <span class="nb">3 · 2<sup>(<i>n</i>−3)/2</sup> − <i>n</i></span> dances. If <i>n</i> is even, it gives <span class="nb">2<sup>(<i>n</i>−8)/2</sup> + 1.</span> From 7 by 7 to 50 by 50 that is all there are.</p>
+<p>Every coin doubles the number of dances. Coins and a few side-steps along the walls make a recipe that writes down full dances without any searching. If the side <i>n</i> is odd, it gives <span class="nb">3 · 2<sup>(<i>n</i>−3)/2</sup> − <i>n</i></span> dances. For 9 by 9 that is <span class="nb">3 · 8 − 9 = 15.</span> If <i>n</i> is even, it gives <span class="nb">2<sup>(<i>n</i>−8)/2</sup> + 1.</span> From <span class="nb">7 by 7</span> to <span class="nb">50 by 50</span> that is all there are.</p>
 <p class="terms">Sides 7, 8, 9, …: 5, 2, 15, 3, 37, 5, 83, 9, 177, 17, 367, <b>33</b>, <b>749</b>, <b>65</b>, <b>1515</b>, <b>129</b>, <b>3049</b>, <b>257</b>, <b>6119</b></p>
 <p class="small">Turned and mirrored dances count as one. The list in the On-Line Encyclopedia of Integer Sequences stops at 17 by 17, without a formula. The gold numbers were not in it on 25 December 2026, and I found no earlier publication.</p>
 <h2>How sure is this?</h2>
-<p>The recipe is proved for every floor from 7 by 7 on: its dances are right, all different, and each is one ring. That it misses nothing was checked by complete searches up to 50 by 50, with two programs that share no code. Beyond that the formulas are proved only as “at least”. I expect them to be exact, but I cannot prove it yet.</p>
+<p>I can prove that the recipe works on every floor from <span class="nb">7 by 7</span> on: its dances are right, all different, and each is one ring. No mathematician has read the proof yet. That the recipe misses nothing was checked by complete searches up to <span class="nb">50 by 50,</span> with two programs that share no code. Beyond that the formulas are only “at least”. I expect them to be exact, but I cannot prove it.</p>
 <p class="small">Sources: <a target="_blank" rel="noopener" href="https://oeis.org/A051568">A051568</a>, brought to 17 by 17 by Jeff Sponaugle in November 2026. The puzzle is in Martin Gardner’s <i>The Last Recreations</i>, 1997, in an article by Peter Hayes, 1992, and on Ken Duisenberg’s puzzle page, 2000. I could not read these three.</p>
 </div>
 <section class="check"><div class="text"><h3>Check it here</h3><p class="small">Looks at every stored dance, writes down all dances of the recipe up to 25 by 25, and tries every way to fill a 4 by 4 floor. Then it searches from scratch, floor after floor, for about ten seconds, to see whether the recipe missed one.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
@@ -304,56 +309,59 @@
 <article class="day" id="day-11" data-key="11" hidden>
 <header class="band" style="--b:#14614a;--on:#fffaf5"><div class="wrap"><a class="back" href="#">All the presents</a>
 <div class="row"><canvas data-k="11" aria-hidden="true"></canvas><div><p class="when">On the eleventh day of Christmas</p><h1 tabindex="-1">Eleven pipers piping</h1></div></div></div></header>
-<div class="text"><p class="lead">Snake charmers are pipers, so this present is about snakes. Glue the left edge of a square board to the right edge and the top to the bottom, like a wreath. Lay a snake along the squares. It may bend, but it must never touch itself, not even side by side. How long can it get?</p></div>
+<div class="text"><p class="lead">Snake charmers are pipers, so this present is about snakes. Glue the left edge of a square board to the right edge and the top to the bottom, like a wreath. Lay a snake along the squares. It may bend, but never touch itself, not even side by side. How long can it get?</p></div>
 <section class="toy" aria-label="Play"></section>
-<div class="fact"><div class="text"><p class="big">Only one ring of 77</p><p>On the 11 by 11 wreath, the longest snake that bites its own tail covers 77 squares. There is only one: any other ring of 77 is this one, shifted, turned or mirrored. The same is true on boards of 5, 8, 14, 17 and so on, forever.</p></div></div>
+<div class="fact"><div class="text"><p class="big">Only one ring of 77</p><p>On the 11 by 11 wreath, the longest snake that bites its own tail covers 77 squares. There is only one: any other ring of 77 is this one, shifted, turned or mirrored. The same is true for 5, 8, 14, 17 and so on, forever.</p></div></div>
 <div class="text">
 <h2>Two to the right</h2>
-<p>Start a row with a gap, two squares of snake, a gap, two squares, and so on. Each row below is the same, moved two squares to the right. After 11 rows, all 77 squares form one ring. Any other move breaks it, except 9, the mirror image.</p>
+<p>Start a row with a gap, two squares of snake, a gap, two squares, and so on. Move each new row two squares to the right. After 11 rows, all 77 squares form one ring. Any other move breaks it, except 9, the mirror image.</p>
 <h2>Why there is no second one</h2>
-<p>Every square of a ring has two empty squares beside it. An empty square can serve four squares of snake, unless another empty one lies next to it. Such a pair is a waste.</p>
-<p>The thriftiest row is two squares of snake, a gap, two squares, a gap. But 11 leaves a remainder of 2 when you divide it by 3, so that never closes around the wreath. A careful count shows the price: at least one wasted pair per row, on average. This ring pays exactly that. Then there is no choice left: each row must be the one above, moved by two.</p>
+<p>Every square of a ring has two empty squares beside it. One empty square can serve four squares of snake, unless it lies next to another. Such a pair is a waste, and long snakes waste little.</p>
+<p>The thriftiest row repeats two squares of snake and one gap. But 11 divided by 3 leaves 2, so that never closes around the wreath. The price is at least one wasted pair per row, on average. This ring pays exactly that, and then each row has to be the one above, moved by two.</p>
 <h2>The staircase dance</h2>
-<p>On boards of 6, 9, 12, 15 and 18, all the longest snakes with a head and a tail do one dance: right, down, right, down, almost once around, then over to the next staircase, straight on or with a turn. Every choice works. That makes 8, 16, 32, 64 and 128 snakes, not counting shifts.</p>
+<p>On boards of 6, 9, 12, 15 and 18, all the longest snakes with a head and a tail do one dance: right, down, right, down, almost once around, then over to the next staircase, straight on or with a turn. Every choice works. That makes 8, 16, 32, 64 and 128 snakes, not counting shifts. Charm a few on 12 × 12.</p>
+<table><tr><th>board</th><th class="n">longest snake</th><th class="n">ways to lay it</th></tr>
+<tr><td>11 by 11</td><td class="n">76</td><td class="n">7744</td></tr>
+<tr><td>12 by 12</td><td class="n">91</td><td class="n">4608</td></tr>
+<tr><td>13 by 13</td><td class="n">103</td><td class="n">35,828</td></tr>
+<tr><td>14 by 14</td><td class="n">125</td><td class="n">16,464</td></tr>
+<tr><td>15 by 15</td><td class="n">144</td><td class="n">14,400</td></tr>
+<tr><td>16 by 16</td><td class="n">159</td><td class="n">4096</td></tr>
+<tr><td>17 by 17</td><td class="n">186</td><td class="n">30,056</td></tr>
+<tr><td>18 by 18</td><td class="n">209</td><td class="n">41,472</td></tr></table>
+<p class="small">The last column is new. It counts shifted, turned and mirrored snakes, too.</p>
 <h2>Ten days late</h2>
-<p>The On-Line Encyclopedia of Integer Sequences says 73 for 11 by 11. I found 77, but VerifyHash had published it on 15 December 2026, with the rule for 5, 8, 11, …: <span class="nb"><i>n</i>(2<i>n</i> − 1)/3</span> squares. The single ring, the dance, the number of longest snakes and the bold values I found nowhere else.</p>
-<table><tr><th>board</th><th class="n">snake</th><th class="n">ring</th></tr>
-<tr><td>11 by 11</td><td class="n">76</td><td class="n">77</td></tr>
-<tr><td>12 by 12</td><td class="n">91</td><td class="n">88</td></tr>
-<tr><td>13 by 13</td><td class="n">103</td><td class="n">104</td></tr>
-<tr><td>14 by 14</td><td class="n">125</td><td class="n">126</td></tr>
-<tr><td>15 by 15</td><td class="n">144</td><td class="n">140</td></tr>
-<tr><td>16 by 16</td><td class="n"><b>159</b></td><td class="n"><b>156</b></td></tr>
-<tr><td>17 by 17</td><td class="n">186</td><td class="n">187</td></tr>
-<tr><td>18 by 18</td><td class="n">209</td><td class="n"><b>204</b></td></tr></table>
+<p>The On-Line Encyclopedia of Integer Sequences says 73 for the ring on 11 by 11. I found 77, but VerifyHash had published it on 15 December 2026, with the rule for 5, 8, 11, …: <span class="nb"><i>n</i>(2<i>n</i> − 1)/3</span> squares. A week later Kristof Szabo proved the rule by computer and sent longer tables, which wait for the editors. I found no earlier source for the single ring, the full set of dances and the number of longest snakes.</p>
 <h2>How sure is this?</h2>
-<p>The single ring is proved for 5, 8, 11, 14 and so on, but no mathematician has read the proof yet. The other boards rest on complete searches by at least three programs each, except the snake on 16 by 16, which only one has finished. VerifyHash quotes older data that I could not open. One of my finds may be in there.</p>
-<p class="small">Sources, read on 25 December 2026: <a target="_blank" rel="noopener" href="https://oeis.org/A357358">A357358</a> (rings) and <a target="_blank" rel="noopener" href="https://oeis.org/A357359">A357359</a> (snakes), started by Pontus von Brömssen; VerifyHash on <a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.25235509">rings</a> and <a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.25229279">snakes</a>; <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.04002">Kroger and Validi</a>.</p>
+<p>The single ring is proved, but no mathematician has read the proof yet. The dances and the table rest on complete searches by at least two programs, 16 by 16 on only one. VerifyHash quotes older data that I could not open, so one of my finds may be in there.</p>
+<p class="small">Sources, read on 25 December 2026: <a target="_blank" rel="noopener" href="https://oeis.org/A357358">A357358</a> (rings) and <a target="_blank" rel="noopener" href="https://oeis.org/A357359">A357359</a> (snakes), by Pontus von Brömssen and Elijah Beregovsky; VerifyHash on <a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.25235509">rings</a>, <a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.25229279">snakes</a> and <a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.25234907">one of the dances</a>; <a target="_blank" rel="noopener" href="https://github.com/gringobeast/torus-snake-lean">Kristof Szabo</a>; <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.04002">Kroger and Validi</a>.</p>
 </div>
-<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Walks along every stored snake and ring. Then it searches 5, 8, 11 and 14 completely and finds only one longest ring on each, compares the staircase dances with all longest snakes on 6 and 9, and counts the longest snakes on the small boards.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
+<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Walks along every stored snake and ring. Searches the boards of 5, 8, 11 and 14 completely and finds only one longest ring on each. Compares the staircase dances with all the longest snakes on 6 and 9, and counts the longest ones on 3 to 9. A quick phone counts them on 11, too.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
 <nav class="turn" aria-label="Other presents"><a href="#day-10">Before<b>Ten lords a-leaping</b></a><a href="#day-12">Next<b>Twelve drummers drumming</b></a></nav>
 </article>
 
 <article class="day" id="day-12" data-key="12" hidden>
 <header class="band" style="--b:#a30f27;--on:#fffaf5"><div class="wrap"><a class="back" href="#">All the presents</a>
 <div class="row"><canvas data-k="12" aria-hidden="true"></canvas><div><p class="when">On the twelfth day of Christmas</p><h1 tabindex="-1">Twelve drummers drumming</h1></div></div></div></header>
-<div class="text"><p class="lead">A round has sixty beats, like the seconds of a minute. Each drummer strikes five of them: start somewhere, then jump ahead by the same number of beats, four times. No two drummers may use the same jump. Can twelve drummers share the round so that every beat is struck once, and none twice?</p></div>
+<div class="text"><p class="lead">A round has sixty beats, like the seconds of a minute. Each drummer strikes five of them: start somewhere, then jump ahead by the same number of beats, four times. No two drummers may play the same pattern, not even turned to another place. Can twelve drummers strike every beat exactly once?</p></div>
 <section class="toy" aria-label="Play"></section>
-<div class="fact"><div class="text"><p class="big">9664 ways</p><p>for twelve drummers. With two, three, four or five drummers there is no way at all. Six is the smallest crew that can do it.</p></div></div>
+<div class="fact"><div class="text"><p class="big">9664 ways</p><p>for twelve drummers. Six drummers can share a round of 30 beats, in 8 ways. Two, three, four or five drummers cannot do it.</p></div></div>
 <div class="text">
-<h2>Twenty-one steady drummers</h2>
-<p>Some of these jumps are so long that a drummer needs several rounds for five strokes. So let us ask for more: everybody must be done within one round. Then each drummer keeps a perfectly steady beat, at a tempo that nobody else has. With 2 to 18 drummers that is impossible. With 21 drummers and 105 beats it works. Choose 105 beats above and listen.</p>
+<h2>All within one round</h2>
+<p>Some jumps are so long that five strokes take several rounds. Now let everybody finish within one round: five evenly spaced strokes each, at a spacing that nobody else has. With 2 to 20 drummers that is impossible. With 21 drummers and 105 beats it works. Choose 105 beats above and listen.</p>
+<h2>Why 21 is different</h2>
+<p>Count the beats in fives: one, two, three, four, five, one, two, … Most jumps strike each number once. A jump of 5, 10, 15 or 20 strikes one number five times. To keep the balance, such jumps must come in fives, one for each number. Up to 20 drummers have room for only four of them, so they can use none. The other jumps are exactly as many as the drummers, and they never fit. With 21 drummers there is room for 25 too, and suddenly there are about 20,000 sets of jumps to try.</p>
 <h2>A question from 2004</h2>
-<p>The composer Tom Johnson asked for such rhythms on a straight line, with a first beat and a last one. With three strokes each there are many. With four strokes each, the first one needs 15 drummers, and it was found that same year. Johnson asked for five strokes too, and nobody has shown one yet.</p>
-<p>On 16 December 2026 Hubert Grochowski, Jarosław Grytczuk and Jakub Przybyło proved that they exist once there are enough drummers. Their proof does not say how many are enough. I can add that 21 are not. On a line, 21 drummers fail. On a round, they succeed.</p>
+<p>The composer Tom Johnson asked for such rhythms on a straight line, with a first and a last beat. With three strokes each there are many. With four, the first one needs 15 drummers and was found that same year. With five, nobody seems to have shown one yet.</p>
+<p>On 16 December 2026 Hubert Grochowski, Jarosław Grytczuk and Jakub Przybyło proved that it works with enough drummers. How many, the proof does not say. Their rough guess is 37, mine is 31. J.-P. Davalan had already searched 2 to 27 drummers and found none. My own searches agree up to 21.</p>
 <h2>The numbers</h2>
 <p class="terms">Rhythms on a round for 1, 2, 3, … drummers: 1, 0, 0, 0, 0, <b>8</b>, <b>16</b>, <b>32</b>, <b>504</b>, <b>640</b>, <b>5128</b>, <b>9664</b></p>
-<p class="small">Turning the round does not make a new rhythm. The gold numbers are not in the encyclopedia as of 25 December 2026.</p>
+<p class="small">Turning the round does not make a new rhythm. The gold numbers are not in the On-Line Encyclopedia of Integer Sequences as of 25 December 2026, and I found them nowhere else.</p>
 <h2>How sure is this?</h2>
-<p>Every rhythm on this page can be checked with a pencil. The counts up to 9 drummers were made by three separate programs, and they agree. That nothing works for smaller crews comes from complete searches by computer. The round is my own twist on Johnson’s question. Johnson’s own lecture has rounds with three strokes, and I found nothing about five.</p>
-<p class="small">Sources: <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.27446">Perfect rhythmic tilings</a>, the paper of 16 December. <a target="_blank" rel="noopener" href="https://oeis.org/A261516">A261516</a> and <a target="_blank" rel="noopener" href="https://oeis.org/A261517">A261517</a> count the rhythms with three and four strokes. S. B. Ekhad and L. Pudwell found the first one with four.</p>
+<p>Every rhythm on the wheel can be checked with a pencil. The counts, and each “impossible”, rest on complete computer searches by at least two separate programs. Rounds are not my idea. Johnson’s lecture has them with three strokes, and Davalan’s website had tables of them. It is offline, so I do not know whether they reach five strokes. If they do, Davalan was first.</p>
+<p class="small">Sources: <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.27446">Perfect rhythmic tilings</a>, the paper of 16 December. <a target="_blank" rel="noopener" href="https://oeis.org/A261516">A261516</a> and <a target="_blank" rel="noopener" href="https://oeis.org/A261517">A261517</a> count the rhythms on a line with three and four strokes. S. B. Ekhad, L. Pudwell and readers of Pour la Science found the first one with four. <a target="_blank" rel="noopener" href="https://oeis.org/A261517/a261517_2.pdf">Johnson’s lecture</a>, 2004.</p>
 </div>
-<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Checks every rhythm on this page beat by beat, and counts the small ones from scratch.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
+<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Goes through every rhythm on the wheel above, beat by beat. Counts all rhythms for 2 to 12 drummers from scratch. Then it searches for crews of 2 to 16 who finish within one round, and finds none.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
 <nav class="turn" aria-label="Other presents"><a href="#day-11">Before<b>Eleven pipers piping</b></a><a href="#star">Next<b>The star</b></a></nav>
 </article>
 
@@ -365,22 +373,22 @@
 <div class="fact"><div class="text"><p class="big">956,536,024</p><p>different magic stars have 16 tips. Drawing one every second, day and night, would take thirty years. The list in the On-Line Encyclopedia of Integer Sequences had ended at 15 tips since 2011. This is the next number.</p></div></div>
 <div class="text">
 <h2>None with five</h2>
-<p>With 6 tips there are 80 magic stars. With 7 there are fewer, only 72. And with 5 there is none at all: the ordinary Christmas star cannot be magic.</p>
+<p>With 6 tips there are 80 magic stars. With 7 there are fewer, only 72. And with 5 there is none at all: the ordinary Christmas star cannot be magic. At most 3 of its 5 lines can be right.</p>
 <p>A star with 16 tips has 16 crossings, so it takes the numbers 1 to 32. Each number sits on two lines. So all 16 lines together make twice <span class="nb">1 + 2 + … + 32</span>, which is 1056, and each line must make 66.</p>
 <h2>Cut the star in two</h2>
 <p>Going line by line would mean trillions of half-finished stars. Instead I cut the star. Choose two opposite tips and leave out the two lines that jump over them. What remains is two halves that share nothing but these two tips.</p>
-<p>List all ways to fill one half, and all ways to fill the other. Two halves make a magic star when one uses exactly the numbers that the other has left over, and one of the missing lines makes 66 too. The last line is then right by itself. For 16 tips the lists have about 25 billion entries.</p>
+<p>List all ways to fill one half, and all ways to fill the other. Two halves make a magic star when one uses exactly the numbers that the other has left over, and one of the missing lines makes 66 too. The last line is then right by itself, because all 16 together make 1056. The lists have about 25 billion entries.</p>
 <h2>608 calm ones</h2>
-<p>In 608 of these stars the tips hold only the middle numbers, 9 to 24. Then small and large numbers must take turns around the inner ring. An odd ring cannot do that, so an odd number of tips never works. The smallest number that works is 16. Choose 16 above and tap “Another magic star” to see one.</p>
+<p>In 608 of these stars the tips hold only the middle numbers, 9 to 24. On the inner ring, two small numbers side by side would make their line too light, and two large ones too heavy. So small and large must take turns. An odd ring cannot do that, so an odd number of tips never works. The smallest number that works is 16. Choose 16 above and tap “Another magic star” to see one.</p>
 <h2>The numbers</h2>
 <p class="terms">Magic stars with 5, 6, 7, … tips: 0, 80, 72, 112, 3014, 10882, 53528, 396930, 2434692, 15278390, 120425006, <b>956536024</b>, <b>7862579934</b></p>
 <p class="small">Turned and flipped stars count as one. Gold numbers are not in the encyclopedia as of 25 December 2026, and I found no earlier publication.</p>
 <h2>How sure is this?</h2>
 <p>Three separate programs have counted all stars with 16 tips, and they agree to the last digit. All three cut the star. A plain search without the cut confirms the list up to 12 tips, and a guess from random samples gives 956 million, give or take 5 million.</p>
 <p>The number for 17 tips is less certain. One program counted it twice, in two different orders. Another one repeated only 7.7 percent of it.</p>
-<p class="small">Sources: <a target="_blank" rel="noopener" href="https://oeis.org/A200720">A200720</a>, all numbers up to 15 tips by William Rex Marshall, 2011. <a target="_blank" rel="noopener" href="http://recmath.org/Magic%20Squares/howroyd.htm">Andrew Howroyd</a> had counted 10 to 13 tips in 2005. Martin Gardner wrote about small magic stars in <i>Mathematical Carnival</i>.</p>
+<p class="small">Sources: <a target="_blank" rel="noopener" href="https://oeis.org/A200720">A200720</a>, up to 15 tips, by William Rex Marshall, 2011. Before him <a target="_blank" rel="noopener" href="http://recmath.org/Magic%20Squares/magicstar.htm">Harvey Heinz</a>, Jon Wharf and Andrew Howroyd had counted up to 13 tips by 2005. Martin Gardner wrote about small magic stars in <i>Mathematical Carnival</i>.</p>
 </div>
-<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Adds up every line of 84 stored stars and finds all magic stars with 5 to 10 tips. For 16 tips it finds the 608 calm ones and 19,311 others, and guesses the whole number by dice. Then it adds up the stored parts of the big counts for 16 and 17 tips.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
+<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Adds up every line of 84 stored stars and finds all magic stars with 5 to 10 tips. Finds the 608 calm stars with 16 tips, and none with 6, 8, 10, 12 or 14. Then it finds 19,311 more with 16 tips, guesses the whole number by dice, and adds up the stored parts of the big counts for 16 and 17 tips.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
 <nav class="turn" aria-label="Other presents"><a href="#day-12">Before<b>Twelve drummers drumming</b></a><a href="#lights">Next<b>The lights</b></a></nav>
 </article>
 
@@ -389,28 +397,28 @@
 <div class="row"><canvas data-scene="lights" aria-hidden="true"></canvas><div><p class="when">All around the tree</p><h1 tabindex="-1">The lights</h1></div></div></div></header>
 <div class="text"><p class="lead">Press a lamp and it flips, together with the lamps above, below, left and right of it. The goal is darkness. If you play perfectly, how many presses can the hardest puzzle cost you?</p></div>
 <section class="toy" aria-label="Play"></section>
-<div class="fact"><div class="text"><p class="big">174 at most, not 197</p><p>That is for 19 by 19 lamps. The On-Line Encyclopedia of Integer Sequences (OEIS) says 197. Two paragraphs show that this is impossible.</p></div></div>
+<div class="fact"><div class="text"><p class="big">174 at most, not 197</p><p>No puzzle on 19 by 19 lamps needs more than 174 presses. The On-Line Encyclopedia of Integer Sequences (OEIS) says that the hardest one takes 197. Two paragraphs show that this is impossible.</p></div></div>
 <div class="text">
 <h2>Why it cannot be 197</h2>
 <p>A quiet pattern is a set of presses that changes nothing in the end, because every lamp flips an even number of times. Tap “Quiet pattern” above and watch one. The 19 by 19 board has 65,536 of them, if you count doing nothing. Solve a puzzle, then add a quiet pattern. It is still dark: you have found another solution. That way, every puzzle that can be solved has 65,536 solutions.</p>
 <p>Now take one lamp and a quiet pattern that presses it. Two presses of a lamp cancel, so adding the pattern turns each solution with this lamp into one without it, and back. The solutions come in pairs, and the lamp is pressed in exactly half of them. This works for 360 of the 361 lamps. Only the one in the middle is in no quiet pattern. So an average solution has at most <span class="nb">360/2 + 1 = 181</span> presses, and the shortest is never longer than the average. Nobody ever needs 197.</p>
-<h2>Down to 174, up to 164</h2>
-<p>The 360 lamps fall into 16 groups, each with a quiet pattern that presses all of it and nothing in earlier groups. Take any solution and go through the groups in order. If more than half of a group is pressed, add its pattern. In the 14 groups of odd size, half is rounded down. That saves 7 presses, so 174 are enough.</p>
-<p>The hardest puzzle my search found is the one above on 19×19. Its shortest solution takes 164 presses. So the truth lies from 164 to 174.</p>
+<h2>Between 164 and 174</h2>
+<p>The 360 lamps can be sorted into 16 groups. Each group has a quiet pattern that presses all of it and nothing in the groups before it. Take any solution and go through the groups in order. Whenever more than half of a group is pressed, add its pattern. Pressed and unpressed lamps trade places, and now less than half is pressed. Fourteen groups have an odd size. Of 25 lamps, for example, at most 12 stay pressed, not 12.5. That saves half a press fourteen times, so <span class="nb">181 − 7 = 174</span> presses are enough.</p>
+<p>The hardest puzzle my search found needs 164 presses. Tap 19×19 above to see it. So the true number is somewhere from <span class="nb">164 to 174.</span></p>
 <h2>Four boards are settled</h2>
-<p>William Boyles asked this for all sizes in 2022. He solved one family of boards and guessed formulas for five more. Two are now proved for the sizes he named, and give the four exact numbers below. The other three are right or one too low.</p>
+<p>The game is called Lights Out. In 2022 William Boyles asked for the hardest puzzle on boards of every size. He solved one family of boards and guessed formulas for five more. Two of the five are now proved for the sizes he named. They give the four exact numbers below. The other three are right or one too low.</p>
 <div class="scroll"><table><tr><th>board</th><th class="n">hardest puzzle</th><th class="n">known before</th></tr>
-<tr><td>19×19</td><td class="n">164 to 174</td><td class="n">197 (impossible)</td></tr>
+<tr><td>19×19</td><td class="n">164 to 174</td><td class="n">197 (wrong)</td></tr>
 <tr><td>23×23</td><td class="n">261 to 265</td><td class="n">239 to 305</td></tr>
-<tr><td>24×24</td><td class="n">375</td><td class="n">a guess</td></tr>
-<tr><td>34×34</td><td class="n">763</td><td class="n">a guess</td></tr>
-<tr><td>35×35</td><td class="n">721</td><td class="n">a guess</td></tr>
-<tr><td>44×44</td><td class="n">1287</td><td class="n">a guess</td></tr></table></div>
+<tr><td>24×24</td><td class="n">375</td><td class="n">a good guess</td></tr>
+<tr><td>34×34</td><td class="n">763</td><td class="n">a good guess</td></tr>
+<tr><td>35×35</td><td class="n">721</td><td class="n">a good guess</td></tr>
+<tr><td>44×44</td><td class="n">1287</td><td class="n">a good guess</td></tr></table></div>
 <h2>How sure is this?</h2>
-<p>The upper limits are proofs. The lower limits are puzzles with every solution counted. A second, separately written program agrees. No mathematician has read the proofs yet, and the search may have missed a harder puzzle.</p>
+<p>The upper limits are proved. Behind each lower limit stands a puzzle, and the presses in all its solutions were counted. A second, separately written program agrees. No mathematician has read the proofs yet, and my search may have missed a harder puzzle.</p>
 <p class="small">Sources: W. Boyles, <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2201.03452">Most Clicks Problem in Lights Out</a>, 2022; <a target="_blank" rel="noopener" href="https://oeis.org/A353071">A353071</a>; <a target="_blank" rel="noopener" href="https://www.jaapsch.net/puzzles/lomath.htm">Jaap Scherphuis</a>, who solved the 5 by 5 board. As of 25 December 2026 the new results are not in the encyclopedia, and I found no earlier publication.</p>
 </div>
-<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Solves every puzzle up to 5 by 5. Finds all quiet patterns of the 19 by 19 board, counts all 65,536 solutions of the hardest puzzle found, and proves the limits 181 and 174. Then it checks nine larger boards.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
+<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Solves every puzzle up to 5 by 5. On 19 by 19 it finds all quiet patterns, counts the presses in all 65,536 solutions of the hardest puzzle found, and proves the limits 181 and 174. Then it checks nine larger boards.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
 <nav class="turn" aria-label="Other presents"><a href="#star">Before<b>The star</b></a><a href="#">Back to<b>All the presents</b></a></nav>
 </article>
 

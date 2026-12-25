@@ -37,6 +37,9 @@ The 8-5-3 puzzle is in Abbot Albert's *Annales* (about 1240), Tartaglia (1556) a
 [David Singmaster's *Sources*](https://www.puzzlemuseum.com/singma/singma6/SOURCES/singma-sources-edn8-2004-03-19.htm), section 5.D.1.
 For three jugs there is a drawing method by M. C. K. Tweedie (1939), see
 [Wikipedia](https://en.wikipedia.org/wiki/Water_pouring_puzzle) and [MathWorld](https://mathworld.wolfram.com/ThreeJugProblem.html).
+How hard three jugs can get is known, too: with n pints never more than n + 1 pours, and jugs for n, n and 2 are the hardest when n is odd
+(Piotr Zieliński and Stan Wagon, [Problem of the Week 1204](http://stanwagon.com/potw/current_solutions/s1204.html), 2015). The 8 in the table
+above agrees. R. J. Mathar published a program for any set of jugs in 2015 (viXra 1509.0140), with tables for three.
 [Boldi, Santini and Vigna, *Measuring with jugs* (2002)](https://vigna.di.unimi.it/papers.php) prove bounds for many jugs and a tap.
 So do [Shieh and Tsai (2008)](https://ir.lib.nycu.edu.tw/handle/11536/9338), by adding up coefficients, much as in the proof below.
 [OEIS A210466](https://oeis.org/A210466) lists the hardest amounts for two jugs and a tap. [A387318](https://oeis.org/A387318)

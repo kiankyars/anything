@@ -8,7 +8,7 @@ const read = data => {
     claim: data.headline,                                                              // pints, hardest, jugs_needed, hardest_single_amount
     records: data.any_number_of_jugs.map(puzzle),                                      // the hardest puzzle for every number of pints, whatever the jugs
     goals: data.eight_maids_all_goals.map(puzzle),                                     // four goals that are equally hard with the eight jugs
-    more: data.more_milk_lower_bounds.map(puzzle),                                     // hard puzzles with more milk; for 11 pints two programs found nothing harder (README)
+    more: data.more_milk_lower_bounds.map(puzzle),                                     // hard puzzles with more milk; for 11 pints two programs found nothing harder
     eight: data.eight_pints_by_number_of_jugs.map(q => [q.jugs, q.hardest]),           // 8 pints: number of jugs, pours of the hardest puzzle
     single: Object.fromEntries(data.hardest_single_amount.map(q => [q.n, q.pours])),   // pours that are always enough to get one amount into any jug
     four: n => data.table_by_number_of_jugs[4][n - 1],                                 // n pints and four jugs: pours of the hardest puzzle
@@ -17,18 +17,21 @@ const read = data => {
 
 const pour = (s, caps, a, b) => { const m = a === b ? 0 : Math.min(s[a], caps[b] - s[b]); if (!m) return null; const t = [...s]; t[a] -= m; t[b] += m; return t; };
 // One number for an arrangement. Jugs of one size that all began empty are alike, so swapping their milk changes nothing.
+const sorted = [], alike = (p, i, j) => p.caps[i] === p.caps[j] && p.start[i] === p.start[j];
 const code = (s, p) => {
-  const t = [...s];
-  for (let i = 1; i < t.length; i++) for (let j = i; j && t[j] > t[j - 1] && p.caps[j] === p.caps[j - 1] && p.start[j] === p.start[j - 1]; j--) [t[j], t[j - 1]] = [t[j - 1], t[j]];
-  return t.reduce((n, x, i) => n * (p.caps[i] + 1) + x, 0);
+  let key = 0;
+  for (let i = 0; i < s.length; i++) { let j = i; for (; j && sorted[j - 1] < s[i] && alike(p, i, j - 1); j--) sorted[j] = sorted[j - 1]; sorted[j] = s[i]; }
+  for (let i = 0; i < s.length; i++) key = key * (p.caps[i] + 1) + sorted[i];
+  return key;
 };
 // Everything one pour away from s, then two pours away, and so on, until the goal turns up: so the way found is a shortest one.
 const search = async (p, s, wait, alive = () => true) => {
-  const goal = code(p.goal, p), list = [s], from = [0], how = [null], seen = new Set([code(s, p)]), n = s.length; let rest = performance.now();
+  const goal = code(p.goal, p), list = [s], from = [0], how = [null], seen = new Set([code(s, p)]), n = s.length, twin = []; let rest = performance.now();
   for (let h = 0; h < list.length; h++) {
     if (code(list[h], p) === goal) { const way = []; for (let i = h; i; i = from[i]) way.unshift(how[i]); return { way, seen: list.length }; }
-    for (let a = 0; a < n; a++) for (let b = 0; b < n; b++) {
-      const t = pour(list[h], p.caps, a, b); if (!t) continue;
+    const s = list[h]; for (let i = 0; i < n; i++) { twin[i] = i; for (let j = 0; j < i; j++) if (s[j] === s[i] && alike(p, i, j)) { twin[i] = j; break; } }
+    for (let a = 0; a < n; a++) if (s[a] && twin[a] === a) for (let b = 0; b < n; b++) {        // of jugs that are alike and hold the same, one is enough
+      const t = twin[b] === b || twin[b] === a ? pour(s, p.caps, a, b) : null; if (!t) continue;
       const c = code(t, p); if (!seen.has(c)) { seen.add(c); list.push(t); from.push(h); how.push([a, b]); }
     }
     if (h % 32 === 31 && performance.now() - rest > 12) { await wait(0); if (!alive()) return null; rest = performance.now(); }
@@ -193,9 +196,9 @@ Toys['08'] = (root, data, kit) => {
   };
 
   /* ---------- the game ---------- */
-  const SHOW = 'Watch the maids do it, in as few pours as can be.', star = puzzles.findIndex(p => p.pints === claim.pints && p.best === claim.hardest) + 1,
-    RULE = `A pour ends only when one jug is empty or the other is full, never at a blue mark. Puzzle ${star} is the hardest that ${claim.pints} pints can make.`,
-    dim = el('p', { class: 'dim' });
+  const SHOW = 'Watch the maids do it, in as few pours as can be.', RULE = 'A pour ends only when one jug is empty or the other is full, never at a blue mark. ',
+    star = puzzles.findIndex(p => p.pints === claim.pints && p.best === claim.hardest),
+    jump = el('a', { href: location.hash, style: 'color:inherit', onclick: e => { e.preventDefault(); pick.set(star); load(star); } }, `Puzzle ${star + 1}`), dim = el('p', { class: 'dim' });
   const count = el('b'), words = el('span', { style: 'display:block' }), say = el('p', { class: 'say', 'aria-live': 'polite', style: 'min-height:4.35em' }, count, words),
     cow = Stitch.sprite(8, 16), hush = el('span');
   cow.setAttribute('aria-hidden', 'true'); cow.style.cssText = 'width:52px;height:52px';
@@ -258,7 +261,7 @@ Toys['08'] = (root, data, kit) => {
     if (!same) { shown = s.map(() => 0); face = s.map(() => 1); pads = s.map((_, i) => pad(i)); stage.replaceChildren(floor.el, ...pads); laid = ''; } lift = s.map(() => 0);
     jolt = s.map(() => 0); hop = s.map(() => 1);
     const swap = goal.some((x, i) => i && x !== goal[i - 1] && p.caps[i] === p.caps[i - 1] && p.start[i] === p.start[i - 1]);      // two jugs that are alike but have different goals
-    dim.textContent = i ? p.note : RULE;
+    dim.replaceChildren(...i ? [p.note] : [RULE, jump, ` is the hardest that ${claim.pints} pints can make.`]);
     tell(i ? `${p.name}.${swap ? ' Empty jugs of one size may swap goals.' : ''}` : 'Bring the milk to the gold lines. Tap a jug to lift it.'); if (floor.w) floor.redraw(); wake();
   };
   const ask = async then => {                                       // find a best way from here, unless something else happens first
@@ -302,45 +305,52 @@ Toys['08'] = (root, data, kit) => {
 // Every now and then the search takes a rest: await rest(pour, cases so far).
 const all_jugs = async (n, rest) => {
   const size = [0], milk = [0], kind = [[]]; for (let c = 1; c <= n; c++) { kind.push([0]); for (let x = 1; x <= c; x++) { kind[c].push(size.length); size.push(c); milk.push(x); } }
-  const ids = new Map([[0, 0]]), keys = [0], moves = [], needs = [[0, 0]], open = key => { const s = []; for (; key; key = Math.floor(key / 64)) s.unshift(key % 64); return s; };
-  const next = s => {                                               // everything one pour away from s
-    const out = []; let left = n; for (const q of s) left -= milk[q];
-    const put = (i, j, a, b, c) => {                                // take out jugs i and j, put in kinds a and b; many = jugs of size c that hold milk now
-      let key = 0, many = 0, lo = a && b ? Math.min(a, b) : a + b, hi = a && b ? Math.max(a, b) : 0; const add = q => { key = key * 64 + q; if (size[q] === c) many++; };
-      for (let k = 0; k <= s.length; k++) { const q = k === i || k === j ? 0 : s[k] ?? 64; while (lo && lo <= q) { add(lo); lo = hi; hi = 0; } if (q % 64) add(q); }
-      let id = ids.get(key); if (id === undefined) { ids.set(key, id = keys.length); keys.push(key); needs.push([]); } out.push(id * 256 + c * 16 + many);
-    };
+  const ids = new Map([[0, 0]]), keys = [0], moves = [], held = [], needs = [[0, 0]], open = key => { const s = []; for (; key; key = Math.floor(key / 64)) s.unshift(key % 64); return s; };
+  let out = [], s = [];
+  // the arrangement s without the jugs i and j, but with the kinds a and b, as one number of at most eight times 6 bits; many = its jugs of size c that hold milk
+  const put = (i, j, a, b, c) => {
+    let high = 0, low = 0, many = 0, lo = a && b ? Math.min(a, b) : a + b, hi = a && b ? Math.max(a, b) : 0;
+    for (let k = 0; k <= s.length; k++) {
+      const q = k === s.length ? 64 : k === i || k === j ? 0 : s[k];
+      while (lo && lo <= q) { high = high << 6 | low >>> 18; low = (low & 262143) << 6 | lo; if (size[lo] === c) many++; lo = hi; hi = 0; }
+      if (q && q < 64) { high = high << 6 | low >>> 18; low = (low & 262143) << 6 | q; if (size[q] === c) many++; }
+    }
+    const key = high * 16777216 + low; let id = ids.get(key); if (id === undefined) { id = keys.length; ids.set(key, id); keys.push(key); needs.push([]); }
+    out.push(id * 256 + c * 16 + many);
+  };
+  const next = now => {                                             // everything one pour away
+    s = now; out = []; let left = n; for (const q of s) left -= milk[q];
     if (left) for (let c = 1; c <= n; c++) put(-1, -1, kind[c][Math.min(left, c)], 0, c);                                              // from the big jug into an empty one
-    s.forEach((q, i) => {
-      const c = size[q], x = milk[q]; if (i && q === s[i - 1]) return;
+    for (let i = 0; i < s.length; i++) {
+      const q = s[i], c = size[q], x = milk[q]; if (i && q === s[i - 1]) continue;
       put(i, -1, 0, 0, 0); if (left && x < c) put(i, -1, q + Math.min(left, c - x), 0, 0);                                             // into the big jug, or from it
-      for (let d = 1; d <= n; d++) if (d !== c) { const m = Math.min(x, d); put(i, -1, x - m && q - m, kind[d][m], d); }               // into an empty jug
-      s.forEach((r, j) => { const m = Math.min(x, size[r] - milk[r]); if (j !== i && m) put(i, j, x - m && q - m, r + m, 0); });        // into another jug with milk
-    });
+      for (let d = 1; d <= n; d++) if (d !== c) { const m = Math.min(x, d); put(i, -1, x > m ? q - m : 0, kind[d][m], d); }            // into an empty jug
+      for (let j = 0; j < s.length; j++) { const r = s[j], m = Math.min(x, size[r] - milk[r]); if (j !== i && m) put(i, j, x > m ? q - m : 0, r + m, 0); }      // into another jug with milk
+    }
     return out;
   };
   // Needs are counted in eight fields of 8 bits: a = jugs of 1..4 pints, b = 5..8. new_need: is there no older entry in the list that asks for nothing more?
-  // (Add 16 to every field and subtract: the 16 is still there exactly where nothing more was asked for.)
+  // (Add 16 to every field and subtract: the 16 is still there exactly where the older entry asks for nothing more.)
   const G = 0x10101010, new_need = (list, a, b) => {
     const x = a | G, y = b | G; for (let i = 0; i < list.length; i += 2) if (((x - list[i]) & (y - list[i + 1]) & G) === G) return false;
     list.push(a, b); return true;
   };
   const by_jugs = [], amounts = milk.slice(0, n + 1).map(() => []), asked = (u, v) => { let k = 1; for (let e = 0; e < 32; e += 8) k += (u >> e & 15) + (v >> e & 15); return k; };
-  let front = [0, 0, 0], last = front, d = -1, cases = 0, single = 0, since = performance.now();
-  while (front.length) {
-    const then = []; d++;
-    for (let f = 0; f < front.length; f += 3) {
-      const id = front[f], u = front[f + 1], v = front[f + 2], s = open(keys[id]), one = x => { if (x && new_need(amounts[x], u, v)) single = d; };
-      let left = n; for (const q of s) { one(milk[q]); left -= milk[q]; } one(left); by_jugs[asked(u, v)] = d; cases++;
-      for (const move of moves[id] ||= next(s)) {
-        const many = move & 15, c = move >> 4 & 15, e = 8 * (c - 1 & 3); let a = u, b = v;
-        if (c > 4) { if ((b >> e & 15) < many) b += 1 << e; } else if (c && (a >> e & 15) < many) a += 1 << e;
-        if (new_need(needs[move >> 8], a, b)) then.push(move >> 8, a, b);
-      }
-      if (f % 150 === 0 && performance.now() - since > 30) { await rest(d, cases); since = performance.now(); }
+  let front = [0, 0, 0], then = [], last = front, d = 0, cases = 0, single = 0, since = performance.now();
+  const visit = (id, u, v) => {                                     // one case: note what it shows, then pour once in every possible way
+    if (!moves[id]) { const jugs = open(keys[id]), now = jugs.map(q => milk[q]), left = n - now.reduce((a, x) => a + x, 0); moves[id] = next(jugs); held[id] = left ? [...now, left] : now; }
+    for (const x of held[id]) if (new_need(amounts[x], u, v)) single = d; by_jugs[asked(u, v)] = d; cases++;
+    for (let list = moves[id], i = 0; i < list.length; i++) {
+      const move = list[i], many = move & 15, c = move >> 4 & 15, e = 8 * (c - 1 & 3); let a = u, b = v;
+      if (c > 4) { if ((b >> e & 15) < many) b += 1 << e; } else if (c && (a >> e & 15) < many) a += 1 << e;
+      if (new_need(needs[move >> 8], a, b)) then.push(move >> 8, a, b);
     }
+  };
+  for (; front.length; d++) {
+    then = []; for (let f = 0; f < front.length; f += 3) { visit(front[f], front[f + 1], front[f + 2]); if (f % 150 === 0 && performance.now() - since > 30) { await rest(d, cases); since = performance.now(); } }
     last = front; front = then;
   }
+  d--;
   const jugs = by_jugs.indexOf(d), sets = new Set();                 // by_jugs[k] = the last pour at which a case with k jugs turned up; sets = the smallest collections that need all d pours
   for (let f = 0; f < last.length; f += 3) if (asked(last[f + 1], last[f + 2]) === jugs) sets.add([n, ...Array.from({ length: n }, (_, i) => n - i).flatMap(c => Array(last[f + (c > 4 ? 2 : 1)] >> 8 * (c - 1 & 3) & 15).fill(c))].join());
   return { pours: d, jugs, sets: [...sets], cases, arrangements: keys.length, single, by_jugs };
@@ -357,55 +367,60 @@ const farthest = (n, b, c, d, seen, tag, queue) => {
 };
 
 Checks['08'] = async (data, say, kit) => {
-  const { puzzles, records, goals, more, claim, eight, single, four } = read(data), f = kit.fmt, list = a => a.join(', ').replace(/, (\d+)$/, ' and $1');
-  // replay every listed way by the rules, then look for a shorter one
+  const { puzzles, records, goals, more, claim, eight, single, four } = read(data), f = kit.fmt, list = (a, and = 'and') => a.join(', ').replace(/, (\d+)$/, ` ${and} $1`);
+  const tell = (text, ok, other) => say(ok ? text : `${text} But the data of this page say ${other}.`, !!ok);
+  // replay every listed way by the rules, then look for a shorter one; answer: which are wrong, and how many arrangements were looked at
   const solve = async all => {
-    let looked = 0, good = 0;
-    for (const p of all) {
+    let looked = 0; const wrong = [];
+    for (const [i, p] of all.entries()) {
       let s = p.start; for (const [a, b] of p.way) s = s && pour(s, p.caps, a, b);
-      const r = await search(p, p.start, kit.wait); looked += r.seen; good += !!s && code(s, p) === code(p.goal, p) && p.way.length === p.best && r.way?.length === p.best;
+      const r = await search(p, p.start, kit.wait); looked += r.seen; if (!s || code(s, p) !== code(p.goal, p) || p.way.length !== p.best || r.way?.length !== p.best) wrong.push(i + 1);
     }
-    return [good, f(looked), good === all.length];
+    return [wrong, f(looked)];
   };
   // a line that counts while a search is running; it makes room for the answer
   const counter = async text => { await say(text); const li = document.querySelector('[data-key="08"] .check li:last-child'); li?.setAttribute('aria-live', 'off'); return { show: t => { if (li) li.textContent = t; }, end: () => li?.remove() }; };
 
-  let [good, looked, ok] = await solve(puzzles), i = puzzles.findIndex(p => p.pints === claim.pints && p.best === claim.hardest);
-  await say(`The ${puzzles.length} puzzles above: ${good} of ${puzzles.length} listed ways keep to the rules and reach the goal. A search through ${looked} arrangements finds no shorter way. Puzzle ${i + 1} really needs ${puzzles[i]?.best} pours.`, ok && i >= 0);
-  const extra = [...records, ...goals, ...more]; [good, looked, ok] = await solve(extra);
-  await say(`More hard puzzles, with ${records[0].pints} to ${more.at(-1).pints} pints: ${good} of ${extra.length} solved in the listed number of pours, and never in fewer (${looked} arrangements).`, ok);
+  let [wrong, looked] = await solve(puzzles); const star = puzzles.findIndex(p => p.pints === claim.pints && p.best === claim.hardest) + 1;
+  await tell(`The ${puzzles.length} puzzles above: ${puzzles.length - wrong.length} of ${puzzles.length} listed ways keep to the rules and reach the goal, and a search through ${looked} arrangements finds nothing shorter.`
+    + (star && !wrong.includes(star) ? ` Puzzle ${star} really needs ${claim.hardest} pours.` : ''), star && !wrong.length, wrong.length ? `something else about puzzle ${list(wrong)}` : `that one of them needs ${claim.hardest} pours`);
+  const extra = [...records, ...goals, ...more]; [wrong, looked] = await solve(extra);
+  await tell(`More hard puzzles, with ${records[0].pints} to ${more.at(-1).pints} pints: ${extra.length - wrong.length} of ${extra.length} solved in the listed number of pours, and never in fewer (${looked} arrangements).`,
+    !wrong.length, `something else about ${wrong.length} of them`);
 
-  const small = records.filter(p => p.pints < claim.pints), found = [], line = await counter('Any number of jugs of any sizes …'); let cases = 0;
+  const n = claim.pints, small = records.filter(p => p.pints < n), top = records.find(p => p.pints === n), found = [], line = await counter('Any number of jugs of any sizes …'); let cases = 0;
   for (const p of small) {
-    const r = await all_jugs(p.pints, () => kit.wait(0)); found[p.pints] = r; cases += r.cases;
+    const r = found[p.pints] = await all_jugs(p.pints, () => kit.wait(0)); cases += r.cases;
     line.show(`Any number of jugs of any sizes, 1 to ${p.pints} pints: ${found.slice(1).map(r => r.pours).join(', ')} pours …`);
   }
   line.end();
-  await say(`Any number of jugs of any sizes: with ${list(small.map(p => p.pints))} pints the hardest puzzles need ${list(small.map(p => found[p.pints].pours))} pours. All ${f(cases)} cases were tried here.`,
-    small.length === claim.pints - 1 && small.every(p => found[p.pints].pours === p.best && found[p.pints].jugs === p.caps.length));
+  await tell(`Any number of jugs of any sizes: with ${list(small.map(p => p.pints))} pints the hardest puzzles need ${list(small.map(p => found[p.pints].pours))} pours. All ${f(cases)} cases were tried here.`,
+    small.length === n - 1 && small.every(p => found[p.pints].pours === p.best && found[p.pints].jugs === p.caps.length), `${list(small.map(p => p.best))} pours with ${list(small.map(p => p.caps.length))} jugs`);
 
-  const n = claim.pints, tick = await counter(`Now ${n} pints and any jugs. This takes a few seconds.`), top = records.find(p => p.pints === n);
+  const tick = await counter(`Now ${n} pints and any jugs. This takes a few seconds.`);
   const r = found[n] = await all_jugs(n, (pour, cases) => { tick.show(`Now ${n} pints and any jugs. Pour ${pour}: ${f(cases)} cases tried …`); return kit.wait(0); }); tick.end();
-  await say(`${n} pints, any number of jugs of any sizes: ${f(r.arrangements)} arrangements, or ${f(r.cases)} cases with their shopping lists. The last new ones turn up at pour ${r.pours}. So no puzzle needs more than ${r.pours} pours.`,
-    r.pours === claim.hardest && r.pours === top.best);
-  await say(`Those ${r.pours} pours take at least ${r.jugs} jugs. ${r.sets.length === 1 ? 'Only one choice' : r.sets.length + ' choices'} of ${r.jugs} can force them: ${r.sets.map(s => list(s.split(','))).join('; or ')}.`,
-    r.jugs === claim.jugs_needed && r.sets.length === 1 && r.sets[0] === top.caps.join());
-  const most = k => Math.max(...r.by_jugs.slice(1, k + 1)), fewer = eight.filter(([k]) => k < r.jugs);
-  await say(`With at most ${list(fewer.map(([k]) => k))} jugs the hardest puzzle for ${n} pints needs ${list(fewer.map(([k]) => most(k)))} pours.`, eight.length > 5 && eight.every(([k, best]) => best === most(k)));
-  const sizes = Object.keys(found);
-  await say(`One chosen amount in some jug, if it can be done at all: with ${list(sizes)} pints at most ${list(sizes.map(n => found[n].single))} pours.`,
-    sizes.every(n => found[n].single === single[n]) && r.single === claim.hardest_single_amount);
+  await tell(`${n} pints, any number of jugs of any sizes: ${f(r.arrangements)} arrangements, or ${f(r.cases)} cases with their shopping lists. The last new ones turn up at pour ${r.pours}. So no puzzle needs more than ${r.pours} pours.`,
+    r.pours === claim.hardest && r.pours === top.best, `${claim.hardest} and ${top.best} pours`);
+  await tell(`Those ${r.pours} pours take at least ${r.jugs} jugs. ${r.sets.length === 1 ? 'Only one choice' : r.sets.length + ' choices'} of ${r.jugs} can force them: ${r.sets.map(s => list(s.split(','))).join('; or ')}.`,
+    r.jugs === claim.jugs_needed && r.sets.length === 1 && r.sets[0] === top.caps.join(), `${claim.jugs_needed} jugs: ${list(top.caps)}`);
+  const most = k => Math.max(...r.by_jugs.slice(1, k + 1)), fewer = eight.filter(([k]) => k < r.jugs), sizes = Object.keys(found);
+  await tell(`With at most ${list(fewer.map(([k]) => k))} jugs the hardest puzzle for ${n} pints needs ${list(fewer.map(([k]) => most(k)))} pours.`, fewer.length === r.jugs - 2 && eight.every(([k, best]) => best === most(k)), list(eight.map(([, best]) => best)));
+  await tell(`One chosen amount in some jug, if it can be done at all: with ${list(sizes)} pints at most ${list(sizes.map(n => found[n].single))} pours.`,
+    sizes.every(n => found[n].single === single[n]) && r.single === claim.hardest_single_amount, `${list(sizes.map(n => single[n]))} pours, and ${claim.hardest_single_amount} for ${n} pints`);
 
-  const tried = [], far = [];
+  const tried = [], far = []; let since = performance.now();
   for (const n of [12, 24]) {
     const seen = new Int32Array((n + 1) ** 3), queue = new Int32Array((n + 1) ** 3); let sets = 0, most = 0;
-    for (let b = 1; b <= n; b++) { for (let c = 1; c <= b; c++) for (let d = 1; d <= c; d++) most = Math.max(most, farthest(n, b, c, d, seen, ++sets, queue)); await kit.wait(0); }
+    for (let b = 1; b <= n; b++) for (let c = 1; c <= b; c++) {
+      for (let d = 1; d <= c; d++) most = Math.max(most, farthest(n, b, c, d, seen, ++sets, queue));
+      if (performance.now() - since > 30) { await kit.wait(0); since = performance.now(); }
+    }
     tried.push(f(sets)); far.push(most);
   }
-  await say(`Four jugs: all ${tried[0]} choices of sizes for 12 pints and all ${tried[1]} for 24 pints. The hardest puzzles need ${list(far)} pours.`, far[0] === four(12) && far[1] === four(24));
+  await tell(`Four jugs: all ${tried[0]} choices of sizes for 12 pints and all ${tried[1]} for 24 pints. The hardest puzzles need ${list(far)} pours.`, far[0] === four(12) && far[1] === four(24), `${four(12)} and ${four(24)}`);
 
   const long = [...records.filter(p => p.pints > n), more[0]], end = puzzles.at(-1);
-  await say(`Not repeated here: that no puzzle with ${long.map(p => p.pints).join(', ').replace(/, (\d+)$/, ' or $1')} pints needs more than ${long.map(p => p.best).join(', ').replace(/, (\d+)$/, ' or $1')} pours, and none with ${end.pints} pints and ${end.caps.length} jugs more than ${end.best}. `
-    + `That took a longer search. The rule for much more milk is a proof on paper.`);
+  await say(`Not repeated here: that no puzzle with ${list(long.map(p => p.pints), 'or')} pints needs more than ${list(long.map(p => p.best), 'or')} pours, and none with ${end.pints} pints and ${end.caps.length} jugs more than ${end.best}. `
+    + 'That took a longer search. The rule for much more milk is a proof on paper.');
 };
 }

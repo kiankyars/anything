@@ -3,19 +3,19 @@
 <div class="fact"><div class="text"><p class="big">956,536,024</p><p>different magic stars have 16 tips. Drawing one every second, day and night, would take thirty years. The list in the On-Line Encyclopedia of Integer Sequences had ended at 15 tips since 2011. This is the next number.</p></div></div>
 <div class="text">
 <h2>None with five</h2>
-<p>With 6 tips there are 80 magic stars. With 7 there are fewer, only 72. And with 5 there is none at all: the ordinary Christmas star cannot be magic.</p>
+<p>With 6 tips there are 80 magic stars. With 7 there are fewer, only 72. And with 5 there is none at all: the ordinary Christmas star cannot be magic. At most 3 of its 5 lines can be right.</p>
 <p>A star with 16 tips has 16 crossings, so it takes the numbers 1 to 32. Each number sits on two lines. So all 16 lines together make twice <span class="nb">1 + 2 + … + 32</span>, which is 1056, and each line must make 66.</p>
 <h2>Cut the star in two</h2>
 <p>Going line by line would mean trillions of half-finished stars. Instead I cut the star. Choose two opposite tips and leave out the two lines that jump over them. What remains is two halves that share nothing but these two tips.</p>
-<p>List all ways to fill one half, and all ways to fill the other. Two halves make a magic star when one uses exactly the numbers that the other has left over, and one of the missing lines makes 66 too. The last line is then right by itself. For 16 tips the lists have about 25 billion entries.</p>
+<p>List all ways to fill one half, and all ways to fill the other. Two halves make a magic star when one uses exactly the numbers that the other has left over, and one of the missing lines makes 66 too. The last line is then right by itself, because all 16 together make 1056. The lists have about 25 billion entries.</p>
 <h2>608 calm ones</h2>
-<p>In 608 of these stars the tips hold only the middle numbers, 9 to 24. Then small and large numbers must take turns around the inner ring. An odd ring cannot do that, so an odd number of tips never works. The smallest number that works is 16. Choose 16 above and tap “Another magic star” to see one.</p>
+<p>In 608 of these stars the tips hold only the middle numbers, 9 to 24. On the inner ring, two small numbers side by side would make their line too light, and two large ones too heavy. So small and large must take turns. An odd ring cannot do that, so an odd number of tips never works. The smallest number that works is 16. Choose 16 above and tap “Another magic star” to see one.</p>
 <h2>The numbers</h2>
 <p class="terms">Magic stars with 5, 6, 7, … tips: 0, 80, 72, 112, 3014, 10882, 53528, 396930, 2434692, 15278390, 120425006, <b>956536024</b>, <b>7862579934</b></p>
 <p class="small">Turned and flipped stars count as one. Gold numbers are not in the encyclopedia as of 25 December 2026, and I found no earlier publication.</p>
 <h2>How sure is this?</h2>
 <p>Three separate programs have counted all stars with 16 tips, and they agree to the last digit. All three cut the star. A plain search without the cut confirms the list up to 12 tips, and a guess from random samples gives 956 million, give or take 5 million.</p>
 <p>The number for 17 tips is less certain. One program counted it twice, in two different orders. Another one repeated only 7.7 percent of it.</p>
-<p class="small">Sources: <a href="https://oeis.org/A200720">A200720</a>, all numbers up to 15 tips by William Rex Marshall, 2011. <a href="http://recmath.org/Magic%20Squares/howroyd.htm">Andrew Howroyd</a> had counted 10 to 13 tips in 2005. Martin Gardner wrote about small magic stars in <i>Mathematical Carnival</i>.</p>
+<p class="small">Sources: <a href="https://oeis.org/A200720">A200720</a>, up to 15 tips, by William Rex Marshall, 2011. Before him <a href="http://recmath.org/Magic%20Squares/magicstar.htm">Harvey Heinz</a>, Jon Wharf and Andrew Howroyd had counted up to 13 tips by 2005. Martin Gardner wrote about small magic stars in <i>Mathematical Carnival</i>.</p>
 </div>
-<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Adds up every line of 84 stored stars and finds all magic stars with 5 to 10 tips. For 16 tips it finds the 608 calm ones and 19,311 others, and guesses the whole number by dice. Then it adds up the stored parts of the big counts for 16 and 17 tips.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
+<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Adds up every line of 84 stored stars and finds all magic stars with 5 to 10 tips. Finds the 608 calm stars with 16 tips, and none with 6, 8, 10, 12 or 14. Then it finds 19,311 more with 16 tips, guesses the whole number by dice, and adds up the stored parts of the big counts for 16 and 17 tips.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>

@@ -19,10 +19,10 @@ PRIOR=[  # earlier publications, found on 25 Dec 2026 after the work was done
  {"who":"VerifyHash","date":"2026-12-15","what":"an open snake of n(2n-1)/3 - 1 cells for n = 12, 15, 18, ...; quotes earlier exact values for n = 12, 15, 18, 21","url":Z+"25234907"},
  {"who":"VerifyHash","date":"2026-12-15","what":"an open snake of 2n(n-1)/3 - 1 cells for n = 10, 16, 22, ... (at least 159 for n = 16)","url":Z+"25234967"},
  {"who":"VerifyHash","date":"2026-12-15","what":"an upper bound for open snakes, n = 7, 10, 13, ...; quotes earlier exact values for n = 10 and 13","url":Z+"25235077"},
- {"who":"VerifyHash","date":"2026-12-15","what":"rings of 2n(n-1)/3 or 2n(n-1)/3 - 4 cells for the other sizes (at least 156 for n = 16, 204 for n = 18); exactly 228 for n = 19","url":Z+"25235681"}]
+ {"who":"VerifyHash","date":"2026-12-15","what":"rings of 2n(n-1)/3 or 2n(n-1)/3 - 4 cells for the other sizes (at least 156 for n = 16, 204 for n = 18); exactly 228 for n = 19","url":Z+"25235681"},
+ {"who":"Kristof Szabo","date":"2026-12-22","what":"both formulas for n = 5, 8, 11, ..., proved by computer (Lean); proposed edits to the OEIS with rings up to n = 20 and open snakes up to n = 18, still waiting for the editors on 25 December 2026","url":"https://github.com/gringobeast/torus-snake-lean"}]
 NEW=["for n = 5, 8, 11, ... the longest ring is unique up to shifts, turns and mirror images (exactly 4n rings)",
  "the staircase dances for n = 6, 9, 12, ...; for n = 6, 9, 12, 15, 18 they are all the longest open snakes: 8, 16, 32, 64, 128 not counting shifts",
- "three exact maxima: open snake n = 16 (159), rings n = 16 (156) and n = 18 (204)",
  "the numbers of longest snakes (openCount, closedCount); for n = 5, 8, 11, 14, 17, 20 openCount = 4n^2(5n-7)/3, a pattern without a proof"]
 def nb(n,c): i,j=c; return [((i+1)%n,j),((i-1)%n,j),(i,(j+1)%n),(i,(j-1)%n)]
 def order(n,S):

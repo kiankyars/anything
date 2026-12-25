@@ -1,7 +1,8 @@
 # The proofs
 
 What is proved here for **every** board size: the maximum 2n-2, two facts about all full dances, that the recipe always works
-(so the formulas are lower bounds for every n), and the "flip lemma" that makes complete searches on big boards possible.
+(so the formulas, first guessed in a [data set of October 2026](https://doi.org/10.5281/zenodo.23323364) that also proves one odd family,
+are lower bounds for every n), and the "flip lemma" that makes complete searches on big boards possible.
 That the recipe misses nothing is *not* proved here for every n; it was checked by complete computer search for n <= 50, by two programs that
 rest on different lemmas (sections 5 and 6).
 

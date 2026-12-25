@@ -24,7 +24,8 @@ There is no magic pentagram. There are 80 magic stars with 6 points, 72 with 7, 
 It is [A200720](https://oeis.org/A200720) in the On-Line Encyclopedia of Integer Sequences, added by William Rex Marshall
 in 2011 with the keyword "more" (more terms wanted). Martin Gardner wrote about the small ones in *Mathematical Carnival*.
 Harvey Heinz [collected and counted](http://recmath.org/Magic%20Squares/magicstar.htm) many kinds of magic stars, and
-[Andrew Howroyd](http://recmath.org/Magic%20Squares/howroyd.htm) counted up to 13 points in 2005.
+[Andrew Howroyd](http://recmath.org/Magic%20Squares/howroyd.htm) counted up to 13 points in 2005. Single magic stars with 16, 17 and
+many more points [exist since 2001](http://recmath.org/Magic%20Squares/bigstars.htm), when Simon Whitechapel found the first ones.
 
 ## What is new
 
@@ -38,7 +39,8 @@ Harvey Heinz [collected and counted](http://recmath.org/Magic%20Squares/magicsta
   20 points in 2005. So this much spikier star has exactly 956,536,024 fillings as well, and {17/6} has as many as {17/2}.
 * **The calm ones.** 16 is the smallest number of points for which the tips can hold just the middle numbers (here 9 to 24).
   Exactly **608** of the 16-pointed stars do that. Their inner ring then goes small, large, small, large, ...
-  For 6, 8, ..., 14 points a complete search (`src/calm.cpp`) finds none. For an odd number of points it can never work: an
+  For 6, 8, ..., 14 points a complete search (`src/calm.cpp`) finds none. (For 6, 10 and 14 an observation of Jon Wharf from 2003 is
+  enough: every other tip must add up to half of the total of the tips, and that total is odd.) For an odd number of points it can never work: an
   odd ring cannot alternate, so two small or two large numbers become neighbours, and their line is too light or too heavy.
 
 ## How it was found
@@ -54,7 +56,8 @@ Filling the star line by line means walking through trillions of half-finished s
 * So the job is: find matching entries in two very long lists. For 16 points the lists have about 25 billion entries together.
 
 Swapping every `x` for `2n+1-x` turns a magic star into another magic star. That saves another factor of nearly two.
-It also shows why every number in the list is even: the stars come in pairs, because no star is its own swap. (If one were,
+It also shows why every number in the list is even, as Harvey Heinz [wrote](http://recmath.org/Magic%20Squares/magicstar_def.htm)
+long ago: the stars come in pairs. For that, no star may be its own swap. (If one were,
 the swap would be a turn or flip that moves every place and, done twice, changes nothing. Every flip keeps some place fixed,
 so only the half turn is left. But then `n/2` neighbouring lines would have an odd sum, not `(n/2)(4n+2)`, which is even.)
 

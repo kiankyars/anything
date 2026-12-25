@@ -6,8 +6,10 @@ const LINES = { 4: 4, 5: 5, 6: 6, 7: 7, 8: 12, 9: 9, 10: 13, 11: 11, 12: 18 };
 // kinds[n]: how many really different networks need no more lines; every[n]: all of them, as plans; ways[n]: number of best ways with 2n - 4 calls (not in the data; up
 // to 7 birds we count them right here). fresh: the sizes whose number is new. A new number is believed only if the data also counts all best networks, because that count
 // comes from the finished and repeated search; every other number goes to "open": so many lines are enough, but nobody has settled whether fewer could do.
+// near: the best try with one line less than the new number, its birds renamed in the order in which they stand in the ring; "bird" never hears the news of "misses".
+const nearMiss = m => { if (!m) return null; const angle = m.xy.map(([x, y]) => (Math.atan2(x - .5, .5 - y) + 2 * Math.PI) % (2 * Math.PI)), place = angle.map(a => angle.filter(x => x < a).length); return { ...m, plan: m.schedule.map(r => r.map(c => c.map(b => place[b]))), bird: place[m.bird], misses: place[m.misses] }; };
 const read = d => { const rows = (d?.table || []).filter(r => r.n > 3), by = f => Object.fromEntries(rows.map(r => [r.n, f(r)])), sure = r => r.status === 'known' || r.status === 'new' && r.networks > 0;
-  return { lines: { ...LINES, ...by(r => r.lines) }, plans: by(r => r.schedule), fresh: rows.filter(r => r.status === 'new' && sure(r)).map(r => r.n), open: rows.filter(r => !sure(r)).map(r => r.n), kinds: by(r => r.networks), ways: { ...d?.ways },
+  return { lines: { ...LINES, ...by(r => r.lines) }, plans: by(r => r.schedule), fresh: rows.filter(r => r.status === 'new' && sure(r)).map(r => r.n), open: rows.filter(r => !sure(r)).map(r => r.n), kinds: by(r => r.networks), ways: { ...d?.ways }, near: nearMiss(d?.near_miss13),
     every: d?.all13 ? { 13: d.all13.map(s => s.split('|').map(round => round.match(/../g).map(call => [...call].map(b => parseInt(b, 16))))) } : {} }; };
 
 // Play a list of calls. know[b]: the news bird b has (bit i = the news of bird i). round[k]: the earliest round in which call k fits, when birds
@@ -42,7 +44,7 @@ Toys['04'] = (root, data, kit) => {
   const news = k => memo['news' + k] ||= (() => { const [, body, wing] = FLOCK[k], c = Stitch.sprite(['B'], 24, { B: body }), g = c.getContext('2d'); if (k > 12) { g.strokeStyle = wing; g.lineWidth = 8; g.lineCap = 'round'; g.beginPath(); g.moveTo(19, 5); g.lineTo(5, 19); g.stroke(); } return c; })();
   // goal 1: fewest lines, when calls happen in as few rounds as possible; goal 0: fewest calls, one after the other
   let n = 4, goal = 1, log = [], know, round, dull = false, pick = -1, was = -1, finger = null, key = -1, showing = false, shown = false, touched = false, noisy = false;
-  let clock = 0, stop = null, seen, fly = [], buzz = [], hop = {}, pop = {}, snow = -9, web = {}, lit = new Set(), form = 0, fold = 0, gone = false; const won = new Set(), timers = new Set();
+  let clock = 0, stop = null, seen, fly = [], buzz = [], hop = {}, pop = {}, snow = -9, web = {}, lit = new Set(), gap = null, form = 0, fold = 0, gone = false; const won = new Set(), timers = new Set();
   const later = (s, f) => { const id = setTimeout(() => { timers.delete(id); f(); }, s * 1000); timers.add(id); }, hush = () => { timers.forEach(clearTimeout); timers.clear(); };
   const all = () => 2 ** n - 1, ended = () => know.every(k => k === all()), few = () => goal ? known.lines[n] : 2 * n - 4, ease = t => t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t);
 
@@ -73,6 +75,7 @@ Toys['04'] = (root, data, kit) => {
       const up = (clock - (hop[i] ?? -9)) / .42, jump = up > 0 && up < 1, open = i === pick || jump, leaf = i === pick || i === over ? 'white' : seen[i] === all() ? 'gold' : 'green'; g.fillStyle = C.felt; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
       g.drawImage(art(leaf, px, WREATH, LEAF[leaf]), x - r, y - r, 2 * r, 2 * r); if (i === key && document.activeElement === cv) { g.strokeStyle = C.white; g.lineWidth = 2; g.beginPath(); g.arc(x, y, r + 3, 0, 7); g.stroke(); }
       for (let k = 0; k < n; k++) { const [dx, dy] = spot(k), p = (clock - (pop[i * 32 + k] ?? -9)) / .3; if (seen[i] >> k & 1) put(news(k), x + dx, y + dy, b * (p < 1 ? 1 + .5 * Math.sin(Math.PI * p) : 1)); else hole(x + dx, y + dy, b * .74); }
+      if (gap?.bird === i && !(seen[i] >> gap.misses & 1)) { const [dx, dy] = spot(gap.misses), q = b * 1.7; g.strokeStyle = C.white; g.lineWidth = 3; g.strokeRect(x + dx - q / 2, y + dy - q / 2, q, q); }
       g.save(); g.translate(x, y - (jump ? Math.sin(Math.PI * up) * r * .24 : 0)); if (x < w / 2 + 1) g.scale(-1, 1); g.drawImage(art((open ? 'c' : 'q') + i, px, open ? CALLING : QUIET, { B: FLOCK[i][1], W: FLOCK[i][2] || C.white, K: i === 11 ? C.white : T.K }), -5 * c, -4 * c, 10 * c, 8 * c); g.restore();
     });
     for (const f of fly) if (clock >= f.t) { const [x, y] = bez(f.from, f.to, ease((clock - f.t) / .62)), [dx, dy] = spot(f.i); put(news(f.i), x + dx, y + dy, b); }
@@ -102,7 +105,7 @@ Toys['04'] = (root, data, kit) => {
     for (const [from, to, what] of told) { let k = 0; for (let i = 0; i < n; i++) if (what >> i & 1) fly.push({ i, from, to, t: clock + .04 * k++ }); } ring(a, b, late); };
   const tell = story => {       // buttons and status line; story: words of our own, or true to leave the words as they are
     const m = log.length, [a, b] = log[m - 1] || [], L = lines(log).length, R = Math.max(0, ...round), over = ended(), best = perfect(), next = best && !showing && !shown && n < LAST, isNew = known.fresh.includes(n);
-    main.textContent = showing ? 'Stop' : next ? `Try ${n + 1} birds` : 'Show me'; main.className = next ? 'gold' : ''; undo.disabled = again.disabled = showing || !m; again.className = over && (shown || !best) && !showing ? 'gold' : 'alt'; if (best && !shown) won.add(goal + ':' + n); size.set(n - 4); jump.hidden = !goal || !known.fresh.length || novel() === n; jump.textContent = `${novel()} birds`;
+    main.textContent = showing ? 'Stop' : next ? `Try ${n + 1} birds` : 'Show me'; main.className = next ? 'gold' : ''; undo.disabled = again.disabled = showing || !m; again.className = over && (shown || !best) && !showing ? 'gold' : 'alt'; if (best && !shown) won.add(goal + ':' + n); size.set(n - 4); jump.hidden = !goal || !known.fresh.length || novel() === n && !close(); jump.textContent = novel() === n ? `${few() - 1} lines?` : `${novel()} birds`;
     hint.textContent = goal ? `Each place in a wreath is for one bird’s news. In a round, a bird can be in one call. A line can be used again.${known.fresh.length ? ` New: ${and(known.fresh)} birds.` : ''}` : 'Each place in a wreath is for one bird’s news. In a call, both tell each other all they know.' + (known.fresh.length ? ' For the new number, press “lines”.' : '');
     if (story) return story === true || put(...story); if (pick >= 0) return put(B(NAME[pick] + ' is calling.'), ' Tap the bird that should answer.');
     if (!m) return put(goal ? `${isNew ? 'This one is new.' : 'Tap two birds: they share all their news.'} Fill every wreath in ${rounds(n)} rounds${few() ? `, on ${isNew ? 'only ' : ''}${few()} lines` : ''}!` : `Tap two birds: a call shares all their news. Can you fill every wreath in ${few()} calls?`);
@@ -113,18 +116,18 @@ Toys['04'] = (root, data, kit) => {
     if (best) return put(B(shown ? `${m} calls, on ${L} lines.` : `Perfect: ${m} calls!`), ' Nobody can do it in fewer.', shown ? ' Now you!' : w ? ` You found one of ${fmt(w)} best ways.` : '');
     put(...(over ? [B(`${m} calls, and everyone knows everything.`), ` It can be done in ${few()}. Can you see how?`] : [B(some(m, 'call')), ` on ${some(L, 'line')}.${result}` + (m < few() ? ` Best possible: ${few()} calls.` : ` ${few()} calls would do. Undo, or go on.`)]));
   };
-  const clean = () => { hush(); showing = shown = dull = false; ({ know, round } = play(n, log)); seen = [...know]; fly = []; buzz = []; snow = -9; lit = new Set(); pick = -1; finger = null; };
+  const clean = () => { hush(); showing = shown = dull = false; ({ know, round } = play(n, log)); seen = [...know]; fly = []; buzz = []; snow = -9; lit = new Set(); gap = null; pick = -1; finger = null; };
   const fresh = stay => { log = []; clean(); if (!stay) form = 0; for (let i = 0; i < n; i++) hop[i] = clock + i * .05; tell(); wake(); count(); };
-  const show = () => { form = goal && cubic(n) ? 1 : 0; fresh(true); showing = shown = touched = true;
-    const mine = net(n), steps = !goal ? fewest(n).map(c => [c]) : known.plans[n] && lines(mine.flat()).length > few() ? known.plans[n] : mine, S = steps.length, shy = goal && steps === mine && CORE[n] ? n - CORE[n] : 0, one = shy === 1; let k = 0;
+  const show = miss => { form = goal && cubic(n) && !miss ? 1 : 0; fresh(true); showing = shown = touched = true;
+    const mine = net(n), steps = miss ? known.near.plan : !goal ? fewest(n).map(c => [c]) : known.plans[n] && lines(mine.flat()).length > few() ? known.plans[n] : mine, S = steps.length, shy = goal && steps === mine && CORE[n] ? n - CORE[n] : 0, one = shy === 1; let k = 0;
     const story = calls => { const L = ` ${lines(log).length} lines so far.`; // what happens in round k or in call k
       if (goal && shy && k === 1) return ` ${one ? '1 shy bird tells' : `${shy} shy birds each tell`} a friend.`; if (goal && shy && k === S) return ` Now the shy ${one ? 'bird hears' : 'birds hear'} everything.`;
       if (goal) return form ? ` The cube calls ${['left and right', 'up and down', 'front to back'][k - (shy ? 2 : 1)]}.${L}` : shy ? ` The other ${n - shy} call each other.${L}` : ` ${calls} calls at the same time.${L}`;
       if (n === 4) return k < 3 ? ' First two pairs swap their news.' : ' Then across: each hears the other two.';
       return k <= n - 4 ? ' First the others tell their news to four birds.' : k < n ? ' The four call each other round a square.' : k === n ? ' Now these four know everything!' : ' Then the others are called back.'; };
-    const end = () => { showing = false; tell(); party(); }, step = () => { const now = steps[k++]; now.forEach((c, i) => call(...c, i)); if (k === S && !shy) return end();
+    const end = () => { showing = false; if (!miss) { tell(); party(); return; } gap = known.near; const full = know.reduce((sum, k) => sum + bits(k), 0); tell([B(`${lines(log).length} lines fill ${full} of ${n * n} places.`), ` ${NAME[gap.bird]} never hears ${NAME[gap.misses]}’s news. No plan does better.`]); wake(); }, step = () => { const now = steps[k++]; now.forEach((c, i) => call(...c, i)); if (k === S && !shy) return end();
       tell([B(`${goal ? 'Round' : 'Call'} ${k} of ${S}.`), story(now.length)]); later(goal ? 1.9 : n > 6 && (k < n - 4 || k > n) ? .7 : 1.3, k < S ? step : end); };
-    tell([B('Watch.'), form ? ` ${n - shy} birds stand on a cube${shy ? `, and ${shy} of them have a shy friend` : ''}.` : ` ${n} birds, ${some(S, goal ? 'round' : 'call')}.`]); later(form ? 2 : .8, step); };
+    tell([B('Watch.'), miss ? ` The best try with only ${few() - 1} lines.` : form ? ` ${n - shy} birds stand on a cube${shy ? `, and ${shy} of them have a shy friend` : ''}.` : ` ${n} birds, ${some(S, goal ? 'round' : 'call')}.`]); later(form ? 2 : .8, step); };
   const press = b => { if (pick < 0) { pick = b; greet(b); } else if (pick === b) pick = -1; else { call(pick, b); if (ended()) party(); } tell(); board.redraw(); };
 
   /* ---------- hands and buttons ---------- */
@@ -141,7 +144,7 @@ Toys['04'] = (root, data, kit) => {
   const tune = button('Sound', () => { noisy = !noisy; tune.setAttribute('aria-pressed', noisy); if (noisy) sound(); if (noisy && !showing) { touched = true; hush(); greet(0); [1, 2, 3].forEach(b => later(b * .3, () => greet(b))); } }, 'alt'); tune.setAttribute('aria-pressed', 'false');
   const size = stepper('Birds', Array.from({ length: LAST - 3 }, (_, i) => i + 4), 0, v => { n = v; touched = true; fold = 0; fresh(); }, v => v + (won.has(goal + ':' + v) ? ' ★' : '')); size.append(tune);
   const aim = choice(['lines', 'calls'], 0, i => { goal = 1 - i; touched = true; fold = 0; fresh(); }); aim.prepend(el('span', {}, 'Fewest'));
-  const novel = () => known.fresh[(known.fresh.indexOf(n) + 1) % known.fresh.length], jump = button('', () => { n = novel(); fold = form = 0; show(); }); aim.append(jump); // straight to the new numbers
+  const novel = () => known.fresh[(known.fresh.indexOf(n) + 1) % known.fresh.length], close = () => known.near?.plan.flat(2).every(b => b < n) && known.near.lines === few() - 1, jump = button('', () => { if (novel() === n) return show(true); n = novel(); fold = form = 0; show(); }); aim.append(jump); // straight to the new number, and there: would one line less do?
   root.append(say, cv, btns(main, undo, again), size, aim, hint); fresh();
   // once the picture is in view, Red calls Blue to show how it works; after that a bird hops now and then until somebody plays
   const idle = () => later(2.6, () => { greet(Math.random() * n | 0); idle(); }), eye = new IntersectionObserver(([e]) => { if (e.intersectionRatio > .55 && !touched && !log.length) { eye.disconnect(); later(1.4, () => { call(0, 1); tell(true); idle(); }); } }, { threshold: .6 }); eye.observe(cv);
@@ -223,17 +226,19 @@ Checks['04'] = async (data, say, { fmt, wait }) => {
   const test = (n, plan) => plan.every(c => new Set(c.flat()).size === 2 * c.length && c.flat().every(b => b >= 0 && b < n)) && plan.length === rounds(n) && done(n, plan.flat()) ? lines(plan.flat()).length : 0;
   const used = Object.fromEntries(sizes.map(n => [n, test(n, known.plans[n] || net(n))])), best13 = known.every[13] || [], N = 13, m = 16; let ok;
 
-  await say(`17 lines are enough for 13 birds. The cube with five shy birds was played call by call: nobody is in two calls at once, and after ${rounds(N)} rounds all 13 know everything. The networks for the other flocks from 4 to ${top} birds work too.`, used[N] === 17 && sizes.every(n => used[n] === known.lines[n] && test(n, net(n)) === used[n] && used[n] === (LINES[n] || used[n])));
+  await say(`${used[N]} lines are enough for 13 birds. The cube with five shy birds was played call by call: nobody is in two calls at once, and after ${rounds(N)} rounds all 13 know everything. The networks for the other flocks from 4 to ${top} birds were played too.`, used[N] === m + 1 && sizes.every(n => used[n] === known.lines[n] && test(n, net(n)) === used[n] && used[n] === (LINES[n] || used[n])));
   await say(`Fewer rounds cannot work. In a round the number of birds who know a piece of news can at most double, and in an odd flock one bird has to sit out the first round.`, sizes.every(n => 2 ** (rounds(n) - 1 - n % 2) < n));
 
-  await say('Now the new part, from scratch: could 16 lines do for 13 birds? This takes a few seconds.');
+  await say('Now the new part, from scratch: could 16 lines be enough for 13 birds? This takes a few seconds.');
   const all = plans([0, -1, -2, 1, 2, 3], rounds(N)), good = all.filter(p => fits(p, -1, N)); await breathe(); // -1 and -2: one-line birds with this friend; 1, 2, 3: other friends
   const own = !good.some(p => fits(p, -2, N)), more = Math.min(...good.filter(p => !p.includes(-2)).map(p => new Set(p.filter(x => x > 0)).size));
-  await say(`A bird with only one line is choosy. Its friend can have no other such bird, and needs at least ${more} more lines, or some news comes too late. All ${fmt(all.length)} ways in which the friend can plan its calls were tried.`, own && more === 3);
+  await say(`First a short cut. If a bird has only one line, its friend must not have a second such bird, and needs at least ${more} other lines. If not, some news comes too late. All ${fmt(all.length)} ways in which the friend can plan its calls were tried.`, own && more === 3);
   const works = able(N); let tried = 0, found = 0; for (const list of networks(N, m - N + 1)) { tried++; if (list.length !== m || works(list)) found++; await breathe(); }
-  await say(`That leaves ${fmt(tried)} networks with 13 birds and 16 lines. Each was built here and tested with every possible plan of calls. ${found ? `${fmt(found)} of them work!` : 'None works, so 13 birds need 17 lines.'}`, own && more === 3 && tried > 0 && !found && known.lines[N] === m + 1);
-  const shapes = new Set(), words = new Map(); let yes = 0; ok = best13.length > 0 && best13.length === known.kinds[N]; for (const plan of best13) { const list = lines(plan.flat()); ok &&= test(N, plan) === 17; yes += works(list); shapes.add(portrait(N, list, words)); await breathe(); }
-  await say(`Is this test too strict? No. It says yes to all ${fmt(best13.length)} best networks with 17 lines. Their calls were played as well, and no two have the same shape.`, ok && yes === best13.length && shapes.size === yes);
+  await say(`That leaves ${fmt(tried)} really different networks with 16 lines. Each was built here, and ${found ? `${fmt(found)} of them work!` : `no plan of calls works in any of them. So 13 birds need ${m + 1} lines${known.lines[N] === m + 1 ? '' : `, but the list says ${known.lines[N]}`}.`}`, own && more === 3 && tried > 0 && !found && known.lines[N] === m + 1);
+  if (known.near) { const { plan, bird, misses } = known.near, { know } = play(N, plan.flat()), full = know.reduce((sum, k) => sum + bits(k), 0), used16 = lines(plan.flat()).length, once = plan.every(c => new Set(c.flat()).size === 2 * c.length);
+    await say(`But it is close. The best try with ${used16} lines was played too: after ${plan.length} rounds ${full} of the ${N * N} places in the wreaths are full, and one bird misses the news of one other bird.`, once && used16 === m && plan.length === rounds(N) && full === N * N - 1 && !(know[bird] >> misses & 1)); }
+  const shapes = new Set(), words = new Map(); let yes = 0; ok = best13.length > 0 && best13.length === known.kinds[N]; for (const plan of best13) { const list = lines(plan.flat()); ok &&= test(N, plan) === m + 1; yes += works(list); shapes.add(portrait(N, list, words)); await breathe(); }
+  await say(`Is this test too strict? It says yes to ${yes === best13.length ? 'all' : `${fmt(yes)} of the`} ${fmt(best13.length)} best networks with 17 lines. Their calls were played as well, and ${shapes.size === best13.length ? 'no two have' : 'some have'} the same shape.`, ok && yes === best13.length && shapes.size === yes);
 
   let tested = 0; ok = true; const trees13 = [4, 5, 6, 7, 9, 11], sums = [8, 12, 14, 16]; for (const n of trees13) for (const list of await trees(n, breathe)) { tested++; ok &&= list.length === known.lines[n] - 1 && !passes(n, list, rounds(n)); await breathe(); }
   let ten = 0; const works10 = able(10); ok &&= !plans([0, -1, 1, 2, 3], rounds(10)).some(p => fits(p, -1, 10)); for (const list of networks(10, 3)) { ten++; ok &&= list.length === known.lines[10] - 1 && !works10(list); await breathe(); }

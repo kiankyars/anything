@@ -1,19 +1,20 @@
-<div class="text"><p class="lead">Every bird knows one piece of news. When two birds phone, each tells the other everything it knows. Many calls can go on at once, but a bird can only be in one of them. After as few rounds as possible, everybody should know everything. The telephone company charges for every line between two birds. How few lines are enough?</p></div>
+<div class="text"><p class="lead">Every bird knows one piece of news. When two birds phone, both tell all they know. In each round, a bird can be in one call. After as few rounds as possible, everybody should know everything. Every line between two birds costs money. How few lines are enough?</p></div>
 <section class="toy" aria-label="Play"></section>
-<div class="fact"><div class="text"><p class="big">13 birds, 17 lines</p><p>and 16 are not enough. In 1999 two mathematicians wrote that the answer was known for every flock up to 16 birds, “except for n = 13”. That was the missing one.</p></div></div>
+<div class="fact"><div class="text"><p class="big">13 birds, 17 lines</p><p>and 16 are never enough, if the news has to get round in the fewest rounds. In 1999 two mathematicians wrote that the answer was known for every flock up to 16 birds, “except for <span class="nb">n = 13</span>”.</p></div></div>
 <div class="text">
 <h2>A cube and five shy birds</h2>
-<p>Put eight birds on the corners of a cube. Its twelve edges are telephone lines. The other five birds are shy: each has one line, to one friend on the cube.</p>
-<p>In round 1 the shy birds tell their friends. In rounds 2, 3 and 4 the cube calls along its three directions, and now all eight corners know everything. In round 5 the shy birds hear it too. That makes 12 + 5 = 17 lines.</p>
-<h2>Why not 16?</h2>
-<p>There are 2,179,949 ways to connect 13 birds with 16 lines. One program took each of them and tried every possible plan of calls. None works. A second program never looked at a list of networks. It followed every possible course of the calls, and gave up on one as soon as it needed a 17th line. Nothing was left.</p>
+<p>Put eight birds on the corners of a cube. Its twelve edges are telephone lines. The other five are shy: each has one line, to its own friend on the cube.</p>
+<p>In round 1 the shy birds tell their friends. In rounds 2, 3 and 4 the cube calls along its three directions. In round 5 the shy birds hear everything. That makes <span class="nb">12 + 5 = 17</span> lines. This recipe of Guillaume Fertin was known. New is that nothing cheaper works.</p>
+<h2>With 16, one bird misses out</h2>
+<p>There are 2,179,949 really different ways to connect 13 birds with 16 lines. One program looked for a plan of calls in each of them. None works. A second program had no such list. It followed every possible course of the calls, and gave up when a 17th line was needed. Nothing was left.</p>
+<p>But it is close. Thirteen birds and thirteen pieces of news make 169 boxes to tick. With 16 lines, 168 can be ticked in time.</p>
 <h2>One more bird can be cheaper</h2>
-<p>Twelve birds need 18 lines, thirteen need 17. An odd flock always needs an extra round, because somebody has to sit out in every round. But with the extra time it gets by on fewer lines.</p>
+<p>Twelve birds need 18 lines, thirteen need 17. In an odd flock somebody sits out in every round, so thirteen birds need five rounds, twelve only four. The extra time saves lines.</p>
 <h2>The numbers</h2>
 <p class="terms">Fewest lines for 1, 2, 3, … birds: 0, 1, 2, 4, 5, 6, 7, 12, 9, 13, 11, 18, <b>17</b>, 21, 19, 32</p>
-<p class="small">The gold number is new, as far as I can find. For 17 birds 20 lines are enough, and one program says that 19 are not. I want a second opinion before I call that a result.</p>
+<p class="small">The gold number is not in the On-Line Encyclopedia of Integer Sequences (OEIS) as of 25 December 2026, and I found no earlier publication. For 17 birds 20 lines are enough. Two programs say that 19 are too few, but both test a network in the same way. So that is likely, not settled.</p>
 <h2>How sure is this?</h2>
-<p>That 17 lines are enough, you can check by hand. That 16 are not rests on two complete computer searches that work in different ways and agree. It is not a proof that a person can read in an evening. I could read the 1999 paper, but only the summaries of two others, from 1993 and 2000.</p>
-<p class="small">Sources: <a href="https://oeis.org/A317185">A317185</a>, which stops at 12 birds. <a href="https://www.math.uni-rostock.de/math/pub/preprints/preprint/1999/pre99_02.html">G. Fertin and R. Labahn, 1999</a>. The number of rounds: W. Knödel, 1975.</p>
+<p>You can check by hand that 17 lines are enough. That 16 are not rests on three complete computer searches that work in different ways and agree. The button below repeats one on your phone. I know no short proof. Two older papers, from 1993 and 2000, I could read only in summary.</p>
+<p class="small">Sources: <a href="https://oeis.org/A317185">A317185</a> stops at 12 birds. <a href="https://www.math.uni-rostock.de/math/pub/preprints/preprint/1999/pre99_02.html">G. Fertin and R. Labahn, 1999</a>. Number of rounds: <a href="https://doi.org/10.1016/0012-365X(75)90090-4">W. Knödel, 1975</a>.</p>
 </div>
-<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Follows every call in all 294 ways to connect 13 birds with 17 lines, and repeats the search for small flocks.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
+<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Follows every call in the 294 best networks for 13 birds, and in the near miss with 16 lines. Builds all 107,308 networks with 16 lines that have a chance, and shows that none works. Redoes the older numbers for 4 to 12, 14 and 16 birds, and the fewest calls for 4 to 9. This takes a few seconds.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>

@@ -15,7 +15,8 @@ The centre plus n sixes makes 6n+1 tiles, so the possible sizes are 1, 7, 13, 19
 Shapes like these are the skeletons of flat carbon molecules. The chemists S. J. Cyvin, B. N. Cyvin and J. Brunvoll
 really did call them "snowflakes" ([1989](https://doi.org/10.1016/0898-1221(89)90168-5), [1992](https://doi.org/10.1007/BFb0018563)).
 The published counts we could find stop at 55 tiles: 1, 1, 2, 4, 11, 37, 136, 540, 2229, 9505. That is all of
-[OEIS A253927](https://oeis.org/A253927), which carries the keywords "hard" and "more".
+[OEIS A253927](https://oeis.org/A253927) (Joerg Arndt, 2015; the last three were added by Andrei Zabolotskii from the chemists' tables),
+which carries the keywords "hard" and "more".
 
 ## What is new
 
@@ -33,7 +34,8 @@ The confirmed count now runs up to **241 tiles**. For that size there are exactl
 | 39 | 235 | 2,220,526,929,750,558,359,586,361 | 11,814,578,224 |
 | 40 | 241 | 11,009,462,519,090,087,731,434,260 | 24,150,739,899 |
 
-All sizes are in `data.json`. As far as we know, everything from 61 tiles on is new. Some things we like:
+All sizes are in `data.json`. As far as we know, everything from 61 tiles on is new. (One doubt: the paper of 1989, which we could not open, shows some
+special perfect snowflakes with 61 and 67 tiles. Its authors may have known the 60 and the 104.) Some things we like:
 
 * With 235 tiles there are more than 10^24 different snowflakes. By one physicist's rough guess, about 10^24 snow
   crystals fall on Earth in a year. Every one of them could have its own design.

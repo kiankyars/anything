@@ -75,6 +75,11 @@ report(all(y+k <= 8 for x, y, k in tube if y < 8) and min(rest) >= 1,
        f'turning its bottom ring does not help: in the part above, every straight cut still slices at least {min(rest)} squares')
 
 
+for i, wreath in enumerate(D['wreath8']):
+    cuts = [min(sum(any((s[a]+j) % 36 == c for j in range(1, s[2])) for s in wreath) for c in range(36)) for a in (0, 1)]
+    report(is_partridge(wreath, 8, 'wreath') and cuts == D['wreath8_min_sliced'][i] and min(cuts) >= 1 and pinwheel(wreath, 8, 'wreath') != 0,
+           f'wreath picture {i+1}: 36 squares fill a 36 x 36 sheet with both pairs of edges glued. Every upright cut slices at least {cuts[0]} and every level cut at least {cuts[1]}, so it never unrolls')
+
 flat = D['flat8']
 report(is_partridge(flat, 8, 'flat') and is_partridge(flat, 8, 'tube') and is_partridge(flat, 8, 'ribbon') and is_partridge(flat, 8, 'wreath'),
        'a flat solution with 8 sizes stays a solution on the tube, the ribbon and the wreath, so 8 sizes are enough everywhere')

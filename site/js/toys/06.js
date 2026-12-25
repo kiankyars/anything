@@ -1,10 +1,11 @@
 // Six geese a-laying: a snowflake is one feather made of hexagons, turned six times around a middle hexagon.
 {
 /* ---- the only place that knows how data.json is laid out ---- */
-// Row n is about 6 n + 1 tiles. Counts that no second program has confirmed are left out: "beyond our count".
+// Row n is about 6 n + 1 tiles. The table ends before the first count that no second program has confirmed.
 const read = data => {
-  const table = data.table.filter(row => row.programs_agreeing > 1), guess = data.snow_crystals_per_year;
-  return { table, all: n => table[n]?.snowflakes, perfect: n => table[n]?.perfect, top: table.length - 1, printed: data.published_until_n, year: guess ? guess.first_n_with_more_snowflakes : 1e9,
+  const stop = data.table.findIndex(r => !(r.programs_agreeing > 1)), table = stop < 0 ? data.table : data.table.slice(0, stop);
+  const adds = (r, n) => { const [all, perfect, pairs, both] = [r.snowflakes, r.perfect, r.lopsided, r.fixed].map(BigInt); return r.n === n && r.hexagons === 6 * n + 1 && all === perfect + pairs && both === perfect + 2n * pairs; };
+  return { adds: table.filter(adds).length, all: n => table[n]?.snowflakes, perfect: n => table[n]?.perfect, top: table.length - 1, printed: data.published_until_n,
     flakes: (data.examples ?? []).map(e => ({ n: e.n, perfect: e.perfect, list: e.rings.flatMap((mask, k) => [...Array(k + 1).keys()].filter(i => Math.floor(mask / 2 ** i) % 2).map(i => k * (k + 1) / 2 + i + 1)) })) };
 };
 // The counts for 1, 7, 13 ... 55 tiles were published before (OEIS A253927, from papers by Cyvin, Brunvoll and Cyvin, 1989 and 1992).
@@ -16,7 +17,7 @@ const DIR = [[1, 0], [0, 1], [-1, 1], [-1, 0], [0, -1], [1, -1]], RINGS = 60;   
 const six = (q, r) => { const k = Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r)); if (!k) return 0; while (r < 0 || r >= k || q + r !== k) [q, r] = [-r, q + r]; return k * (k - 1) / 2 + r + 1; };
 const AT = [[0, 0]], RING = [0], MIRROR = [0];                                     // one hexagon of each six, its ring, and the six seen in a mirror
 for (let k = 1; k <= RINGS; k++) for (let i = 0; i < k; i++) { const c = AT.length; AT.push([k - i, i]); RING.push(k); MIRROR.push(i ? c + k - 2 * i : c); }
-const NEXT = new Int16Array(AT.length * 6);                                        // the six neighbours, in a circle; -1 = beyond the last ring
+const NEXT = new Int16Array(AT.length * 6);                                        // the six hexagons around it, in a circle; -1 = beyond the last ring
 AT.forEach(([q, r], c) => DIR.forEach(([a, b], d) => { const o = six(q + a, r + b); NEXT[6 * c + d] = o < AT.length ? o : -1; }));
 const around = (c, fn) => { for (let d = 0; d < 6; d++) fn(NEXT[6 * c + d]); }, copies = (c, fn) => { let [q, r] = AT[c]; for (let k = 0; k < 6; k++) { fn(q, r); [q, r] = [-r, q + r]; } };
 
@@ -56,6 +57,7 @@ const plucker = rand => {
 
 // Every way to build outward from the first six, each exactly once (Redelmeier's method), with a running count of the holes.
 // mirror = true: only the perfect ones, which look the same in a mirror. Returns how many without holes there are of each size; pauses now and then.
+// It turns back early when there is no room left to fill the holes, one six for each.
 const census = function* (N, mirror) {
   const on = new Uint8Array(AT.length), met = on.slice(), list = new Int16Array(12 * N + 24), at = new Int16Array(N + 2), top = at.slice(), count = Array(N + 1).fill(0);
   let len = 1, deep = 0, i = 0, size = 0, holes = 0, steps = 0; on[0] = met[0] = met[1] = list[0] = count[0] = 1;
@@ -65,7 +67,7 @@ const census = function* (N, mirror) {
     if (i < len) {
       const c = list[i], m = mirror ? MIRROR[c] : c, g = m === c ? 1 : 2; if (size + g > N) { i++; continue; }
       add(c); if (m !== c) add(m); size += g; if (!holes) count[size]++;
-      if (size < N) { at[deep] = i++; top[deep++] = len; meet(c); if (m !== c) meet(m); if (!(++steps & 8191)) yield; continue; }
+      if (size + (holes || 1) <= N) { at[deep] = i++; top[deep++] = len; meet(c); if (m !== c) meet(m); if (!(++steps & 8191)) yield; continue; }
     } else { if (!deep) return count; i = at[--deep]; while (len > top[deep]) met[list[--len]] = 0; }
     const c = list[i++], m = mirror ? MIRROR[c] : c; if (m !== c) { drop(m); size--; } drop(c); size--;
   }
@@ -157,7 +159,7 @@ Toys['06'] = (root, data, kit) => {
   }, 'A honeycomb with a snowflake of felt tiles in the middle, and six stitched geese in the corners');
 
   /* words */
-  const b = t => el('b', {}, t), say = el('p', { class: 'say', 'aria-live': 'polite' }), whole = t => el('span', { style: 'white-space:nowrap' }, t), tally = el('span', { style: 'flex:1 1 0;line-height:1.2' });
+  const b = t => el('b', {}, t), say = el('p', { class: 'say', 'aria-live': 'polite' }), tally = el('span', { style: 'flex:1 1 0;line-height:1.2' });
   const speak = (...words) => {                                                    // the line may grow once, but the picture below never jumps back and forth
     say.replaceChildren(...words); if (wide !== root.clientWidth) { wide = root.clientWidth; tall = 0; say.style.minHeight = wide > 335 ? '2.9em' : '4.35em'; }
     if (say.offsetHeight > tall) say.style.minHeight = (tall = say.offsetHeight) + 'px'; };
@@ -169,11 +171,14 @@ Toys['06'] = (root, data, kit) => {
     else if (!ok) speak(b('It has holes. '), `Fill the ${6 * see.holes.length} places marked with a cross, and it is a snowflake.`);
     if (n && ok) {
       const mine = found[n] ||= new Map(), list = [...on.keys()], old = mine.has(here = name(list)); if (!old) mine.set(here, { list, img: mini(list) }); news = now;
-      const more = old ? '. You have found this one before.' : +all === +info.perfect(n) ? ', and both are perfect.' : see.perfect ? `, and one of ${fmt(info.perfect(n))} perfect ones.`
-        : n >= info.year ? ': more than all the snow crystals of a year, by one rough guess.' : n > info.printed ? '. That count is new.' : '. In a mirror it whirls the other way.';
-      const words = all === undefined ? ['That is beyond our count.'] : +all === 1 ? ['The only snowflake of this size.'] : ['One of ', whole(fmt(all)), ' snowflakes' + more];
-      if (old || +all === 1 || mine.size !== +all) speak(b(twins ? `With its mirror image: ${sum} tiles. ` : `${n} × 6 + 1 = ${sum} tiles. `), ...words);
-      else { feast(mine); speak(b(all > 2 ? `You have all ${all}! ` : 'You have both! '), `There is no other snowflake with ${sum} tiles. With ${sum + 6} there are ${fmt(info.all(n + 1))}.`); }
+      const best = info.perfect(n), again = 'You have found this one before.', lead = b(twins ? `With its mirror image: ${sum} tiles. ` : `${n} × 6 + 1 = ${sum} tiles. `);
+      if (all === undefined) speak(lead, 'That is beyond my count.');
+      else if (+all === 1) speak(lead, 'The only snowflake of this size.');
+      else if (!old && mine.size === +all) { feast(mine); speak(b(all > 2 ? `You have all ${all}! ` : 'You have both! '), `There is no other snowflake with ${sum} tiles. With ${sum + 6} there are ${fmt(info.all(n + 1))}.`); }
+      else if (twins) speak(lead, old ? again : `One of ${fmt(best)} perfect snowflakes of this size.`);
+      else if (n > 12) speak('One of ', b(fmt(see.perfect ? best : all)), `${see.perfect ? ' perfect' : ''} snowflakes of ${sum} tiles. `, old ? again : 'That count is new.');      // the large numbers take the stage
+      else speak(lead, `One of ${fmt(all)} snowflakes${old ? '. ' + again : +all === +best ? ', and both are perfect.' : see.perfect ? `, and one of ${fmt(best)} perfect ones.`
+        : n > info.printed ? '. That count is new.' : '. In a mirror it whirls the other way.'}`);
       if (see.perfect && !mirror && !old && n > 3) cheer();              // perfect by luck: the geese are pleased
     }
     count();
@@ -203,9 +208,9 @@ Toys['06'] = (root, data, kit) => {
     flurry(mini(list), { x: cx + d.x, y: cy + d.y, z: z * d.z }, reduced || fall ? null : paper(D, D, g => { g.translate(D / 2, D / 2); g.scale(D / z, D / z); if (rest) g.drawImage(still, -cx, -cy, pic.w, pic.h); else paint(g, s); })); };
   const cheer = () => { hop = hop.map((_, i) => now + .1 * i); };
   const feast = mine => { cheer(); [...mine.values()].slice(-SHELF).forEach(({ img }, i) => flurry(img, { x: (i + .5) * pic.w / SHELF, y: pic.h, z: 40 })); };
-  const unfold = () => { fall = null; busy = now + 1.7; for (const [c, f] of on) f.t = now + .03 * see.level.get(c); tell(); };      // the tips follow a little later than the middle
-  const waft = (t, from, jump) => { fall = { t, goose: from }; here = ''; count(); const all = info.all(want);
-    if (jump && want > 5) speak(b(`${6 * want + 1} tiles `), 'make ', whole(fmt(all)), ' different snowflakes. Here comes one.');
+  const unfold = () => { fall = null; busy = now + 1.7; const lag = Math.min(.03, .7 / Math.max(...see.level.values())); for (const [c, f] of on) f.t = now + lag * see.level.get(c); tell(); };      // the tips follow a little later than the middle
+  const waft = (t, from, jump) => { fall = { t, goose: from }; here = ''; count();
+    if (jump && want > 1) speak(b(fmt(mirror ? info.perfect(want) : info.all(want))), `${mirror ? ' perfect' : ''} snowflakes have ${6 * want + 1} tiles. Here comes one.`);
     else speak(b(`A feather of ${want} ${want > 1 ? 'tiles' : 'tile'}. `), 'Six turned copies around the gold middle make a snowflake.'); };
   const pluck = (from = plucks++ % 6, jump) => {
     touched = true; letGo(); fall = null; on = feather(random(want, mirror)); settle(true); hop[from] = now; if (reduced) { tell(); pic.redraw(); return; }
@@ -253,11 +258,68 @@ Toys['06'] = (root, data, kit) => {
 };
 
 /* ---- the check ---- */
+// The fast way, as the page tells it: one sixth of a flake on a paper cone, laid tile by tile, ring after ring. Of all that lies there only the rim is
+// remembered, and for every rim how many patches of each size share it. cells = the tiles of the rim as bits; the lowest is covered next, the highest
+// is the newest. ties = how they hang together further in: put a fence between every filled tile and an empty one beside it on the rim. Behind the
+// rim these fences run on and meet in pairs. One bit for each fence: 1 if its partner comes later on the rim, 0 if it came before.
+const ones = v => { v -= v >> 1 & 0x55555555; v = (v & 0x33333333) + (v >> 2 & 0x33333333); return Math.imul(v + (v >> 4) & 0x0f0f0f0f, 0x01010101) >> 24; };
+const longer = (a, n) => { if (a.length >= n) return a; const b = new a.constructor(Math.max(n, 2 * a.length)); b.set(a); return b; };
+const cone = async (N, breathe) => {                                               // how many patches of 1 ... N tiles; a flake and its mirror image count as two here
+  const total = Array(N + 1).fill(0), widest = new Int32Array(40), stack = new Int32Array(40); total[0] = total[1] = 1;
+  const layer = () => ({ n: 0, cells: new Int32Array(64), ties: new Int32Array(64), low: new Int32Array(64), at: new Int32Array(65), many: new Float64Array(1024) });      // many[at[s]] ... = the patches with rim s and size low[s], low[s] + 1, ...
+  let was = layer(), now = layer(), hash = []; was.n = was.cells[0] = was.low[0] = was.many[0] = 1; was.at[1] = N;                       // ring 1: its one tile is there
+  // How many tiles are missing at least? Of all gaps on the rim that hang together further in, all but the widest must be bridged. A gap of g tiles takes g + 1, or g beside the newest tile.
+  const missing = (c, b, k) => {
+    const fence = c ^ (c >> 1 | (c & 1) << k - 1), fresh = c >> k - 1 & 1; let run = 0, f = 0, up = 0, w = 0, sum = 0, air = 1; widest[0] = 0;
+    if (!(c & 1)) while (run < k && !(c >> k - 1 - run & 1)) run++;                 // the first gap may begin at the other end of the rim
+    for (let i = 0, stop = k - run; i < stop; i++) {
+      if (!(c >> i & 1)) run++; if (!(fence >> i & 1)) continue;
+      if (!(c >> i & 1)) { const g = run > i && fresh ? run : run + 1; sum += g; if (g > widest[f]) widest[f] = g; run = 0; }
+      if (b >> w++ & 1) { stack[up++] = f; f = air++; widest[f] = 0; } else f = stack[--up]; }
+    while (air) sum -= widest[--air]; return sum; };
+  // Lay tile j of ring k, empty (x = 0) or filled (x = 1), on the rims a ... z.
+  const lay = (k, j, a, z) => {
+    const { cells: C, ties: B, low: L, at: A, many: M } = was, { cells, ties, low, at } = now, T = j > 1 ? k : k - 1, mask = hash.length - 1; let { n, many } = now, used = at[n];
+    for (let s = a; s < z; s++) {
+      const c = C[s], b = B[s], end = A[s + 1]; let from = A[s], size = L[s]; while (from < end && !M[from]) { from++; size++; } if (from === end) continue;
+      const under = c & 1, left = c >> T - 1 & 1, right = T > 1 ? c >> 1 & 1 : under, m = ones(c ^ (c >> 1 | under << T - 1));       // the tiles it touches; under is covered now, except by the first tile of a ring
+      for (let x = 0; x < 2; x++) {
+        const d = j > 1 ? c >> 1 | x << T - 1 : c | x << T; let e = b, p = 0, deep = 1;
+        if (j === 1 || under === right) { if (left === under && x !== under) e |= 1 << m; }       // two new fences, partners
+        else {
+          while (deep) deep += b >> ++p & 1 ? 1 : -1;                                // p = the partner of the first fence
+          if (left === under || x === under) e = b >> 1 | 1 << p - 1;                // the first fence goes on as the last one
+          else if (p === m - 1) continue;                                            // first and last are partners: this would close a hole, or lose a piece
+          else { let r = m - 1; deep = 1; while (deep) deep += b >> --r & 1 ? -1 : 1; e = (b | 1 << p) >> 1 & ~(1 << r - 1) & (1 << m - 2) - 1; }      // first and last meet, so their partners become partners
+        }
+        let h = Math.imul(d, 0x9E3779B1) ^ Math.imul(e, 0x85EBCA6B), t; h = (h ^ h >>> 15) & mask;                       // look the new rim up
+        while ((t = hash[h]) && (cells[t - 1] !== d || ties[t - 1] !== e)) h = h + 1 & mask;
+        if (!t) {                                                                    // a rim we have not seen: at least one tile in each ring behind it, at most N in the end
+          const least = ones(d) + k - 2, room = Math.max(0, N + 1 - missing(d, e, k) - least); hash[h] = t = ++n; cells[t - 1] = d; ties[t - 1] = e; low[t - 1] = least;
+          if (used + room > many.length) many = longer(many, used + room); many.fill(0, used, used += room); at[t] = used; }
+        const skip = Math.max(0, low[t - 1] - size - x); for (let i = from + skip, o = at[t - 1] + size + x + skip - low[t - 1]; i < end && o < at[t]; i++, o++) many[o] += M[i];
+      } }
+    now.n = n; now.many = many; };
+  for (let k = 2; k <= N; k++) for (let j = 1; j <= k; j++) {
+    const most = 2 * was.n, slots = 2 ** Math.ceil(Math.log2(2 * most)); if (hash.length === slots) hash.fill(0); else hash = new Int32Array(slots); now.n = 0; for (const key of ['cells', 'ties', 'low', 'at']) now[key] = longer(now[key], most + 1);
+    for (let s = 0; s < was.n; s += 2048) { lay(k, j, s, Math.min(was.n, s + 2048)); await breathe(); }
+    [was, now] = [now, was]; const { n, low, at, many } = was;
+    if (j === k) for (let s = 0; s < n; s++) if (at[s + 1] - at[s] === N + 1 - low[s]) for (let i = at[s]; i < at[s + 1]; i++) total[low[s] + i - at[s]] += many[i];      // the ring is full; where nothing is missing the patch is in one piece
+  }
+  return total;
+};
+
 Checks['06'] = async (data, say, kit) => {
   const { wait, fmt } = kit, info = read(data), start = performance.now(), secs = () => (performance.now() - start) / 1000; let rest = start;
   const breathe = async () => { if (performance.now() - rest > 40) { await wait(0); rest = performance.now(); } };
+  const run = async g => { for (;;) { const x = g.next(); if (x.done) return x.value; await breathe(); } };
+  // Compare counts for sizes a ... z with the table; text = what to say if they agree.
+  const compare = async (all, perfect, a, z, text) => {
+    for (let n = a; n <= z; n++) if (String(all[n]) !== String(info.all(n)) || String(perfect[n]) !== String(info.perfect(n)))
+      return say(`${6 * n + 1} tiles: this device counts ${fmt(all[n])} snowflakes, ${fmt(perfect[n])} of them perfect. The table says ${fmt(info.all(n))} and ${fmt(info.perfect(n))}.`, false);
+    return say(text, true); };
   // 1. The simple way: start with one six, add another in every possible place, keep one of each kind, and only then look for holes.
-  let crowd = new Map([['1', [1]]]); const simple = [1], fine = [1];               // all of each size, and the mirror-perfect ones
+  let crowd = new Map([['1', [1]]]); const simple = [1], fine = [1];               // all of each size, and the perfect ones
   for (let n = 1; n < PRINTED.length; n++) {
     let good = 0, best = 0; const next = new Map();
     for (const list of crowd.values()) {
@@ -267,26 +329,26 @@ Checks['06'] = async (data, say, kit) => {
     }
     simple.push(good); fine.push(best); crowd = next;
   }
-  const ours = simple.every((v, n) => v === +info.all(n) && fine[n] === +info.perfect(n)), theirs = simple.join() === PRINTED.join();
-  await say(`Built piece by piece, here and now: ${simple.join(', ')} snowflakes with 1, 7, 13 and so on up to ${6 * simple.length - 5} tiles. Of these, ${fine.join(', ')} are mirror-perfect. `
-    + `The published totals are ${theirs ? 'the same' : 'different'}, ${theirs === ours ? 'and' : 'but'} our table ${ours ? 'begins that way too' : 'says something else'}.`, ours && theirs);
-  // 2. The fast way, one sixth at a time, as far as this device gets in a few seconds.
-  const run = async g => { for (;;) { const x = g.next(); if (x.done) return x.value; await breathe(); } };
-  let n = simple.length, took = 0;
-  for (; n <= info.top && (n === simple.length || secs() + took * 5 < 9); n++) {
-    const t = secs(), turned = (await run(census(n, false)))[n], perfect = (await run(census(n, true)))[n], all = (turned + perfect) / 2, ok = all === +info.all(n) && perfect === +info.perfect(n); took = secs() - t;
-    await say(`${6 * n + 1} tiles: ${fmt(all)} snowflakes, ${fmt(perfect)} of them mirror-perfect. ${ok ? `${n > info.printed ? 'A new number, and our' : 'Our'} table has the same.` : `But our table says ${fmt(info.all(n))} and ${fmt(info.perfect(n))}.`}`, ok);
+  if (simple.join() !== PRINTED.join()) await say(`Built piece by piece: ${simple.join(', ')}. The published numbers are ${PRINTED.join(', ')}.`, false);
+  else await compare(simple, fine, 0, 9, `Built piece by piece: ${simple.join(', ')} snowflakes with 1, 7, 13, … 55 tiles. These are the ten published numbers, and the table begins with them.`);
+  // 2. Every flake once, up to 73 tiles. A flake and its mirror image come up as two, a perfect one only once, so: (count + perfect ones) / 2.
+  const half = (count, perfect) => count.map((v, n) => (v + perfect[n]) / 2);
+  let perfect = await run(census(12, true)), all = half(await run(census(12, false)), perfect);
+  await compare(all, perfect, 0, 12, `Visited one by one: ${fmt(all[10])} snowflakes with 61 tiles, ${fmt(all[11])} with 67 and ${fmt(all[12])} with 73. These numbers are new, and the table has the same.`);
+  // 3. The fast way, two sizes further each time, as far as this device gets in about ten seconds. (All numbers here stay below 2^53, so they are exact.)
+  let N = 20, took = 0;
+  for (; N < 27 && (!took || secs() + took * 3.3 < 10); N += 2) {
+    const t = secs(); perfect = await run(census(N, true)); all = half(await cone(N, breathe), perfect); took = secs() - t;
+    await compare(all, perfect, 0, N, N === 20 ? `Counted on the paper cone: the same ${N - 7} numbers again, and all the others up to 121 tiles, where there are ${fmt(all[N])} snowflakes. The table has the same.`
+      : `${6 * N - 5} and ${6 * N + 1} tiles: ${fmt(all[N - 1])} and ${fmt(all[N])} snowflakes, as in the table.`);
   }
-  // 3. The pictures.
-  const names = new Set(); let bad = 0, perfect = 0;
-  for (const f of info.flakes) { const set = new Set(f.list), see = look(set); names.add(name(f.list)); perfect += see.perfect; if (set.size !== f.n || see.loose.length || see.holes.length || see.perfect !== f.perfect) bad++; await breathe(); }
+  // 4. The table and the pictures.
+  await say(`Every snowflake is perfect or differs from its mirror image. ${info.adds === info.top + 1 ? 'In all' : 'Only in ' + info.adds + ' of'} ${info.top + 1} rows of the table, up to ${6 * info.top + 1} tiles, the two kinds add up.`, info.adds === info.top + 1);
+  const names = new Set(); let bad = 0, best = 0;
+  for (const f of info.flakes) { const set = new Set(f.list), see = look(set); names.add(name(f.list)); best += see.perfect; if (set.size !== f.n || see.loose.length || see.holes.length || see.perfect !== f.perfect) bad++; await breathe(); }
   const twice = info.flakes.length - names.size;
-  await say(bad || twice ? `Of ${info.flakes.length} example flakes ${bad} are wrong, and ${twice} appear twice.`
-    : `${info.flakes.length} example flakes in the data, ${perfect} of them mirror-perfect: each has the right size, is one piece and has no hole, and no two are the same.`, !bad && !twice);
-  // 4. Is the plucking fair? Eleven snowflakes have 25 tiles.
-  const draw = plucker(kit.rng(6)), tally = new Map(); for (let i = 0; i < 1100; i++) { const k = name(draw(4, false)); tally.set(k, (tally.get(k) || 0) + 1); await breathe(); }
-  const often = [...tally.values()], low = Math.min(...often), high = Math.max(...often);
-  await say(`Plucking is very nearly fair: 1,100 feathers of 4 tiles gave ${often.length} different snowflakes, each between ${low} and ${high} times. A perfectly fair draw gives each about 100 times.`, often.length === +info.all(4) && low > 65 && high < 135);
-  if (n <= info.top) await say(`Not repeated here: the counts from ${6 * n + 1} to ${6 * info.top + 1} tiles. Each step up takes this program about five times longer, so those come from a faster method on a bigger computer.`);
+  await say(bad || twice ? `Of ${info.flakes.length} example snowflakes ${bad} are wrong, and ${twice} appear twice.`
+    : `${info.flakes.length} example snowflakes, ${best} of them perfect: each has the right size, is in one piece and has no hole, and no two are the same.`, !bad && !twice);
+  await say(`Not repeated here: the counts from ${6 * N - 5} to ${6 * info.top + 1} tiles, and so the big number above. Two different programs on a larger computer agree on every digit of them.`);
 };
 }

@@ -18,8 +18,12 @@ So: what can three Poulet hens do together?
 - A. Rotkiewicz proved there are infinitely many arithmetic rows of three Poulet numbers. His 2000 survey
   (Acta Math. Inform. Univ. Ostraviensis 8) lists the smallest rows of 3, 4 and 5: 561, 2465, 4369 / 1729 ... 188461 /
   172081 ... 625921. His 1964 paper "Sur les progressions arithmétiques et géométriques formées de trois nombres
-  pseudopremiers distincts" (Acta Arith. 10 (1964), 325-328) is about *geometric* rows too. I could not open it
-  (bot check), so the first step of the argument below may well be his.
+  pseudopremiers distincts" (Acta Arith. 10 (1964), 325-328) is about *geometric* rows too, and so is "Sur les progressions
+  géométriques formées de k nombres pseudopremiers distincts" (Rend. Circ. Mat. Palermo 13 (1964), 369-372). I could not open
+  either (bot check), so the first steps of the argument below may well be his. For squares they are: "Sur les nombres
+  pseudopremiers carrés" (Elem. Math. 20 (1965), 39-40), as quoted in E. Lieuwens' thesis of 1971.
+- Which single primes q make 1093 q a Poulet number is in [A273471](https://oeis.org/A273471) (Felix Fröhlich and Max Alekseyev, 2016)
+  and on [Gérard Michon's page](http://www.numericana.com/answer/pseudo.htm#wieferich): the same rule as below, for one prime.
 - Twin Poulet numbers: only 4369, 4371 below 2^64 (A001567).
 
 ## What is new
@@ -39,7 +43,7 @@ Also new, each checked:
   The tightest flock of three: 665281, 665333, 665401 (span 120; the next tightest spans 204).
 - No arithmetic row of 8 Poulet numbers ends below 10^12 (asked on primepuzzles.net, Puzzle 170). The smallest rows
   of 6 and 7 (last terms 24908785921 and 526092444001) were posted there by A. Jameel in April 2026; I confirm them.
-  A later reply there (B. van Dorst, Oct 2026) is behind a bot check; I could not read it, so it may cover 8 terms.
+  (A later reply there, by Bas van Dorst in October 2026, is about [another question](https://github.com/basvandorst/praime/blob/main/writeup/170.md).)
 
 The trio counts and the "three in a row" result are not in the OEIS (searched 25 Dec 2026), and I found no earlier
 publication of them.

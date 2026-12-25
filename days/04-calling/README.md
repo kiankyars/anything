@@ -83,7 +83,8 @@ With two computer programs that work in quite different ways. Both try *everythi
   the abstracts, but not the full papers of 1993 and 2000.
 - That 16 lines fail rests on computer search. There is no short proof here that you could check by hand.
 - The values for 14, 15 and 16 birds were known before. I only recomputed them.
-- For 17 birds, 20 lines are enough (`verify.py` checks the network). Two programs say that 19 are too few. But they test
-  a network in the same way, and nobody else has checked them. So: very probably 20, but not a result yet.
+- For 17 birds, 20 lines are enough (`verify.py` checks the network). Two programs have searched everything with 19 lines
+  and found nothing. They build the networks in different ways, but they test a network in the same way, and nobody else
+  has checked them. So: very probably 20, but not as sure as 13, and not a result yet.
 - For every odd flock from 5 to 15 one of the best networks is "a smaller even club plus shy friends" (13 = 8 + 5).
   Whether that goes on for ever, I do not know.
