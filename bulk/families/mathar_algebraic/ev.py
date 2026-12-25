@@ -4,6 +4,7 @@ import core, ser
 from ser import S, SFail
 from parse import *
 from flint import fmpz_poly, fmpq_poly, fmpz, fmpq, fmpz_mpoly_ctx, Ordering
+NA=0
 RADS=[]      # quadratic radicals over Q(x): (set of primes, El, S)
 RADM={}      # other radicals: key -> (El,S)
 LOGS={}
@@ -209,13 +210,18 @@ def vhyper(a,b,z):
     s=ser.compose_coeffs(co(),z.s)
     if len(a)==1 and not b:
         return V(s,vpow(V(ser.const(1)-z.s,tr(eone())-z.k),-a[0]).k)
-    e=z.k.K(); key=('pFq',tuple(sorted(a)),tuple(sorted(b)),elkey(e))
-    m=max(len(a),len(b)+1)
+    e=z.k.K(); m=max(len(a),len(b)+1)
+    import math as _m
+    NB=3
+    a0=sorted(t-(_m.ceil(t)-1)-(NA if t.denominator>1 else 0) for t in a); b0=sorted(t-(_m.ceil(t)-1)+NB for t in b)
+    if any(t<=0 for t in b) or any(t<q for t,q in zip(sorted(a),a0)) or any(t>NB+1 for t in b): a0,b0=sorted(a),sorted(b); base=False
+    else: base=True
+    key=('pFq',tuple(a0),tuple(b0),elkey(e))
     if key not in GKEY:
         B=[Fr(0),Fr(1)]
-        for q in b: B=[ (B[i-1] if i else 0)+(B[i]*(q-1) if i<len(B) else 0) for i in range(len(B)+1)]
+        for q in b0: B=[ (B[i-1] if i else 0)+(B[i]*(q-1) if i<len(B) else 0) for i in range(len(B)+1)]
         A=[Fr(1)]
-        for q in a: A=[ (A[i-1] if i else 0)+(A[i]*q if i<len(A) else 0) for i in range(len(A)+1)]
+        for q in a0: A=[ (A[i-1] if i else 0)+(A[i]*q if i<len(A) else 0) for i in range(len(A)+1)]
         co_=[ec(B[i] if i<len(B) else 0)-e*ec(A[i] if i<len(A) else 0) for i in range(m+1)]
         g=[newgen('prim',dg=None) for _ in range(m)]
         w=e.der()*e.inv(); li=co_[m].inv()
@@ -224,8 +230,18 @@ def vhyper(a,b,z):
         tpt=Tr({})
         for i in range(m): tpt=tpt-G[i]*tr(co_[i]*li)
         GEN[g[m-1]]['dg']=tpt*tr(w)
-        GKEY[key]=G
-    return V(s,GKEY[key][0])
+        GKEY[key]=(G,w.inv())
+    G,wi=GKEY[key]; r=G[0]
+    if base:
+        rest=list(a0)
+        for q in sorted(a):          # F(a+1) = (theta+a)/a F(a)
+            c=next(t for t in rest if (q-t).denominator==1); rest.remove(c)
+            while c<q: r=(r.der()*tr(wi)+r*tr(ec(c)))*tr(ec(1/c)); c+=1
+        rest=list(b0)
+        for q in sorted(b):          # F(b-1) = (theta+b-1)/(b-1) F(b)
+            c=next(t for t in rest if (q-t).denominator==1); rest.remove(c)
+            while c>q: r=(r.der()*tr(wi)+r*tr(ec(c-1)))*tr(ec(1/(c-1))); c-=1
+    return V(s,r)
 def vI():
     key='I'
     if key not in RADM:
@@ -248,7 +264,7 @@ def vsincos(u):
     return V(s,(E-Ei)*h*tr(I.inv())),V(c,(E+Ei)*h)
 def prim(name,u,ds):
     """antiderivative generator with g(0)=0; ds: derivative V"""
-    e=u.k.K(); key=(name,elkey(e))
+    key=(name,tuple(sorted((k,elkey(v)) for k,v in u.k.d.items())))
     if key not in GKEY: GKEY[key]=newgen('prim',dg=ds.k)
     s=ds.s
     if s.v<0: raise SFail('prim')
@@ -265,6 +281,9 @@ def ratconst(ast):
     t=ast[0]
     if t=='num': return ast[1]
     if t=='neg': return -ratconst(ast[1])
+    if t=='fact':
+        import math
+        q=ratconst(ast[1]); return Fr(math.factorial(int(q)))
     if t in '+-*/':
         a,b=ratconst(ast[1]),ratconst(ast[2])
         return a+b if t=='+' else a-b if t=='-' else a*b if t=='*' else a/b
@@ -275,8 +294,10 @@ def ev(ast,env,defs,depth=0):
     if t=='num': return vc(ast[1])
     if t=='sym':
         if ast[1] in env: return env[ast[1]]
+        if ast[1]=='Pi': return vc(1)
         raise Fail('unknown '+ast[1])
     if t=='neg': a=E(ast[1]); return V(-a.s,-a.k)
+    if t=='fact': return vc(ratconst(ast))
     if t=='+': return add(E(ast[1]),E(ast[2]))
     if t=='-': return sub(E(ast[1]),E(ast[2]))
     if t=='*': return mul(E(ast[1]),E(ast[2]))
@@ -288,6 +309,9 @@ def ev(ast,env,defs,depth=0):
         if d[0]=='val': 
             if ast[2] is None or (len(ast[2])==1 and ast[2][0]==('sym',d[1])): return d[2]
             raise Fail('unknown at other argument')
+        if d[0]=='imp':
+            arg=env[env['__var__']] if ast[2] is None else E(ast[2][0])
+            return imp_at(d[1],d[2],arg)
         par,body,dd=d
         if ast[2] is None: arg=env[env['__var__']]
         else: arg=E(ast[2][0])
@@ -318,6 +342,13 @@ def ev(ast,env,defs,depth=0):
         if f in('sin','cos','tan','sec','csc','cot'):
             sn,cs=vsincos(E(a[0]))
             return {'sin':lambda:sn,'cos':lambda:cs,'tan':lambda:div(sn,cs),'sec':lambda:div(vc(1),cs),'csc':lambda:div(vc(1),sn),'cot':lambda:div(cs,sn)}[f]()
+        if f=='int':  # int_0^x
+            return prim('int',E(a[0]),E(a[0]))
+        if f=='diff': return vder(E(a[0]))
+        if f=='erf':      # convention: Pi is replaced by 1 (only for formulas homogeneous of degree 0 in Pi)
+            u=E(a[0]); u2=mul(u,u); g=vexp(V(-u2.s,-u2.k)); p=prim('erf',u,mul(g,vder(u))); return mul(vc(2),p)
+        if f in('elliptick','elliptice'):   # K(k)=Pi/2 2F1(1/2,1/2;1;k^2), E(k)=Pi/2 2F1(-1/2,1/2;1;k^2), Pi->1 as above
+            u=E(a[0]); return mul(vc(Fr(1,2)),vhyper([Fr(1,2) if f[-1]=='k' else Fr(-1,2),Fr(1,2)],[1],mul(u,u)))
         if f in('asinh','arcsinh'):
             u=E(a[0]); w=add(u,vpow(add(vc(1),mul(u,u)),Fr(1,2))); return vlog(w)
         if f in('atanh','arctanh'):
@@ -403,8 +434,64 @@ def solve_level(P,sy):
     m=max(co); pol=lambda j: fmpz_poly([co.get(j,{}).get(i,0) for i in range(max(co.get(j,{0:0}))+1)])
     lc=pol(m)
     if m==1: return V(sy,tr(El(0,mk(-pol(0),lc))))
-    t=add_level([El(0,mk(-pol(j),lc)) for j in range(m)])
-    return V(sy,tr(t)),f,m
+    key=('lev',str(f),str(sy.c[:12]),sy.v)
+    if key not in RADM: RADM[key]=add_level([El(0,mk(-pol(j),lc)) for j in range(m)])
+    return V(sy,tr(RADM[key])),f,m
+def series_roots(P):
+    """power series roots Y(X) of the factors of P with a simple rational start; yields (factor, series)"""
+    c,fs=P.factor(); res=[]
+    for f,k in fs:
+        co={}
+        for (i,j),v in f.to_dict().items(): co.setdefault(int(j),{})[int(i)]=int(v)
+        if max(co)==0: continue
+        for sh in range(0,3):
+            # Y = X^sh W
+            c2={}
+            for j,dd in co.items():
+                for i,v in dd.items(): c2.setdefault(j,{})[i+sh*j]=v
+            lo=min(i for dd in c2.values() for i in dd)
+            c2={j:{i-lo:v for i,v in dd.items()} for j,dd in c2.items()}
+            p0=fmpz_poly([c2.get(j,{}).get(0,0) for j in range(max(c2)+1)])
+            if p0==0 or p0.degree()<1: continue
+            dp=p0.derivative()
+            for g,e in p0.factor()[1]:
+                if g.degree()!=1 : continue
+                r=fmpq(-int(g[0]),int(g[1]))
+                if sh and r==0: continue
+                if e!=1: continue
+                w=S(0,[r],ser.CAP) if r!=0 else S(ser.CAP,[],0)
+                for _ in range(12):
+                    val=None; der=None; pw=ser.const(1)
+                    ev0=S(ser.CAP,[],0); ev1=S(ser.CAP,[],0); pj=[ser.const(1)]
+                    for j in range(1,max(c2)+1): pj.append(pj[-1]*w)
+                    for j,dd in c2.items():
+                        cc=[0]*(max(dd)+1)
+                        for i,v in dd.items(): cc[i]=v
+                        cs=S(0,[fmpq(v) for v in cc],ser.CAP)
+                        ev0=ev0+cs*pj[j]
+                        if j: ev1=ev1+cs*pj[j-1]*ser.const(j)
+                    if ev0.n<=0: break
+                    w=w-ev0*ev1.inv()
+                res.append((f,w.shift(sh) if w.n>0 else w))
+    return res
+def imp_at(f,s0,arg):
+    a=arg.k.K()
+    if arg.s.v<1 and not (arg.s.v==0): raise SFail('composition')
+    if arg.s.v<1: raise SFail('composition at nonzero point')
+    st=ser.compose_coeffs(lambda k:Fr(int(s0.coeff(k).p),int(s0.coeff(k).q)) if k<s0.abs() else Fr(0),arg.s)
+    co={}
+    for (i,j),v in f.to_dict().items(): co.setdefault(int(j),{})[int(i)]=int(v)
+    p=[]
+    for j in range(max(co)+1):
+        t=ezero()
+        for i,v in co.get(j,{}).items(): t=t+ec(v)*a**i
+        p.append(t.low())
+    if max(e.l for e in p)==0:
+        r=solve_level(to_mpoly(p),st); return r[0] if isinstance(r,tuple) else r
+    key=('imp',tuple(elkey(e) for e in p),str(st.c[:12]),st.v)
+    if key not in RADM:
+        li=p[-1].inv(); RADM[key]=add_level([-(e*li) for e in p[:-1]])
+    return V(st,tr(RADM[key]))
 def srev(s):
     from flint import fmpq_series
     if s.v!=1: raise SFail('reversion')

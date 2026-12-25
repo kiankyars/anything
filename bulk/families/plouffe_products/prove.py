@@ -325,14 +325,17 @@ def degree(m):
     for k,q in acc.items():
         D*=q
         if k[0]=='phi': D*=minpoly(k[1])[1]
-        if k[0]=='sin': S=lcm(S,2*k[2])
+        if k[0]=="sin": S=lcm(S,4*k[2])
     if S>1: D*=max(1,totient(S)//2)
     return D
-MAXBITS=3000000
+MAXBITS=160000
 def decide(L,Rm):
     """L,Rm monomials (positive real numbers). returns (verdict, info)"""
-    Q=L.mul(Rm,-1)   # alpha = L/R
-    Q=reduce_gamma(Q)
+    Q0=L.mul(Rm,-1)   # alpha = L/R
+    ctx.prec=200
+    u=evm(Q0)
+    if not u.contains(1): return False,'certified enclosure of LHS/RHS (direct evaluation, no reduction) = %s'%u.str(12,radius=False)
+    Q=reduce_gamma(Q0)
     tr={k:v for k,v in Q.d.items() if k[0] in TR}
     ctx.prec=200
     a0=evm(Q)
@@ -340,7 +343,6 @@ def decide(L,Rm):
         if a0.contains(1): return 'UNKNOWN','transcendental exponents differ but numerically equal? '+str(tr)
         return False,'ratio LHS/RHS = %s (certified; transcendental factor %s)'%(a0.str(12,radius=False),{str(k):str(v) for k,v in tr.items()})
     if not a0.contains(1): return False,'ratio LHS/RHS = %s (certified)'%a0.str(12,radius=False)
-    if Q.sg<0: return False,'sign'
     Mx=1
     for k,e in Q.d.items(): Mx=lcm(Mx,e.denominator)
     A=Q.pow(Mx)

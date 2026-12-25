@@ -25,6 +25,11 @@
 //  T3 "nXK / KXn 0..m arrays avoiding the pattern(s) P [or Q] in any row, column[, diagonal, antidiagonal]"  P may contain z, z+1, z-2, ...:
 //     all triples obtained by letting z run through the integers with all three entries in 0..m
 //  T4 "nXK 0..m arrays avoiding the pattern P horizontally and Q vertically"
+//
+// OTHER FILES in this directory (not needed for the proofs of the 343 recurrences / polynomials of the slice):
+//  verify.cpp       independent program (no shared code, states = last two full lines): terms and recurrences modulo two other numbers
+//  exact_sample.py  exact big-integer certificates on the unmerged automaton; all 343 were run
+//  extra.py         the other published statements (g.f.s, closed forms), deduced exactly from the proved recurrences -> extra.jsonl
 #include "../tm.hpp"
 typedef array<int,3> Tri;
 // parse "0 1 0", "001", "z z+1 z", joined by "and"/"or", into the set of forbidden triples over 0..q-1

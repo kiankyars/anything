@@ -1,0 +1,5 @@
+s=open('ev.py').read()
+s=s.replace("""    e=u.k.K(); key=(name,elkey(e))
+    if key not in GKEY: GKEY[key]=newgen('prim',dg=ds.k)""","""    key=(name,tuple(sorted((k,elkey(v)) for k,v in u.k.d.items())))
+    if key not in GKEY: GKEY[key]=newgen('prim',dg=ds.k)""")
+open('ev.py','w').write(s)

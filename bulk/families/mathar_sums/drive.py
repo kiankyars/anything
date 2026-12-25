@@ -25,7 +25,9 @@ def pconv(t):
         if not set(y)<={None} or y[None].degree()>0: raise Fail('div')
         return {a:b/y[None][0] for a,b in x.items()}
     if k=='pow':
-        x=pconv(t[1]); y=pconv(t[2]); e=int(y[None][0])
+        x=pconv(t[1]); y=pconv(t[2])
+        if set(y)-{None} or y.get(None,ZERO).degree()>0: raise Fail('pow exponent')
+        e=int(y[None][0])
         r={None:ONE}
         if not set(x)<={None}: raise Fail('pow')
         for _ in range(e): r={None:r[None]*x[None]}
@@ -37,10 +39,11 @@ def pconv(t):
     raise Fail('pconv '+k)
 def parseP(txt):
     cands=[]
-    for m in re.finditer(r'(recurrence:?|onjecture:?|[Ff]ormula:?|equation:?|:|onjectural:?|\)\.?|relation:?|satisf\w*)\s+',txt): cands.append(m.end())
+    for m in re.finditer(r'(recurrence:?|onjecture:?|[Ff]ormula:?|equation:?|:|onjectural:?|\)\.?|relation:?|satisf\w*)\s*',txt): cands.append(m.end())
     best=None
     for st in sorted(set(cands+[0])):
         s=txt[st:]
+        if re.search(r'a\(n',txt[:st]): continue
         try:
             p=Parser(s); l=p.add()
             if not p.isop('='): continue

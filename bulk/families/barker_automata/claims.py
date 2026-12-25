@@ -1,9 +1,10 @@
 import re
 from alg import *
 def clean(x):
-    x=re.sub(r'\(End\)','',x); x=re.sub(r'\s+-\s+_[^_]+_.*$','',x); x=re.sub(r'\s*\[_[^_]+_.*?\]\s*$','',x)
+    x=re.sub(r'\(End\)','',x); x=re.sub(r'\s*-?\s*\[[^\]]*(?:orrect|range)[^\]]*(?:\]|$)','',x); x=re.sub(r'\s+-\s+_[^_]+_.*$','',x); x=re.sub(r'\s*\[_[^_]+_.*?\]\s*$','',x)
     x=re.sub(r'^\s*(?:Empirical|Conjectured|Conjectures|Conjecture)(?: from _[^_]+_[^:]*)?\s*:?\s*','',x,flags=re.I)
-    x=re.sub(r'\(Start\)','',x)
+    x=re.sub(r'\(Start\)','',x); x=re.sub(r'\s*\(conjectured\)\.?','',x); x=re.sub(r'\s*,?\s*conjectured\.?\s*$','',x)
+    x=re.sub(r'^\s*From _[^_]+_[^:]*:\s*$','',x); x=re.sub(r'^\s*(?:Conjectures?|Empirical)\s*:?\s*','',x)
     return x.strip()
 def parse_cond(c):
     """-> (start or None, parity or None) ; raises ValueError"""
@@ -29,6 +30,14 @@ def split_cond(rhs):
     return rhs.strip(),(None,None)
 recrx=re.compile(r'([+-]?)\(?(?:(\d+)\)?\*?)?a\(n-(\d+)\)')
 def parse_claims(line):
+    x=clean(line)
+    parts=re.split(r';\s*(?=a\(n\)\s*=)',x)
+    if len(parts)>1:
+        r=[]
+        for p in parts: r+=parse1(p)
+        return r
+    return parse1(x)
+def parse1(line):
     """list of (kind,data,start,parity) or ('?',reason)"""
     x=clean(line)
     if not x: return []
@@ -45,7 +54,7 @@ def parse_claims(line):
     try: rhs,(st,par)=split_cond(m.group(1).strip().rstrip('.').strip())
     except ValueError as e: return [('?',str(e))]
     rhs=rhs.rstrip('.').strip()
-    for r in re.split(r'\s=\s',rhs):
+    for r in [q for q in re.split(r'(?<![<>=])\s*=\s*',rhs) if not re.search(r'A\d{6}',q)]:
         s=r.replace(' ','')
         if 'a(' in s:
             pos=0; c={}; ok=True; const=0
@@ -58,12 +67,21 @@ def parse_claims(line):
                 ok=False; break
             out.append(('rec',(c,const),st,par) if ok and c else ('?','rec syntax '+s[pos:pos+20]))
         else:
-            try: out.append(('closed',parse_closed(r),st,par))
+            try:
+                if 'floor(n/2)' in s:
+                    sub=[('closed',parse_closed(s.replace('floor(n/2)','(n/2)' if q==0 else '((n-1)/2)')),st,q) for q in ((0,1) if par is None else (par,))]
+                    out.append(('multi',sub,st,par))
+                else: out.append(('closed',parse_closed(r),st,par))
             except Exception as e: out.append(('?','closed: '+str(e)))
     return out
 def check(claim,N,D,off,degb):
     """N/D exact generating function sum_{n>=off} a(n) z^n, D[0]=1. returns (status,note)"""
     kind,data,st,par=claim
+    if kind=='multi':
+        for q in data:
+            r=check(q,N,D,off,degb)
+            if r[0]!='PROVED': return r
+        return 'PROVED',''
     if kind=='gf':
         if not data.d or data.d[0]==0: return 'FALSE','not a power series'
         if pmul(N,data.d)==pmul(data.n,D): return 'PROVED',''

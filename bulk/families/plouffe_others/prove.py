@@ -77,19 +77,31 @@ def prove(F,s,claim,shift):
             D*=m
     h1=sum(abs(float(e))*hA(k) for k,e in ref.items())
     if len(T)==1: hS=log(max(abs(T[0][0].numerator),T[0][0].denominator))
-    M=24
-    for e in ref.values(): M=lcm(M,(e/24).denominator if e.denominator!=1 else 1)
-    for e in ref.values():
-        while (M*e/24).denominator!=1: M*=(M*e/24).denominator
+    # smallest m with (prod eta(k t)^e_k / eta(2t)^tw)^m in Q(X_0(N))   (Gordon-Hughes-Newman)
+    base=dict(ref); base[2]=base.get(2,Fr(0))-tw; base={k:Fr(e) for k,e in base.items() if e!=0}
+    M=None
+    for m in range(1,2000):
+        q={k:e*m for k,e in base.items()}
+        if any(e.denominator!=1 for e in q.values()): continue
+        if sum(k*e for k,e in q.items())%24 or sum((N//k)*e for k,e in q.items())%24: continue
+        z=Fr(1)
+        for k,e in q.items():
+            if e%2: z*=k
+        n=z.numerator*z.denominator
+        if math.isqrt(n)**2!=n: continue
+        M=m; break
+    if M is None: return 'OPEN','no level for M'
     for e in list(Y.pr.values())+list(Y.nd.values()): M=lcm(M,e.denominator)
     G={}; Y.gens(G,top=True)
-    DY=1
+    DY=1; n0=1
     for k,v in G.items():
-        if k=='sin':
-            n=2*v; ph=n
-            for p in factor(n): ph=ph//p*(p-1)
-            DY*=max(1,ph//2)
+        if k=='sin': n0=lcm(n0,2*lcm(2,v))     # sin(pi r)=cos(pi(1/2-r))
+        elif k[0]=='p' and v==2:
+            p=k[1]; n0=lcm(n0,8 if p==2 else (p if p%4==1 else 4*p))   # sqrt(p) in Q(zeta_n0)
         else: DY*=v
+    ph=n0
+    for p in factor(n0): ph=ph//p*(p-1)
+    if n0>2: DY*=ph//2
     D*=DY
     hU=M*(h1+hS+Y.height())
     need=D*(hU+log(2))/log(2)   # bits

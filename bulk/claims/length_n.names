@@ -1,0 +1,596 @@
+A034187	Not necessarily symmetric n X 4 crossword puzzle grids.
+A133523	Number of length n binary sequences with at most 2 of every adjacent 6 bits set.
+A183954	Number of strings of numbers x(i=1..3) in 0..n with sum i^2*x(i) equal to n*9.
+A183955	Number of strings of numbers x(i=1..4) in 0..n with sum i^2*x(i) equal to n*16.
+A183956	Number of strings of numbers x(i=1..5) in 0..n with sum i^2*x(i) equal to n*25.
+A183957	Number of strings of numbers x(i=1..6) in 0..n with sum i^2*x(i) equal to n*36.
+A184258	Number of strings of numbers x(i=1..3) in 0..n with sum i^3*x(i) equal to 27*n.
+A184259	Number of strings of numbers x(i=1..4) in 0..n with sum i^3*x(i) equal to 64*n.
+A184349	Number of strings of numbers x(i=1..3) in 0..n with sum i^4*x(i) equal to 81*n.
+A184704	Number of strings of numbers x(i=1..4) in 0..n with sum i*x(i) equal to n*4.
+A184705	Number of strings of numbers x(i=1..5) in 0..n with sum i*x(i) equal to n*5.
+A184706	Number of strings of numbers x(i=1..6) in 0..n with sum i*x(i) equal to n*6.
+A184707	Number of strings of numbers x(i=1..7) in 0..n with sum i*x(i) equal to n*7.
+A184708	Number of strings of numbers x(i=1..8) in 0..n with sum i*x(i) equal to n*8.
+A184709	Number of strings of numbers x(i=1..9) in 0..n with sum i*x(i) equal to n*9.
+A184710	Number of strings of numbers x(i=1..10) in 0..n with Sum_{i=1..10} i*x(i) = n*10.
+A193641	Number of arrays of -1..1 integers x(1..n) with every x(i) in a subsequence of length 1 or 2 with sum zero.
+A193642	Number of arrays of -2..2 integers x(1..n) with every x(i) in a subsequence of length 1 or 2 with sum zero.
+A193643	Number of arrays of -3..3 integers x(1..n) with every x(i) in a subsequence of length 1 or 2 with sum zero.
+A193644	Number of arrays of -4..4 integers x(1..n) with every x(i) in a subsequence of length 1 or 2 with sum zero.
+A193645	Number of arrays of -5..5 integers x(1..n) with every x(i) in a subsequence of length 1 or 2 with sum zero.
+A193646	Number of arrays of -6..6 integers x(1..n) with every x(i) in a subsequence of length 1 or 2 with sum zero.
+A193647	Number of arrays of -7..7 integers x(1..n) with every x(i) in a subsequence of length 1 or 2 with sum zero.
+A193695	Number of arrays of -1..1 integers x(1..n) with every x(i) in a subsequence of length 1, 2 or 3 with sum zero.
+A193696	Number of arrays of -2..2 integers x(1..n) with every x(i) in a subsequence of length 1, 2 or 3 with sum zero.
+A193697	Number of arrays of -3..3 integers x(1..n) with every x(i) in a subsequence of length 1, 2 or 3 with sum zero.
+A193698	Number of arrays of -4..4 integers x(1..n) with every x(i) in a subsequence of length 1, 2 or 3 with sum zero.
+A193699	Number of arrays of -5..5 integers x(1..n) with every x(i) in a subsequence of length 1, 2 or 3 with sum zero.
+A193700	Number of arrays of -6..6 integers x(1..n) with every x(i) in a subsequence of length 1, 2 or 3 with sum zero.
+A193701	Number of arrays of -7..7 integers x(1..n) with every x(i) in a subsequence of length 1, 2 or 3 with sum zero.
+A193703	Number of arrays of -1..1 integers x(1..n) with every x(i) in a subsequence of length 1, 2, 3 or 4 with sum zero.
+A193704	Number of arrays of -2..2 integers x(1..n) with every x(i) in a subsequence of length 1, 2, 3 or 4 with sum zero.
+A200249	Number of 0..5 arrays x(0..n-1) of n elements with each no smaller than the sum of its previous elements modulo 6.
+A200250	Number of 0..7 arrays x(0..n-1) of n elements with each no smaller than the sum of its previous elements modulo 8.
+A200661	Number of 0..1 arrays x(0..n-1) of n elements with each no smaller than the sum of its three previous neighbors modulo 2.
+A200662	Number of 0..2 arrays x(0..n-1) of n elements with each no smaller than the sum of its three previous neighbors modulo 3.
+A200663	Number of 0..3 arrays x(0..n-1) of n elements with each no smaller than the sum of its three previous neighbors modulo 4.
+A201040	Number of -6..6 arrays of n elements with adjacent element differences also in -6..6.
+A201041	Number of -7..7 arrays of n elements with adjacent element differences also in -7..7.
+A201081	Number of -1..1 arrays of n elements with first and second differences also in -1..1.
+A201082	Number of -2..2 arrays of n elements with first and second differences also in -2..2.
+A201083	Number of -3..3 arrays of n elements with first and second differences also in -3..3.
+A201084	Number of -4..4 arrays of n elements with first and second differences also in -4..4.
+A201085	Number of -5..5 arrays of n elements with first and second differences also in -5..5.
+A201086	Number of -6..6 arrays of n elements with first and second differences also in -6..6.
+A201087	Number of -7..7 arrays of n elements with first and second differences also in -7..7.
+A202117	Number of -1..1 arrays of n elements with first, second and third differences also in -1..1.
+A202118	Number of -2..2 arrays of n elements with first, second and third differences also in -2..2.
+A202119	Number of -3..3 arrays of n elements with first, second and third differences also in -3..3.
+A202120	Number of -4..4 arrays of n elements with first, second and third differences also in -4..4.
+A202658	Number of -2..2 arrays of n elements with first through fourth differences also in -2..2.
+A202659	Number of -3..3 arrays of n elements with first through fourth differences also in -3..3.
+A204214	Number of length 6 nonnegative integer arrays starting and ending with 0 with adjacent elements differing by no more than n.
+A204215	Number of length 7 nonnegative integer arrays starting and ending with 0 with adjacent elements differing by no more than n.
+A204216	Number of length 8 nonnegative integer arrays starting and ending with 0 with adjacent elements differing by no more than n.
+A205342	Number of length 5 nonnegative integer arrays starting and ending with 0 with adjacent elements unequal but differing by no more than n.
+A205343	Number of length 6 nonnegative integer arrays starting and ending with 0 with adjacent elements unequal but differing by no more than n.
+A205344	Number of length 7 nonnegative integer arrays starting and ending with 0 with adjacent elements unequal but differing by no more than n.
+A205345	Number of length 8 nonnegative integer arrays starting and ending with 0 with adjacent elements unequal but differing by no more than n.
+A207094	Number of 0..2 arrays x(0..n-1) of n elements with each no smaller than the sum of its two previous neighbors modulo 3.
+A207095	Number of 0..3 arrays x(0..n-1) of n elements with each no smaller than the sum of its two previous neighbors modulo 4.
+A207096	Number of 0..4 arrays x(0..n-1) of n elements with each no smaller than the sum of its two previous neighbors modulo 5.
+A207097	Number of 0..5 arrays x(0..n-1) of n elements with each no smaller than the sum of its two previous neighbors modulo 6.
+A207098	Number of 0..6 arrays x(0..n-1) of n elements with each no smaller than the sum of its two previous neighbors modulo 7.
+A207099	Number of 0..7 arrays x(0..n-1) of n elements with each no smaller than the sum of its two previous neighbors modulo 8.
+A212226	Number of 0..2 arrays of length n+3 with sum no more than 4 in any length 4 subsequence (=50% duty cycle).
+A212398	Number of binary arrays of length n+7 with no more than 4 ones in any length 8 subsequence (=50% duty cycle).
+A212465	Number of 0..3 arrays of length n+3 with sum no more than 6 in any length 4 subsequence (=50% duty cycle).
+A212723	Number of 0..2 arrays of length n+3 with sum less than 4 in any length 4 subsequence (=less than 50% duty cycle).
+A212776	Half the number of 0..2 arrays of length n+2 with second differences nonzero.
+A212777	Half the number of 0..3 arrays of length n+2 with second differences nonzero.
+A212778	Half the number of 0..4 arrays of length n+2 with second differences nonzero.
+A212779	Half the number of 0..5 arrays of length n+2 with second differences nonzero.
+A212780	Half the number of 0..6 arrays of length n+2 with second differences nonzero.
+A212781	Half the number of 0..7 arrays of length n+2 with second differences nonzero.
+A212783	Half the number of 0..n arrays of length 4 with second differences nonzero.
+A212784	Half the number of 0..n arrays of length 5 with second differences nonzero.
+A212785	Half the number of 0..n arrays of length 6 with second differences nonzero.
+A212786	Half the number of 0..n arrays of length 7 with second differences nonzero.
+A212787	Half the number of 0..n arrays of length 8 with second differences nonzero.
+A212834	Number of 0..7 arrays of length n+1 with 0 never adjacent to 7.
+A212836	Number of 0..n arrays of length 3 with 0 never adjacent to n.
+A212837	Number of 0..n arrays of length 4 with 0 never adjacent to n.
+A212838	Number of 0..n arrays of length 5 with 0 never adjacent to n.
+A212839	Number of 0..n arrays of length 6 with 0 never adjacent to n.
+A212840	Number of 0..n arrays of length 7 with 0 never adjacent to n.
+A212841	Number of 0..n arrays of length 8 with 0 never adjacent to n.
+A213114	Number of binary arrays of length n+7 with fewer than 4 ones in any length 8 subsequence (=less than 50% duty cycle).
+A213458	Number of 0..3 arrays of length n+3 with sum less than 6 in any length 4 subsequence (=less than 50% duty cycle).
+A214944	Number of squarefree words of length 5 in an (n+1)-ary alphabet.
+A214945	Number of squarefree words of length 6 in an (n+1)-ary alphabet.
+A214946	Number of squarefree words of length 7 in an (n+1)-ary alphabet.
+A215229	Number of length-6 0..k arrays connected end-around, with no sequence of L<n elements immediately followed by itself (periodic "squarefree").
+A221962	Number of -3..3 arrays of length n with the sum ahead of each element differing from the sum following that element by 3 or less.
+A221963	Number of -4..4 arrays of length n with the sum ahead of each element differing from the sum following that element by 4 or less.
+A221964	Number of -5..5 arrays of length n with the sum ahead of each element differing from the sum following that element by 5 or less.
+A221965	Number of -6..6 arrays of length n with the sum ahead of each element differing from the sum following that element by 6 or less.
+A221966	Number of -7..7 arrays of length n with the sum ahead of each element differing from the sum following that element by 7 or less.
+A221968	Number of -n..n arrays of length 5 with the sum ahead of each element differing from the sum following that element by n or less.
+A221969	Number of -n..n arrays of length 6 with the sum ahead of each element differing from the sum following that element by n or less.
+A221970	Number of -n..n arrays of length 7 with the sum ahead of each element differing from the sum following that element by n or less.
+A228215	Number of second differences of arrays of length n+2 of numbers in 0..5.
+A228216	Number of second differences of arrays of length n+2 of numbers in 0..6.
+A228217	Number of second differences of arrays of length n+2 of numbers in 0..7.
+A228220	Number of second differences of arrays of length 5 of numbers in 0..n.
+A228221	Number of second differences of arrays of length 6 of numbers in 0..n.
+A228222	Number of second differences of arrays of length 7 of numbers in 0..n.
+A228223	Number of second differences of arrays of length 8 of numbers in 0..n.
+A228224	Number of second differences of arrays of length 9 of numbers in 0..n.
+A228254	Number of third differences of arrays of length n+3 of numbers in 0..2.
+A228255	Number of third differences of arrays of length n+3 of numbers in 0..3.
+A228256	Number of third differences of arrays of length n+3 of numbers in 0..4.
+A228257	Number of third differences of arrays of length n+3 of numbers in 0..5.
+A228258	Number of third differences of arrays of length n+3 of numbers in 0..6.
+A228259	Number of third differences of arrays of length n+3 of numbers in 0..7.
+A228261	Number of third differences of arrays of length 5 of numbers in 0..n.
+A228262	Number of third differences of arrays of length 6 of numbers in 0..n.
+A228263	Number of third differences of arrays of length 7 of numbers in 0..n.
+A228264	Number of third differences of arrays of length 8 of numbers in 0..n.
+A228457	Number of arrays of maxima of three adjacent elements of some length n+2 0..4 array.
+A228458	Number of arrays of maxima of three adjacent elements of some length n+2 0..5 array.
+A228459	Number of arrays of maxima of three adjacent elements of some length n+2 0..6 array.
+A228460	Number of arrays of maxima of three adjacent elements of some length n+2 0..7 array.
+A228462	Number of arrays of maxima of three adjacent elements of some length 7 0..n array.
+A228463	Number of arrays of maxima of three adjacent elements of some length 8 0..n array.
+A241608	Number of length n+2 0..2 arrays with no consecutive three elements summing to more than 2.
+A241609	Number of length n+2 0..3 arrays with no consecutive three elements summing to more than 3.
+A241610	Number of length n+2 0..4 arrays with no consecutive three elements summing to more than 4.
+A241611	Number of length n+2 0..5 arrays with no consecutive three elements summing to more than 5.
+A241612	Number of length n+2 0..6 arrays with no consecutive three elements summing to more than 6.
+A241613	Number of length n+2 0..7 arrays with no consecutive three elements summing to more than 7.
+A241614	Number of length n+2 0..8 arrays with no consecutive three elements summing to more than 8.
+A241615	Number of length n+2 0..9 arrays with no consecutive three elements summing to more than 9.
+A241616	Number of length n+2 0..10 arrays with no consecutive three elements summing to more than 10.
+A241620	Number of length 5+2 0..n arrays with no consecutive three elements summing to more than n.
+A241621	Number of length 6+2 0..n arrays with no consecutive three elements summing to more than n.
+A241622	Number of length 7+2 0..n arrays with no consecutive three elements summing to more than n.
+A241930	Number of length n+4 0..2 arrays with no consecutive five elements summing to more than 2*2.
+A241937	Number of length 1+4 0..n arrays with no consecutive five elements summing to more than 2*n.
+A241938	Number of length 2+4 0..n arrays with no consecutive five elements summing to more than 2*n.
+A241939	Number of length 3+4 0..n arrays with no consecutive five elements summing to more than 2*n.
+A241940	Number of length 4+4 0..n arrays with no consecutive five elements summing to more than 2*n.
+A241941	Number of length 5+4 0..n arrays with no consecutive five elements summing to more than 2*n.
+A241942	Number of length 6+4 0..n arrays with no consecutive five elements summing to more than 2*n.
+A241943	Number of length 7+4 0..n arrays with no consecutive five elements summing to more than 2*n.
+A241965	Number of length 2+3 0..n arrays with no consecutive four elements summing to more than 2*n.
+A241966	Number of length 3+3 0..n arrays with no consecutive four elements summing to more than 2*n.
+A241967	Number of length 4+3 0..n arrays with no consecutive four elements summing to more than 2*n.
+A241968	Number of length 5+3 0..n arrays with no consecutive four elements summing to more than 2*n.
+A241969	Number of length 6+3 0..n arrays with no consecutive four elements summing to more than 2*n.
+A241970	Number of length 7+3 0..n arrays with no consecutive four elements summing to more than 2*n.
+A242145	Number of length 1+5 0..n arrays with no consecutive six elements summing to more than 3*n.
+A242146	Number of length 2+5 0..n arrays with no consecutive six elements summing to more than 3*n.
+A242147	Number of length 3+5 0..n arrays with no consecutive six elements summing to more than 3*n.
+A242148	Number of length 4+5 0..n arrays with no consecutive six elements summing to more than 3*n.
+A242149	Number of length 5+5 0..n arrays with no consecutive six elements summing to more than 3*n.
+A242150	Number of length 6+5 0..n arrays with no consecutive six elements summing to more than 3*n.
+A242151	Number of length 7+5 0..n arrays with no consecutive six elements summing to more than 3*n.
+A245135	Number of length 5 0..n arrays least squares fitting to a zero slope straight line, with a single point taken as having zero slope.
+A245136	Number of length 6 0..n arrays least squares fitting to a zero slope straight line, with a single point taken as having zero slope.
+A245137	Number of length 7 0..n arrays least squares fitting to a zero slope straight line, with a single point taken as having zero slope.
+A245864	Number of length n+2 0..2 arrays with some pair in every consecutive three terms totalling exactly 2.
+A245865	Number of length n+2 0..4 arrays with some pair in every consecutive three terms totalling exactly 4.
+A245866	Number of length n+2 0..5 arrays with some pair in every consecutive three terms totalling exactly 5.
+A245867	Number of length n+2 0..6 arrays with some pair in every consecutive three terms totalling exactly 6.
+A245868	Number of length n+2 0..7 arrays with some pair in every consecutive three terms totalling exactly 7.
+A245871	Number of length 2+2 0..n arrays with some pair in every consecutive three terms totalling exactly n.
+A245872	Number of length 3+2 0..n arrays with some pair in every consecutive three terms totalling exactly n.
+A245873	Number of length 4+2 0..n arrays with some pair in every consecutive three terms totalling exactly n.
+A245874	Number of length 5+2 0..n arrays with some pair in every consecutive three terms totalling exactly n.
+A245875	Number of length 6+2 0..n arrays with some pair in every consecutive three terms totalling exactly n.
+A245876	Number of length 7+2 0..n arrays with some pair in every consecutive three terms totalling exactly n.
+A245945	Number of length n+3 0..2 arrays with some pair in every consecutive four terms totalling exactly 2.
+A245946	Number of length n+3 0..4 arrays with some pair in every consecutive four terms totalling exactly 4.
+A245947	Number of length n+3 0..5 arrays with some pair in every consecutive four terms totalling exactly 5.
+A245948	Number of length n+3 0..6 arrays with some pair in every consecutive four terms totalling exactly 6.
+A245949	Number of length n+3 0..7 arrays with some pair in every consecutive four terms totalling exactly 7.
+A245951	Number of length 1+3 0..n arrays with some pair in every consecutive four terms totalling exactly n.
+A245952	Number of length 2+3 0..n arrays with some pair in every consecutive four terms totalling exactly n.
+A245953	Number of length 3+3 0..n arrays with some pair in every consecutive four terms totalling exactly n.
+A245954	Number of length 4+3 0..n arrays with some pair in every consecutive four terms totalling exactly n.
+A245955	Number of length 5+3 0..n arrays with some pair in every consecutive four terms totalling exactly n.
+A245956	Number of length 6+3 0..n arrays with some pair in every consecutive four terms totalling exactly n.
+A245957	Number of length 7+3 0..n arrays with some pair in every consecutive four terms totalling exactly n.
+A245990	Number of length n+2 0..3 arrays with no pair in any consecutive three terms totalling exactly 3.
+A245991	Number of length n+2 0..4 arrays with no pair in any consecutive three terms totalling exactly 4.
+A245992	Number of length n+2 0..5 arrays with no pair in any consecutive three terms totalling exactly 5.
+A245993	Number of length n+2 0..6 arrays with no pair in any consecutive three terms totalling exactly 6.
+A245994	Number of length n+2 0..7 arrays with no pair in any consecutive three terms totalling exactly 7.
+A245996	Number of length 1+2 0..n arrays with no pair in any consecutive three terms totaling exactly n.
+A245997	Number of length 2+2 0..n arrays with no pair in any consecutive three terms totalling exactly n.
+A245998	Number of length 3+2 0..n arrays with no pair in any consecutive three terms totalling exactly n.
+A245999	Number of length 4+2 0..n arrays with no pair in any consecutive three terms totalling exactly n.
+A246000	Number of length 5+2 0..n arrays with no pair in any consecutive three terms totalling exactly n.
+A246001	Number of length 6+2 0..n arrays with no pair in any consecutive three terms totalling exactly n.
+A246002	Number of length 7+2 0..n arrays with no pair in any consecutive three terms totalling exactly n.
+A246473	Number of length n+3 0..2 arrays with no pair in any consecutive four terms totalling exactly 2.
+A246474	Number of length n+3 0..3 arrays with no pair in any consecutive four terms totalling exactly 3.
+A246475	Number of length n+3 0..4 arrays with no pair in any consecutive four terms totalling exactly 4.
+A246476	Number of length n+3 0..5 arrays with no pair in any consecutive four terms totalling exactly 5.
+A246477	Number of length n+3 0..6 arrays with no pair in any consecutive four terms totaling exactly 6.
+A246478	Number of length n+3 0..7 arrays with no pair in any consecutive four terms totalling exactly 7.
+A246480	Number of length 1+3 0..n arrays with no pair in any consecutive four terms totalling exactly n.
+A246481	Number of length 2+3 0..n arrays with no pair in any consecutive four terms totalling exactly n.
+A246482	Number of length 3+3 0..n arrays with no pair in any consecutive four terms totalling exactly n.
+A246483	Number of length 4+3 0..n arrays with no pair in any consecutive four terms totalling exactly n.
+A246484	Number of length 5+3 0..n arrays with no pair in any consecutive four terms totalling exactly n.
+A246485	Number of length 6+3 0..n arrays with no pair in any consecutive four terms totalling exactly n.
+A246486	Number of length 7+3 0..n arrays with no pair in any consecutive four terms totalling exactly n.
+A246732	Number of length n+4 0..3 arrays with no pair in any consecutive five terms totalling exactly 3.
+A246733	Number of length n+4 0..4 arrays with no pair in any consecutive five terms totalling exactly 4.
+A246734	Number of length n+4 0..5 arrays with no pair in any consecutive five terms totalling exactly 5.
+A246735	Number of length n+4 0..6 arrays with no pair in any consecutive five terms totalling exactly 6.
+A246736	Number of length n+4 0..7 arrays with no pair in any consecutive five terms totalling exactly 7.
+A246738	Number of length 1+4 0..n arrays with no pair in any consecutive five terms totalling exactly n.
+A246739	Number of length 2+4 0..n arrays with no pair in any consecutive five terms totalling exactly n.
+A246740	Number of length 3+4 0..n arrays with no pair in any consecutive five terms totalling exactly n.
+A246741	Number of length 4+4 0..n arrays with no pair in any consecutive five terms totalling exactly n.
+A246742	Number of length 5+4 0..n arrays with no pair in any consecutive five terms totalling exactly n.
+A246743	Number of length 6+4 0..n arrays with no pair in any consecutive five terms totalling exactly n.
+A246744	Number of length 7+4 0..n arrays with no pair in any consecutive five terms totalling exactly n.
+A246886	Number of length n+4 0..2 arrays with some pair in every consecutive five terms totalling exactly 2.
+A246887	Number of length n+4 0..3 arrays with some pair in every consecutive five terms totalling exactly 3.
+A246888	Number of length n+4 0..4 arrays with some pair in every consecutive five terms totalling exactly 4.
+A246889	Number of length n+4 0..5 arrays with some pair in every consecutive five terms totalling exactly 5.
+A246890	Number of length n+4 0..6 arrays with some pair in every consecutive five terms totalling exactly 6.
+A246891	Number of length n+4 0..7 arrays with some pair in every consecutive five terms totalling exactly 7.
+A246893	Number of length 1+4 0..n arrays with some pair in every consecutive five terms totalling exactly n.
+A246894	Number of length 2+4 0..n arrays with some pair in every consecutive five terms totalling exactly n.
+A246895	Number of length 3+4 0..n arrays with some pair in every consecutive five terms totalling exactly n.
+A246896	Number of length 4+4 0..n arrays with some pair in every consecutive five terms totalling exactly n.
+A246897	Number of length 5+4 0..n arrays with some pair in every consecutive five terms totalling exactly n.
+A246898	Number of length 6+4 0..n arrays with some pair in every consecutive five terms totalling exactly n.
+A246899	Number of length 7+4 0..n arrays with some pair in every consecutive five terms totalling exactly n.
+A247399	Number of length n+4 0..3 arrays with no disjoint pairs in any consecutive five terms having the same sum.
+A247405	Number of length 1+4 0..n arrays with no disjoint pairs in any consecutive five terms having the same sum.
+A247406	Number of length 2+4 0..n arrays with no disjoint pairs in any consecutive five terms having the same sum.
+A247527	Number of length n+3 0..2 arrays with some disjoint pairs in every consecutive four terms having the same sum.
+A247528	Number of length n+3 0..3 arrays with some disjoint pairs in every consecutive four terms having the same sum.
+A247529	Number of length n+3 0..4 arrays with some disjoint pairs in every consecutive four terms having the same sum.
+A247530	Number of length n+3 0..5 arrays with some disjoint pairs in every consecutive four terms having the same sum.
+A247534	Number of length 2+3 0..n arrays with some disjoint pairs in every consecutive four terms having the same sum.
+A247535	Number of length 3+3 0..n arrays with some disjoint pairs in every consecutive four terms having the same sum.
+A247536	Number of length 4+3 0..n arrays with some disjoint pairs in every consecutive four terms having the same sum.
+A247537	Number of length 5+3 0..n arrays with some disjoint pairs in every consecutive four terms having the same sum.
+A247720	Number of length n+3 0..2 arrays with no disjoint pairs in any consecutive four terms having the same sum.
+A247721	Number of length n+3 0..3 arrays with no disjoint pairs in any consecutive four terms having the same sum.
+A247722	Number of length n+3 0..4 arrays with no disjoint pairs in any consecutive four terms having the same sum.
+A247727	Number of length 1+3 0..n arrays with no disjoint pairs in any consecutive four terms having the same sum.
+A247728	Number of length 2+3 0..n arrays with no disjoint pairs in any consecutive four terms having the same sum.
+A247729	Number of length 3+3 0..n arrays with no disjoint pairs in any consecutive four terms having the same sum.
+A247730	Number of length 4+3 0..n arrays with no disjoint pairs in any consecutive four terms having the same sum.
+A247731	Number of length 5+3 0..n arrays with no disjoint pairs in any consecutive four terms having the same sum.
+A247921	Number of length n+4 0..2 arrays with some disjoint pairs in every consecutive five terms having the same sum.
+A247928	Number of length 1+4 0..n arrays with some disjoint pairs in every consecutive five terms having the same sum.
+A247929	Number of length 2+4 0..n arrays with some disjoint pairs in every consecutive five terms having the same sum.
+A247989	Number of length n+5 0..2 arrays with no disjoint triples in any consecutive six terms having the same sum.
+A247996	Number of length 1+5 0..n arrays with no disjoint triples in any consecutive six terms having the same sum.
+A247997	Number of length 2+5 0..n arrays with no disjoint triples in any consecutive six terms having the same sum.
+A248062	Number of length n+5 0..2 arrays with some disjoint triples in each consecutive six terms having the same sum.
+A248063	Number of length n+5 0..3 arrays with some disjoint triples in each consecutive six terms having the same sum.
+A248069	Number of length 1+5 0..n arrays with some disjoint triples in each consecutive six terms having the same sum.
+A248070	Number of length 2+5 0..n arrays with some disjoint triples in each consecutive six terms having the same sum.
+A248428	Number of length n+2 0..3 arrays with every three consecutive terms having the sum of some two elements equal to twice the third.
+A248429	Number of length n+2 0..4 arrays with every three consecutive terms having the sum of some two elements equal to twice the third.
+A248430	Number of length n+2 0..5 arrays with every three consecutive terms having the sum of some two elements equal to twice the third.
+A248431	Number of length n+2 0..6 arrays with every three consecutive terms having the sum of some two elements equal to twice the third.
+A248432	Number of length n+2 0..7 arrays with every three consecutive terms having the sum of some two elements equal to twice the third.
+A248434	Number of length three 0..n arrays with the sum of two elements equal to twice the third.
+A248435	Number of length 2+2 0..n arrays with every three consecutive terms having the sum of some two elements equal to twice the third.
+A248436	Number of length 3+2 0..n arrays with every three consecutive terms having the sum of some two elements equal to twice the third.
+A248437	Number of length 4+2 0..n arrays with every three consecutive terms having the sum of some two elements equal to twice the third.
+A248438	Number of length 5+2 0..n arrays with every three consecutive terms having the sum of some two elements equal to twice the third.
+A248441	Number of length n+5 0..1 arrays with no three disjoint pairs in any consecutive six terms having the same sum.
+A248449	Number of length 1+5 0..n arrays with no three disjoint pairs in any consecutive six terms having the same sum.
+A248450	Number of length 2+5 0..n arrays with no three disjoint pairs in any consecutive six terms having the same sum.
+A248456	Number of length n+2 0..3 arrays with no three consecutive terms having the sum of any two elements equal to twice the third.
+A248457	Number of length n+2 0..4 arrays with no three consecutive terms having the sum of any two elements equal to twice the third.
+A248458	Number of length n+2 0..5 arrays with no three consecutive terms having the sum of any two elements equal to twice the third.
+A248459	Number of length n+2 0..6 arrays with no three consecutive terms having the sum of any two elements equal to twice the third.
+A248460	Number of length n+2 0..7 arrays with no three consecutive terms having the sum of any two elements equal to twice the third.
+A248462	Number of length 1+2 0..n arrays with no three consecutive terms having the sum of any two elements equal to twice the third.
+A248463	Number of length 2+2 0..n arrays with no three consecutive terms having the sum of any two elements equal to twice the third.
+A248464	Number of length 3+2 0..n arrays with no three consecutive terms having the sum of any two elements equal to twice the third.
+A248465	Number of length 4+2 0..n arrays with no three consecutive terms having the sum of any two elements equal to twice the third.
+A248484	Number of length n+5 0..3 arrays with some three disjoint pairs in each consecutive six terms having the same sum.
+A248485	Number of length n+5 0..4 arrays with some three disjoint pairs in each consecutive six terms having the same sum.
+A248490	Number of length 1+5 0..n arrays with some three disjoint pairs in each consecutive six terms having the same sum.
+A248491	Number of length 2+5 0..n arrays with some three disjoint pairs in each consecutive six terms having the same sum.
+A248492	Number of length 3+5 0..n arrays with some three disjoint pairs in each consecutive six terms having the same sum.
+A248493	Number of length 4+5 0..n arrays with some three disjoint pairs in each consecutive six terms having the same sum.
+A248533	Number of length n+3 0..4 arrays with every four consecutive terms having the sum of some three elements equal to three times the fourth.
+A248534	Number of length n+3 0..5 arrays with every four consecutive terms having the sum of some three elements equal to three times the fourth.
+A248535	Number of length n+3 0..6 arrays with every four consecutive terms having the sum of some three elements equal to three times the fourth.
+A248536	Number of length n+3 0..7 arrays with every four consecutive terms having the sum of some three elements equal to three times the fourth.
+A248538	Number of length 1+3 0..n arrays with every four consecutive terms having the sum of some three elements equal to three times the fourth.
+A248539	Number of length 2+3 0..n arrays with every four consecutive terms having the sum of some three elements equal to three times the fourth.
+A248984	Number of length n+4 0..5 arrays with every five consecutive terms having two times the sum of some three elements equal to three times the sum of the remaining two.
+A248985	Number of length n+4 0..6 arrays with every five consecutive terms having two times the sum of some three elements equal to three times the sum of the remaining two.
+A248988	Number of length 1+4 0..n arrays with every five consecutive terms having two times the sum of some three elements equal to three times the sum of the remaining two.
+A248995	Number of length n+4 0..2 arrays with no five consecutive terms having two times the sum of any three elements equal to three times the sum of the remaining two.
+A248996	Number of length n+4 0..3 arrays with no five consecutive terms having two times the sum of any three elements equal to three times the sum of the remaining two.
+A249002	Number of length 1+4 0..n arrays with no five consecutive terms having two times the sum of any three elements equal to three times the sum of the remaining two.
+A249080	Number of length n+5 0..3 arrays with every six consecutive terms having two times the sum of some two elements equal to the sum of the remaining four.
+A249081	Number of length n+5 0..4 arrays with every six consecutive terms having two times the sum of some two elements equal to the sum of the remaining four.
+A249086	Number of length 1+5 0..n arrays with every six consecutive terms having two times the sum of some two elements equal to the sum of the remaining four.
+A249190	Number of length n+6 0..1 arrays with no seven consecutive terms having four times the sum of any three elements equal to three times the sum of the remaining four.
+A249227	Number of length n+5 0..2 arrays with no six consecutive terms having two times the sum of any two elements equal to the sum of the remaining four.
+A249234	Number of length 1+5 0..n arrays with no six consecutive terms having two times the sum of any two elements equal to the sum of the remaining four.
+A249284	Number of length n+3 0..2 arrays with no four consecutive terms having the sum of any three elements equal to three times the fourth.
+A249285	Number of length n+3 0..3 arrays with no four consecutive terms having the sum of any three elements equal to three times the fourth.
+A249286	Number of length n+3 0..4 arrays with no four consecutive terms having the sum of any three elements equal to three times the fourth.
+A249291	Number of length 1+3 0..n arrays with no four consecutive terms having the sum of any three elements equal to three times the fourth.
+A249292	Number of length 2+3 0..n arrays with no four consecutive terms having the sum of any three elements equal to three times the fourth.
+A249320	Number of length 1+6 0..n arrays with no seven consecutive terms having six times any element equal to the sum of the remaining six.
+A249360	Number of length 1+6 0..n arrays with every seven consecutive terms having six times some element equal to the sum of the remaining six.
+A249467	Number of length 1+4 0..n arrays with no five consecutive terms having four times any element equal to the sum of the remaining four.
+A249495	Number of length n+5 0..6 arrays with every six consecutive terms having five times some element equal to the sum of the remaining five.
+A249498	Number of length 1+5 0..n arrays with every six consecutive terms having five times some element equal to the sum of the remaining five.
+A249531	Number of length 1+5 0..n arrays with no six consecutive terms having five times any element equal to the sum of the remaining five.
+A249653	Number of length n+4 0..5 arrays with every five consecutive terms having four times some element equal to the sum of the remaining four.
+A249654	Number of length n+4 0..6 arrays with every five consecutive terms having four times some element equal to the sum of the remaining four.
+A249657	Number of length 1+4 0..n arrays with every five consecutive terms having four times some element equal to the sum of the remaining four.
+A249658	Number of length 2+4 0..n arrays with every five consecutive terms having four times some element equal to the sum of the remaining four.
+A249701	Number of length n+3 0..2 arrays with every four consecutive terms having the maximum of some two terms equal to the minimum of the remaining two terms.
+A249702	Number of length n+3 0..3 arrays with every four consecutive terms having the maximum of some two terms equal to the minimum of the remaining two terms.
+A249703	Number of length n+3 0..4 arrays with every four consecutive terms having the maximum of some two terms equal to the minimum of the remaining two terms.
+A249704	Number of length n+3 0..5 arrays with every four consecutive terms having the maximum of some two terms equal to the minimum of the remaining two terms.
+A249705	Number of length n+3 0..6 arrays with every four consecutive terms having the maximum of some two terms equal to the minimum of the remaining two terms.
+A249706	Number of length n+3 0..7 arrays with every four consecutive terms having the maximum of some two terms equal to the minimum of the remaining two terms.
+A249708	Number of length 2+3 0..n arrays with every four consecutive terms having the maximum of some two terms equal to the minimum of the remaining two terms.
+A249709	Number of length 3+3 0..n arrays with every four consecutive terms having the maximum of some two terms equal to the minimum of the remaining two terms.
+A249710	Number of length 4+3 0..n arrays with every four consecutive terms having the maximum of some two terms equal to the minimum of the remaining two terms.
+A249711	Number of length 5+3 0..n arrays with every four consecutive terms having the maximum of some two terms equal to the minimum of the remaining two terms.
+A249712	Number of length 6+3 0..n arrays with every four consecutive terms having the maximum of some two terms equal to the minimum of the remaining two terms.
+A249713	Number of length 7+3 0..n arrays with every four consecutive terms having the maximum of some two terms equal to the minimum of the remaining two terms.
+A249838	Number of length n+4 0..2 arrays with no five consecutive terms having the maximum of any two terms equal to the minimum of the remaining three terms.
+A249845	Number of length 1+4 0..n arrays with no five consecutive terms having the maximum of any two terms equal to the minimum of the remaining three terms.
+A249846	Number of length 2+4 0..n arrays with no five consecutive terms having the maximum of any two terms equal to the minimum of the remaining three terms.
+A249847	Number of length 3+4 0..n arrays with no five consecutive terms having the maximum of any two terms equal to the minimum of the remaining three terms.
+A249848	Number of length 4+4 0..n arrays with no five consecutive terms having the maximum of any two terms equal to the minimum of the remaining three terms.
+A249849	Number of length 5+4 0..n arrays with no five consecutive terms having the maximum of any two terms equal to the minimum of the remaining three terms.
+A249850	Number of length 6+4 0..n arrays with no five consecutive terms having the maximum of any two terms equal to the minimum of the remaining three terms.
+A249851	Number of length 7+4 0..n arrays with no five consecutive terms having the maximum of any two terms equal to the minimum of the remaining three terms.
+A249884	Number of length 1+6 0..n arrays with no seven consecutive terms having the maximum of any three terms equal to the minimum of the remaining four terms.
+A249885	Number of length 2+6 0..n arrays with no seven consecutive terms having the maximum of any three terms equal to the minimum of the remaining four terms.
+A249886	Number of length 3+6 0..n arrays with no seven consecutive terms having the maximum of any three terms equal to the minimum of the remaining four terms.
+A249887	Number of length 4+6 0..n arrays with no seven consecutive terms having the maximum of any three terms equal to the minimum of the remaining four terms.
+A249888	Number of length 5+6 0..n arrays with no seven consecutive terms having the maximum of any three terms equal to the minimum of the remaining four terms.
+A249889	Number of length 6+6 0..n arrays with no seven consecutive terms having the maximum of any three terms equal to the minimum of the remaining four terms.
+A249890	Number of length 7+6 0..n arrays with no seven consecutive terms having the maximum of any three terms equal to the minimum of the remaining four terms.
+A249954	Number of length n+5 0..2 arrays with no six consecutive terms having the maximum of any two terms equal to the minimum of the remaining four terms.
+A249961	Number of length 1+5 0..n arrays with no six consecutive terms having the maximum of any two terms equal to the minimum of the remaining four terms.
+A249962	Number of length 2+5 0..n arrays with no six consecutive terms having the maximum of any two terms equal to the minimum of the remaining four terms.
+A249963	Number of length 3+5 0..n arrays with no six consecutive terms having the maximum of any two terms equal to the minimum of the remaining four terms.
+A249964	Number of length 4+5 0..n arrays with no six consecutive terms having the maximum of any two terms equal to the minimum of the remaining four terms.
+A249965	Number of length 5+5 0..n arrays with no six consecutive terms having the maximum of any two terms equal to the minimum of the remaining four terms.
+A249966	Number of length 6+5 0..n arrays with no six consecutive terms having the maximum of any two terms equal to the minimum of the remaining four terms.
+A249967	Number of length 7+5 0..n arrays with no six consecutive terms having the maximum of any two terms equal to the minimum of the remaining four terms.
+A249983	Number of length 3+1 0..2*n arrays with the sum of the absolute values of adjacent differences equal to 3*n.
+A249984	Number of length 4+1 0..2*n arrays with the sum of the absolute values of adjacent differences equal to 4*n.
+A249985	Number of length 5+1 0..2*n arrays with the sum of the absolute values of adjacent differences equal to 5*n.
+A249986	Number of length 6+1 0..2*n arrays with the sum of the absolute values of adjacent differences equal to 6*n.
+A249987	Number of length 7+1 0..2*n arrays with the sum of the absolute values of adjacent differences equal to 7*n.
+A250008	Number of length n+5 0..2 arrays with no six consecutive terms having the maximum of any three terms equal to the minimum of the remaining three terms.
+A250015	Number of length 1+5 0..n arrays with no six consecutive terms having the maximum of any three terms equal to the minimum of the remaining three terms.
+A250016	Number of length 2+5 0..n arrays with no six consecutive terms having the maximum of any three terms equal to the minimum of the remaining three terms.
+A250017	Number of length 3+5 0..n arrays with no six consecutive terms having the maximum of any three terms equal to the minimum of the remaining three terms.
+A250018	Number of length 4+5 0..n arrays with no six consecutive terms having the maximum of any three terms equal to the minimum of the remaining three terms.
+A250019	Number of length 5+5 0..n arrays with no six consecutive terms having the maximum of any three terms equal to the minimum of the remaining three terms.
+A250020	Number of length 6+5 0..n arrays with no six consecutive terms having the maximum of any three terms equal to the minimum of the remaining three terms.
+A250021	Number of length 7+5 0..n arrays with no six consecutive terms having the maximum of any three terms equal to the minimum of the remaining three terms.
+A250060	Number of length 1+6 0..n arrays with no seven consecutive terms having the maximum of any two terms equal to the minimum of the remaining five terms.
+A250061	Number of length 2+6 0..n arrays with no seven consecutive terms having the maximum of any two terms equal to the minimum of the remaining five terms.
+A250062	Number of length 3+6 0..n arrays with no seven consecutive terms having the maximum of any two terms equal to the minimum of the remaining five terms.
+A250063	Number of length 5+6 0..n arrays with no seven consecutive terms having the maximum of any two terms equal to the minimum of the remaining five terms.
+A250064	Number of length 4+6 0..n arrays with no seven consecutive terms having the maximum of any two terms equal to the minimum of the remaining five terms.
+A250065	Number of length 6+6 0..n arrays with no seven consecutive terms having the maximum of any two terms equal to the minimum of the remaining five terms.
+A250066	Number of length 7+6 0..n arrays with no seven consecutive terms having the maximum of any two terms equal to the minimum of the remaining five terms.
+A250074	Number of length n+5 0..1 arrays with every six consecutive terms having the maximum of some two terms equal to the minimum of the remaining four terms.
+A250082	Number of length 1+5 0..n arrays with every six consecutive terms having the maximum of some two terms equal to the minimum of the remaining four terms.
+A250083	Number of length 2+5 0..n arrays with every six consecutive terms having the maximum of some two terms equal to the minimum of the remaining four terms.
+A250084	Number of length 3+5 0..n arrays with every six consecutive terms having the maximum of some two terms equal to the minimum of the remaining four terms.
+A250085	Number of length 4+5 0..n arrays with every six consecutive terms having the maximum of some two terms equal to the minimum of the remaining four terms.
+A250086	Number of length 5+5 0..n arrays with every six consecutive terms having the maximum of some two terms equal to the minimum of the remaining four terms.
+A250087	Number of length 6+5 0..n arrays with every six consecutive terms having the maximum of some two terms equal to the minimum of the remaining four terms.
+A250088	Number of length 7+5 0..n arrays with every six consecutive terms having the maximum of some two terms equal to the minimum of the remaining four terms.
+A250147	Number of length n+6 0..1 arrays with every seven consecutive terms having the maximum of some two terms equal to the minimum of the remaining five terms.
+A250155	Number of length 1+6 0..n arrays with every seven consecutive terms having the maximum of some two terms equal to the minimum of the remaining five terms.
+A250156	Number of length 2+6 0..n arrays with every seven consecutive terms having the maximum of some two terms equal to the minimum of the remaining five terms.
+A250157	Number of length 3+6 0..n arrays with every seven consecutive terms having the maximum of some two terms equal to the minimum of the remaining five terms.
+A250158	Number of length 4+6 0..n arrays with every seven consecutive terms having the maximum of some two terms equal to the minimum of the remaining five terms.
+A250159	Number of length 5+6 0..n arrays with every seven consecutive terms having the maximum of some two terms equal to the minimum of the remaining five terms.
+A250160	Number of length 6+6 0..n arrays with every seven consecutive terms having the maximum of some two terms equal to the minimum of the remaining five terms.
+A250161	Number of length 7+6 0..n arrays with every seven consecutive terms having the maximum of some two terms equal to the minimum of the remaining five terms.
+A250162	Number of length n+1 0..3 arrays with the sum of adjacent differences multiplied by some arrangement of +-1 equal to zero.
+A250163	Number of length n+1 0..4 arrays with the sum of adjacent differences multiplied by some arrangement of +-1 equal to zero.
+A250168	Number of length 3+1 0..n arrays with the sum of adjacent differences multiplied by some arrangement of +-1 equal to zero.
+A250169	Number of length 4+1 0..n arrays with the sum of adjacent differences multiplied by some arrangement of +-1 equal to zero.
+A250170	Number of length 5+1 0..n arrays with the sum of adjacent differences multiplied by some arrangement of +-1 equal to zero.
+A250223	Number of length n+1 0..2 arrays with the sum of the cubes of adjacent differences multiplied by some arrangement of +-1 equal to zero.
+A250230	Number of length 3+1 0..n arrays with the sum of the cubes of adjacent differences multiplied by some arrangement of +-1 equal to zero.
+A250271	Number of length n+1 0..2 arrays with the sum of the squares of adjacent differences multiplied by some arrangement of +-1 equal to zero.
+A250272	Number of length n+1 0..3 arrays with the sum of the squares of adjacent differences multiplied by some arrangement of +-1 equal to zero.
+A250313	Number of length n+2 0..1 arrays with the sum of second differences squared multiplied by some arrangement of +-1 equal to zero.
+A250321	Number of length 2+2 0..n arrays with the sum of second differences squared multiplied by some arrangement of +-1 equal to zero.
+A250329	Number of length n+5 0..1 arrays with every six consecutive terms having the maximum of some three terms equal to the minimum of the remaining three terms.
+A250330	Number of length n+5 0..2 arrays with every six consecutive terms having the maximum of some three terms equal to the minimum of the remaining three terms.
+A250337	Number of length 1+5 0..n arrays with every six consecutive terms having the maximum of some three terms equal to the minimum of the remaining three terms.
+A250338	Number of length 2+5 0..n arrays with every six consecutive terms having the maximum of some three terms equal to the minimum of the remaining three terms.
+A250339	Number of length 3+5 0..n arrays with every six consecutive terms having the maximum of some three terms equal to the minimum of the remaining three terms.
+A250340	Number of length 4+5 0..n arrays with every six consecutive terms having the maximum of some three terms equal to the minimum of the remaining three terms.
+A250341	Number of length 5+5 0..n arrays with every six consecutive terms having the maximum of some three terms equal to the minimum of the remaining three terms.
+A250342	Number of length 6+5 0..n arrays with every six consecutive terms having the maximum of some three terms equal to the minimum of the remaining three terms.
+A250343	Number of length 7+5 0..n arrays with every six consecutive terms having the maximum of some three terms equal to the minimum of the remaining three terms.
+A250346	Number of length n arrays x(i), i=1..n with x(i) in i..i+3 and no value appearing more than 2 times.
+A250347	Number of length n arrays x(i), i=1..n with x(i) in i..i+4 and no value appearing more than 2 times.
+A250348	Number of length n arrays x(i), i=1..n with x(i) in i..i+5 and no value appearing more than 2 times.
+A250349	Number of length n arrays x(i), i=1..n with x(i) in i..i+6 and no value appearing more than 2 times.
+A250354	Number of length 5 arrays x(i), i=1..5 with x(i) in i..i+n and no value appearing more than 2 times.
+A250355	Number of length 6 arrays x(i), i=1..6 with x(i) in i..i+n and no value appearing more than 2 times.
+A250356	Number of length 7 arrays x(i), i=1..7 with x(i) in i..i+n and no value appearing more than 2 times.
+A250357	Number of length n arrays x(i), i=1..n with x(i) in i..i+4 and no value appearing more than 3 times.
+A250358	Number of length n arrays x(i), i=1..n with x(i) in i..i+5 and no value appearing more than 3 times.
+A250359	Number of length n arrays x(i), i=1..n with x(i) in i..i+6 and no value appearing more than 3 times.
+A250360	Number of length n arrays x(i), i=1..n with x(i) in i..i+7 and no value appearing more than 3 times.
+A250362	Number of length 4 arrays x(i), i=1..4 with x(i) in i..i+n and no value appearing more than 3 times.
+A250363	Number of length 5 arrays x(i), i=1..5 with x(i) in i..i+n and no value appearing more than 3 times.
+A250364	Number of length 6 arrays x(i), i=1..6 with x(i) in i..i+n and no value appearing more than 3 times.
+A250365	Number of length 7 arrays x(i), i=1..7 with x(i) in i..i+n and no value appearing more than 3 times.
+A250366	Number of length n+6 0..1 arrays with every seven consecutive terms having the maximum of some three terms equal to the minimum of the remaining four terms.
+A250374	Number of length 1+6 0..n arrays with every seven consecutive terms having the maximum of some three terms equal to the minimum of the remaining four terms.
+A250375	Number of length 2+6 0..n arrays with every seven consecutive terms having the maximum of some three terms equal to the minimum of the remaining four terms.
+A250376	Number of length 3+6 0..n arrays with every seven consecutive terms having the maximum of some three terms equal to the minimum of the remaining four terms.
+A250377	Number of length 4+6 0..n arrays with every seven consecutive terms having the maximum of some three terms equal to the minimum of the remaining four terms.
+A250378	Number of length 5+6 0..n arrays with every seven consecutive terms having the maximum of some three terms equal to the minimum of the remaining four terms.
+A250379	Number of length 6+6 0..n arrays with every seven consecutive terms having the maximum of some three terms equal to the minimum of the remaining four terms.
+A250380	Number of length 7+6 0..n arrays with every seven consecutive terms having the maximum of some three terms equal to the minimum of the remaining four terms.
+A250381	Number of length n+3 0..2 arrays with no four consecutive terms having the maximum of any two terms equal to the minimum of the remaining two terms.
+A250382	Number of length n+3 0..3 arrays with no four consecutive terms having the maximum of any two terms equal to the minimum of the remaining two terms.
+A250383	Number of length n+3 0..4 arrays with no four consecutive terms having the maximum of any two terms equal to the minimum of the remaining two terms.
+A250384	Number of length n+3 0..5 arrays with no four consecutive terms having the maximum of any two terms equal to the minimum of the remaining two terms.
+A250385	Number of length n+3 0..6 arrays with no four consecutive terms having the maximum of any two terms equal to the minimum of the remaining two terms.
+A250386	Number of length n+3 0..7 arrays with no four consecutive terms having the maximum of any two terms equal to the minimum of the remaining two terms.
+A250388	Number of length 2+3 0..n arrays with no four consecutive terms having the maximum of any two terms equal to the minimum of the remaining two terms.
+A250389	Number of length 3+3 0..n arrays with no four consecutive terms having the maximum of any two terms equal to the minimum of the remaining two terms.
+A250390	Number of length 4+3 0..n arrays with no four consecutive terms having the maximum of any two terms equal to the minimum of the remaining two terms.
+A250391	Number of length 5+3 0..n arrays with no four consecutive terms having the maximum of any two terms equal to the minimum of the remaining two terms.
+A250392	Number of length 6+3 0..n arrays with no four consecutive terms having the maximum of any two terms equal to the minimum of the remaining two terms.
+A250393	Number of length 7+3 0..n arrays with no four consecutive terms having the maximum of any two terms equal to the minimum of the remaining two terms.
+A250413	Number of length n+1 0..2 arrays with the sum of the minimum of each adjacent pair multiplied by some arrangement of +-1 equal to zero.
+A250414	Number of length n+1 0..3 arrays with the sum of the minimum of each adjacent pair multiplied by some arrangement of +-1 equal to zero.
+A250420	Number of length 3+1 0..n arrays with the sum of the minimum of each adjacent pair multiplied by some arrangement of +-1 equal to zero.
+A250421	Number of length 4+1 0..n arrays with the sum of the minimum of each adjacent pair multiplied by some arrangement of +-1 equal to zero.
+A250422	Number of length 5+1 0..n arrays with the sum of the minimum of each adjacent pair multiplied by some arrangement of +-1 equal to zero.
+A250554	Number of length n+2 0..1 arrays with the sum of second differences multiplied by some arrangement of +-1 equal to zero.
+A250555	Number of length n+2 0..2 arrays with the sum of second differences multiplied by some arrangement of +-1 equal to zero.
+A250562	Number of length 3+2 0..n arrays with the sum of second differences multiplied by some arrangement of +-1 equal to zero.
+A250640	Number of length n+1 0..2 arrays with the sum of the maximum of each adjacent pair multiplied by some arrangement of +-1 equal to zero.
+A250641	Number of length n+1 0..3 arrays with the sum of the maximum of each adjacent pair multiplied by some arrangement of +-1 equal to zero.
+A250647	Number of length 3+1 0..n arrays with the sum of the maximum of each adjacent pair multiplied by some arrangement of +-1 equal to zero.
+A250648	Number of length 4+1 0..n arrays with the sum of the maximum of each adjacent pair multiplied by some arrangement of +-1 equal to zero.
+A250649	Number of length 5+1 0..n arrays with the sum of the maximum of each adjacent pair multiplied by some arrangement of +-1 equal to zero.
+A251421	Number of length n+2 0..1 arrays with the sum of the maximum minus twice the median plus the minimum of adjacent triples multiplied by some arrangement of +-1 equal to zero.
+A251422	Number of length n+2 0..2 arrays with the sum of the maximum minus twice the median plus the minimum of adjacent triples multiplied by some arrangement of +-1 equal to zero.
+A251423	Number of length n+2 0..3 arrays with the sum of the maximum minus twice the median plus the minimum of adjacent triples multiplied by some arrangement of +-1 equal to zero.
+A251429	Number of length 2+2 0..n arrays with the sum of the maximum minus twice the median plus the minimum of adjacent triples multiplied by some arrangement of +-1 equal to zero.
+A251430	Number of length 3+2 0..n arrays with the sum of the maximum minus twice the median plus the minimum of adjacent triples multiplied by some arrangement of +-1 equal to zero.
+A251928	Number of length n+2 0..1 arrays with the sum of the maximum minus the median of adjacent triples multiplied by some arrangement of +-1 equal to zero.
+A251929	Number of length n+2 0..2 arrays with the sum of the maximum minus the median of adjacent triples multiplied by some arrangement of +-1 equal to zero.
+A251936	Number of length 2+2 0..n arrays with the sum of the maximum minus the median of adjacent triples multiplied by some arrangement of +-1 equal to zero.
+A251937	Number of length 3+2 0..n arrays with the sum of the maximum minus the median of adjacent triples multiplied by some arrangement of +-1 equal to zero.
+A251938	Number of length 4+2 0..n arrays with the sum of the maximum minus the median of adjacent triples multiplied by some arrangement of +-1 equal to zero.
+A252171	Number of length n+2 0..2 arrays with the sum of the maximum minus the minimum of adjacent triples multiplied by some arrangement of +-1 equal to zero.
+A252172	Number of length n+2 0..3 arrays with the sum of the maximum minus the minimum of adjacent triples multiplied by some arrangement of +-1 equal to zero.
+A252178	Number of length 2+2 0..n arrays with the sum of the maximum minus the minimum of adjacent triples multiplied by some arrangement of +-1 equal to zero.
+A252179	Number of length 3+2 0..n arrays with the sum of the maximum minus the minimum of adjacent triples multiplied by some arrangement of +-1 equal to zero.
+A252180	Number of length 4+2 0..n arrays with the sum of the maximum minus the minimum of adjacent triples multiplied by some arrangement of +-1 equal to zero.
+A253122	Number of length n+2 0..1 arrays with the sum of medians of adjacent triples multiplied by some arrangement of +-1 equal to zero.
+A253123	Number of length n+2 0..2 arrays with the sum of medians of adjacent triples multiplied by some arrangement of +-1 equal to zero.
+A253130	Number of length 2+2 0..n arrays with the sum of medians of adjacent triples multiplied by some arrangement of +-1 equal to zero.
+A253131	Number of length 3+2 0..n arrays with the sum of medians of adjacent triples multiplied by some arrangement of +-1 equal to zero.
+A253132	Number of length 4+2 0..n arrays with the sum of medians of adjacent triples multiplied by some arrangement of +-1 equal to zero.
+A254691	Number of length n+4 0..1 arrays with every five consecutive terms having the maximum of some two terms equal to the minimum of the remaining three terms.
+A254692	Number of length n+4 0..2 arrays with every five consecutive terms having the maximum of some two terms equal to the minimum of the remaining three terms.
+A254699	Number of length 1+4 0..n arrays with every five consecutive terms having the maximum of some two terms equal to the minimum of the remaining three terms.
+A254700	Number of length 2+4 0..n arrays with every five consecutive terms having the maximum of some two terms equal to the minimum of the remaining three terms.
+A254701	Number of length 3+4 0..n arrays with every five consecutive terms having the maximum of some two terms equal to the minimum of the remaining three terms.
+A254702	Number of length 4+4 0..n arrays with every five consecutive terms having the maximum of some two terms equal to the minimum of the remaining three terms.
+A254703	Number of length 5+4 0..n arrays with every five consecutive terms having the maximum of some two terms equal to the minimum of the remaining three terms.
+A254704	Number of length 6+4 0..n arrays with every five consecutive terms having the maximum of some two terms equal to the minimum of the remaining three terms.
+A254705	Number of length 7+4 0..n arrays with every five consecutive terms having the maximum of some two terms equal to the minimum of the remaining three terms.
+A254820	Number of length n 1..(1+1) arrays with every leading partial sum divisible by 2, 3 or 5.
+A254821	Number of length n 1..(2+1) arrays with every leading partial sum divisible by 2, 3 or 5.
+A254822	Number of length n 1..(3+1) arrays with every leading partial sum divisible by 2, 3 or 5.
+A254823	Number of length n 1..(4+1) arrays with every leading partial sum divisible by 2, 3 or 5.
+A254824	Number of length n 1..(5+1) arrays with every leading partial sum divisible by 2, 3 or 5.
+A254825	Number of length n 1..(6+1) arrays with every leading partial sum divisible by 2, 3 or 5.
+A254826	Number of length n 1..(7+1) arrays with every leading partial sum divisible by 2, 3 or 5.
+A254828	Number of length 1 1..(n+1) arrays with every leading partial sum divisible by 2, 3 or 5.
+A254829	Number of length 2 1..(n+1) arrays with every leading partial sum divisible by 2, 3 or 5.
+A254830	Number of length 3 1..(n+1) arrays with every leading partial sum divisible by 2, 3 or 5.
+A255102	Number of length n+3 0..2 arrays with at most one downstep in every 3 consecutive neighbor pairs.
+A255103	Number of length n+4 0..2 arrays with at most one downstep in every 4 consecutive neighbor pairs.
+A255104	Number of length n+5 0..2 arrays with at most one downstep in every 5 consecutive neighbor pairs.
+A255105	Number of length n+6 0..2 arrays with at most one downstep in every 6 consecutive neighbor pairs.
+A255106	Number of length n+7 0..2 arrays with at most one downstep in every 7 consecutive neighbor pairs.
+A255108	Number of length n+1 0..2 arrays with at most one downstep in every n consecutive neighbor pairs.
+A255109	Number of length n+2 0..2 arrays with at most one downstep in every n consecutive neighbor pairs.
+A255110	Number of length n+3 0..2 arrays with at most one downstep in every n consecutive neighbor pairs.
+A255111	Number of length n+4 0..2 arrays with at most one downstep in every n consecutive neighbor pairs.
+A255112	Number of length n+5 0..2 arrays with at most one downstep in every n consecutive neighbor pairs.
+A255113	Number of length n+6 0..2 arrays with at most one downstep in every n consecutive neighbor pairs.
+A255114	Number of length n+7 0..2 arrays with at most one downstep in every n consecutive neighbor pairs.
+A255618	Number of length n+4 0..2 arrays with at most two downsteps in every 4 consecutive neighbor pairs.
+A255619	Number of length n+5 0..2 arrays with at most two downsteps in every 5 consecutive neighbor pairs.
+A255620	Number of length n+6 0..2 arrays with at most two downsteps in every 6 consecutive neighbor pairs.
+A255621	Number of length n+7 0..2 arrays with at most two downsteps in every 7 consecutive neighbor pairs.
+A255623	Number of length n+1 0..2 arrays with at most two downsteps in every n consecutive neighbor pairs.
+A255624	Number of length n+2 0..2 arrays with at most two downsteps in every n consecutive neighbor pairs.
+A255625	Number of length n+3 0..2 arrays with at most two downsteps in every n consecutive neighbor pairs.
+A255626	Number of length n+4 0..2 arrays with at most two downsteps in every n consecutive neighbor pairs.
+A255627	Number of length n+5 0..2 arrays with at most two downsteps in every n consecutive neighbor pairs.
+A255628	Number of length n+6 0..2 arrays with at most two downsteps in every n consecutive neighbor pairs.
+A255629	Number of length n+7 0..2 arrays with at most two downsteps in every n consecutive neighbor pairs.
+A255656	Number of length n+4 0..3 arrays with at most two downsteps in every 4 consecutive neighbor pairs.
+A255657	Number of length n+5 0..3 arrays with at most two downsteps in every 5 consecutive neighbor pairs.
+A255658	Number of length n+6 0..3 arrays with at most two downsteps in every 6 consecutive neighbor pairs.
+A255659	Number of length n+7 0..3 arrays with at most two downsteps in every 7 consecutive neighbor pairs.
+A255661	Number of length n+1 0..3 arrays with at most two downsteps in every n consecutive neighbor pairs.
+A255662	Number of length n+2 0..3 arrays with at most two downsteps in every n consecutive neighbor pairs.
+A255663	Number of length n+3 0..3 arrays with at most two downsteps in every n consecutive neighbor pairs.
+A255664	Number of length n+4 0..3 arrays with at most two downsteps in every n consecutive neighbor pairs.
+A255665	Number of length n+5 0..3 arrays with at most two downsteps in every n consecutive neighbor pairs.
+A255666	Number of length n+6 0..3 arrays with at most two downsteps in every n consecutive neighbor pairs.
+A255667	Number of length n+7 0..3 arrays with at most two downsteps in every n consecutive neighbor pairs.
+A255988	Number of length n+4 0..1 arrays with at most one downstep in every 4 consecutive neighbor pairs.
+A255989	Number of length n+5 0..1 arrays with at most one downstep in every 5 consecutive neighbor pairs.
+A255990	Number of length n+6 0..1 arrays with at most one downstep in every 6 consecutive neighbor pairs.
+A255991	Number of length n+7 0..1 arrays with at most one downstep in every 7 consecutive neighbor pairs.
+A256814	Number of length n+6 0..1 arrays with at most two downsteps in every 6 consecutive neighbor pairs.
+A256815	Number of length n+7 0..1 arrays with at most two downsteps in every 7 consecutive neighbor pairs.
+A256817	Number of length n+2 0..1 arrays with at most two downsteps in every n consecutive neighbor pairs.
+A256818	Number of length n+3 0..1 arrays with at most two downsteps in every n consecutive neighbor pairs.
+A256819	Number of length n+4 0..1 arrays with at most two downsteps in every n consecutive neighbor pairs.
+A256820	Number of length n+5 0..1 arrays with at most two downsteps in every n consecutive neighbor pairs.
+A256821	Number of length n+6 0..1 arrays with at most two downsteps in every n consecutive neighbor pairs.
+A256822	Number of length n+7 0..1 arrays with at most two downsteps in every n consecutive neighbor pairs.
+A257060	Number of length n 1..(6+1) arrays with every leading partial sum divisible by 2 or 3.
+A257061	Number of length n 1..(7+1) arrays with every leading partial sum divisible by 2 or 3.
+A257063	Number of length 1 1..(n+1) arrays with every leading partial sum divisible by 2 or 3.
+A257064	Number of length 2 1..(n+1) arrays with every leading partial sum divisible by 2 or 3.
+A257065	Number of length 3 1..(n+1) arrays with every leading partial sum divisible by 2 or 3.
+A257066	Number of length 4 1..(n+1) arrays with every leading partial sum divisible by 2 or 3.
+A257067	Number of length 5 1..(n+1) arrays with every leading partial sum divisible by 2 or 3.
+A257068	Number of length 6 1..(n+1) arrays with every leading partial sum divisible by 2 or 3.
+A257069	Number of length 7 1..(n+1) arrays with every leading partial sum divisible by 2 or 3.
+A258725	Number of length n+3 0..3 arrays with at most one downstep in every 3 consecutive neighbor pairs.
+A258726	Number of length n+4 0..3 arrays with at most one downstep in every 4 consecutive neighbor pairs.
+A258727	Number of length n+5 0..3 arrays with at most one downstep in every 5 consecutive neighbor pairs.
+A258728	Number of length n+6 0..3 arrays with at most one downstep in every 6 consecutive neighbor pairs.
+A258729	Number of length n+7 0..3 arrays with at most one downstep in every 7 consecutive neighbor pairs.
+A258731	Number of length n+1 0..3 arrays with at most one downstep in every n consecutive neighbor pairs.
+A258732	Number of length n+2 0..3 arrays with at most one downstep in every n consecutive neighbor pairs.
+A258733	Number of length n+3 0..3 arrays with at most one downstep in every n consecutive neighbor pairs.
+A258734	Number of length n+4 0..3 arrays with at most one downstep in every n consecutive neighbor pairs.
+A258735	Number of length n+5 0..3 arrays with at most one downstep in every n consecutive neighbor pairs.
+A258736	Number of length n+6 0..3 arrays with at most one downstep in every n consecutive neighbor pairs.
+A258737	Number of length n+7 0..3 arrays with at most one downstep in every n consecutive neighbor pairs.
+A263218	Number of (n+1)X(2+1) 0..2 arrays with each row and column divisible by 5, read as a base-3 number with top and left being the most significant digits.
+A263219	Number of (n+1)X(3+1) 0..2 arrays with each row and column divisible by 5, read as a base-3 number with top and left being the most significant digits.
+A263330	Number of (n+2)X(1+2) 0..2 arrays with each row and column divisible by 11, read as a base-3 number with top and left being the most significant digits.
+A263334	Number of (n+2) X (1+2) 0..2 arrays with each row and column divisible by 13, read as a base-3 number with top and left being the most significant digits.
+A263366	Number of (n+1) X (1+1) 0..2 arrays with each row and column divisible by 7, read as a base-3 number with top and left being the most significant digits.
+A263367	Number of (n+1)X(2+1) 0..2 arrays with each row and column divisible by 7, read as a base-3 number with top and left being the most significant digits.
+A263375	Number of (n+1) X (1+1) 0..4 arrays with each row and column divisible by 9, read as a base-5 number with top and left being the most significant digits.
+A263434	Number of (n+1) X (1+1) 0..4 arrays with each row and column divisible by 13, read as a base-5 number with top and left being the most significant digits.
+A263459	Number of (n+1) X (1+1) 0..4 arrays with each row and column divisible by 11, read as a base-5 number with top and left being the most significant digits.
+A263551	Number of (n+1) X (1+1) 0..4 arrays with each row and column divisible by 7, read as a base-5 number with top and left being the most significant digits.
+A263667	Number of (n+1)X(1+1) 0..6 arrays with each row and column divisible by 11, read as a base-7 number with top and left being the most significant digits.
+A268451	Number of length-n 0..2 arrays with no adjacent pair x,x+1 followed at any distance by x+1,x.
+A268452	Number of length-n 0..3 arrays with no adjacent pair x,x+1 followed at any distance by x+1,x.
+A268453	Number of length-n 0..4 arrays with no adjacent pair x,x+1 followed at any distance by x+1,x.
+A268458	Number of length-4 0..n arrays with no adjacent pair x,x+1 followed at any distance by x+1,x.
+A268459	Number of length-5 0..n arrays with no adjacent pair x,x+1 followed at any distance by x+1,x.
+A268460	Number of length-6 0..n arrays with no adjacent pair x,x+1 followed at any distance by x+1,x.
+A268461	Number of length-7 0..n arrays with no adjacent pair x,x+1 followed at any distance by x+1,x.
+A269650	Number of length-n 0..2 arrays with no adjacent pair x,x+1 repeated.
+A269651	Number of length-n 0..3 arrays with no adjacent pair x,x+1 repeated.
+A269652	Number of length-n 0..4 arrays with no adjacent pair x,x+1 repeated.
+A269653	Number of length-n 0..5 arrays with no adjacent pair x,x+1 repeated.
+A269654	Number of length-n 0..6 arrays with no adjacent pair x,x+1 repeated.
+A269657	Number of length-4 0..n arrays with no adjacent pair x,x+1 repeated.
+A269658	Number of length-5 0..n arrays with no adjacent pair x,x+1 repeated.
+A269659	Number of length-6 0..n arrays with no adjacent pair x,x+1 repeated.
+A269660	Number of length-7 0..n arrays with no adjacent pair x,x+1 repeated.

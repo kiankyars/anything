@@ -7,15 +7,16 @@ for l in open(S+'/oeis/all.jsonl'):
     A,t=json.loads(l); name=t['N'][0]
     if 'automat' not in name.lower(): continue
     F=t.get('F',[]); 
-    lines=[]; inside=False
-    for x in F:
-        if inside:
-            lines.append(x)
-            if '(End)' in x: inside=False
-            continue
-        if re.search(r'Conjecture|Empirical|onjectured',x):
-            lines.append(x)
-            if '(Start)' in x and '(End)' not in x: inside=True
+    lines=[]; i=0
+    while i<len(F):
+        if '(Start)' in F[i] and '(End)' not in F[i]:
+            j=i
+            while j<len(F)-1 and '(End)' not in F[j]: j+=1
+            blk=F[i:j+1]
+            if any(re.search(r'Conjecture|Empirical|onjectured',x) for x in blk): lines+=blk
+            i=j+1; continue
+        if re.search(r'Conjecture|Empirical|onjectured',F[i]): lines.append(F[i])
+        i+=1
     if not lines: cnt['noconj']+=1; continue
     if not any('Barker' in x for x in lines): cnt['notbarker']+=1
     terms=''.join(''.join(t.get(k,[])) for k in 'STU').replace(' ','').strip(',').split(',')

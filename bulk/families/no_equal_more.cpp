@@ -1,6 +1,6 @@
 // Slice no_equal_more. One model per template of names; see the comment in front of every model.
 #include "../tm.hpp"
-typedef unsigned char uc; typedef hash<string> HS;
+typedef unsigned char uc; typedef hash<string> HS; typedef uint32_t u32t;
 static const map<string,int> NUM={{"zero",0},{"one",1},{"two",2},{"three",3},{"four",4},{"five",5},{"six",6},{"seven",7},{"eight",8},{"nine",9}};
 static string timesSmall(const string&a,int c){ bool neg=a[0]=='-'; string t=neg?a.substr(1):a,r; int car=0; for(int i=(int)t.size()-1;i>=0;i--){ int x=(t[i]-'0')*c+car; r+=char('0'+x%10); car=x/10; } while(car){ r+=char('0'+car%10); car/=10; } reverse(r.begin(),r.end()); return neg?"-"+r:r; }
 // "Half the number of ...": the model counts all arrays, and the published terms and initial values are doubled (the recurrence is homogeneous).
@@ -18,17 +18,20 @@ static bool famTot(const Spec&,const string&name,Automaton&A){
   smatch m; if(!regex_search(name,m,rx)) return false; bool tr=m[1].matched; int k=stoi(tr?m[1]:m[2]), q=m[4].matched?1:stoi(m[3]); int S=NUM.at(m[6]); bool exact=m[7]=="exactly once";
   bool H=false,V=false,Dg=false,An=false; { string t=m[5]; static const regex w("[a-z]+"); for(sregex_iterator i(t.begin(),t.end(),w),e;i!=e;++i){ string x=i->str(); if(x=="horizontally") H=true; else if(x=="vertically") V=true; else if(x=="diagonally") Dg=true; else if(x=="antidiagonally") An=true; else if(x!="or") return false; } }
   if(tr) swap(H,V);
-  int inert=0,self=0,P=0; for(int v=0;v<=q;v++){ int w=S-v; if(w<0||w>q) inert++; else if(w==v) self=1; else if(v<w) P++; }
+  int inert=0,self1=0,P=0; for(int v=0;v<=q;v++){ int w=S-v; if(w<0||w>q) inert++; else if(w==v) self1=1; else if(v<w) P++; } if(P>4) return false;
   auto match=[](uc a,uc b){ return (a==2&&b==2)||(a>=3&&b>=3&&a!=b&&(a-3)/2==(b-3)/2); }; // codes: 0 absent, 1 inert, 2 self-partner, 3+2p / 4+2p the two members of pair p
   vector<char> need(k); for(int j=0;j<k;j++) need[j]=V||(Dg&&j+1<k)||(An&&j>0);
-  string st(k+1,'\0'); vector<pair<string,i64>> starts={{st,1}};
-  A=build<string,HS>(0,starts,[&](const string&key,auto emit){ int used=0; for(int j=0;j<k;j++) if((uc)key[j]>=3) used=max(used,((uc)key[j]-3)/2+1); string nw(k+1,'\0');
-      function<void(int,int,int,i64)> go=[&](int j,int cnt,int us,i64 w){
-        if(j==k){ string t(k+1,'\0'); int mp[8],sg[8],nn=0; fill(mp,mp+8,-1); for(int i=0;i<k;i++){ uc c=nw[i]; if(!need[i]){t[i]=0;continue;} if(c<3){t[i]=c;continue;} int p=(c-3)/2,s=(c-3)&1; if(mp[p]<0){mp[p]=nn++;sg[p]=s;} t[i]=char(3+2*mp[p]+(s^sg[p])); } t[k]=char(cnt); emit(t,w); return; }
-        auto put=[&](uc c,i64 ww,int us2){ int cc=cnt; if(H&&j>0) cc+=match(nw[j-1],c); if(V) cc+=match(key[j],c); if(Dg&&j>0) cc+=match(key[j-1],c); if(An&&j+1<k) cc+=match(key[j+1],c); if(cc>1) return; nw[j]=char(c); go(j+1,cc,us2,w*ww); };
-        if(inert) put(1,inert,us); if(self) put(2,1,us); for(int p=0;p<us;p++){ put(3+2*p,1,us); put(4+2*p,1,us); } if(us<P) put(3+2*us,2*(P-us),us+1); };
-      go(0,key[k],used,1); },
-    [&](const string&key)->i64{ return exact?key[k]==1:1; },400000);
+  // key = 2*(code of the row in base B, digit j = cell j) + number of pairs; the renaming of the pairs in the new row is built up during the search
+  const int B=2*P+3; vector<u64> pw(k+1,1); for(int j=0;j<k;j++) pw[j+1]=pw[j]*B; if(pw[k]>20000000) return false; vector<i64> acc(2*pw[k],0); vector<u64> touched; vector<uc> old(k),nw(k);
+  A=build<u64,hash<u64>>(0,vector<pair<u64,i64>>{{0,1}},[&](u64 key,auto emit){ int used=0; for(int j=0;j<k;j++){ old[j]=uc(key/2/pw[j]%B); if(old[j]>=3) used=max(used,(old[j]-3)/2+1); } touched.clear();
+      auto go=[&](auto&self,int j,int cnt,int us,i64 w,u64 code,u32t mp,int nn)->void{ // mp: 4 bits per pair p: 0 = not yet in the kept part of the new row, else 8 | label<<1 | orientation
+        if(j==k){ u64 t=2*code+cnt; if(!acc[t]) touched.push_back(t); acc[t]+=w; return; }
+        auto put=[&](uc c,i64 ww,int us2){ int cc=cnt; if(H&&j>0) cc+=match(nw[j-1],c); if(V) cc+=match(old[j],c); if(Dg&&j>0) cc+=match(old[j-1],c); if(An&&j+1<k) cc+=match(old[j+1],c); if(cc>1) return; nw[j]=c; u64 dig=0; u32t mp2=mp; int nn2=nn;
+          if(need[j]){ if(c<3) dig=c; else { int p=(c-3)/2,o=(c-3)&1; u32t e=mp2>>4*p&15; if(!e){ e=8u|(u32t)nn2<<1|(u32t)o; nn2++; mp2|=e<<4*p; } dig=3+2*(e>>1&3)+(o^(e&1)); } }
+          self(self,j+1,cc,us2,w*ww,code+dig*pw[j],mp2,nn2); };
+        if(inert) put(1,inert,us); if(self1) put(2,1,us); for(int p=0;p<us;p++){ put(uc(3+2*p),1,us); put(uc(4+2*p),1,us); } if(us<P) put(uc(3+2*us),2*(P-us),us+1); };
+      go(go,0,key&1,used,1,0,0,0); for(u64 t:touched){ emit(t,acc[t]); acc[t]=0; } },
+    [&](u64 key)->i64{ return exact?i64(key&1):1; },400000);
   return true; }
 
 // ---- T2. "Number of n X k 0..q arrays with no element equal to c1 plus the sum of elements to its left or c2 plus the sum of elements above it [or c3 plus the sum of the
@@ -73,8 +76,8 @@ static bool famRep(const Spec&,const string&name,Automaton&A){
 // ---- T4. "Number of length-n 0..q arrays with ...", rules about repeated values as in T3 (one line). State = (last value, last repeated value or none).
 //       For "no following elements ... the first repeated value" the state keeps the FIRST repeated value.
 // ---- T5. "Number of length-k 0..n arrays with ..." (k fixed, alphabet grows). All these rules depend only on the order of the entries and on differences d up to |d|=2
-// (and, "modulo n+1", on whether both 0 and n occur). Let the distinct entries be v1<...<vj; the TYPE is the array with every gap g replaced by min(g,3), v1 replaced by 0.
-// A type with largest entry m and f gaps equal to 3 (meaning ">= 3") stands for the arrays with n-m = below+above+sum of f excesses, that is C(n-m+f+1,f+1) arrays (0 if n<m).
+// (and, "modulo n+1", on whether both 0 and n occur). Let the distinct entries be v1<...<vj; the TYPE is the array with every gap g replaced by min(g,cap), v1 replaced by 0 (cap = 1 + largest difference that matters).
+// A type with largest entry m and f gaps equal to cap (meaning ">= cap") stands for the arrays with n-m = below+above+sum of f excesses, that is C(n-m+f+1,f+1) arrays (0 if n<m).
 // modulo n+1 (n>=1): r'=r+1 also if r=n, r'=0; so the type is split by "v1=0 and vj=n": below=above=0 leaves f summands; the rest is below>=1 (f+2 summands of n-m-1) or below=0, above>=1 (f+1 summands).
 // Automaton: B_b with b>=1 summands goes to every B_i, 1<=i<=b, and all have fin 1: this gives C(s+b-1,b-1) after s steps; W(w,b) waits w steps and then is B_b; B_0 (no summand) dies.
 struct LRule{ int kind; bool mod; }; // kind: 0 following >= first forbidden, 1 following > first forbidden, 2.. relations
@@ -98,14 +101,15 @@ static bool famLen(const Spec&,const string&name,Automaton&A){
         else if(v==last){ int d=v-rep; if(rep>=0&&!relL(R.kind,d,((d-1)%N+N)%N==0,((d+1)%N+N)%N==0)) continue; nr=v; }
         emit((v+1)+16*(nr+1),1); } },[](int)->i64{ return 1; }); return true; }
   if(m[2]!="n") return false; int k=stoi(m[1]); if(R.mod&&!modn) return false; if(k>8) return false;
-  map<pair<int,int>,i64> W; // (wait, summands) -> number of types
-  auto good=[&](const vector<int>&x,bool wrap,int mx){ if(R.kind<=1){ int rep=-1; for(int i=0;i<k;i++){ if(rep>=0){ if(R.kind==0?x[i]>=rep:x[i]>rep) return false; } else if(i&&x[i]==x[i-1]) rep=x[i]; } return true; }
+  int cap=(R.kind==11||R.kind==12)?3:(R.kind>=7||R.mod)?2:1; // g is replaced by min(g,cap): cap=3 if differences up to 2 matter, 2 if differences up to 1 matter, 1 for pure order rules
+  const int DM=32; vector<i64> WW(DM*DM,0); int x[8],val[8],g[8],f[8]; // WW[wait*DM+summands] = number of types
+  auto good=[&](bool wrap,int mx){ if(R.kind<=1){ int rep=-1; for(int i=0;i<k;i++){ if(rep>=0){ if(R.kind==0?x[i]>=rep:x[i]>rep) return false; } else if(i&&x[i]==x[i-1]) rep=x[i]; } return true; }
     int rep=-1; for(int i=1;i<k;i++) if(x[i]==x[i-1]){ if(rep>=0){ int d=x[i]-rep; bool p1=d==1||(wrap&&mx>0&&rep==mx&&x[i]==0),m1=d==-1||(wrap&&mx>0&&rep==0&&x[i]==mx); if(!relL(R.kind,d,p1,m1)) return false; } rep=x[i]; } return true; };
-  int cap=R.kind>=7?3:(R.mod?3:1); // for pure order rules one kind of gap (">=1") is enough
-  for(int j=1;j<=k;j++){ vector<int> f(k,0); while(true){ int mask=0; for(int v:f) mask|=1<<v; if(mask==(1<<j)-1){ vector<int> g(j-1,1); while(true){ vector<int> val(j,0); int free=0; for(int i=1;i<j;i++){ val[i]=val[i-1]+g[i-1]; free+=g[i-1]==cap; } vector<int> x(k); for(int i=0;i<k;i++) x[i]=val[f[i]]; int mx=val[j-1];
-            if(!R.mod){ if(good(x,false,mx)) W[{mx,free+2}]++; } else { if(good(x,true,mx)) W[{mx,free}]++; if(good(x,false,mx)){ W[{mx+1,free+2}]++; W[{mx+1,free+1}]++; } }
+  for(int j=1;j<=k;j++){ fill(f,f+8,0); while(true){ int mask=0; for(int i=0;i<k;i++) mask|=1<<f[i]; if(mask==(1<<j)-1){ fill(g,g+8,1); while(true){ int free=0; val[0]=0; for(int i=1;i<j;i++){ val[i]=val[i-1]+g[i-1]; free+=g[i-1]==cap; } for(int i=0;i<k;i++) x[i]=val[f[i]]; int mx=val[j-1];
+            if(!R.mod){ if(good(false,mx)) WW[mx*DM+free+2]++; } else { if(good(true,mx)) WW[mx*DM+free]++; if(good(false,mx)){ WW[(mx+1)*DM+free+2]++; WW[(mx+1)*DM+free+1]++; } }
             int i=0; while(i<j-1&&++g[i]>cap) g[i++]=1; if(i==j-1) break; } }
         int i=0; while(i<k&&++f[i]>=j) f[i++]=0; if(i==k) break; } }
+  map<pair<int,int>,i64> W; for(int i=0;i<DM*DM;i++) if(WW[i]) W[{i/DM,i%DM}]=WW[i];
   int mw=0,mb=0; for(auto&w:W){ mw=max(mw,w.first.first); mb=max(mb,w.first.second); } auto id=[&](int w,int b){ return w*(mb+1)+b; }; int d=(mw+1)*(mb+1); A.n0=0; A.start.assign(d,0); A.fin.assign(d,0); A.M.resize(d);
   for(auto&w:W) A.start[id(w.first.first,w.first.second)]+=w.second; for(int b=0;b<=mb;b++){ A.fin[id(0,b)]=1; for(int i=1;i<=b;i++) A.M[id(0,b)].push_back({id(0,i),1}); for(int w=1;w<=mw;w++) A.M[id(w,b)].push_back({id(w-1,b),1}); }
   if(R.mod){ vector<i64> s2(d,0); for(int i=0;i<d;i++) if(A.start[i]) for(auto&e:A.M[i]) s2[e.first]+=A.start[i]*e.second; A.start=s2; A.n0=1; } // alphabet size n+1 >= 2 is needed
@@ -148,18 +152,20 @@ static bool famTri(const Spec&,const string&name,Automaton&A){
   string c=m[4]; bool C0=false,Cp=false,Cm=false; if(c=="n") C0=true; else if(c=="n+1") Cp=true; else if(c=="n+1 or n-1") Cp=Cm=true; else if(c=="n+1, n or n-1") Cp=C0=Cm=true; else return false;
   vector<vector<int>> id(k,vector<int>(k,-1)); int nc=0; for(int i=0;i<k;i++) for(int j=0;j<=i;j++) id[i][j]=nc++; vector<vector<int>> nb(nc); vector<pair<int,int>> E; auto at=[&](int i,int j){ return i>=0&&i<k&&j>=0&&j<=i?id[i][j]:-1; };
   for(int i=0;i<k;i++) for(int j=0;j<=i;j++) for(auto d:vector<pair<int,int>>{{0,1},{1,0},{1,1}}){ int b=at(i+d.first,j+d.second); if(b>=0){ nb[id[i][j]].push_back(b); nb[b].push_back(id[i][j]); E.push_back({id[i][j],b}); } }
-  // symmetries: barycentric coordinates (a,b,c)=(k-1-i, j, i-j)
-  vector<vector<int>> G; { int pm[3]={0,1,2}; do{ vector<int> g(nc); for(int i=0;i<k;i++) for(int j=0;j<=i;j++){ int q[3]={k-1-i,j,i-j},r[3]; for(int x=0;x<3;x++) r[x]=q[pm[x]]; int ii=k-1-r[0],jj=r[1]; g[id[i][j]]=id[ii][jj]; } G.push_back(g); } while(next_permutation(pm,pm+3)); }
-  enum{NONE=0,OLD=1,LOW=2,HIGH=3}; bool swapSym=(Cp==Cm);
-  auto canon=[&](const string&s){ string best; for(auto&g:G) for(int sw=0;sw<(swapSym?2:1);sw++){ string t=s; for(int i=0;i<nc;i++){ char x=s[i]; if(sw&&x>=LOW) x=char(5-x); t[g[i]]=x; } if(best.empty()||t<best) best=t; } return best; };
-  // key: cells, count, phase
-  auto level=[&](const string&key,auto emit){ vector<int> U; for(int i=0;i<nc;i++) if(key[i]==NONE) U.push_back(i); string t=key; for(int i=0;i<nc;i++) if(key[i]!=NONE) t[i]=OLD; vector<char> now(nc,0);
-    function<void(size_t,int)> go=[&](size_t a,int cnt){ if(a==U.size()){ t[nc]=char(cnt); emit(t,now); return; } int u=U[a]; now[u]=0; t[u]=NONE; go(a+1,cnt);
-      for(int x:{LOW,HIGH}){ int cc=cnt; for(int v:nb[u]){ if(C0&&now[v]&&now[v]!=x) cc++; if(Cp&&x==LOW&&key[v]==HIGH) cc++; if(Cm&&x==HIGH&&key[v]==LOW) cc++; } if(cc>1) continue; now[u]=char(x); t[u]=(x==LOW?Cm:Cp)?char(x):char(OLD); go(a+1,cc); } now[u]=0; t[u]=NONE; }; go(0,key[nc]); };
-  string s0(nc+2,'\0');
-  A=build<string,HS>(0,vector<pair<string,i64>>{{s0,1}},[&](const string&key,auto emit){ if(key[nc+1]==0){ string t=key; t[nc+1]=1; emit(t,1); return; } level(key,[&](const string&t,const vector<char>&){ string r=canon(t); r[nc+1]=0; emit(r,1); }); },
-    [&](const string&key)->i64{ if(key[nc+1]==0){ int c=key[nc]; for(auto&e:E){ int a=key[e.first],b=key[e.second]; if(a==NONE&&b==NONE) c+=C0; else if(a==NONE||b==NONE){ int o=a==NONE?b:a; if(o==HIGH) c+=Cp; if(o==LOW) c+=Cm; } } return c==1; }
-      i64 r=0; level(key,[&](const string&t,const vector<char>&now){ for(int i=0;i<nc;i++) if(t[i]==NONE) return; int c=t[nc]; for(auto&e:E){ if(Cp&&now[e.first]==HIGH&&now[e.second]==HIGH) c++; if(Cm&&now[e.first]==LOW&&now[e.second]==LOW) c++; } r+=c==1; }); return r; },2000000);
+  if(nc>15) return false; enum{NONE=0,OLD=1,LOW=2,HIGH=3}; bool swapSym=(Cp==Cm);
+  // symmetries: permutations of the barycentric coordinates (k-1-i, j, i-j); as tables on halves of the packed state (2 bits per cell)
+  int h1=nc/2,h2=nc-h1; vector<array<vector<u32t>,2>> G; { int pm[3]={0,1,2}; do{ vector<int> g(nc); for(int i=0;i<k;i++) for(int j=0;j<=i;j++){ int q[3]={k-1-i,j,i-j},r[3]; for(int x=0;x<3;x++) r[x]=q[pm[x]]; g[id[i][j]]=id[k-1-r[0]][r[1]]; }
+    for(int sw=0;sw<(swapSym?2:1);sw++){ array<vector<u32t>,2> T; T[0].resize(1u<<2*h1); T[1].resize(1u<<2*h2); for(int h=0;h<2;h++) for(u32t x=0;x<T[h].size();x++){ u32t t=0; for(int i=0;i<(h?h2:h1);i++){ u32t c=x>>2*i&3; if(sw&&c>=LOW) c=5-c; t|=c<<2*g[h?h1+i:i]; } T[h][x]=t; } G.push_back(T); } } while(next_permutation(pm,pm+3)); }
+  auto canon=[&](u32t s){ u32t best=~0u; for(auto&g:G) best=min(best,g[0][s&((1u<<2*h1)-1)]|g[1][s>>2*h1]); return best; };
+  vector<u32t> nbm(nc,0); for(int i=0;i<nc;i++) for(int b:nb[i]) nbm[i]|=3u<<2*b; const u32t CELLS=(u32t)((1ull<<2*nc)-1), LO=0x55555555u&CELLS; const int SC=2*nc, SP=2*nc+1;
+  // one level: calls emit(cells after the level (flags of the new level kept), count) for every choice; key = cells | count<<SC | phase<<SP
+  auto level=[&](u64 key,auto emit){ int U[16],nu=0; u32t cells=key&CELLS; for(int i=0;i<nc;i++) if(!(cells>>2*i&3)) U[nu++]=i; u32t old=(cells|cells>>1)&LO; // every assigned cell becomes OLD=1
+    auto go=[&](auto&self,int a,u32t now,int cnt)->void{ if(a==nu){ emit(old,now,cnt); return; } int u=U[a]; self(self,a+1,now,cnt);
+      for(int x=LOW;x<=HIGH;x++){ int cc=cnt; for(int v:nb[u]){ int w=now>>2*v&3, z=cells>>2*v&3; if(C0&&w&&w!=x) cc++; if(Cp&&x==LOW&&z==HIGH) cc++; if(Cm&&x==HIGH&&z==LOW) cc++; } if(cc<=1) self(self,a+1,now|(u32t)x<<2*u,cc); } }; go(go,0,0,(int)(key>>SC&1)); };
+  A=build<u64,hash<u64>>(0,vector<pair<u64,i64>>{{0,1}},[&](u64 key,auto emit){ if(!(key>>SP&1)){ emit(key|1ull<<SP,1); return; }
+      level(key,[&](u32t old,u32t now,int cnt){ u32t t=old|now, none=~(t|t>>1)&LO; for(int i=0;i<nc;i++){ u32t c=now>>2*i&3; if(!c) continue; if((c==LOW?!Cm:!Cp)||!(nbm[i]&none)) t=(t&~(3u<<2*i))|(1u<<2*i); } emit((u64)canon(t)|(u64)cnt<<SC,1); }); }, // the flag of a cell is only kept if a later pair can use it: a sum of that kind is counted and a neighbour has no value yet
+    [&](u64 key)->i64{ if(!(key>>SP&1)){ int c=key>>SC&1; for(auto&e:E){ int a=key>>2*e.first&3,b=key>>2*e.second&3; if(a==NONE&&b==NONE) c+=C0; else if(a==NONE||b==NONE){ int o=a==NONE?b:a; if(o==HIGH) c+=Cp; if(o==LOW) c+=Cm; } } return c==1; }
+      i64 r=0; level(key,[&](u32t old,u32t now,int cnt){ u32t t=old|now; if(((t|t>>1)&LO)!=LO) return; int c=cnt; for(auto&e:E){ int a=now>>2*e.first&3,b=now>>2*e.second&3; if(Cp&&a==HIGH&&b==HIGH) c++; if(Cm&&a==LOW&&b==LOW) c++; } r+=c==1; }); return r; },2000000);
   return true; }
 // The parser of the claims dropped the words "for n mod 2 = 0" / "= 1" in front of the two polynomials of T8 (claim 1: even n, claim 2: odd n; looked up in the entries). They are restated here:
 // "a(n)=p(n) for all n>=N0 with n mod 2 = e" holds if a satisfies (1-x^2)^(deg+1) from n=N0+2(deg+1) on and a(n)=p(n) at the n = e mod 2 among N0..N0+2deg+1, because that recurrence links only n of one parity and p satisfies it too.
@@ -172,4 +178,23 @@ static void farValues(const Spec&s0,const Automaton&A0){ Spec&s=const_cast<Spec&
   long double need=0; for(auto&c:s.claims) for(auto&v:c.vals) if(v.first>last) need=max(need,max(lg[v.first-A.n0],strlog2(v.second))); int K=max(2,(int)ceill((need+4)/60.99L)+1); auto P=primes(K); vector<vector<u64>> T; for(int k=0;k<K;k++) T.push_back(termsmod(A,cnt,P[k]));
   for(auto&c:s.claims){ vector<pair<long,string>> keep; for(auto&v:c.vals){ bool ok=v.first>last; for(int k=0;k<K&&ok;k++) ok=T[k][v.first-A.n0]==strmod(v.second,P[k]); if(!ok) keep.push_back(v); } c.vals=keep; } }
 
-int main(int argc,char**argv){ return runAll(argc,argv,"no_equal_more",[](const Spec&s,const string&name,Automaton&A)->bool{ if(famTri(s,name,A)) splitParity(s); else if(!(famTot(s,name,A)||famSum(s,name,A)||famRep(s,name,A)||famLen(s,name,A)||famLocal(s,name,A)||famLex(s,name,A))) return false; farValues(s,A); return true; }); }
+// ---- T9. A194616 "Half the number of lower triangles of a 3X3 0..n array with no element equal to the average of its horizontal and vertical neighbors." (fixed size, n is the alphabet; proof in METHOD.md)
+// Inclusion-exclusion over the sets I of cells that ARE equal to their average: 2a(n)=sum_I (-1)^|I| #(n P_I), P_I = [0,1]^6 cut by the equations deg(i)x_i=sum of neighbours, i in I. By Ehrhart each term is a quasi-polynomial for
+// all n>=0 of degree <= 6-rank(I) whose period divides p_I = lcm of the denominators of the vertices of P_I. So a satisfies the recurrence with characteristic polynomial prod_d Phi_d^(max over I with d|p_I of 7-rank(I)), of degree D,
+// and so does the defect of the claimed recurrence: D zero defects in a row prove the claim. a(n) is counted directly.
+static void quasi194616(int argc,char**argv){ if(argc<6) return; if(argc>6){ bool in=false; for(int i=6;i<argc;i++) in|=string(argv[i])=="A194616"; if(!in) return; } { ifstream f(argv[3]); string l; while(getline(f,l)) if(l.find("\"A194616\"")!=string::npos&&l.find("\"status\":\"PROVED\"}")!=string::npos) return; } auto specs=loadSpecs(argv[1]); auto it=specs.find("A194616"); if(it==specs.end()) return; const Spec&s=it->second;
+  // cells 0=(0,0) 1=(1,0) 2=(1,1) 3=(2,0) 4=(2,1) 5=(2,2)
+  const int ed[6][2]={{0,1},{1,2},{1,3},{2,4},{3,4},{4,5}}; int H[6][6]={}; for(auto&e:ed){ H[e[0]][e[0]]++; H[e[1]][e[1]]++; H[e[0]][e[1]]--; H[e[1]][e[0]]--; }
+  struct Fr{ i64 a,b; Fr(i64 x=0,i64 y=1){ i64 g=std::gcd(x,y); if(g==0) g=1; if(y<0) g=-g; a=x/g; b=y/g; } Fr operator-(Fr o)const{return Fr(a*o.b-o.a*b,b*o.b);} Fr operator*(Fr o)const{return Fr(a*o.a,b*o.b);} Fr operator/(Fr o)const{return Fr(a*o.b,b*o.a);} };
+  auto elim=[&](vector<vector<Fr>>&M,int n){ int r=0; for(int c=0;c<n;c++){ int p=-1; for(int i=r;i<(int)M.size();i++) if(M[i][c].a){p=i;break;} if(p<0) continue; swap(M[r],M[p]); Fr q=M[r][c]; for(auto&x:M[r]) x=x/q; for(int i=0;i<(int)M.size();i++) if(i!=r&&M[i][c].a){ Fr t=M[i][c]; for(size_t j=0;j<M[i].size();j++) M[i][j]=M[i][j]-t*M[r][j]; } r++; } return r; };
+  map<int,int> mult; for(int I=0;I<64;I++){ vector<vector<Fr>> R; for(int i=0;i<6;i++) if(I>>i&1) R.push_back(vector<Fr>(H[i],H[i]+6)); int rank=elim(R,6); i64 p=1;
+    for(int t=0;t<729;t++){ int st[6],u=t; vector<int> fr; for(int i=0;i<6;i++){ st[i]=u%3; u/=3; if(st[i]==2) fr.push_back(i); } int n=fr.size(); if(n>rank||!n) continue; vector<vector<Fr>> M; for(int i=0;i<6;i++) if(I>>i&1){ vector<Fr> row; for(int j:fr) row.push_back(H[i][j]); i64 b=0; for(int j=0;j<6;j++) if(st[j]!=2) b-=H[i][j]*st[j]; row.push_back(b); M.push_back(row); }
+      if(elim(M,n)<n) continue; bool ok=true; for(int i=n;i<(int)M.size();i++) ok&=M[i][n].a==0; for(int i=0;i<n&&ok;i++) ok=M[i][n].a>=0&&M[i][n].a<=M[i][n].b; if(!ok) continue; for(int i=0;i<n;i++) p=std::lcm(p,M[i][n].b); }
+    for(int d=1;d<=p;d++) if(p%d==0) mult[d]=max(mult[d],7-rank); }
+  int D=0; for(auto&x:mult){ int phi=0; for(int i=1;i<=x.first;i++) phi+=std::gcd(i,x.first)==1; D+=phi*x.second; }
+  const Claim&c=s.claims[0]; int r=c.c.size(); long top=max<long>(c.N+D-1,s.offset+(long)s.terms.size()-1); vector<i64> a(top+1); // 2*a(n)
+  for(long n=0;n<=top;n++){ i64 tot=0; for(long A=0;A<=n;A++) for(long d=0;d<=n;d++){ long m=(A+d)%2?-1:(A+d)/2; for(long q=0;q<=2*n;q++){ i64 w=min(q,n)-max(0L,q-n)+1; if(m>=0&&q-m>=0&&q-m<=n) w-=(q-m==m)?1:2; if(!w) continue; long e=3*A-q,f=3*d-q; tot+=w*(n-(e>=0&&e<=n&&e!=A))*(n-(f>=0&&f<=n&&f!=d)); } } a[n]=tot; }
+  int cnt=0,ok=0; for(size_t i=0;i<s.terms.size();i++){ cnt++; ok+=to_string(a[s.offset+i])==timesSmall(s.terms[i],2); } long bad=-1; for(long n=c.N;n<c.N+D;n++){ __int128 t=a[n]; for(int i=0;i<r;i++) t-=(__int128)stoll(c.c[i])*a[n-1-i]; if(t!=0){ bad=n; break; } }
+  bool good=ok==cnt&&bad<0&&s.claims.size()==1&&c.vals.empty()&&c.N-r>=0; ofstream o(argv[3],ios::app); o<<"{\"id\":\"A194616\",\"family\":\"no_equal_more\",\"method\":\"inclusion-exclusion and Ehrhart quasi-polynomials: a(n) satisfies a recurrence of order "<<D<<" for all n>=0, so "<<D<<" zero defects in a row prove the claim (METHOD.md)\",\"terms_checked\":"<<cnt<<",\"terms_matched\":"<<ok<<",\"claims\":[{\"claim\":0,\"order\":"<<r<<",\"from\":"<<c.N<<",\"status\":\""<<(good?"PROVED":bad>=0?"FALSE":"UNDECIDED")<<"\",\"how\":\""<<D<<" zero defects in a row, n="<<c.N<<".."<<c.N+D-1<<"\""; if(bad>=0) o<<",\"fails_at\":"<<bad; o<<"}],\"status\":\""<<(good?"PROVED":"PARTIAL")<<"\"}"<<endl; }
+
+int main(int argc,char**argv){ quasi194616(argc,argv); return runAll(argc,argv,"no_equal_more",[](const Spec&s,const string&name,Automaton&A)->bool{ if(famTri(s,name,A)) splitParity(s); else if(!(famTot(s,name,A)||famSum(s,name,A)||famRep(s,name,A)||famLen(s,name,A)||famLocal(s,name,A)||famLex(s,name,A))) return false; farValues(s,A); return true; }); }

@@ -9,10 +9,29 @@ PROVEDRE=re.compile(r'(Mathar|recurrence|conjecture)[^.]{0,120}(is true|proved|p
 class TO(Exception): pass
 def onalarm(*a): raise TO()
 signal.signal(signal.SIGALRM,onalarm)
+def subst(ast,c):
+    if isinstance(ast,tuple):
+        if len(ast)==2 and ast[0]=='sym' and ast[1] in c: return ('num',c[ast[1]])
+        return tuple(subst(q,c) for q in ast)
+    if isinstance(ast,list): return [subst(q,c) for q in ast]
+    return ast
 def terms(r):
     s=''.join(r.get('S',[])+r.get('T',[])+r.get('U',[]))
     return [int(t) for t in s.replace(' ','').split(',') if t not in('','-')]
-def mkdefs(raw,var):
+IMPC={}
+def imp_defs(nm,text,var,out):
+    """auxiliary function given by an equation; returns list of defs"""
+    others={k:v for k,v in out.items() if k!=nm}
+    try:
+        l,pos,p=parse_prefix(text,[var],list(others)+[nm])
+        if not text[pos:].startswith('='): return []
+        rr,pos2,_=parse_prefix(text[pos+1:],[var],list(others)+[nm])
+        a=evA(('-',l,rr),{var:vx(),'__var__':var},others,nm,var)
+        if len(a.n)<3 or max(e.low().l for e in a.n)>0: return []
+        P=to_mpoly([e.low() for e in a.n])
+        return [('imp',f,s) for f,s in series_roots(P)]
+    except (PE,Fail,SFail,ZeroDivisionError,IndexError,ValueError,KeyError,AttributeError,TypeError,StopIteration): return []
+def mkdefs(raw,var,full='',branch=0):
     names=[k for k in raw]
     out={}
     for k,(par,body) in raw.items():
@@ -21,6 +40,17 @@ def mkdefs(raw,var):
                 b=norm(body); a,pos,p=parse_prefix(b,{pv,var},[n for n in names if n!=k])
                 out[k]=(pv,a,out); break
             except Exception: pass
+    if full:
+        for A,eq in IMP.items():
+            if A in full:
+                L=imp_defs('Y',eq,'x',{})
+                if L: out[A]=L[0]
+                for m in re.finditer(r"([A-Za-z])\s*(?:\(\w\))?\s*(?:=[^,;=]*)?\s*(?:is|=)?\s*(?:the\s+)?(?:o\.)?g\.?f\.?\s*(?:of|for)\s*(?:\w+\s+){0,3}"+A,full):
+                    if L: out[m.group(1)]=L[0]
+        for nm,x in imps_in(full,var):
+            if nm in out and out[nm][0]=='imp' : continue
+            L=imp_defs(nm,x,var,out)
+            if L: out[nm]=L[branch%len(L)]
     return out
 def match(v,o,t,ntry=(0,1,-1,2,-2,3,-3)):
     """compare with the published terms: returns (kind,shift,bad) or None"""
@@ -76,7 +106,7 @@ def seq(kind,s,n):
     c=s.coeff(n); return c if kind=='o' else c*math.factorial(n)
 def residual(rec,f,n):
     return sum((p(fmpq(n))*f(n-k) for k,p in rec.items() if k is not None),fmpq(0))+(rec[None](fmpq(n)) if None in rec else 0)
-def test(rec,kind,y,s,o,t):
+def test(rec,kind,y,s,o,t,sh=False):
     """returns (status,n0,info)"""
     ks=[k for k in rec if k is not None]; kmax=max(ks); kmin=min(ks); start=o+kmax
     inh=rec.get(None)
@@ -111,7 +141,14 @@ def test(rec,kind,y,s,o,t):
     top=(s.abs()-1)+kmin
     for n in range(start,top+1):
         if residual(rec,lambda m:seq(kind,s,m) if m>=o else fmpq(0),n)!=0: fails.append(n)
-    if fails and fails[-1]>=top-3 and len(fails)>5: return 'FALSE',fails[0],fails
+    if fails and fails[-1]>=top-3 and len(fails)>5:
+        alt=''
+        if not sh:
+            for q in (1,-1,2,-2,3,-3,4,-4):
+                rec2={k:p(fmpq_poly([-q,1])) for k,p in rec.items()}
+                r2=test(rec2,kind,y,s,o,t,True)
+                if r2[0]=='PROVED': alt='SHIFT %d (n>=%s) '%(q,r2[1]); break
+        return 'FALSE',fails[0],alt+str(fails)
     return 'OPEN',None,fails[:5]
 VARS='xztqyuswvhXZ'
 def run(a,limit=6,verbose=False):
@@ -132,23 +169,30 @@ def run(a,limit=6,verbose=False):
     t0=time.time()
     for tag,line,kind,x,full in candidates(r):
         if time.time()-t0>limit*4: break
-        raw=defs_in(full)
-        letters=[c for c in VARS if re.search(r'(?<![A-Za-z])'+c+r'(?![A-Za-z])|'+c+r'(?=\W|\d|$)',x[:400]) and c not in raw]
+        import ev as _ev; _ev.NA=1 if re.search(r'Elliptic|\[\s*-|\(\s*-\s*\d+/\d+\s*,',full) else 0
+        raw=defs_in(full); consts={}
+        for mm in re.finditer(r'(?<![A-Za-z])([a-z])\s*=\s*(-?\d+)(?![\w*+/^-])',full[full.find(x)+3:] if x in full else full): consts[mm.group(1)]=Fr(int(mm.group(2)))
+        for q in consts: raw.pop(q,None)
+        letters=[c for c in VARS if c not in consts and re.search(r'(?<![A-Za-z])'+c+r'(?![A-Za-z])|'+c+r'(?=\W|\d|$)',x[:400]) and c not in raw]
         if not letters: letters=['x']
         for var in letters[:3]:
-            for tight in (True,False):
+            for tight in (True,False,'b1','b2'):
+                branch={'b1':1,'b2':2}.get(tight,0)
+                if branch:
+                    if not re.search(r'where|with',full): continue
+                    tight=True
                 eqname=None
                 for mode in ('expr','eq'):
                     if mode=='eq' and kind=='rev': continue
                     signal.setitimer(signal.ITIMER_REAL,limit)
                     try:
-                        fresh(); defs=mkdefs(raw,var)
+                        fresh(); defs=mkdefs(raw,var,full,branch)
                         if mode=='expr':
-                            ast,pos,p=parse_prefix(x,[var],list(defs),tight)
-                            key=(repr(ast),var,kind)
+                            ast,pos,p=parse_prefix(x,[var]+(['Pi'] if re.search(r'erf|Elliptic',x) else [])+[k for k in consts if k!=var and k not in defs],list(defs),tight); ast=subst(ast,consts)
+                            key=(repr(ast),var,kind,str(sorted((k,str(v[1])[:200]+(str(v[2].c[:3]) if v[0]=='imp' else '')) for k,v in defs.items())))
                             if key in tried: continue
                             tried.add(key)
-                            env={var:vx(),'__var__':var}
+                            env={var:vx(),'__var__':var}; env.update({k:q for k,q in consts.items() if k!=var})
                             v=ev(ast,env,defs)
                             if kind=='rev': v=reversion(v)
                             m=match(v,o,t)
@@ -171,7 +215,7 @@ def run(a,limit=6,verbose=False):
                             key=('eq',repr(l),repr(rr),var)
                             if key in tried: continue
                             tried.add(key)
-                            env={var:vx(),'__var__':var}
+                            env={var:vx(),'__var__':var}; env.update({k:q for k,q in consts.items() if k!=var})
                             m=None
                             for d in dict.fromkeys((0,-o,1,-1)):
                                 for kd in ('o','e'):

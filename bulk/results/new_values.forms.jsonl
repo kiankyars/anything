@@ -1,0 +1,403 @@
+{"id":"A194773.x","family":"new_values_1","states_raw":13,"states":9,"terms_checked":26,"terms_matched":26,"claims":[{"claim":0,"order":9,"from":10,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A194888.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A198247.x","family":"new_values_1","states_raw":13,"states":9,"terms_checked":18,"terms_matched":18,"claims":[{"claim":0,"order":8,"from":9,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A198279.x","family":"new_values_1","states_raw":7,"states":3,"terms_checked":24,"terms_matched":24,"claims":[{"claim":0,"order":3,"from":4,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A198280.x","family":"new_values_1","states_raw":29,"states":9,"terms_checked":20,"terms_matched":20,"claims":[{"claim":0,"order":9,"from":10,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A198482.x","family":"new_values_1","states_raw":10,"states":6,"terms_checked":14,"terms_matched":14,"claims":[{"claim":0,"order":3,"from":5,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A198508.x","family":"new_values_1","states_raw":11,"states":7,"terms_checked":16,"terms_matched":16,"claims":[{"claim":0,"order":5,"from":6,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A198535.x","family":"new_values_1","states_raw":13,"states":9,"terms_checked":12,"terms_matched":12,"claims":[{"claim":0,"order":5,"from":7,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A198598.x","family":"new_values_1","states_raw":10,"states":6,"terms_checked":20,"terms_matched":20,"claims":[{"claim":0,"order":5,"from":6,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A198620.x","family":"new_values_1","states_raw":13,"states":10,"terms_checked":32,"terms_matched":32,"claims":[{"claim":0,"order":9,"from":11,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A198648.x","family":"new_values_1","states_raw":15,"states":12,"terms_checked":32,"terms_matched":32,"claims":[{"claim":0,"order":11,"from":13,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A198655.x","family":"new_values_1","states_raw":17,"states":14,"terms_checked":32,"terms_matched":32,"claims":[{"claim":0,"order":13,"from":15,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A198662.x","family":"new_values_1","states_raw":11,"states":8,"terms_checked":32,"terms_matched":32,"claims":[{"claim":0,"order":7,"from":9,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A198710.x","family":"new_values_1","states_raw":6,"states":3,"terms_checked":17,"terms_matched":17,"claims":[{"claim":0,"order":3,"from":4,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A198711.x","family":"new_values_1","states_raw":11,"states":5,"terms_checked":15,"terms_matched":15,"claims":[{"claim":0,"order":4,"from":5,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A198901.x","family":"new_values_1","states_raw":8,"states":5,"terms_checked":15,"terms_matched":15,"claims":[{"claim":0,"order":5,"from":6,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A199142.x","family":"new_values_1","states_raw":9,"states":6,"terms_checked":32,"terms_matched":32,"claims":[{"claim":0,"order":5,"from":7,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A199641.x","family":"new_values_1","states_raw":19,"states":8,"terms_checked":23,"terms_matched":23,"claims":[{"claim":0,"order":5,"from":8,"status":"PROVED","how":"defect vector is 0 after 2 steps","primes":2}],"status":"PROVED"}
+{"id":"A199649.x","family":"new_values_1","states_raw":13,"states":6,"terms_checked":20,"terms_matched":20,"claims":[{"claim":0,"order":4,"from":7,"status":"PROVED","how":"defect vector is 0 after 2 steps","primes":2}],"status":"PROVED"}
+{"id":"A200795.x","family":"new_values_1","states_raw":18,"states":10,"terms_checked":17,"terms_matched":17,"claims":[{"claim":0,"order":8,"from":11,"status":"PROVED","how":"defect vector is 0 after 2 steps","primes":2}],"status":"PROVED"}
+{"id":"A204192.x","family":"new_values_1","states_raw":21,"states":13,"terms_checked":26,"terms_matched":26,"claims":[{"claim":0,"order":8,"from":12,"status":"PROVED","how":"defect vector is 0 after 3 steps","primes":2}],"status":"PROVED"}
+{"id":"A204678.x","family":"new_values_1","states_raw":9,"states":6,"terms_checked":25,"terms_matched":25,"claims":[{"claim":0,"order":4,"from":7,"status":"PROVED","how":"defect vector is 0 after 2 steps","primes":2}],"status":"PROVED"}
+{"id":"A204679.x","family":"new_values_1","states_raw":27,"states":8,"terms_checked":17,"terms_matched":17,"claims":[{"claim":0,"order":6,"from":9,"status":"PROVED","how":"defect vector is 0 after 2 steps","primes":2}],"status":"PROVED"}
+{"id":"A204699.x","family":"new_values_1","states_raw":19,"states":5,"terms_checked":20,"terms_matched":20,"claims":[{"claim":0,"order":3,"from":6,"status":"PROVED","how":"defect vector is 0 after 2 steps","primes":2}],"status":"PROVED"}
+{"id":"A206353.x","family":"new_values_1","states_raw":13,"states":6,"terms_checked":21,"terms_matched":21,"claims":[{"claim":0,"order":3,"from":6,"status":"PROVED","how":"defect vector is 0 after 2 steps","primes":2}],"status":"PROVED"}
+{"id":"A206354.x","family":"new_values_1","states_raw":32,"states":6,"terms_checked":17,"terms_matched":17,"claims":[{"claim":0,"order":5,"from":7,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A206384.x","family":"new_values_1","states_raw":13,"states":6,"terms_checked":17,"terms_matched":17,"claims":[{"claim":0,"order":4,"from":7,"status":"PROVED","how":"defect vector is 0 after 2 steps","primes":2}],"status":"PROVED"}
+{"id":"A206391.x","family":"new_values_1","states_raw":9,"states":5,"terms_checked":20,"terms_matched":20,"claims":[{"claim":0,"order":3,"from":6,"status":"PROVED","how":"defect vector is 0 after 2 steps","primes":2}],"status":"PROVED"}
+{"id":"A208170.x","family":"new_values_1","states_raw":16,"states":5,"terms_checked":14,"terms_matched":14,"claims":[{"claim":0,"order":4,"from":6,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A208195.x","family":"new_values_1","states_raw":8,"states":5,"terms_checked":17,"terms_matched":17,"claims":[{"claim":0,"order":4,"from":6,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A208196.x","family":"new_values_1","states_raw":16,"states":7,"terms_checked":14,"terms_matched":14,"claims":[{"claim":0,"order":6,"from":8,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A208254.x","family":"new_values_1","states_raw":24,"states":5,"terms_checked":14,"terms_matched":14,"claims":[{"claim":0,"order":4,"from":6,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A208264.x","family":"new_values_1","states_raw":6,"states":3,"terms_checked":20,"terms_matched":20,"claims":[{"claim":0,"order":3,"from":4,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A208265.x","family":"new_values_1","states_raw":10,"states":6,"terms_checked":17,"terms_matched":17,"claims":[{"claim":0,"order":5,"from":6,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A208310.x","family":"new_values_1","states_raw":10,"states":4,"terms_checked":20,"terms_matched":20,"claims":[{"claim":0,"order":4,"from":5,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A208311.x","family":"new_values_1","states_raw":18,"states":8,"terms_checked":18,"terms_matched":18,"claims":[{"claim":0,"order":8,"from":9,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A208317.x","family":"new_values_1","states_raw":11,"states":4,"terms_checked":16,"terms_matched":16,"claims":[{"claim":0,"order":3,"from":5,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A208318.x","family":"new_values_1","states_raw":24,"states":7,"terms_checked":13,"terms_matched":13,"claims":[{"claim":0,"order":5,"from":7,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A208388.x","family":"new_values_1","states_raw":24,"states":5,"terms_checked":13,"terms_matched":13,"claims":[{"claim":0,"order":2,"from":4,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A208389.x","family":"new_values_1","states_raw":59,"states":9,"terms_checked":12,"terms_matched":12,"claims":[{"claim":0,"order":3,"from":5,"status":"PROVED","how":"defect vector is 0 after 2 steps","primes":2}],"status":"PROVED"}
+{"id":"A208394.x","family":"new_values_1","states_raw":22,"states":7,"terms_checked":16,"terms_matched":16,"claims":[{"claim":0,"order":4,"from":7,"status":"PROVED","how":"defect vector is 0 after 2 steps","primes":2}],"status":"PROVED"}
+{"id":"A208404.x","family":"new_values_1","states_raw":39,"states":8,"terms_checked":12,"terms_matched":12,"claims":[{"claim":0,"order":4,"from":6,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A208409.x","family":"new_values_1","states_raw":12,"states":6,"terms_checked":17,"terms_matched":17,"claims":[{"claim":0,"order":4,"from":7,"status":"PROVED","how":"defect vector is 0 after 2 steps","primes":2}],"status":"PROVED"}
+{"id":"A208562.x","family":"new_values_1","states_raw":11,"states":5,"terms_checked":16,"terms_matched":16,"claims":[{"claim":0,"order":4,"from":6,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A208633.x","family":"new_values_1","states_raw":10,"states":4,"terms_checked":24,"terms_matched":24,"claims":[{"claim":0,"order":3,"from":4,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A208635.x","family":"new_values_1","states_raw":34,"states":6,"terms_checked":23,"terms_matched":23,"claims":[{"claim":0,"order":4,"from":5,"status":"PROVED","how":"defect vector is 0 after 2 steps","primes":2}],"status":"PROVED"}
+{"id":"A208636.x","family":"new_values_1","states_raw":66,"states":7,"terms_checked":22,"terms_matched":22,"claims":[{"claim":0,"order":4,"from":5,"status":"PROVED","how":"defect vector is 0 after 3 steps","primes":2}],"status":"PROVED"}
+{"id":"A208706.x","family":"new_values_1","states_raw":18,"states":4,"terms_checked":15,"terms_matched":15,"claims":[{"claim":0,"order":3,"from":5,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A208707.x","family":"new_values_1","states_raw":34,"states":8,"terms_checked":14,"terms_matched":14,"claims":[{"claim":0,"order":6,"from":8,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A208710.x","family":"new_values_1","states_raw":12,"states":5,"terms_checked":20,"terms_matched":20,"claims":[{"claim":0,"order":4,"from":5,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A208858.x","family":"new_values_1","states_raw":8,"states":5,"terms_checked":17,"terms_matched":17,"claims":[{"claim":0,"order":3,"from":5,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A208859.x","family":"new_values_1","states_raw":16,"states":10,"terms_checked":15,"terms_matched":15,"claims":[{"claim":0,"order":5,"from":7,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A208866.x","family":"new_values_1","states_raw":8,"states":5,"terms_checked":17,"terms_matched":17,"claims":[{"claim":0,"order":4,"from":6,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A208867.x","family":"new_values_1","states_raw":16,"states":9,"terms_checked":14,"terms_matched":14,"claims":[{"claim":0,"order":4,"from":6,"status":"PROVED","how":"defect vector is 0 after 2 steps","primes":2}],"status":"PROVED"}
+{"id":"A208873.x","family":"new_values_1","states_raw":11,"states":5,"terms_checked":17,"terms_matched":17,"claims":[{"claim":0,"order":4,"from":6,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A209096.x","family":"new_values_1","states_raw":24,"states":9,"terms_checked":15,"terms_matched":15,"claims":[{"claim":0,"order":5,"from":7,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A209101.x","family":"new_values_1","states_raw":8,"states":3,"terms_checked":20,"terms_matched":20,"claims":[{"claim":0,"order":2,"from":4,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A209102.x","family":"new_values_1","states_raw":23,"states":6,"terms_checked":16,"terms_matched":16,"claims":[{"claim":0,"order":4,"from":6,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A212823.x","family":"new_values_1","states_raw":12,"states":5,"terms_checked":28,"terms_matched":28,"claims":[{"claim":0,"order":2,"from":6,"status":"PROVED","how":"defect vector is 0 after 3 steps","primes":2}],"status":"PROVED"}
+{"id":"A212824.x","family":"new_values_1","states_raw":16,"states":7,"terms_checked":25,"terms_matched":25,"claims":[{"claim":0,"order":4,"from":8,"status":"PROVED","how":"defect vector is 0 after 3 steps","primes":2}],"status":"PROVED"}
+{"id":"A212825.x","family":"new_values_1","states_raw":20,"states":9,"terms_checked":24,"terms_matched":24,"claims":[{"claim":0,"order":6,"from":10,"status":"PROVED","how":"defect vector is 0 after 3 steps","primes":2}],"status":"PROVED"}
+{"id":"A212826.x","family":"new_values_1","states_raw":24,"states":11,"terms_checked":24,"terms_matched":24,"claims":[{"claim":0,"order":8,"from":12,"status":"PROVED","how":"defect vector is 0 after 3 steps","primes":2}],"status":"PROVED"}
+{"id":"A214098.x","family":"new_values_1","states_raw":13,"states":4,"terms_checked":16,"terms_matched":16,"claims":[{"claim":0,"order":4,"from":5,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A214099.x","family":"new_values_1","states_raw":22,"states":3,"terms_checked":16,"terms_matched":16,"claims":[{"claim":0,"order":3,"from":4,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A214107.x","family":"new_values_1","states_raw":9,"states":4,"terms_checked":15,"terms_matched":15,"claims":[{"claim":0,"order":3,"from":4,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A214114.x","family":"new_values_1","states_raw":81,"states":37,"terms_checked":18,"terms_matched":18,"claims":[{"claim":0,"order":10,"from":11,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A214142.x","family":"new_values_1","states_raw":9,"states":6,"terms_checked":25,"terms_matched":25,"claims":[{"claim":0,"order":4,"from":5,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A214143.x","family":"new_values_1","states_raw":22,"states":11,"terms_checked":17,"terms_matched":17,"claims":[{"claim":0,"order":6,"from":7,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A214167.x","family":"new_values_1","states_raw":11,"states":8,"terms_checked":24,"terms_matched":24,"claims":[{"claim":0,"order":5,"from":6,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A214188.x","family":"new_values_1","states_raw":13,"states":10,"terms_checked":23,"terms_matched":23,"claims":[{"claim":0,"order":6,"from":7,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A214232.x","family":"new_values_1","states_raw":7,"states":5,"terms_checked":13,"terms_matched":13,"claims":[{"claim":0,"order":5,"from":6,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A221454.x","family":"new_values_1","states_raw":8,"states":5,"terms_checked":26,"terms_matched":26,"claims":[{"claim":0,"order":4,"from":5,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A221455.x","family":"new_values_1","states_raw":10,"states":7,"terms_checked":24,"terms_matched":24,"claims":[{"claim":0,"order":6,"from":7,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A221456.x","family":"new_values_1","states_raw":12,"states":9,"terms_checked":24,"terms_matched":24,"claims":[{"claim":0,"order":8,"from":9,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A221457.x","family":"new_values_1","states_raw":14,"states":11,"terms_checked":23,"terms_matched":23,"claims":[{"claim":0,"order":10,"from":11,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A222776.x","family":"new_values_1","states_raw":15,"states":7,"terms_checked":24,"terms_matched":24,"claims":[{"claim":0,"order":5,"from":8,"status":"PROVED","how":"defect vector is 0 after 2 steps","primes":2}],"status":"PROVED"}
+{"id":"A222778.x","family":"new_values_1","states_raw":135,"states":6,"terms_checked":14,"terms_matched":14,"claims":[{"claim":0,"order":3,"from":6,"status":"PROVED","how":"defect vector is 0 after 2 steps","primes":2}],"status":"PROVED"}
+{"id":"A222867.x","family":"new_values_1","states_raw":13,"states":6,"terms_checked":24,"terms_matched":24,"claims":[{"claim":0,"order":4,"from":7,"status":"PROVED","how":"defect vector is 0 after 2 steps","primes":2}],"status":"PROVED"}
+{"id":"A222868.x","family":"new_values_1","states_raw":32,"states":5,"terms_checked":18,"terms_matched":18,"claims":[{"claim":0,"order":3,"from":6,"status":"PROVED","how":"defect vector is 0 after 2 steps","primes":2}],"status":"PROVED"}
+{"id":"A222890.x","family":"new_values_1","states_raw":17,"states":8,"terms_checked":24,"terms_matched":24,"claims":[{"claim":0,"order":6,"from":9,"status":"PROVED","how":"defect vector is 0 after 2 steps","primes":2}],"status":"PROVED"}
+{"id":"A222891.x","family":"new_values_1","states_raw":46,"states":7,"terms_checked":17,"terms_matched":17,"claims":[{"claim":0,"order":5,"from":8,"status":"PROVED","how":"defect vector is 0 after 2 steps","primes":2}],"status":"PROVED"}
+{"id":"A222919.x","family":"new_values_1","states_raw":11,"states":8,"terms_checked":24,"terms_matched":24,"claims":[{"claim":0,"order":6,"from":9,"status":"PROVED","how":"defect vector is 0 after 2 steps","primes":2}],"status":"PROVED"}
+{"id":"A222942.x","family":"new_values_1","states_raw":383,"states":7,"terms_checked":16,"terms_matched":16,"claims":[{"claim":0,"order":3,"from":6,"status":"PROVED","how":"defect vector is 0 after 2 steps","primes":2}],"status":"PROVED"}
+{"id":"A223056.x","family":"new_values_1","states_raw":8,"states":5,"terms_checked":17,"terms_matched":17,"claims":[{"claim":0,"order":4,"from":6,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A223057.x","family":"new_values_1","states_raw":16,"states":8,"terms_checked":15,"terms_matched":15,"claims":[{"claim":0,"order":6,"from":8,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A223382.x","family":"new_values_1","states_raw":11,"states":5,"terms_checked":17,"terms_matched":17,"claims":[{"claim":0,"order":4,"from":6,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A229454.x","family":"new_values_1","states_raw":10,"states":5,"terms_checked":21,"terms_matched":21,"claims":[{"claim":0,"order":4,"from":5,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A229455.x","family":"new_values_1","states_raw":19,"states":8,"terms_checked":19,"terms_matched":19,"claims":[{"claim":0,"order":6,"from":8,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A229474.x","family":"new_values_1","states_raw":15,"states":7,"terms_checked":19,"terms_matched":19,"claims":[{"claim":0,"order":4,"from":6,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A229475.x","family":"new_values_1","states_raw":32,"states":17,"terms_checked":18,"terms_matched":18,"claims":[{"claim":0,"order":8,"from":10,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A229504.x","family":"new_values_1","states_raw":10,"states":3,"terms_checked":22,"terms_matched":22,"claims":[{"claim":0,"order":2,"from":3,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A229507.x","family":"new_values_1","states_raw":108,"states":17,"terms_checked":15,"terms_matched":15,"claims":[{"claim":0,"order":8,"from":10,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A229508.x","family":"new_values_1","states_raw":288,"states":31,"terms_checked":15,"terms_matched":15,"claims":[{"claim":0,"order":12,"from":14,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":3}],"status":"PROVED"}
+{"id":"A229529.x","family":"new_values_1","states_raw":10,"states":5,"terms_checked":21,"terms_matched":21,"claims":[{"claim":0,"order":4,"from":6,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A229530.x","family":"new_values_1","states_raw":18,"states":9,"terms_checked":19,"terms_matched":19,"claims":[{"claim":0,"order":4,"from":6,"status":"PROVED","how":"defect vector is 0 after 2 steps","primes":2}],"status":"PROVED"}
+{"id":"A229531.x","family":"new_values_1","states_raw":36,"states":17,"terms_checked":17,"terms_matched":17,"claims":[{"claim":0,"order":12,"from":14,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":3}],"status":"PROVED"}
+{"id":"A229535.x","family":"new_values_1","states_raw":8,"states":5,"terms_checked":26,"terms_matched":26,"claims":[{"claim":0,"order":4,"from":5,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A229536.x","family":"new_values_1","states_raw":16,"states":8,"terms_checked":22,"terms_matched":22,"claims":[{"claim":0,"order":6,"from":9,"status":"PROVED","how":"defect vector is 0 after 2 steps","primes":2}],"status":"PROVED"}
+{"id":"A229573.x","family":"new_values_1","states_raw":13,"states":7,"terms_checked":28,"terms_matched":28,"claims":[{"claim":0,"order":4,"from":6,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A229574.x","family":"new_values_1","states_raw":26,"states":11,"terms_checked":28,"terms_matched":28,"claims":[{"claim":0,"order":4,"from":8,"status":"PROVED","how":"defect vector is 0 after 3 steps","primes":2}],"status":"PROVED"}
+{"id":"A229575.x","family":"new_values_1","states_raw":68,"states":12,"terms_checked":28,"terms_matched":28,"claims":[{"claim":0,"order":4,"from":8,"status":"PROVED","how":"defect vector is 0 after 3 steps","primes":2}],"status":"PROVED"}
+{"id":"A229576.x","family":"new_values_1","states_raw":187,"states":16,"terms_checked":27,"terms_matched":27,"claims":[{"claim":0,"order":4,"from":8,"status":"PROVED","how":"defect vector is 0 after 3 steps","primes":2}],"status":"PROVED"}
+{"id":"A229577.x","family":"new_values_1","states_raw":540,"states":20,"terms_checked":27,"terms_matched":27,"claims":[{"claim":0,"order":4,"from":8,"status":"PROVED","how":"defect vector is 0 after 3 steps","primes":2}],"status":"PROVED"}
+{"id":"A229580.x","family":"new_values_1","states_raw":6,"states":3,"terms_checked":22,"terms_matched":22,"claims":[{"claim":0,"order":2,"from":4,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A229583.x","family":"new_values_1","states_raw":20,"states":8,"terms_checked":16,"terms_matched":16,"claims":[{"claim":0,"order":4,"from":5,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A229584.x","family":"new_values_1","states_raw":39,"states":16,"terms_checked":15,"terms_matched":15,"claims":[{"claim":0,"order":6,"from":7,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A229588.x","family":"new_values_1","states_raw":19,"states":11,"terms_checked":20,"terms_matched":20,"claims":[{"claim":0,"order":4,"from":7,"status":"PROVED","how":"defect vector is 0 after 2 steps","primes":2}],"status":"PROVED"}
+{"id":"A229601.x","family":"new_values_1","states_raw":19,"states":10,"terms_checked":20,"terms_matched":20,"claims":[{"claim":0,"order":6,"from":8,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A229633.x","family":"new_values_1","states_raw":36,"states":15,"terms_checked":19,"terms_matched":19,"claims":[{"claim":0,"order":6,"from":10,"status":"PROVED","how":"defect vector is 0 after 4 steps","primes":2}],"status":"PROVED"}
+{"id":"A229638.x","family":"new_values_1","states_raw":12,"states":7,"terms_checked":25,"terms_matched":25,"claims":[{"claim":0,"order":6,"from":7,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A229679.x","family":"new_values_1","states_raw":15,"states":5,"terms_checked":21,"terms_matched":21,"claims":[{"claim":0,"order":3,"from":6,"status":"PROVED","how":"defect vector is 0 after 2 steps","primes":2},{"claim":1,"order":3,"from":6,"status":"PROVED","how":"defect vector is 0 after 2 steps","primes":2}],"status":"PROVED"}
+{"id":"A229682.x","family":"new_values_1","states_raw":163,"states":25,"terms_checked":15,"terms_matched":15,"claims":[{"claim":0,"order":12,"from":14,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":3}],"status":"PROVED"}
+{"id":"A229751.x","family":"new_values_1","states_raw":51,"states":20,"terms_checked":25,"terms_matched":25,"claims":[{"claim":0,"order":6,"from":12,"status":"PROVED","how":"defect vector is 0 after 5 steps","primes":2}],"status":"PROVED"}
+{"id":"A229752.x","family":"new_values_1","states_raw":130,"states":33,"terms_checked":24,"terms_matched":24,"claims":[{"claim":0,"order":6,"from":12,"status":"PROVED","how":"defect vector is 0 after 5 steps","primes":2}],"status":"PROVED"}
+{"id":"A229753.x","family":"new_values_1","states_raw":385,"states":53,"terms_checked":24,"terms_matched":24,"claims":[{"claim":0,"order":6,"from":12,"status":"PROVED","how":"defect vector is 0 after 5 steps","primes":2}],"status":"PROVED"}
+{"id":"A229754.x","family":"new_values_1","states_raw":1211,"states":67,"terms_checked":23,"terms_matched":23,"claims":[{"claim":0,"order":6,"from":12,"status":"PROVED","how":"defect vector is 0 after 5 steps","primes":2}],"status":"PROVED"}
+{"id":"A231125.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A231126.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A231134.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A231192.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A231213.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A231221.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A231257.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A231258.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A231264.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A231295.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A231296.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A231310.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A231337.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A231338.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A231356.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A231390.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A231397.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A231413.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A231420.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A231444.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A231445.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A231458.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A231464.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A232131.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A232138.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A238649.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A238906.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A238908.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A239150.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A239531.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A239532.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A240478.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A240479.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A240513.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A240631.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A240637.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A240638.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A240701.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A240778.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A240784.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A240888.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A241073.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A241103.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A241125.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A241133.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A241329.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A241345.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A241364.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A241371.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A241372.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A242234.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A242235.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A242236.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A242237.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A242238.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A242317.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A242318.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A242468.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A242578.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A242579.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A243027.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A243028.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A243029.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A243038.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A243039.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A243383.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A243384.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A243517.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A243518.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A243600.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A243601.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A243602.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A243635.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A243636.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A243637.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A243638.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A243722.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A243723.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A243724.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A243725.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A243726.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A243727.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A244177.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A244694.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A245160.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A245161.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A252689.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A252690.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A252691.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A252692.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A252693.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A252694.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A252712.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A252713.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A252714.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A252715.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A252716.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A252717.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A252718.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A252720.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A252721.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A252722.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A252723.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A252724.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A252725.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A252726.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A252854.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A252855.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A252856.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A252857.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A252945.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A252956.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A252963.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A252964.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A253018.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A253019.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A253020.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A253021.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A253030.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A267906.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A267913.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A268054.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A268069.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A268075.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A268256.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A268257.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A268321.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A268419.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A268952.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A273961.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A274067.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A274723.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A274729.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A274730.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A274745.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A274746.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A274750.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A274751.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A274798.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A274799.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A274800.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A274853.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A274854.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A274855.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A274890.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A274896.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A274897.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A274954.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A275038.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A275085.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A275126.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A275132.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A275133.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A275140.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A275141.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A275143.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A275144.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A275178.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A275179.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A275184.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A275185.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A275186.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A275187.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A275222.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A275230.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A275231.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A275260.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A275267.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A275268.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A275395.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A275402.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A275403.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A275404.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A275498.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A275499.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A275506.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A275507.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A275560.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A275561.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A275566.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A276243.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A276293.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A276294.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A276301.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A277653.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A277782.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A279128.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A279152.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A279162.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A279263.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A279300.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A279322.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A279378.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A279460.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A279523.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A279574.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A279575.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A279581.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A279651.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A279704.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A279705.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A279710.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A279736.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A279742.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A279851.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A279852.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A279866.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A279896.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A279971.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A279972.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A279978.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A280064.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A280118.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A280155.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A280174.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A280228.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A280279.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A280309.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A280392.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A280393.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A280400.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A280435.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A280436.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A280437.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A280438.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A280439.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A280481.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A280549.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A280550.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A280551.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A280552.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A280553.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A280599.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A280600.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A280669.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A280674.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A280853.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A280854.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A280896.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A280897.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A280955.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A281028.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A281050.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A281051.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A281057.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A281058.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A281074.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A281124.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A281133.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A281201.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A281202.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A281203.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A281204.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A281206.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A281207.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A281208.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A281209.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A281210.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A281211.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A281320.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A281321.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A281338.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A281339.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A281394.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A281401.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A281402.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A281464.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A281465.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A281470.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A281471.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A281472.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A281473.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A281474.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A281475.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A281600.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A281654.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A281710.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A281716.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A281760.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A281766.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A281832.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A281930.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A281982.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A282051.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A282125.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A282185.x","family":"new_values_1","status":"NO_MODEL"}
+{"id":"A283660.x","family":"new_values_1","status":"NO_MODEL"}

@@ -177,7 +177,8 @@ def ev(n):
             r=a.alg.torat(); v=Val()
             while r>1: r-=1; v=v*Val(alg=Alg.rat(r))
             if r==1: return v
-            if r<=0: raise ValueError('gamma neg')
+            if r.denominator==1: raise ValueError('gamma pole')
+            while r<0: v=v*Val(alg=Alg.rat(1/r)); r+=1   # Gamma(r) = Gamma(r+1)/r
             return v*Val(gam={r:1})
         if f in('sin','cos'):
             if a.alg.sg==0 or not(a.ex==0 and a.pi==1 and not a.gam and a.alg.israt()): raise ValueError('sin arg')

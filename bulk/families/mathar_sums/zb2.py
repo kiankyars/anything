@@ -216,7 +216,7 @@ def zeil(h,J,quick=True):
         if d.b==1 and d.a.degree()<=0:
             v=d.a[0] if d.a!=0 else fmpq(0)
             if int(v.denom())==1 and int(v)>=0: e=max(e,int(v))
-    if e<0: return None
+    if e<0: e=-1
     if e>60: raise Fail('deg X too big')
     # unknowns u_0..u_J, X_0..X_e
     cols=[p for p in Ps]
@@ -378,19 +378,21 @@ def reduce_(co,c,win,nb):
     return co,inh
 def decide(Pc,comps,plain,cap=12):
     """Pc dict shift i->QP (i=0..N). returns (R, m list, nb) : sum m_r(n) b(n+r)=0 for n>=nb, b=P a."""
-    N=max(Pc); nb=[max([c['n0'] for c in comps]+[n for _,n in plain]+[0])+N]
+    PP=[c.get('P',Pc) for c in comps]; QQ=[x[2] if len(x)>2 else Pc for x in plain]
+    N=max([max(p) for p in PP+QQ if p]+[0]); nb=[max([c['n0'] for c in comps]+[x[1] for x in plain]+[0])+N]
     win=max([N]+[c['J']-1 for c in comps])
     rows=[]; keys=[]
     def row(r):
         l=lin(1,r); vec={}; inh={}
         for ci,c in enumerate(comps):
-            co={i-r:RF(p(l)) for i,p in Pc.items()}
+            co={i-r:RF(p(l)) for i,p in PP[ci].items()}
             co,ih=reduce_(co,c,win,nb)
             for j,x in co.items():
                 if not x.iz(): vec[('s',ci,j)]=x
             for u in ih.values(): addU(inh,u,R1)
-        for u,_ in plain:
-            for i,p in Pc.items(): addU(inh,u.sh(i-r),RF(p(l)))
+        for pi,x in enumerate(plain):
+            u=x[0]
+            for i,p in QQ[pi].items(): addU(inh,u.sh(i-r),RF(p(l)))
         for k,u in inh.items(): vec[k]=u.R; nb[0]=max(nb[0],maxroot(u.R.b)+1)
         return vec
     E=[]   # echelon rows: (pivotkey, vec, comb)

@@ -16,7 +16,7 @@ for i in sorted(best):
         if r['fails']: nt+=' (all terms used have index >= offset); it fails at n = %s'%(','.join(map(str,r['fails'][:12])))
         if r.get('deffail'): nt+='; the formula used as basis does not give the published value at n = %s, there the published value was used'%(','.join(map(str,r['deffail'])))
         if r.get('sh'): nt+='; recurrence was shifted by %d so that the top index is n'%r['sh']
-        meth='creative telescoping: exact certificate(s) of order %s, boundary terms evaluated symbolically'%r['J'] if r['J'] else 'hypergeometric terms: quotients are rational functions, identity in Q(n) checked exactly'
+        meth='creative telescoping: exact certificate(s) of order %s, boundary terms evaluated symbolically'%r['J'] if r['J'] else ('generating function: P becomes a differential operator applied to the closed form of the %s in a differential ring over Q(x); the result is a polynomial'%('e.g.f.' if r.get('gf')=='egf' else 'g.f.')) if r.get('gf') else 'hypergeometric terms: quotients are rational functions, identity in Q(n) checked exactly'
         meth+='; the published operator reduces to 0 modulo the telescoped recurrences' if r['R']==0 else '; b(n)=P a(n) satisfies an exact recurrence of order %d and vanishes at enough initial n'%r['R']
         meth+=' for n >= %d; n = %d..%d checked directly'%(r['nb'],r['start'],r['top'])
         out.append(dict(id=A,family='mathar_sums',status='PROVED',claim=txt,basis=('NAME: ' if r['tag']=='N' else 'FORMULA line: ')+r['line'],method=meth,terms_checked=r['nt'],terms_matched=r['matched'],note=nt+(('; '+r['note']) if r.get('note') else '')))

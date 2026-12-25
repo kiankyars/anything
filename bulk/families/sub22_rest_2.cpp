@@ -25,6 +25,18 @@ struct SH{ size_t operator()(const S&s)const{ const u64*p=(const u64*)&s; u64 h=
 typedef function<int(int,int,int,int)> F4;           // f(x00,x01,x10,x11)
 typedef function<bool(int,int)> Rel;                 // rel(first,second): first = left / upper / upper left / upper right block
 struct Rule{ int K=0,q=0; bool transp=false; F4 ok,fh,fv; Rel rh,rv,rd,ra; bool equal=false,lex=false,intro=false,all=false; long shift=1; };
+// exact partition refinement as lumpRight in tm.hpp, but the layers (cell position modulo K) are swept in the order last..first, so that one round carries the information through a whole row
+static Automaton lumpSweep(const Automaton&A,int K,const vector<int>&layer,vector<int>&newLayer){
+  size_t d=A.size(); vector<int> c(d); vector<vector<int>> by(K); { map<pair<i64,int>,int> m; for(size_t i=0;i<d;i++){ by[layer[i]].push_back(i); c[i]=m.emplace(make_pair(A.fin[i],layer[i]),(int)m.size()).first->second; } }
+  size_t nc=0; vector<pair<int,i64>> t; vector<i64> sig;
+  while(true){ int next=0; for(int L=K-1;L>=0;L--){ unordered_map<vector<i64>,int,VecHash> m; m.reserve(by[L].size()); for(int i:by[L]){ t.clear(); for(auto&e:A.M[i]) t.push_back({L==K-1?c[e.first]:c[e.first],e.second}); sort(t.begin(),t.end()); sig.clear(); sig.push_back(c[i]); for(size_t j=0;j<t.size();){ size_t k=j; i64 w=0; while(k<t.size()&&t[k].first==t[j].first) w+=t[k++].second; sig.push_back(t[j].first); sig.push_back(w); j=k; }
+        auto it=m.find(sig); if(it==m.end()) it=m.emplace(sig,next++).first; t.clear(); c[i]=-1-it->second; } for(int i:by[L]) c[i]=-1-c[i]; }
+    if((size_t)next==nc) break; nc=next; }
+  Automaton B; B.n0=A.n0; B.start.assign(nc,0); B.fin.assign(nc,0); B.M.resize(nc); newLayer.assign(nc,0); vector<char> done(nc,0);
+  for(size_t i=0;i<d;i++){ B.start[c[i]]+=A.start[i]; if(!done[c[i]]){ done[c[i]]=1; newLayer[c[i]]=layer[i]; B.fin[c[i]]=A.fin[i]; map<int,i64> r; for(auto&e:A.M[i]) r[c[e.first]]+=e.second; for(auto&x:r) B.M[c[i]].push_back({x.first,x.second}); } } return B; }
+static vector<int> layersOf(const Automaton&A,int K){ vector<int> l(A.size(),-1),q; for(size_t i=0;i<A.size();i++) if(A.start[i]){ l[i]=0; q.push_back(i); } for(size_t h=0;h<q.size();h++) for(auto&e:A.M[q[h]]) if(l[e.first]<0){ l[e.first]=(l[q[h]]+1)%K; q.push_back(e.first); } return l; }
+static Automaton reducedLayered(Automaton A,int K){ A=trimmed(A); if(!A.size()) return A; vector<int> l=layersOf(A,K),l2; for(int x:l) if(x<0) return reduced(A);
+  for(int round=0;round<6&&A.size();round++){ size_t d=A.size(); A=lumpSweep(A,K,l,l2); for(int&x:l2) x=(K-x)%K; A=lumpSweep(transposed(A),K,l2,l); A=transposed(A); for(int&x:l) x=(K-x)%K; if(A.size()==d) break; } return A; }
 static Automaton rowAutomaton(const Rule&R,size_t maxStates){
   int K=R.K,q=R.q; int N=q*q*q*q; vector<char> ok(N,1); vector<int> fhv(N,0),fvv(N,0); vector<int> vals;
   bool useV=R.rv||R.rd||R.ra||R.lex, useH=(bool)R.rh, sameF=!R.fh; F4 fh=R.fh?R.fh:R.fv;
@@ -43,10 +55,13 @@ static Automaton rowAutomaton(const Rule&R,size_t maxStates){
   // is possible (all such row ends become one state "last", st = 3, which counts once in fin and has no successor).
   auto msk=[&](const vector<vector<char>>&t){ vector<int> r(m+1,0); for(int i=1;i<=m;i++)for(int x=1;x<=m;x++) if(t[i][x]) r[i]|=1<<x; return r; }; auto MH=msk(TH),MV=msk(TV),MD=msk(TD),MA=msk(TA); bool merge=!R.lex&&!R.equal&&m<=24&&(useV||useH);
   vector<int> att2(q*q,0),attf(q*q*q,0),atth(q*q*q,0); if(merge) for(int i=0;i<N;i++) if(ok[i]){ att2[i/(q*q)]|=1<<fvv[i]; attf[i/q]|=1<<fvv[i]; atth[i/q]|=1<<fhv[i]; }
-  auto canon=[&](S&t)->bool{ if(!merge) return true; if(t.j==0){ if(t.st<1||!useV) return true; if(t.st==1&&cap==2&&K<2) return true; if(t.st<2) return true;
-      int8_t g2[8]={0}; for(int b=0;b<K-1;b++){ int g=t.g[b]; auto sig=[&](int x){ u64 s=0; if(hasV) s=MV[x]&att2[t.w[b]*q+t.w[b+1]]; if(hasD) s=s*0x100003+(b+2<K?(MD[x]&att2[t.w[b+1]*q+t.w[b+2]]):0); if(hasA) s=s*0x100003+(b>=1?(MA[x]&att2[t.w[b-1]*q+t.w[b]]):0); return s; };
-        if(hasV&&!(MV[g]&att2[t.w[b]*q+t.w[b+1]])){ int8_t mx=t.mx; memset(&t,0,sizeof(S)); t.st=3; t.mx=mx; return true; } u64 s=sig(g); int x=1; while(sig(x)!=s) x++; g2[b]=x; } memcpy(t.g,g2,8); return true; }
-    if(t.st>=1&&t.j>=1){ int c3=(t.z*q+t.w[t.j])*q+t.w[t.j-1]; int b=t.j-1; int av=attf[c3],ah=atth[c3]; if(useH&&b>=1){ if(!(MH[t.hl]&ah)) return false; int x=1; while((MH[x]&ah)!=(MH[t.hl]&ah)) x++; t.hl=x; }
+  // settle(t,b): block b of the current row is complete and all cells that the blocks below it need are known: replace g[b]; rt = 1 (used for this only when merging) means
+  // "no further row is possible": then the values g and the cells of the current row that are left of the last one are not needed any more and are set to 0.
+  auto settle=[&](S&t,int b){ if(t.rt) return; int g=t.g[b]; int V=att2[t.w[b]*q+t.w[b+1]],D=(hasD&&b+2<K)?att2[t.w[b+1]*q+t.w[b+2]]:0,E=(hasA&&b>=1)?att2[t.w[b-1]*q+t.w[b]]:0;
+    if((hasV&&!(MV[g]&V))||(D&&!(MD[g]&D))||(E&&!(MA[g]&E))){ t.rt=1; return; } int x=1; while((hasV&&(MV[x]&V)!=(MV[g]&V))||(MD[x]&D)!=(MD[g]&D)||(MA[x]&E)!=(MA[g]&E)) x++; t.g[b]=x; };
+  auto settleAll=[&](S&t){ if(!merge||!useV||t.st<1||t.j<2) return; int b=t.j-2; if(hasD){ if(b>=1) settle(t,b-1); if(t.j==K) settle(t,b); } else settle(t,b); if(t.rt){ for(int x=0;x<=b;x++){ t.g[x]=0; t.w[x]=0; } } };
+  auto canon=[&](S&t)->bool{ if(!merge) return true; if(t.j==0) return true;
+    if(t.st>=1){ int c3=(t.z*q+t.w[t.j])*q+t.w[t.j-1]; int b=t.j-1; int av=attf[c3],ah=atth[c3]; if(useH&&b>=1){ if(!(MH[t.hl]&ah)) return false; int x=1; while((MH[x]&ah)!=(MH[t.hl]&ah)) x++; t.hl=x; }
       if(t.st>=2){ int a=av; if(hasD&&b>=1){ a&=MD[t.gz]; int x=1; while((MD[x]&av)!=(MD[t.gz]&av)) x++; t.gz=x; } if(hasV) a&=MV[t.g[b]]; if(hasA&&b+1<=K-2) a&=MA[t.g[b+1]]; if(!a) return false; } else if(!av) return false; }
     return true; };
   Automaton C=build<S,SH>(0,st,[&](const S&k,auto emit){ int j=k.j; if(k.st==3) return; for(int v=0;v<q;v++){ S t=k; if(R.intro){ if(v>k.mx) break; if(v==k.mx) t.mx++; }
@@ -55,11 +70,11 @@ static Automaton rowAutomaton(const Rule&R,size_t maxStates){
         if(useH&&b>=1&&!TH[k.hl][h]) continue;
         if(k.st>=2){ if(hasV&&!TV[k.g[b]][f]) continue; if(hasD&&b>=1&&!TD[k.gz][f]) continue; if(hasA&&b+1<=K-2&&!TA[k.g[b+1]][f]) continue; }
         if(R.lex){ if(k.st>=2&&k.rt){ if(f<k.g[b]) continue; if(f>k.g[b]) t.rt=0; } if(b>=1&&(k.tie>>(b-1)&1)){ if(k.g[b-1]>f) continue; if(k.g[b-1]<f) t.tie&=~(1<<(b-1)); } }
-        if(hasD) t.gz=k.g[b]; if(useV) t.g[b]=f; if(useH) t.hl=h; }
-      t.z=k.st>=1?k.w[j]:0; t.w[j]=v; t.j=j+1; if(t.j==K){ t.j=0; t.st=min<int>(k.st+1,cap); t.z=t.gz=t.hl=0; t.rt=(R.lex&&t.st>=2)?1:0; if(!hasD&&!hasV&&!R.lex&&K>=2) t.g[0]=0; /* leftmost block value is not used by the antidiagonal rule alone */ }
+        if(hasD) t.gz=k.g[b]; if(useV) t.g[b]=(merge&&k.rt)?0:f; if(useH) t.hl=h; }
+      t.z=k.st>=1?k.w[j]:0; t.w[j]=v; t.j=j+1; settleAll(t); if(t.j==K&&merge&&t.rt){ int8_t mx=t.mx; memset(&t,0,sizeof(S)); t.st=3; t.mx=mx; emit(t,1); continue; } if(t.j==K){ t.j=0; t.st=min<int>(k.st+1,cap); t.z=t.gz=t.hl=0; t.rt=(R.lex&&t.st>=2)?1:0; if(!hasD&&!hasV&&!R.lex&&K>=2) t.g[0]=0; /* leftmost block value is not used by the antidiagonal rule alone */ }
       if(canon(t)) emit(t,1); } },
     [&](const S&k)->i64{ return k.j==0&&(!R.all||k.mx==q); },maxStates);
-  if(getenv("DEBUGSTATES")) cerr<<"cell states "<<C.size()<<" cpu "<<clock()/1e6<<endl; if(C.overflow) return C; C=reduced(C); if(getenv("DEBUGSTATES")) cerr<<"reduced "<<C.size()<<" cpu "<<clock()/1e6<<endl;
+  if(getenv("DEBUGSTATES")) cerr<<"cell states "<<C.size()<<" cpu "<<clock()/1e6<<endl; if(C.overflow) return C; C=reducedLayered(C,K); if(getenv("DEBUGSTATES")) cerr<<"reduced "<<C.size()<<" cpu "<<clock()/1e6<<endl;
   // M = C^K on the states met at row ends
   Automaton A; A.n0=-R.shift; vector<int> id(C.size(),-1),q2; auto get=[&](int x){ if(id[x]<0){ id[x]=q2.size(); q2.push_back(x);} return id[x]; };
   for(size_t i=0;i<C.size();i++) if(C.start[i]) get(i);

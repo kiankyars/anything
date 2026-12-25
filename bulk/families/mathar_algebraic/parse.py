@@ -2,7 +2,7 @@ import re
 from fractions import Fraction as Fr
 FUN={'sqrt','exp','log','ln','sin','cos','tan','sinh','cosh','tanh','atan','arctan','asin','arcsin','asinh','arcsinh','arccosh','atanh','arctanh','acos','arccos',
  'besseli','besselj','bessel_i','bessel_j','hypergeom','hypergeometric','hypergeometricpfq','serreverse','revert','reversion','series_reversion','seriesreversion','sech','csch','sec','csc','cot','coth',
- 'binomial','2f1','3f2','1f1','0f1','1f0','4f3','2f0','1f2','diff'}
+ 'erf','int','elliptick','elliptice','binomial','2f1','3f2','1f1','0f1','1f0','4f3','2f0','1f2','diff'}
 TOK=re.compile(r'\s*(?:([234501]F[01234])(?=\s*[\(\[])|(\d+\.\d+)|(\d+)|([A-Za-z_][A-Za-z_]*[0-9]*(?:_[A-Za-z0-9]+)*)|(\*\*|\^|[-+*/()\[\]{},;=!\']))')
 class PE(Exception): pass
 def tokenize(s,names):

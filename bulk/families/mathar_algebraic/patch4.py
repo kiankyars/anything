@@ -1,0 +1,8 @@
+s=open('ev.py').read()
+s=s.replace("a0=sorted(t-(_m.ceil(t)-1) for t in a);","a0=sorted(t-(_m.ceil(t)-1)-(NA if t.denominator>1 else 0) for t in a);")
+s=s.replace("if any(t<=0 for t in a+b) or any(t>NB+1 for t in b)","if any(t<=0 for t in b) or any(t<q for t,q in zip(sorted(a),a0)) or any(t>NB+1 for t in b)")
+s=s.replace("RADS=[]  ","NA=0\nRADS=[]  ",1)
+open('ev.py','w').write(s)
+s=open('main.py').read()
+s=s.replace("        raw=defs_in(full); consts={}","        import ev as _ev; _ev.NA=1 if re.search(r'Elliptic|\\[\\s*-|\\(\\s*-\\s*\\d+/\\d+\\s*,',full) else 0\n        raw=defs_in(full); consts={}")
+open('main.py','w').write(s)

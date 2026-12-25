@@ -89,6 +89,7 @@ inline map<string,Spec> loadSpecs(const string&file){ map<string,Spec> R; ifstre
 // Compare with the OEIS data, then prove every claim. Prints one JSON line. Automaton A must give a(n) for n>=A.n0; A.n0 may be larger than the offset only if small n are degenerate.
 inline bool report(const Spec&s,Automaton A,const string&family,ostream&os=cout){
   size_t raw=A.size(); if(A.overflow){ os<<"{\"id\":\""<<s.id<<"\",\"family\":\""<<family<<"\",\"status\":\"TOO_BIG\"}"<<endl; return false; }
+  if(const char*dp=getenv("TM_DUMP")){ ofstream o(string(dp)+"/"+s.id+".aut"); o<<A.n0<<" "<<A.size()<<"\n"; for(size_t i=0;i<A.size();i++){ o<<A.start[i]<<" "<<A.fin[i]; for(auto&e:A.M[i]) o<<" "<<e.first<<":"<<e.second; o<<"\n"; } }
   A=reduced(A); int cnt=0,matched=0; long bad=-1; const auto P=primes(2); long upto=s.offset+(long)s.terms.size()-A.n0; if(upto>0&&A.size()){ auto t1=termsmod(A,upto,P[0]),t2=termsmod(A,upto,P[1]); for(size_t i=0;i<s.terms.size();i++){ long n=s.offset+i; if(n<A.n0) continue; cnt++; long j=n-A.n0; if(t1[j]==strmod(s.terms[i],P[0])&&t2[j]==strmod(s.terms[i],P[1])) matched++; else if(bad<0) bad=n; } }
   if(!A.size()) /*size0: no way to finish, so a(n)=0*/ for(size_t i=0;i<s.terms.size();i++){ long n=s.offset+i; if(n<A.n0) continue; cnt++; if(s.terms[i]=="0") matched++; else if(bad<0) bad=n; }
   os<<"{\"id\":\""<<s.id<<"\",\"family\":\""<<family<<"\",\"states_raw\":"<<raw<<",\"states\":"<<A.size()<<",\"terms_checked\":"<<cnt<<",\"terms_matched\":"<<matched; if(bad>=0) os<<",\"first_mismatch\":"<<bad;

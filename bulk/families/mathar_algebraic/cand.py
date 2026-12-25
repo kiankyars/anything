@@ -9,10 +9,24 @@ KNOWN['A002212']='(1-x-sqrt(1-6*x+5*x^2))/(2*x)'
 KNOWN={k:v for k,v in KNOWN.items() if v}
 CONJ=re.compile(r'[Cc]onjectur|[Ee]mpiric|[Aa]pparently|[Ii]t seems|[Aa]ppears')
 def norm(t):
-    t=re.split(r'\s+-\s+_|\s*\[?_[A-Z]|\. - ',t)[0]
+    t=re.split(r'\s+-\s+_|(?<=[\s\[(.,])_[A-Z][a-z.]|\. - ',t)[0]
+    t=re.sub(r'\b(?:BesselI|Bessel_I|I)_(\d+)\s*\(',r'BesselI(\1,',t); t=re.sub(r'\bBesselJ_(\d+)\s*\(',r'BesselJ(\1,',t)
     t=t.replace('{','(').replace('}',')').replace('−','-').replace('Sqrt','sqrt').replace('Exp[','exp[').replace('·','*').replace('√','sqrt')
     t=t.replace('E^','exp(1)^') if 'E^' in t and False else t
     return t
+IMP={'A001764':'Y=1+x*Y^3','A002293':'Y=1+x*Y^4','A002294':'Y=1+x*Y^5','A002295':'Y=1+x*Y^6','A002296':'Y=1+x*Y^7','A007556':'Y=1+x*Y^8','A004148':'Y=1+x*Y+x^2*Y*(Y-1)'}
+def imps_in(t,var):
+    """implicitly defined auxiliary functions: list of (name, equation text)"""
+    out=[]
+    for m in re.finditer(r'(?:where|with|and|satisf(?:ies|y|ying)|given by|defined by|,)\s+(?=[-+(\dA-Za-z])',t):
+        x=t[m.end():]
+        if '=' not in x[:200]: continue
+        x=re.sub(r'^([A-Za-z])\s*=\s*\1\(\w\)\s*(?:,\s*the g\.f\.[^,]*,)?\s*(?:satisfies|is given by|is defined by)\s*','',x)
+        x=re.sub(r'^([A-Za-z])\(\w\)\s*(?:satisfies|is given by|is defined by)\s*','',x)
+        for nm in dict.fromkeys(re.findall(r'(?<![A-Za-z])([A-Za-z])(?![A-Za-z])',x[:120])):
+            if nm in (var,'e','i'): continue
+            out.append((nm,x))
+    return out
 def defs_in(t):
     """definitions like C(x)=..., C = ... , c(x) is the g.f. of A000108"""
     D={}
@@ -41,6 +55,7 @@ def candidates(r):
         starts=[]
         for m in re.finditer(r'(?:[Ee]xpansion|[Ss]eries expansion|[Cc]oefficients in the expansion) of\s+(?:the\s+)?(?:(?:[EeOo]\.\s?)?[Gg]\.\s?f\.:?|exponential generating function|generating function)?\s*:?',t): starts.append(m.end())
         for m in re.finditer(r'(?:[Gg]\.\s?[Ff]\.?|[Gg]enerating function|G\.f)\s*(?:\([^)]*\))?\s*(?:is|are|for this sequence is|for offset \d+|\(offset \d+\)|with offset \d+|with interpolated zeros)?\s*(?::|=|,|;)*\s*',t): starts.append(m.end())
+        for m in re.finditer(r'(?:[Gg]\.\s?[Ff]\.?|[Gg]enerating function)\s*:?=?\s*(?=\()',t): starts.append(m.end())
         for m in re.finditer(r'[Ss]atisf(?:ies|y|ying)\s*(?:the (?:functional |algebraic |quadratic |cubic )?(?:equation|identity|relation))?\s*:?\s*',t): starts.append(m.end())
         for m in re.finditer(r'(?:^|[\s,;:(])(?:[A-Za-z](?:\([xztqyu]\))?)\s*(?::=|=)\s*',t): starts.append(m.end())
         for m in re.finditer(r'(?:^|[\s,;:(])(?=[A-Za-z]\([xztqyu]\)\s*=)',t): starts.append(m.end())
