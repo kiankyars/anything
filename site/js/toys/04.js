@@ -5,10 +5,10 @@ const LINES = { 4: 4, 5: 5, 6: 6, 7: 7, 8: 12, 9: 9, 10: 13, 11: 11, 12: 18 };
 // The only place that knows how data.json is laid out. lines[n]: fewest lines for n birds; plans[n]: the calls, round by round, that need no more lines than that;
 // kinds[n]: how many really different networks need no more lines; every[n]: all of them, as plans; ways[n]: number of best ways with 2n - 4 calls (not in the data; up
 // to 7 birds we count them right here). fresh: the sizes whose number is new. A new number is believed only if the data also counts all best networks, because that count
-// comes from the finished and repeated search; every other number goes to "open": so many lines are enough, but nobody has settled whether fewer could do.
+// comes from the finished and repeated search, or if it is marked as settled; every other number goes to "open": so many lines are enough, but nobody has settled whether fewer could do.
 // near: the best try with one line less than the new number, its birds renamed in the order in which they stand in the ring; "bird" never hears the news of "misses".
 const nearMiss = m => { if (!m) return null; const angle = m.xy.map(([x, y]) => (Math.atan2(x - .5, .5 - y) + 2 * Math.PI) % (2 * Math.PI)), place = angle.map(a => angle.filter(x => x < a).length); return { ...m, plan: m.schedule.map(r => r.map(c => c.map(b => place[b]))), bird: place[m.bird], misses: place[m.misses] }; };
-const read = d => { const rows = (d?.table || []).filter(r => r.n > 3), by = f => Object.fromEntries(rows.map(r => [r.n, f(r)])), sure = r => r.status === 'known' || r.status === 'new' && r.networks > 0;
+const read = d => { const rows = (d?.table || []).filter(r => r.n > 3), by = f => Object.fromEntries(rows.map(r => [r.n, f(r)])), sure = r => r.status === 'known' || r.status === 'new' && (r.networks > 0 || r.settled);
   return { lines: { ...LINES, ...by(r => r.lines) }, plans: by(r => r.schedule), fresh: rows.filter(r => r.status === 'new' && sure(r)).map(r => r.n), open: rows.filter(r => !sure(r)).map(r => r.n), kinds: by(r => r.networks), ways: { ...d?.ways }, near: nearMiss(d?.near_miss13),
     every: d?.all13 ? { 13: d.all13.map(s => s.split('|').map(round => round.match(/../g).map(call => [...call].map(b => parseInt(b, 16))))) } : {} }; };
 
@@ -248,6 +248,6 @@ Checks['04'] = async (data, say, { fmt, wait }) => {
   const few = [4, 5, 6, 7, 8, 9]; ok = sizes.every(n => fewest(n).length === 2 * n - 4 && done(n, fewest(n))); for (const n of few) { const [w, tried] = await ways(n, 2 * n - 5, wait); ok &&= w === 0 && tried > 0; }
   await say(`The other game, fewest calls: twice the number of birds, minus 4, is enough for 4 to ${top} birds. For 4 to 9 birds, one call less was tried in every order and never works.`, ok);
   const old = sizes.filter(n => ![...trees13, 10, ...sums, ...known.fresh, ...known.open].includes(n));
-  await say(`Not checked here: that the list of ${fmt(best13.length)} is complete, and the older number for ${and(old)} birds.${known.open.map(n => ` For ${n} birds ${known.lines[n]} lines are enough. Whether fewer could do is not settled yet.`).join('')}`);
+  await say(`Not checked here: that the list of ${fmt(best13.length)} is complete, and the older number for ${and(old)} birds.${known.open.map(n => ` For ${n} birds ${known.lines[n]} lines are enough. Whether fewer could do is not settled yet.`).join('')}${data.search17 ? ` For 17 birds a larger computer went through all ${fmt(data.search17.networks)} networks with 19 lines. None works.` : ''}`);
 };
 }

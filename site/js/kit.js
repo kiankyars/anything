@@ -62,5 +62,5 @@ const sound = () => {
     drum: (f, t = ctx.currentTime, gain = .5) => { const o = tone(f * 1.9, t, .22, gain); o.frequency.setValueAtTime(f * 1.9, t); o.frequency.exponentialRampToValueAtTime(f, t + .06); } };
 };
 window.Kit = { C, reduced, el, button, btns, stepper, choice, slider, canvas, loop, wait, fmt, rng, sound };
-window.Toys = {}; window.Checks = {}; window.Data = {};
+window.Toys = {}; window.Figs = {}; window.Checks = {}; window.Data = {};
 }

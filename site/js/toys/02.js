@@ -204,7 +204,7 @@ Toys['02'] = (root, data, kit) => {
   let mode = 'play', sure = false;
   const go = (to, a) => {
     calm(); mode = to; sure = false; ring.el.hidden = to !== 'play'; form.hidden = to !== 'names'; desk.hidden = to !== 'pass'; card.hidden = !['mix', 'ask', 'tell'].includes(to); size.hidden = ruleBtns.hidden = law.hidden = to !== 'play' && to !== 'names'; small.hidden = to !== 'names' && to !== 'pass';
-    const back = () => button('Back to the doves', () => { go('play'); fresh(); }, 'alt'); small.textContent = to === 'names' ? 'Leave one side empty for somebody who comes alone. The names never leave this device.' : 'Nothing is stored or sent. If this page is closed or reloaded, the draw is gone.';
+    const back = () => button('Back to the doves', () => { go('play'); fresh(); }, 'alt'); small.textContent = to === 'names' ? 'Leave one side empty for somebody who comes alone. The names never leave this device.' : 'The draw is not stored or sent. If this page is closed or reloaded, the draw is gone.';
     if (to === 'play') bar.replaceChildren(drawIt, slim(button('10,000 tries', many)), slim(button(party ? 'Your party' : 'Use it for real', () => go(party ? 'pass' : 'names'), 'alt')));
     if (to === 'names') { drawForm(); tell('Who is coming? Couples share a line.'); bar.replaceChildren(button('Into the hat', intoHat, 'gold'), back()); }
     if (to === 'mix') { const me = turn; tell('Names in, shake, look, and again until the draw is fair.'); card.replaceChildren(move(icon(santa, 150), ['rotate(0)', 'rotate(-14deg)', 'rotate(14deg)', 'rotate(0)'], 260, 5)); bar.replaceChildren(); setTimeout(() => { if (me === turn) go('pass'); }, reduced ? 300 : 1300); }

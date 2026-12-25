@@ -27,6 +27,22 @@ $$('canvas[data-k]').forEach(Sampler.drawMotif); $$('canvas[data-scene]').forEac
   fir.addEventListener('click', e => { const b = fir.getBoundingClientRect(); location.hash = (e.clientY - b.top) / b.height < .2 ? 'star' : 'lights'; });
 }
 
+/* ---------- which day is today, and what has been opened ---------- */
+const DAYS = $$('.day').length, opened = new Set();
+try { JSON.parse(localStorage.getItem('opened') || '[]').forEach(id => opened.add(id)); } catch { /* no memory here: the marks last until the page is closed */ }
+const christmasDay = (d = new Date()) => { const m = d.getMonth(), t = d.getDate(); return m === 11 && t > 24 ? t - 24 : m === 0 && t < 6 ? t + 7 : 0; };   // 25 December is 1, 5 January is 12
+const mark = () => {
+  const n = christmasDay(), row = n && $(`#home .verses a[href="#day-${n}"]`), line = $('.today'); line.hidden = !n; $$('.now').forEach(e => e.remove());
+  if (n) {
+    const day = $('#day-' + n + ' .when').textContent.replace('On the', 'Today is the'), name = $('strong', row).textContent;
+    line.replaceChildren(day + '. ', el('a', { href: '#day-' + n }, 'Open ' + name[0].toLowerCase() + name.slice(1))); $('strong', row).before(el('b', { class: 'now' }, 'Today'));
+  }
+  $$('#home .verses a').forEach(a => { const o = opened.has(a.hash.slice(1)); a.classList.toggle('opened', o); if (o) a.setAttribute('aria-description', 'opened'); });
+  const c = $('.count'); c.hidden = !opened.size; c.textContent = opened.size < DAYS ? `Opened so far: ${opened.size} of ${DAYS}. A gold stitch marks them.` : 'All fourteen are open. Merry Christmas.';
+};
+const note = id => { if (opened.has(id)) return; opened.add(id); try { localStorage.setItem('opened', JSON.stringify([...opened])); } catch { /* as above */ } };
+document.addEventListener('visibilitychange', () => { if (!document.hidden) mark(); }); mark();
+
 /* ---------- loading and routing ---------- */
 const got = {};
 const load = src => got[src] ||= new Promise((ok, no) => { const s = document.createElement('script'); if (window.PACK && PACK[src]) { s.textContent = PACK[src]; document.head.append(s); ok(); return; } s.src = src; s.onload = ok; s.onerror = () => { delete got[src]; no(new Error('could not load ' + src)); }; document.head.append(s); });
@@ -35,12 +51,18 @@ const mount = async (page, key) => {
   const box = $('.toy', page); if (!box) return; box.replaceChildren(el('div', { class: 'in' }, el('p', { class: 'wait' }, 'Unwrapping…')));
   try { await load(`data/${key}.js`); await load(`js/toys/${key}.js`); if (page.hidden) return; const inner = el('div', { class: 'in' }); box.replaceChildren(inner); const c = await Toys[key](inner, Data[key], Kit); if (page.hidden) c?.(); else cleanup = c; }
   catch (e) { console.error(e); box.replaceChildren(el('div', { class: 'in' }, el('p', { class: 'wait' }, 'This part could not start here. The facts below do not depend on it.'))); }
+  if (!page.hidden) figure(page, key);
+};
+// the picture that shows why is complete as it stands in the page; some also move or answer to a tap
+const figure = async (page, key) => {
+  const f = $('figure.why[data-js]', page); if (!f) return;
+  try { await load(`js/figs/${key}.js`); if (page.hidden) return; f.saved ??= f.innerHTML; f.innerHTML = f.saved; const c = Figs[key](f, Data[key], Kit), before = cleanup; f.classList.add('live'); cleanup = () => { before?.(); c?.(); }; } catch (e) { console.error(e); }
 };
 const show = id => {
   if (id === now) return; const page = id ? document.getElementById(id) : null, isDay = page?.classList.contains('day'); if (now === '' ) homeY = scrollY;
   cleanup?.(); cleanup = null; $$('.day').forEach(d => { d.hidden = d !== page; if (d !== page) $('.toy', d)?.replaceChildren(); }); $('#home').hidden = !!isDay; now = isDay ? id : '';
   document.title = isDay ? $('h1', page).textContent : 'The twelve days';
-  if (isDay) { Sampler.leave(); scrollTo(0, 0); mount(page, page.dataset.key); $('h1', page).focus({ preventScroll: true }); } else { Sampler.raise(null); scrollTo(0, homeY); Sampler.paint(); }
+  if (isDay) { note(id); Sampler.leave(); scrollTo(0, 0); mount(page, page.dataset.key); $('h1', page).focus({ preventScroll: true }); } else { mark(); Sampler.raise(null); scrollTo(0, homeY); Sampler.paint(); }
 };
 const go = () => {
   const id = location.hash.slice(1), k = id.match(/^day-(\d+)$/)?.[1];

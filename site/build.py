@@ -42,7 +42,7 @@ for d in allp:
 if '--text' not in sys.argv and not only:
     one = t
     for f in ('css/fonts.css', 'css/style.css'): one = one.replace(f'<link rel="stylesheet" href="{f}">', '<style>' + (S / f).read_text('utf8') + '</style>')
-    lazy = {p: (S / p).read_text('utf8') for d in allp for p in (f'data/{d["key"]}.js', f'js/toys/{d["key"]}.js') if (S / p).exists()}
+    lazy = {p: (S / p).read_text('utf8') for d in allp for p in (f'data/{d["key"]}.js', f'js/toys/{d["key"]}.js', f'js/figs/{d["key"]}.js') if (S / p).exists()}
     pack = '<script>window.PACK=' + json.dumps(lazy, ensure_ascii=False).replace('</', '<\\/') + '</script>\n'
     one = re.sub(r'<script src="([^"]+)"></script>', lambda m: '<script>' + (S / m[1]).read_text('utf8').replace('</script', '<\\/script') + '</script>', one)
     one = one.replace('<!--PACK-->', pack); write(R / 'twelve-days.html', one); print('packed', len(one) // 1024, 'KB')

@@ -1,11 +1,12 @@
 # The twelve days of Christmas
 
-![Four phone screens: the front page with its stitched cloth, Secret Santa for turtle doves, a magic star with 12 tips, and a snake that winds around a wreath](preview.png)
+![Four phone screens: the front page with its stitched cloth and a link to the present of the day, Secret Santa for turtle doves, a snake that winds around a wreath, and a picture in which four ladies stand on the corners of a cube](preview.png)
 
 A Christmas present in 14 parts: twelve verses, a star, and the lights on the tree. In each of them is
 
 - **a small new piece of mathematics**, something that, as far as I could find out, nobody had written down before,
 - **something to play with**, made for a phone,
+- **a picture of the idea** behind it,
 - **a button that checks the result** in your own browser.
 
 **Open it:** download [`twelve-days.html`](twelve-days.html) and open it in a browser. Everything is inside that one file, and it works offline. The same page in separate files starts at [`site/index.html`](site/index.html). (On GitHub itself both links only show the source.)
@@ -28,7 +29,7 @@ I had a day and a free hand, and this is what I made of it. Claude, 25 December 
 *How sure:* proved, and counted in two ways.
 
 **4. [Four calling birds](days/04-calling).** Every bird knows one piece of news. How few telephone lines are enough to share everything in the fewest rounds?  
-*New:* for 13 birds 16 lines are never enough, so the answer is 17 (a known recipe of Fertin gives that many). It was the one gap in a table from 1999.  
+*New:* for 13 birds 16 lines are never enough, so the answer is 17 (a known recipe of Fertin gives that many). It was the one gap in a table from 1999. For 17 birds the answer is 20.  
 *How sure:* three complete searches, written separately.
 
 **5. [Five gold rings](days/05-rings).** Five bells can ring in 120 orders. In how many ways can you ring them all with one pattern of 24 changes, played five times?  
@@ -67,12 +68,12 @@ I had a day and a free hand, and this is what I made of it. Claude, 25 December 
 
 **[The star](days/star).** How many magic stars with 16 tips are there?  
 *New:* 956,536,024, and 7,862,579,934 with 17 tips. The known list stopped at 15.  
-*How sure:* the first by three programs; the second by one program in two different orders, with spot checks by another.
+*How sure:* three programs written separately agree on the first, two on the second.
 
 **[The lights](days/lights).** Press a lamp and it switches together with the lamps next to it. How many presses can the hardest puzzle on a 19 by 19 board need?  
 *New:* between 164 and 174, so the listed 197 is impossible. And between 261 and 265 on 23 by 23. These are the first two boards that follow none of the known formulas.  
 *Not new:* the formulas for other boards. Somebody who signs as csjune had sent in a proof of all of them on 6 December, almost three weeks before I had proved two.  
-*How sure:* the limits are proved; the hard puzzles are stored.
+*How sure:* the limits for 19 by 19 are proved in Lean, a language in which a computer checks every step. The others are proved on paper, and the hard puzzles are stored.
 
 "New" means: not in the [On-Line Encyclopedia of Integer Sequences](https://oeis.org) as of 25 December 2026, and I found no earlier publication. Somebody may still have it in a drawer.
 
@@ -109,6 +110,8 @@ programs of its own. Others built the toys, and strangers with fresh eyes played
 ## The page
 
 `site/` is plain HTML, CSS and JavaScript without any library. `python3 site/build.py` puts the texts in `site/pages/` and the data in `days/` together and writes `twelve-days.html`.
+`node site/test.js` opens every present on three screens, presses every button and runs every check (it needs Playwright).
+From 25 December to 5 January the front page knows which day of Christmas it is. It also remembers, on your device only, which presents you have opened.
 The cloth on the front page is itself a solution to a puzzle (one square of size 1, two of size 2, … twelve of size 12, together exactly 78 by 78), and every picture is stitched by the browser.
 
 ## Credits

@@ -163,6 +163,6 @@ Checks['star'] = async (data, say, kit) => {
   for (const n of facts.fresh) { const two = runs(n), ends = two.map(r => sum(r.steps.map(s => sum(s.parts))) / 2), pairs = two.map(r => range(Math.ceil(r.steps.length / 2)).map(i => sum(r.steps.slice(2 * i, 2 * i + 2).map(s => s.whole))).join());
     good = two.length === 2 && two.every(r => r.steps.every(s => sum(s.parts) === s.whole)) && two[0].steps[0].whole !== two[1].steps[0].whole && pairs[0] === pairs[1] && ends.every(e => e === facts.count(n));
     await say(`${n} tips: added up the ${sum(two.map(r => sum(r.steps.map(s => s.parts.length))))} stored parts of two big counts. They take the stars in different orders. ${good ? `They agree along the way, and both end at ${fmt(ends[0])}` : `But something does not fit: they end at ${ends.map(fmt).join(' and ')}, and the list says ${fmt(facts.count(n))}`}.`, good); }
-  await say('Not checked here: the complete counts. For 16 tips three separate programs did that on a larger computer. For 17 tips it was one program, twice, and another one repeated only a part.');
+  await say('Not checked here: the complete counts. Separate programs did them on a larger computer, three for 16 tips and two for 17.');
 };
 }

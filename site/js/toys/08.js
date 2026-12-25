@@ -397,7 +397,7 @@ Checks['08'] = async (data, say, kit) => {
 
   const tick = await counter(`Now ${n} pints and any jugs. This takes a few seconds.`);
   const r = found[n] = await all_jugs(n, (pour, cases) => { tick.show(`Now ${n} pints and any jugs. Pour ${pour}: ${f(cases)} cases tried …`); return kit.wait(0); }); tick.end();
-  await tell(`${n} pints, any number of jugs of any sizes: ${f(r.arrangements)} arrangements, or ${f(r.cases)} cases with their shopping lists. The last new ones turn up at pour ${r.pours}. So no puzzle needs more than ${r.pours} pours.`,
+  await tell(`${n} pints, any number of jugs of any sizes: ${f(r.arrangements)} arrangements of the milk, or ${f(r.cases)} if different shopping lists count separately. Every puzzle is among them. The last new ones turn up at pour ${r.pours}. So no puzzle needs more than ${r.pours} pours.`,
     r.pours === claim.hardest && r.pours === top.best, `${claim.hardest} and ${top.best} pours`);
   await tell(`Those ${r.pours} pours take at least ${r.jugs} jugs. ${r.sets.length === 1 ? 'Only one choice' : r.sets.length + ' choices'} of ${r.jugs} can force them: ${r.sets.map(s => list(s.split(','))).join('; or ')}. A bigger jug counts as ${n}.`,
     r.jugs === claim.jugs_needed && r.sets.length === 1 && r.sets[0] === top.caps.join(), `${claim.jugs_needed} jugs: ${list(top.caps)}`);

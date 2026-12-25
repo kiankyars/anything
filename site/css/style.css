@@ -2,7 +2,7 @@
 :root{color-scheme:light dark;
   --ground:light-dark(#fff,#1a0b0f);--ink:light-dark(#2b1117,#f9eeee);--muted:light-dark(#6f4f56,#c7abb0);--line:light-dark(#ecdcde,#45262d);
   --cloth:light-dark(#a30f27,#7f0c20);--deep:light-dark(#7f0d22,#560615);--thread:#fffaf5;--link:light-dark(#a30f27,#ff9fab);
-  --ok:light-dark(#0f6b4f,#83d6b4);--felt:#0f4737;--felt-deep:#0a3529;--felt-light:#1c6a54;--gold:#f3b52f;
+  --ok:light-dark(#0f6b4f,#83d6b4);--felt:#0f4737;--felt-deep:#0a3529;--felt-light:#1c6a54;--gold:#f3b52f;--water:#5fb0e5;
   --title:"Jacquard 24","UnifrakturCook","Old English Text MT",serif;--text:"Schibsted Grotesk",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 /* the same colours for browsers from before 2024, which do not know light-dark() */
@@ -51,6 +51,11 @@ sup,sub{line-height:0;font-size:.72em}
 .verses canvas{width:72px;height:72px}
 .verses strong{display:block;font:400 28px/1 var(--title);color:var(--link)}
 .verses strong+span{display:block;margin-top:6px;font-size:16px;line-height:1.45}
+.hero .today{margin-top:16px;font-size:19px;line-height:1.4}.hero .today a{color:inherit;font-weight:700;text-decoration-thickness:2px;text-decoration-color:var(--gold)}
+.count{margin-top:12px;color:var(--muted);font-size:16px}
+.verses .now{display:table;margin-bottom:7px;padding:3px 8px 4px;background:var(--gold);color:#2b1117;font-size:14px;line-height:1.2}
+.verses a.opened{position:relative}
+.verses .opened::after{content:"";position:absolute;left:46px;top:64px;width:26px;height:26px;background:linear-gradient(45deg,transparent 39%,var(--gold) 39% 61%,transparent 61%) content-box,linear-gradient(-45deg,transparent 39%,var(--gold) 39% 61%,transparent 61%) content-box,#2b1117;padding:4px}
 .verses a:hover strong{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.14em}
 
 .tree{background:var(--felt);color:var(--thread);margin-top:44px;padding-block:40px 46px}
@@ -81,6 +86,15 @@ sup,sub{line-height:0;font-size:.72em}
 .cut{display:grid;justify-items:center;gap:10px;margin-block:22px;text-align:center}.cut svg{width:min(100%,300px)}
 .terms b{background:var(--gold);color:#2b1117;font-weight:700;padding:.12em .38em;margin-inline:.06em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .scroll{overflow-x:auto}
+/* the pictures that show why */
+.why{display:grid;gap:12px;margin-block:22px;justify-items:center}
+.why svg{display:block;width:100%;height:auto;max-width:27rem;-webkit-user-select:none;user-select:none}
+.why svg text{font:600 14px/1 var(--text);fill:var(--ink)}
+@supports (color:light-dark(red,red)){.why svg{--cloth:light-dark(#a30f27,#d53650)}}  /* a brighter red in the dark, so that it stands out from the empty squares */
+.why figcaption{font-size:15px;line-height:1.45;color:var(--muted);text-align:center;max-width:27rem;text-wrap:balance}
+.why .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.why:not(.live) .btns{display:none}
+.why button{font:600 16px/1.15 var(--text);min-height:44px;min-width:44px;padding:9px 16px;border:0;border-radius:3px;background:var(--cloth);color:var(--thread);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.why button[aria-pressed=true]{background:var(--gold);color:#2b1117}
 table{border-collapse:collapse;font-size:16px;width:100%}
 th,td{padding:8px 14px 8px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-weight:700}
 td.n,th.n{text-align:right;padding:8px 0 8px 14px}
