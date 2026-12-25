@@ -1,11 +1,11 @@
 # Settled
 
-The [On-Line Encyclopedia of Integer Sequences](https://oeis.org) (OEIS) prints many formulas that somebody guessed from the first few terms and nobody proved. This repository proves 24,082 of them for every n, and confirms the order of 5,240 further recurrences whose coefficients sit in linked files. Together this covers 17,551 entries. It also settles 89 single conjectures one by one, and lists 542 printed lines that need a correction.
+The [On-Line Encyclopedia of Integer Sequences](https://oeis.org) (OEIS) prints many formulas that somebody guessed from the first few terms and nobody proved. This repository proves 24,082 of them for every n, and confirms the order of 5,240 further recurrences whose coefficients sit in linked files. Together this covers 17,551 entries. It also settles 79 single conjectures one by one, and lists 542 printed lines that need a correction.
 
 | What | How many | How it was checked | Where |
 |---|---|---|---|
 | Guessed formulas proved in bulk | 24,082 formulas and 5,240 recurrence orders, in 17,551 entries | exact computer proof for every n, see below | [`bulk/proved.csv`](bulk/proved.csv), [`bulk/`](bulk) |
-| Single conjectures proved | 61 | proof accepted by the Lean kernel | [`RESULTS.md`](RESULTS.md), [`Settled/`](Settled) |
+| Single conjectures proved | 51 | proof accepted by the Lean kernel | [`RESULTS.md`](RESULTS.md), [`Settled/`](Settled) |
 | Single conjectures shown false | 28 | explicit counterexample, in Lean or a short program | [`RESULTS.md`](RESULTS.md), [`refuted/`](refuted) |
 | Statements proved on paper only | 24 | read and tested by a second agent, not in Lean | [end of `RESULTS.md`](RESULTS.md#settled-on-paper-only) |
 | Printed lines that need a correction | 542 in 520 entries | exact computation | [`ERRATA.md`](ERRATA.md), [`bulk/errata.csv`](bulk/errata.csv) |
