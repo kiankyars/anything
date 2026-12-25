@@ -28,6 +28,7 @@ typedef uint32_t u32; typedef unsigned long long u64;
 #define pc __builtin_popcount
 static int n,T,m,first_calls; static u32 ALL; static bool want_all=false,stop_;
 static u32 adj[20],busy[10];                 // installed lines; who calls in round t
+static u32 comp[20]; static int rings,max_rings;   // connected parts of the network so far; lines that closed a ring
 static signed char mate[10][20];             // mate[t][i] = partner of i in round t, or -1
 static u64 nodes[10],full[10],kept[10],found; static set<string> nets;
 
@@ -62,6 +63,15 @@ static bool fresh(int t){
 }
 
 static string graph6(){ string s(1,char(63+n)); int k=0,b=0; for(int j=1;j<n;j++) for(int i=0;i<j;i++){ b=b<<1|(adj[i]>>j&1); if(++k%6==0){ s+=char(63+b); b=0; } } if(k%6) s+=char(63+(b<<(6-k%6))); return s; }
+// (budget) In the end the network is connected.  A connected network with n birds and m lines has m-n+1 more lines than it needs
+// for that, so at most m-n+1 new lines may join two birds that were already connected.
+struct Undo{ u32 ci=0,cj=0; bool ring=false; };
+static inline bool install(int i,int j,Undo&u){
+  u.ring=comp[i]>>j&1; if(u.ring){ if(rings>=max_rings) return false; rings++; }
+  else { u.ci=comp[i]; u.cj=comp[j]; u32 c=u.ci|u.cj; for(u32 x=c;x;x&=x-1) comp[ctz(x)]=c; }
+  adj[i]|=1u<<j; adj[j]|=1u<<i; return true; }
+static inline void remove_(int i,int j,const Undo&u){
+  adj[i]&=~(1u<<j); adj[j]&=~(1u<<i); if(u.ring) rings--; else { for(u32 x=u.ci;x;x&=x-1) comp[ctz(x)]=u.ci; for(u32 x=u.cj;x;x&=x-1) comp[ctz(x)]=u.cj; } }
 // a new line first used in round t must not have had two silent ends in an earlier round
 static inline bool tidy(int t,int i,int j){ for(int s=1;s<t;s++) if(!((busy[s]>>i|busy[s]>>j)&1)) return false; return true; }
 static void next_round(int t,const u32*K,int lines);
@@ -72,9 +82,9 @@ static void last_round(const u32*K,u32 open,int lines,int calls){   // every bir
   if(calls>=first_calls) return;
   int i=ctz(inc);
   for(u32 x=open&~(1u<<i);x;x&=x-1){ int j=ctz(x); if((K[i]|K[j])!=ALL) continue; bool nw=!(adj[i]>>j&1);
-    if(nw){ if(lines>=m||!tidy(T,i,j)) continue; adj[i]|=1u<<j; adj[j]|=1u<<i; }
+    Undo u; if(nw&&(!tidy(T,i,j)||!install(i,j,u))) continue;
     last_round(K,open&~(1u<<i)&~(1u<<j),lines+nw,calls+1);
-    if(nw){ adj[i]&=~(1u<<j); adj[j]&=~(1u<<i); }
+    if(nw) remove_(i,j,u);
     if(stop_) return; }
 }
 // Round t<T: K = knowledge before, N = knowledge after (for birds already decided), open = undecided birds, idle = silent birds;
@@ -89,10 +99,10 @@ static void decide(int t,__m256i need,const u32*K,u32*N,u32 open,u32 idle,__m256
   int i=ctz(open),bs=255; for(int a=0;a<n;a++) if(un[a]&&sl[a]<bs){ bs=sl[a]; for(u32 x=open;x;x&=x-1) if(K[ctz(x)]>>a&1){ i=ctz(x); break; } }
   u32 rest=open&~(1u<<i);
   for(u32 x=rest;x;x&=x-1){ int j=ctz(x); bool nw=!(adj[i]>>j&1);
-    if(nw){ if(lines>=m||!tidy(t,i,j)) continue; adj[i]|=1u<<j; adj[j]|=1u<<i; }
+    Undo u; if(nw&&(!tidy(t,i,j)||!install(i,j,u))) continue;
     N[i]=N[j]=K[i]|K[j]; mate[t][i]=j; mate[t][j]=i; __m256i v=vec(N[i]);
     decide(t,need,K,N,rest&~(1u<<j),idle,_mm256_add_epi8(done,_mm256_add_epi8(v,v)),_mm256_sub_epi8(und,_mm256_add_epi8(vec(K[i]),vec(K[j]))),lines+nw);
-    if(nw){ adj[i]&=~(1u<<j); adj[j]&=~(1u<<i); }
+    if(nw) remove_(i,j,u);
     if(stop_) return; }
   if(!(adj[i]&idle)){ N[i]=K[i]; mate[t][i]=-1; decide(t,need,K,N,rest,idle|1u<<i,_mm256_add_epi8(done,vec(K[i])),_mm256_sub_epi8(und,vec(K[i])),lines); }
 }
@@ -109,10 +119,10 @@ static vector<Piece> P; static u64 openings=0; static int part=0,parts=1;
 static void play_opening(const vector<int>&choice){
   int off=0; vector<pair<int,int>> M[3];
   for(int c:choice){ for(auto&p:P[c].a) M[1].push_back({p.first+off,p.second+off}); for(auto&p:P[c].b) M[2].push_back({p.first+off,p.second+off}); off+=P[c].k; }
-  memset(adj,0,sizeof adj); memset(mate,-1,sizeof mate); u32 K[20]; for(int i=0;i<n;i++) K[i]=1u<<i; int lines=0;
+  memset(adj,0,sizeof adj); memset(mate,-1,sizeof mate); u32 K[20]; for(int i=0;i<n;i++) K[i]=1u<<i; int lines=0; rings=0; max_rings=99; for(int i=0;i<n;i++) comp[i]=1u<<i;
   for(int t=1;t<=2;t++){ busy[t]=0; for(auto&p:M[t]){ int i=p.first,j=p.second; K[i]=K[j]=K[i]|K[j]; busy[t]|=1u<<i|1u<<j; mate[t][i]=j; mate[t][j]=i;
-      if(!(adj[i]>>j&1)){ lines++; adj[i]|=1u<<j; adj[j]|=1u<<i; } } }
-  if(lines>m||openings++%parts!=(u64)part) return;
+      if(!(adj[i]>>j&1)){ Undo u; lines++; install(i,j,u); } } }
+  max_rings=m-n+1; if(rings>max_rings||openings++%parts!=(u64)part) return;
   first_calls=M[1].size(); stop_=false; u64 before=found; next_round(3,K,lines);
   printf("opening %llu: %zu calls, then %zu calls, %d lines -> %s\n",openings-1,M[1].size(),M[2].size(),lines,found>before?"WORKS":"impossible"); fflush(stdout);
 }
@@ -123,7 +133,7 @@ static void list_openings(size_t c,int left,vector<int>&ch){
 int main(int argc,char**argv){
   if(argc<4){ fprintf(stderr,"usage: schedules n T m [-all] [part parts]\n"); return 1; }
   n=atoi(argv[1]); T=atoi(argv[2]); m=atoi(argv[3]); int q=4; if(argc>q&&!strcmp(argv[q],"-all")){ want_all=true; q++; } if(argc>q+1){ part=atoi(argv[q]); parts=atoi(argv[q+1]); }
-  if(n>20||(1<<(T-2))>=n){ fprintf(stderr,"needs n<=20 and 2^(T-2)<n\n"); return 1; }
+  if(n>20||T<3||(1<<(T-2))>=n){ fprintf(stderr,"needs n<=20, T>=3 and 2^(T-2)<n\n"); return 1; }
   ALL=(1u<<n)-1;
   for(u32 K=0;K<1024;K++){ alignas(32) uint8_t a[32],b[32]; for(int i=0;i<32;i++){ a[i]=i<10?K>>i&1:0; b[i]=i>=10&&i<20?K>>(i-10)&1:0; } tabA[K]=_mm256_load_si256((__m256i*)a); tabB[K]=_mm256_load_si256((__m256i*)b); }
   P.push_back({2,{{0,1}},{{0,1}}});                                 // the same call twice

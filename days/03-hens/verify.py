@@ -229,7 +229,7 @@ ok = all(3510 % L2[q] == 0 and pow(2, L2[q], q) == 1 and all(pow(2, L2[q] // r, 
 c3 = count_from_tables(dp_tables(A2, L2, 3510), 1755)
 check(f"ratio 3511: {c3} trios IF those probable primes are prime (conditional, recounted here)", ok and c3 == R2["total_conditional"])
 W2 = R2["w_up_to_1e12"]
-check(f"the {len(W2)} ratio-3511 trios with w <= 10^12 pass the Fermat test; smallest {R2['smallest']}", all(fermat(w) and fermat(3511 * w) and fermat(3511 ** 2 * w) for w in W2))
+check(f"the {len(W2)} ratio-3511 trios with w <= 10^12: w composite, all three pass the Fermat test; smallest {R2['smallest']}", all(not mr13(w) and fermat(w) and fermat(3511 * w) and fermat(3511 ** 2 * w) for w in W2))
 n1 = sum(1 for w in W if 1093 ** 2 * w < 10 ** 18)
 n2 = sum(1 for w in W2 if 3511 ** 2 * w < 10 ** 18)
 check(f"geometric trios of Poulet numbers below 10^18: {n1} (ratio 1093) + {n2} (ratio 3511) = {n1+n2}", n1 + n2 == G["below_1e18"]["total"] == 158)
@@ -270,14 +270,49 @@ def dfs64(i, w, l, k, lim):
             break
         dfs64(j + 1, w * A1[j], math.lcm(l, L1[A1[j]]), k + 1, lim)
 dfs64(0, 1, 1, 0, 2 ** 64 // 1093 ** 2)
+check(f"below 2^64: {len(W64)} trios with ratio 1093 + {len(W3)} with ratio 3511 = {len(W64)+len(W3)} (all pass Fermat tests)", ok and len(W64) + len(W3) == B64["total"] == 259)
+
+# Is a prime below 2.2e11 missing from the factorisation of 2^3510-1?  If not, the 41 ratio-3511 trios are all.
+def divisors(n):
+    return [d for d in range(1, n + 1) if n % d == 0]
+def mobius(n):
+    m, p = 1, 2
+    while p * p <= n:
+        if n % p == 0:
+            n //= p
+            if n % p == 0:
+                return 0
+            m = -m
+        p += 1
+    return -m if n > 1 else m
+def cyclo2(n):                          # the cyclotomic number Phi_n(2); 2^3510-1 is the product over n | 3510
+    num = den = 1
+    for d in divisors(n):
+        mu = mobius(n // d)
+        if mu == 1:
+            num *= 2 ** d - 1
+        elif mu == -1:
+            den *= 2 ** d - 1
+    return num // den
+def exact_order(q, e):
+    return pow(2, e, q) == 1 and all(pow(2, e // r, q) != 1 for r in (2, 3, 5, 13) if e % r == 0)
+PRP = [int(x) for x in R2["unproven_probable_primes"]]
+proven = [p for p, e in F2 if p not in PRP]
+ok = set(A2) == {p for p, e in F2} - {3, 3511}          # 3 and 3511 can never divide w
+for d in divisors(3510):
+    R = cyclo2(d)
+    for p in proven:
+        while R % p == 0:
+            R //= p
+    ok &= R == math.prod(N for N in PRP if exact_order(N, d))
+check("each probable-prime factor sits in Phi_e(2) for its order e, so all its prime factors q have q = 1 (mod e)", ok)
 small_ok = True                      # the part of the C++ search below 3e7, redone here
 known = {p for p, e in F2}
 for e, qs in B64["primes_found_by_search"].items():
     e = int(e); s = 2 * e if e % 2 else e
     sm = [q for q in range(1 + s, 3 * 10 ** 7, s) if pow(2, e, q) == 1 and all(pow(2, e // r, q) != 1 for r in (2, 3, 5, 13) if e % r == 0) and mr13(q)]
     small_ok &= all(q in known for q in sm) and set(sm) <= set(qs) and all(q in known for q in qs)
-check(f"below 2^64: {len(W64)} trios with ratio 1093 + {len(W3)} with ratio 3511 = {len(W64)+len(W3)} (all pass Fermat tests)", ok and len(W64) + len(W3) == B64["total"] == 259)
-check("no prime below 3*10^7 of the ten unproven factors' orders is missing from 2^3510-1 (the C++ sieve covers up to 2.2*10^11)", small_ok)
+check("the sieve search, redone here below 3*10^7, finds only primes already in the factorisation", small_ok)
 
 # ---------------------------------------------------------------- 9. small Poulet numbers by brute force
 LIM = 3 * 10 ** 6
@@ -290,9 +325,13 @@ P = [n for n in range(9, LIM, 2) if not sieve[n] and pow(2, n - 1, n) == 1]
 cnt = D["poulet_count_below_10^k"]["count"]
 check(f"brute force: {len(P)} Poulet numbers below 3*10^6; counts below 10^3..10^6 = {cnt[:4]} (OEIS A055550)", [sum(1 for x in P if x < 10 ** k) for k in range(3, 7)] == cnt[:4])
 check("no three consecutive Poulet numbers below 3*10^6 are evenly spaced", all(P[i + 1] - P[i] != P[i + 2] - P[i + 1] for i in range(len(P) - 2)))
+x, y, z = D["consecutive"]["tightest_triples_below_1e12"][0]
+i = P.index(x)
+ok = P[i + 1] == y and P[i + 2] == z and min(P[j + 2] - P[j] for j in range(len(P) - 2)) == z - x
+check(f"tightest flock: {x}, {y}, {z} are consecutive Poulet numbers, span {z-x}, the smallest span below 3*10^6", ok)
 x, y, z = D["consecutive"]["closest_calls"][0]["triple"]
 between = [n for n in range(x + 2, z, 2) if n != y and pow(2, n - 1, n) == 1 and not mr13(n)]
-check(f"closest call {x}, {y}, {z} (gaps {y-x} and {z-y}): all three are Poulet numbers, none lies between", fermat(x) and fermat(y) and fermat(z) and not between)
+check(f"closest call {x}, {y}, {z} (gaps {y-x} and {z-y}): all three are Poulet numbers, none lies between", all(fermat(t) and not mr13(t) for t in (x, y, z)) and not between)
 ok = True
 for ap in D["arithmetic_min_last_term"]:
     terms = [ap["first"] + i * ap["diff"] for i in range(ap["k"])]

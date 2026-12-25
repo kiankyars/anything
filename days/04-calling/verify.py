@@ -343,9 +343,11 @@ def main():
            % (max(table), ",".join(str(table[n]["lines"]) for n in sorted(table))))
     lines, done = play(13, table[13]["schedule"])
     report(done and lines == 17, "13 birds: 17 lines are enough (5 rounds)")
-    ok = all(play(13, s)[1] and play(13, s)[0] == 17 for s in DATA["other13"])
-    names = {canon(13, adjacency(13, s)) for s in DATA["other13"]}
-    report(ok and len(names) == len(DATA["other13"]), "13 birds: %d further, truly different 17-line networks work too" % len(names))
+    all13 = [[[(int(c[0], 13), int(c[1], 13)) for c in (r[i:i + 2] for i in range(0, len(r), 2))] for r in s.split("|")]
+             for s in DATA["all13"]]
+    ok = all(len(s) == 5 and play(13, s) == (17, True) for s in all13)
+    names = {canon(13, adjacency(13, s)) for s in all13}
+    report(ok and len(names) == len(all13) == 294, "13 birds: all %d listed 17-line networks work, and no two are the same" % len(names))
 
     # fewer rounds are impossible: in an odd flock somebody is silent in round 1, and her news at most doubles afterwards
     report(all(2 ** (least_rounds(n) - 1 - (n % 2)) < n for n in range(2, 65)), "rounds: the doubling argument shows that fewer rounds never suffice (n<=64)")

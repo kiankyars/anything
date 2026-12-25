@@ -18,7 +18,7 @@ const tours = function* (n, cols) {
   const undo = mark => { while (trail.length > mark) { const [e, A, endA, B, endB] = trail.pop(), [a, b] = E[e]; open[a]++; open[b]++; if (is[e]) { used[a]--; used[b]--; chosen--; end[A] = endA; end[B] = endB; } is[e] = -1; } };
   const settle = todo => { while (todo.length) { const q = todo.pop(), k = used[q] + open[q]; if (k < 2) return false;                        // too few leaps left for this square
     if (open[q] && (used[q] === 2 || k === 2)) for (const e of at[q]) if (is[e] < 0) { if (!set(e, used[q] === 2 ? 0 : 1)) return false; todo.push(...E[e]); } } return true; };
-  const go = function* () { if (++steps % 60 === 0) yield null; let best = -1; for (let q = 0; q < V; q++) if (open[q] && (best < 0 || open[q] < open[best])) best = q;
+  const go = function* () { if (++steps % 60 === 0) yield null; let best = -1, low = 1e9; for (let q = 0; q < V; q++) if (open[q] && q % cols + open[q] * n < low) { best = q; low = q % cols + open[q] * n; }
     if (best < 0) { if (chosen === V) yield E.filter((_, e) => is[e] === 1); return; }
     const e = at[best].find(e => is[e] < 0), mark = trail.length; for (const v of [1, 0]) { if (set(e, v) && settle([...E[e]])) yield* go(); undo(mark); } };
   if (settle([...at.keys()])) yield* go();
@@ -37,18 +37,19 @@ Toys['10'] = (root, data, kit) => {
   const border = Stitch.sprite(TREE.map((row, y) => Array(4).fill(row + '..' + HEART[y] + '..').join('') + row), 10);
   const heart = Stitch.sprite(HEART.slice(1, 6), 12), star = Stitch.sprite(['..R..', '.RRR.', 'RRRRR', '.RRR.', '.R.R.'], 12);
 
-  let h, you = false, path = [0], at = 0, fly = 0, going = false, rush = 0, speed = 3, music = false, sung = 0;   // at = leaps made, fly = how much of the next one
-  let cam = 0, free = false, party = 0, hint = -1, dirty = true, idle = 0, view = {}, big = null, small = null, sewn = 0;
+  const small3 = sizes.filter(n => n <= 3);   // short enough for a person to try
+  let h, you = false, path = [0], at = 0, fly = 0, going = false, rush = 0, speed = 4, music = false, sung = 0;   // at = leaps made, fly = how much of the next one
+  let cam = 0, free = false, party = 0, tour = -1, hint = -1, dirty = true, idle = 0, view = {}, big = null, small = null, sewn = 0;
   const total = () => h.rows * h.cols;
 
   /* ---------- the cloth ---------- */
-  const measure = (w, hh) => { const all = h.n === 1, sh = all ? 0 : Math.min(hh * .245, w * h.rows / h.cols), cloth = hh - (all ? 0 : sh + 8), room = cloth - 34, pad = all ? 8 : 24, u = all ? (w - 16) / h.cols : Math.min(42, room / h.rows);
-    return { w, hh, all, sh, cloth, u, pad, top: 26 + (room - u * h.rows) / 2, long: 2 * pad + u * h.cols, su: sh / h.rows, sx: (w - sh / h.rows * h.cols) / 2 }; };
-  const sheet = (u, k) => { const c = document.createElement('canvas'); c.width = Math.ceil(h.cols * u * k); c.height = Math.ceil(h.rows * u * k); const g = c.getContext('2d'); g.scale(k, k); g.fillStyle = C.white; g.fillRect(0, 0, c.width, c.height);
+  const measure = (w, hh) => { const all = h.n === 1, sh = all ? 0 : Math.min(hh * .245, w * h.rows / h.cols), cloth = hh - (all ? 0 : sh + 8), pad = all ? 8 : 26, u = all ? (w - 16) / h.cols : (cloth - 48) / (h.rows - .5);   // 26 px of head room above the first row, 22 px for words below the last
+    return { w, hh, all, sh, cloth, u, pad, top: all ? 12 + (cloth - 34 - u * h.rows) / 2 : 26 - u / 2, long: 2 * pad + u * h.cols, su: sh / h.rows, sx: (w - sh / h.rows * h.cols) / 2 }; };
+  const linen = [el('canvas'), el('canvas')], sheet = (c, u, k) => { c.width = Math.ceil(h.cols * u * k); c.height = Math.ceil(h.rows * u * k); const g = c.getContext('2d'); g.scale(k, k); g.fillStyle = C.white; g.fillRect(0, 0, c.width, c.height);
     if (u > 2.4) { g.fillStyle = 'rgba(122,74,43,.14)'; for (let r = 0; r < h.rows; r++) for (let c = 1 - r % 2; c < h.cols; c += 2) g.fillRect(c * u, r * u, u, u); } g.lineCap = 'round'; return { c, g, u, k }; };
   const unpick = () => { big = null; sewn = 0; dirty = true; };
   const spot = (q, u) => [(q % h.cols + .5) * u, ((q / h.cols | 0) + .5) * u];
-  const thread = (g, u, i, x, y, X, Y) => { const s = spools[Math.min(5, i * 6 / total() | 0)], t = Math.max(.8, Math.min(5.5, u * .2)); // dark edge, thread, and a light twist where there is room
+  const thread = (g, u, i, x, y, X, Y) => { const s = spools[(i * 6 * (h.n < 7 ? 1 : h.n < 10 ? 2 : 3) / total() | 0) % 6], t = Math.max(.8, Math.min(5.5, u * .2)); // a new colour now and then; dark edge, thread, and a light twist where there is room
     for (const [width, ink] of [[t * 1.75, s[0]], [t, s[1]], [t * .28, s[2]]]) { if (width < .5) continue; g.lineWidth = width; g.strokeStyle = ink; g.beginPath(); g.moveTo(x, y); g.lineTo(X, Y); g.stroke(); } };
   const sew = i => { for (const s of [big, small]) if (s) thread(s.g, s.u, i, ...spot(path[i], s.u), ...spot(path[i + 1], s.u)); };
   const colX = c => view.pad + (c + .5) * view.u - cam, most = () => Math.max(0, view.long - view.w);
@@ -58,7 +59,7 @@ Toys['10'] = (root, data, kit) => {
   const pic = canvas(w => Math.round(Math.max(292, Math.min(400, w * .57))), (g, w, hh) => {
     if (!h) return; if (view.w !== w || view.hh !== hh || view.h !== h) { view = { ...measure(w, hh), h }; big = null; }
     const v = view, d = Math.min(3, devicePixelRatio || 1);
-    if (!big) { big = sheet(v.u, Math.min(d, Math.sqrt(6e6 / total()) / v.u)); small = v.all ? null : sheet(v.su, d); sewn = 0; if (you) for (const q of path) { const [x, y] = spot(q, v.u); big.g.fillStyle = 'rgba(140,195,164,.55)'; big.g.fillRect(x - v.u / 2, y - v.u / 2, v.u, v.u); } }
+    if (!big) { big = sheet(linen[0], v.u, Math.min(d, Math.sqrt(6e6 / total()) / v.u)); small = v.all ? null : sheet(linen[1], v.su, d); sewn = 0; if (you) for (const q of path) { const [x, y] = spot(q, v.u); big.g.fillStyle = 'rgba(140,195,164,.55)'; big.g.fillRect(x - v.u / 2, y - v.u / 2, v.u, v.u); } }
     for (let i = 0; i < 900 && sewn < at; i++) sew(sewn++);
     cam = Math.max(0, Math.min(most(), cam));
     // the close-up
@@ -69,21 +70,23 @@ Toys['10'] = (root, data, kit) => {
     const heartSize = Math.max(16, v.u * .62); g.drawImage(heart, v.pad + home[0] - cam - heartSize / 2, v.top + home[1] - heartSize / 2, heartSize, heartSize);
     if (you && fly === 0) for (const q of open()) { const [x, y] = spot(q, v.u), s = Math.min(30, v.u * .84), X = v.pad + x - cam, Y = v.top + y; Stitch.stitch(g, X - s / 2, Y - s / 2, s, T.Y); if (q === hint) g.drawImage(star, X - s * .32, Y - s * .32, s * .64, s * .64); else if (q === path[0]) g.drawImage(heart, X - s * .3, Y - s * .3, s * .6, s * .6); }
     const lift = p.up * Math.min(34, v.u * h.n * .45) + (idle > 0 ? Math.abs(Math.sin(idle * Math.PI * 2)) * 7 : 0), s = size * (1 + p.up * .12); g.drawImage(lord, p.x - s / 2, p.y - s / 2 - lift, s, s);
-    if (v.all) { const s = Math.min(8, (v.top - 34) / 6), done = String(Math.min(total(), at + 1)), W = (done.length * 4 - 1) * s, x = w / 2 - 22 - W, y = 26 + (v.top - 26 - 5 * s) / 2; figure(g, done, x, y, s, T.R); figure(g, String(total()), w / 2 + 22, y, s, T.G); g.fillStyle = C.ink; g.font = `600 ${Math.max(15, s * 2.4)}px Schibsted Grotesk, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('of', w / 2, y + 2.6 * s);
-      const bottom = v.top + 3 * v.u, b = Math.min((w - 16) / 71, (v.cloth - bottom - 24) / 7); g.drawImage(border, w / 2 - 35.5 * b, bottom + (v.cloth - bottom - 7 * b) / 2, 71 * b, 7 * b); }
-    if (party > 0) for (let i = 0; i < 10; i++) { const s = Math.min(48, w / 9.2), t = reduced ? 0 : Math.max(0, Math.sin(party * 7 + i * .63)); g.drawImage(lord, (i + .5) * w / 10 - s / 2, v.cloth - s - 4 - t * 40, s, s); }
-    g.fillStyle = C.ink; g.font = '600 13px Schibsted Grotesk, sans-serif'; g.textBaseline = 'middle'; g.textAlign = 'left'; g.fillText(`The hall: ${h.rows} wide, ${h.cols} long`, 8, 14); g.textAlign = 'right'; if (!v.all) g.fillText(`${fmt(Math.min(total(), at + 1))} of ${fmt(total())} squares`, w - 8, 14);
+    if (v.all) { const s = Math.min(8, (v.top - 22) / 6), done = String(Math.min(total(), at + 1)), W = (done.length * 4 - 1) * s, x = w / 2 - 22 - W, y = (v.top - 5 * s) / 2 - 1; figure(g, done, x, y, s, T.R); figure(g, String(total()), w / 2 + 22, y, s, T.G); g.fillStyle = C.ink; g.font = `600 ${Math.max(15, s * 2.4)}px Schibsted Grotesk, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('of', w / 2, y + 2.6 * s);
+      const bottom = v.top + 3 * v.u, b = Math.min((w - 16) / 71, (v.cloth - bottom - 44) / 7); g.drawImage(border, w / 2 - 35.5 * b, bottom + (v.cloth - 20 - bottom - 7 * b) / 2, 71 * b, 7 * b); }
+    if (party > 0) for (let i = 0; i < 10; i++) { const s = Math.min(48, w / 9.2), t = reduced ? 0 : Math.max(0, Math.sin(party * 7 + i * .63)); g.drawImage(lord, (i + .5) * w / 10 - s / 2, v.cloth - s - 22 - t * 40, s, s); }
+    g.fillStyle = C.ink; g.font = '600 13px Schibsted Grotesk, sans-serif'; g.textBaseline = 'middle'; g.textAlign = 'left'; g.fillText(`His hall: ${h.rows} wide, ${h.cols} long`, 9, v.cloth - 11); g.textAlign = 'right'; if (!v.all) g.fillText(`${fmt(Math.min(total(), at + 1))} of ${fmt(total())} squares`, w - 9, v.cloth - 11);
     g.restore();
-    // the whole hall below, with a frame around the part we see
+    // the whole hall below, with a frame around the part we see, and the red mark: a hall that ends there is too short
+    const mark = (x, y, high) => { if (you) return; const text = String(h.short); g.font = '700 12px Schibsted Grotesk, sans-serif'; const W = g.measureText(text).width + 8, X = Math.max(W, x); g.fillStyle = C.white; g.fillRect(x - 2, y, 4, high); g.fillRect(X - W - 1, y - 1, W + 2, 17); g.fillStyle = T.R; g.fillRect(x - 1, y, 2, high); g.fillRect(X - W, y, W, 15); g.fillStyle = C.white; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, X - W / 2, y + 8); };
+    if (v.all) mark(v.pad + h.short * v.u, v.top + h.rows * v.u - 15, 30);
     if (!v.all) { const y = hh - v.sh, W = v.su * h.cols, k = v.su / v.u; g.drawImage(small.c, v.sx, y, W, v.sh); const a = Math.max(0, cam - v.pad) * k, b = Math.min(W, (cam - v.pad + w) * k); g.fillStyle = 'rgba(15,71,55,.34)'; g.fillRect(v.sx, y, a, v.sh); g.fillRect(v.sx + b, y, W - b, v.sh);
-      g.strokeStyle = C.white; g.lineWidth = 2; g.strokeRect(v.sx + a + 1, y + 1, b - a - 2, v.sh - 2); const X = v.sx + (p.x + cam - v.pad) * k, Y = y + (p.y - v.top) * k; g.fillStyle = C.white; g.beginPath(); g.arc(X, Y, 5.5, 0, 7); g.fill(); g.fillStyle = T.R; g.beginPath(); g.arc(X, Y, 3.8, 0, 7); g.fill(); }
+      g.strokeStyle = C.white; g.lineWidth = 2; g.strokeRect(v.sx + a + 1, y + 1, b - a - 2, v.sh - 2); const X = v.sx + (p.x + cam - v.pad) * k, Y = y + (p.y - v.top) * k; g.fillStyle = C.white; g.beginPath(); g.arc(X, Y, 5.5, 0, 7); g.fill(); g.fillStyle = T.R; g.beginPath(); g.arc(X, Y, 3.8, 0, 7); g.fill(); mark(v.sx + h.short * v.su, y - 4, v.sh + 4); }
   }, 'A long hall of squares. A little lord leaps from square to square and leaves a coloured thread behind him.');
   pic.el.style.touchAction = 'pan-y'; pic.el.style.cursor = 'pointer';
 
   /* ---------- leaping ---------- */
   const note = () => { if (!music || performance.now() - sung < 95) return; sung = performance.now(); const r = path[at] / h.cols | 0, i = Math.round((1 - r / (h.rows - 1)) * 10); sound()?.pluck(196 * 2 ** (Math.floor(i / 5) + [0, 2, 4, 7, 9][i % 5] / 12), undefined, .13, .45); };
-  const land = () => { at++; note(); if (you) { unpick(); tell(); } else if (at === total()) { going = false; rush = 0; fly = 0; cheer(); } };
-  const cheer = () => { party = reduced ? 1e9 : 4.6; if (music) { const s = sound(); [392, 494, 587, 784].forEach((f, i) => s?.pluck(f, s.now + i * .09, .14, .8)); } tell(); };
+  const land = () => { at++; note(); if (you) unpick(); if (at === total()) { going = false; rush = 0; fly = 0; cheer(); } else if (you) tell(); };
+  const cheer = () => { party = reduced ? 1e9 : 4.6; tour = 0; if (music) { const s = sound(); [392, 494, 587, 784].forEach((f, i) => s?.pluck(f, s.now + i * .09, .14, .8)); } tell(); };
   const step = dt => { fly += dt * (rush || (you ? 3.6 : reduced ? Math.min(speed, 2) : speed)); while (fly >= 1 && (you ? at < path.length - 1 : going)) { fly--; land(); } if (you ? at === path.length - 1 : !going) fly = 0; };
   let seen = true; const eye = new IntersectionObserver(e => { seen = e[0].isIntersecting; }); eye.observe(pic.el);
   const stop = loop((t, dt) => {
@@ -91,7 +94,8 @@ Toys['10'] = (root, data, kit) => {
     const moving = you ? at < path.length - 1 : going; if (moving) { step(dt); idle = 0; dirty = true; }
     if (party > 0 && !reduced) { party -= dt; dirty = true; }
     if (!moving && party <= 0 && !reduced) { if (idle > 0) { idle -= dt * 1.7; dirty = true; } else if (t % 2.6 < dt) idle = 1; }
-    if (!free) { const p = where(), to = Math.max(0, Math.min(most(), rush ? 0 : p.x + cam - view.w / 2)), gap = to - cam; if (reduced ? Math.abs(gap) > view.w * .3 : Math.abs(gap) > .4) { cam = reduced ? to : cam + gap * (1 - Math.exp(-dt * (you ? 6 : 2.8))); dirty = true; } }
+    if (tour >= 0 && party <= 0 && !free) { const T = Math.max(8, most() / 55); tour += dt / T; if (tour >= 1) tour = -1; }          // once along the finished cloth and back
+    if (!free) { const p = where(), to = Math.max(0, Math.min(most(), rush ? 0 : tour > 0 ? most() * (.5 - .5 * Math.cos(tour * 2 * Math.PI)) : p.x + cam - view.w / 2)), gap = to - cam; if (reduced ? Math.abs(gap) > view.w * .3 : Math.abs(gap) > .4) { cam = reduced ? to : cam + gap * (1 - Math.exp(-dt * (you ? 6 : 2.8))); dirty = true; } }
     if (sewn < at) dirty = true;
     if (dirty) { dirty = false; pic.redraw(); }
   });
@@ -100,11 +104,12 @@ Toys['10'] = (root, data, kit) => {
   const open = () => { if (at < path.length - 1 || at === total()) return []; const been = new Set(path), last = path[at]; return near(h.n, h.cols, last).filter(q => !been.has(q) || q === path[0] && at === total() - 1); };
   const known = {}, id = (a, b) => a < b ? a * 1e4 + b : b * 1e4 + a, all = n => known[n] ||= [...tours(n, halls[n].cols)].filter(Boolean).map(t => new Set(t.map(([a, b]) => id(a, b))));
   const fits = len => all(h.n).filter(s => { for (let i = 0; i < len; i++) if (!s.has(id(path[i], path[i + 1]))) return false; return true; });
-  const back = k => { path.length = Math.max(1, path.length - k); at = path.length - 1; fly = 0; hint = -1; party = 0; free = false; unpick(); };
-  const help = () => { let len = path.length - 1; const from = len; let ok; while (!(ok = fits(len)).length) len--; if (len < from) back(from - len); at = len; fly = 0; const last = path[len], count = q => ok.filter(s => s.has(id(last, q))).length;
+  const back = k => { path.length = Math.max(1, path.length - k); at = path.length - 1; fly = 0; hint = -1; party = 0; tour = -1; free = false; unpick(); };
+  const arrive = () => { if (you && at < path.length - 1) { fly = 0; land(); } };
+  const help = () => { arrive(); if (at === total()) return; let len = path.length - 1; const from = len; let ok; while (!(ok = fits(len)).length) len--; if (len < from) back(from - len); at = len; fly = 0; const last = path[len], count = q => ok.filter(s => s.has(id(last, q))).length;
     hint = open().sort((a, b) => count(b) - count(a))[0] ?? -1; free = false; dirty = true;
-    tell(len < from ? [`That way nobody gets home. I took back ${from - len === 1 ? 'one leap' : from - len + ' leaps'}. `, el('b', {}, 'Try the star.')] : [`Good so far: ${ok.length} of the ${all(h.n).length} tours begin like this. `, el('b', {}, 'Try the star.')]); };
-  const tap = (x, y) => { if (!you) { play(); return; } if (at < path.length - 1) { at = path.length - 1; fly = 0; unpick(); } let best = null, near = view.u * 1.1 + 8; for (const q of open()) { const [X, Y] = spot(q, view.u), d = Math.hypot(view.pad + X - cam - x, view.top + Y - y); if (d < near) { near = d; best = q; } }
+    tell(len < from ? [`That way nobody gets home. I took back ${from - len === 1 ? 'one leap' : from - len + ' leaps'}. `, el('b', {}, 'Try the star.')] : [len ? `Good so far: ${ok.length} of the ${all(h.n).length} tours ${ok.length === 1 ? 'begins' : 'begin'} like this. ` : `There are ${all(h.n).length} tours in this hall. `, el('b', {}, 'Try the star.')]); };
+  const tap = (x, y) => { if (!you) { at === total() ? cheer() : play(); return; } arrive(); let best = null, near = view.u * 1.1 + 8; for (const q of open()) { const [X, Y] = spot(q, view.u), d = Math.hypot(view.pad + X - cam - x, view.top + Y - y); if (d < near) { near = d; best = q; } }
     if (best === null) { idle = 1; return; } path.push(best); hint = -1; free = false; dirty = true; buttons(); };
 
   /* ---------- words and buttons ---------- */
@@ -112,24 +117,26 @@ Toys['10'] = (root, data, kit) => {
   const tell = words => {
     const k = path.length, all2 = fmt(total()), ways = open().length;
     if (!words) words = !you ? at === total() ? [el('b', {}, 'Home again! '), `He landed on all ${all2} squares, each exactly once.`] : ['He leaps ', el('b', {}, `${h.n} one way and ${h.n + 1} the other. `), 'Every square once, then home to the heart.']
-      : at === total() ? [el('b', {}, `All ${all2} squares, and home again! `), `Only ${all(h.n).length} tours do that.`] : k === 1 ? ['Your turn. ', el('b', {}, 'Tap a gold stitch. '), `Can you visit all ${all2} squares and get home?`]
+      : at === total() ? [el('b', {}, `All ${all2} squares, and home again! `), `Only ${all(h.n).length} tours do that.${small3.includes(h.n + 1) ? ` Next lord: ${h.n + 1} and ${h.n + 2}.` : ''}`] : k === 1 ? ['Your turn. ', el('b', {}, 'Tap a gold stitch. '), `Can you visit all ${all2} squares and get home?`]
       : ways ? [el('b', {}, `${k} of ${all2} squares. `), k === total() ? 'Now home to the heart!' : ways === 1 ? 'One way to go on.' : `${ways} ways to go on.`] : [el('b', {}, k === total() ? `All ${all2} squares, ` : `Stuck after ${k} squares. `), k === total() ? 'but the heart is too far for one leap. Undo a few.' : 'Undo a few leaps, or ask for help.'];
     say.replaceChildren(...words);
     const sum = h.n === 1 ? '1 + 2' : h.n === 2 ? '1 + 2 + 3 + 4' : `1 + 2 + … + ${2 * h.n}`;
-    dim.textContent = you ? 'He starts on the heart. Green squares are used up. Help shows a good leap, or takes back the leaps that went wrong.' : `His hall is ${h.rows} squares wide. Up to ${sum} = ${h.short} squares long it cannot be done. The first length that works is ${h.cols}${h.fresh ? ', and that is new' : ''}.`;
+    dim.textContent = you ? 'He starts on the heart. Green squares are used up. Help shows a good leap, or takes back the leaps that went wrong.' : `A hall that ends at the red mark, or before it, is always too short for him: ${sum} = ${h.short}. The first length that works is ${h.cols}${h.fresh ? ', and that is new' : ''}.`;
     buttons(); dirty = true;
   };
   const buttons = () => { go.textContent = going ? 'Pause' : at === total() ? 'Again' : 'Leap!'; done.disabled = at === total(); undo.disabled = clear.disabled = path.length < 2; hlp.disabled = you && at === total(); for (const [e, on] of [[watchRow, !you], [youRow, you], [watchSize, !you], [youSize, you], [tempo, !you]]) e.hidden = !on; };
-  const play = () => { party = 0; free = false; if (going) { going = false; rush = 0; } else { if (at === total()) { at = 0; unpick(); } going = true; } tell(); };
-  const hall = (n, part) => { h = halls[n]; fly = 0; hint = -1; party = 0; free = false; rush = 0; if (you) { path = [0]; at = 0; going = false; } else { path = walk(h); at = Math.round(part * total()); if (at === total()) going = false; }
+  const play = () => { party = 0; tour = -1; free = false; if (going) { going = false; rush = 0; } else { if (at === total()) { at = 0; unpick(); } going = true; } tell(); };
+  const mine = {}, before = [[4, .6], [small3[0], 0]];   // your own path in each hall, and what each mode showed last
+  const hall = (n, part) => { h = halls[n]; fly = 0; hint = -1; party = 0; tour = -1; free = false; rush = 0; if (you) { path = mine[n] ||= [0]; at = path.length - 1; going = false; } else { path = walk(h); at = Math.round(part * total()); if (at === total()) going = false; }
     view = {}; unpick(); if (pic.w) { view = { ...measure(pic.w, pic.h), h }; cam = 0; cam = Math.max(0, where().x - view.w / 2); } tell(); };
-  const go = button('Leap!', play, 'gold'), done = button('Finish it', () => { party = 0; if (reduced) { at = total(); going = false; fly = 0; cheer(); dirty = true; return; } free = false; going = true; rush = Math.max(80, (total() - at) / 1.7); tell(); });
+  const go = button('Leap!', play, 'gold'), done = button('Finish it', () => { party = 0; tour = -1; if (reduced) { at = total(); going = false; fly = 0; cheer(); dirty = true; return; } free = false; going = true; rush = Math.max(80, (total() - at) / 1.7); tell(); });
   const tune = button('Music', () => { music = !music; tune.setAttribute('aria-pressed', music); if (music) sound(); }, 'alt'); tune.setAttribute('aria-pressed', 'false'); go.style.minWidth = '5.6em';
   const undo = button('Undo', () => { back(1); tell(); }), hlp = button('Help', help, 'gold'), clear = button('Start again', () => { back(1e9); tell(); }, 'alt');
-  const watchRow = btns(go, done, tune), youRow = btns(undo, hlp, clear), show = n => `${n} and ${n + 1}`, small3 = sizes.filter(n => n <= 3);
+  const watchRow = btns(go, done, tune), youRow = btns(undo, hlp, clear), show = n => `${n} and ${n + 1}`;
   const watchSize = stepper('His leap', sizes, 3, n => hall(n, at / total()), show), youSize = stepper('His leap', small3, 0, n => hall(n, 0), show);
-  const tempo = slider('Speed', 0, 100, 18, v => { speed = 1.5 * 250 ** (v / 100); }, v => { const s = 1.5 * 250 ** (v / 100); return `${s < 10 ? Math.round(s) : Math.round(s / 5) * 5} leaps a second`; });
-  const mode = choice(['Watch him', 'You leap'], 0, i => { you = i === 1; going = false; hall(you ? small3[0] : 4, 0); youSize.set(0); watchSize.set(sizes.indexOf(4)); });
+  const pace = v => { const s = 1.5 * 250 ** (v / 100); return s < 10 ? Math.round(s) : Math.round(s / 5) * 5; }, tempo = slider('Leaps', 0, 100, 18, v => { speed = pace(v); if (!going && at < total()) play(); }, v => pace(v) + ' a second');
+  tempo.style.cssText = 'grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center'; tempo.firstChild.style.minWidth = '9.4em'; for (const s of [watchSize, youSize]) s.querySelector('output').style.minWidth = '6.2em';
+  const mode = choice(['Watch him', 'You leap'], 0, i => { if (you === (i === 1)) return; before[+you] = [h.n, at / total()]; you = i === 1; going = false; hall(...before[i]); });
 
   /* ---------- drag the cloth sideways, or tap ---------- */
   let hold = null;
@@ -143,5 +150,36 @@ Toys['10'] = (root, data, kit) => {
   return () => { stop(); eye.disconnect(); pic.stop(); going = false; };
 };
 
-Checks['10'] = async (data, say, kit) => { await say('to do', true); };
+// Why a short hall fails: two sets of columns, hosts and guests, such that the hosts need more landings than there can be. The choice of columns is explained in the README of this door.
+const crowded = (n, N) => N <= n * (2 * n + 1) || N > 2 * n * (n + 1) && N <= (n + 1) * (2 * n + 1);
+const hosts = (n, N, mark) => { const s = n + 1, put = (p, q) => { mark[p * s + q * n] = (p + q) % 2 ? 2 : 1; }; let k = 1; while (N > 2 * s * k + k) k++;   // 1 = host, 2 = guest
+  if (k <= n && N <= 2 * s * k - k || k === s) { const c = Math.max(0, N - (2 * k - 1) * s); for (let i = 0; i < k; i++) for (let j = 0; j < k; j++) { mark[c + 2 * s * i + j] = 1; if (i < k - 1) mark[c + s + 2 * s * i + j] = 2; } return; }
+  const j = N - 2 * s * k, t = Math.min(k + 1, n); for (let p = 0; p < t; p++) for (let q = -p; q <= 0; q++) { put(p, q); put(2 * k + j - 1 - p, 1 - j - q); }
+  for (let p = t; p < 2 * k + j - t; p++) for (let q = 1 - j; q <= 0; q++) put(p, q); for (let p = 2 * k + j - t; p < t; p++) for (let q = 1; q < 1 - j; q++) put(p, q); };
+
+Checks['10'] = async (data, say, kit) => {
+  const { fmt, wait } = kit, halls = Object.values(read(data)), told = halls.filter(h => h.word), list = a => a.length > 2 ? a.slice(0, -1).join(', ') + ' and ' + a.at(-1) : a.join(' and ');
+  let clock = performance.now(); const breathe = async () => { if (performance.now() - clock > 60) { await wait(0); clock = performance.now(); } };
+  // 1. replay every stored tour: inside the hall, every square once, home at the end
+  const broken = [], fine = new Set(); let leapsMade = 0;
+  for (const h of told) { const m = leaps(h.n), seen = new Uint8Array(h.rows * h.cols); let r = 0, c = 0, ok = h.rows === 2 * h.n + 1 && h.word.length === h.rows * h.cols;
+    for (const a of h.word) { const [dr, dc] = m[a.charCodeAt(0) - 97] || [NaN, NaN]; r += dr; c += dc; leapsMade++; if (!(r >= 0 && r < h.rows && c >= 0 && c < h.cols) || seen[r * h.cols + c]) { ok = false; break; } seen[r * h.cols + c] = 1; }
+    ok && r === 0 && c === 0 ? fine.add(h.n) : broken.push(h.n); await breathe(); }
+  const long = told.at(-1); await say(broken.length ? `The stored tour for n = ${list(broken)} is not a tour.` : `Replayed ${told.length} tours, n = ${told[0].n} to ${long.n}, ${fmt(leapsMade)} leaps in all. Each one lands on every square exactly once and ends at home. The longest hall is ${long.rows} by ${long.cols}.`, !broken.length);
+  // 2. count hosts and guests in every hall that is 1 + 2 + ... + 2n long or shorter, and in the second band of lengths that this rules out
+  let counted = 0, wrong = null; const top = halls.at(-1).n;
+  for (const { n, short } of halls) { let sum = 0; for (let i = 1; i <= 2 * n; i++) sum += i; if (sum !== short) wrong ||= [n, short];
+    const joined = d => { let c = 0; for (let r = 0; r <= 2 * n; r++) for (const [dr, dc] of leaps(n)) if (dc === d && r + dr >= 0 && r + dr <= 2 * n) c++; return c; }, a = joined(n), b = joined(n + 1), m = n + 1;   // leaps between two columns that are n or n + 1 apart
+    for (let N = 1; N <= (n + 1) * (2 * n + 1); N++) { if (!crowded(n, N)) continue; const mark = new Uint8Array(N); hosts(n, N, mark); let host = 0, guest = 0, away = 0;
+      for (let y = 0; y < N; y++) if (mark[y] === 2) guest++; else if (mark[y]) { host++; if (y >= n && mark[y - n] !== 2) away += a; if (y + n < N && mark[y + n] !== 2) away += a; if (y >= m && mark[y - m] !== 2) away += b; if (y + m < N && mark[y + m] !== 2) away += b; }   // leaps that may go elsewhere
+      const ends = 2 * (2 * n + 1); if (ends * host <= ends * guest + away) wrong ||= [n, N]; counted++; if (counted % 50 === 0) await breathe(); } }
+  await say(wrong ? `The count of hosts and guests fails for n = ${wrong[0]}, length ${wrong[1]}.` : `Counted hosts and guests in ${fmt(counted)} halls, for n = 1 to ${top}: every length up to 1 + 2 + … + 2n, and some more. Each time the hosts need more landings than there are, so no tour exists.`, !wrong);
+  // 3. the few shorter halls that the count leaves open: try everything. An odd length has an odd number of squares, and every leap changes the colour of the square.
+  const proved = [], open = [], none = []; let bad = null;
+  for (const h of told) { let sure = fine.has(h.n) && !wrong; for (let N = 2; N < h.cols; N += 2) if (!crowded(h.n, N)) { if (h.n > 4) { open.push(N); sure = false; continue; } let any = false; for (const t of tours(h.n, N)) { if (t) { any = true; break; } await breathe(); } if (any) { bad = [h.rows, N]; sure = false; } else none.push(`${h.rows} by ${N}`); } if (sure) proved.push(h); await breathe(); }
+  let ways = 0; for (const t of tours(1, 10)) { if (t) ways++; await breathe(); }
+  await say(bad ? `There is a tour on the shorter hall ${bad[0]} by ${bad[1]}.` : `Tried everything on ${list(none)}: no tour. On 3 by 10 there are ${ways}.`, !bad && ways > 0);
+  await say(`So these halls are the shortest possible, proved here for n = ${list(proved.map(h => h.n))}: ${list(proved.map(h => h.cols))}.`, proved.length > 0 && !broken.length);
+  const rest = halls.filter(h => !h.word); await say(`Not checked here: ${open.length ? `the lengths ${list(open)} for n = 6, which the old list already rules out; ` : ''}${rest.length ? `the tours for n = ${rest[0].n} to ${rest.at(-1).n}, which are in the folder of this door; ` : ''}and that it goes on like this for ever, which is a guess.`);
+};
 }

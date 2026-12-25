@@ -64,13 +64,14 @@ Toys['05'] = (root, data, kit) => {
     const text = (s, x, y, hex, font) => { g.fillStyle = hex; g.font = font + 'px Schibsted Grotesk, sans-serif'; g.fillText(s, x, y); };
     const order = [...ALL].sort((p, q) => (p === mine) - (q === mine));      // the bell we follow comes last, on top
     box = { left, cell, x0, cw, crown, base, step }; g.lineJoin = g.lineCap = 'round'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.save(); g.beginPath(); g.rect(0, 0, w, crown + 8); g.clip();           // the rows come out from behind the bells
     for (const b of order) { const upto = struck > PLACE[piece[end]][b] ? end : end - 1, [x, lift] = glide(b);
       g.strokeStyle = b === mine ? C.blue : C.line; g.lineWidth = b === mine ? 5 : 2; g.beginPath();
       for (let i = first; i <= upto; i++) g.lineTo(X(PLACE[piece[i]][b]), Y(i));
       g.lineTo(X(x), crown + 2 + lift * 5); g.stroke(); }
     for (let i = first; i <= end; i++) for (let p = 0; p < (i < end ? 5 : struck); p++) { const b = ROWS[piece[i]][p], x = X(p), y = Y(i); if (y < -12) break;
       g.fillStyle = b === mine ? C.blue : C.felt; g.beginPath(); g.arc(x, y, 11, 0, 7); g.fill(); text(b + 1, x, y + 1, b === mine ? C.ink : i === end ? C.white : C.dim, '700 17'); }
-    g.strokeStyle = C.gold;
+    g.restore(); g.strokeStyle = C.gold;
     if (warn && warn.i >= first) { g.lineWidth = 3; g.strokeRect(X(0) - 17, Y(warn.i) - 13, 4 * cw + 34, 26); }
     for (const o of hoops) { g.lineWidth = reduced ? 3 : 5 - o.age * 9; g.beginPath(); g.arc(X(glide(o.b)[0]), crown + size * .52, size * (reduced ? .58 : .34 + o.age * .5), 0, 7); g.stroke(); }  // five gold rings in every row
     for (const b of order) { const s = size * (.82 + b * .045), [x, lift] = glide(b); g.save(); g.translate(X(x), crown + lift * 5);
@@ -122,7 +123,7 @@ Toys['05'] = (root, data, kit) => {
   const away = k => { const far = home(new Set(piece.slice(1, k + 1))); return 1 + Math.min(...NEXT[piece[k]].map(v => far[v])); };  // steps home from row k
   const words = () => { const n = piece.length - 1, count = `**${fmt(loops[n] || 0)}**`, off = `**${n} rows**, ${n === 120 ? 'every order once. No piece can be longer.' : `off the chart: our count ends at ${last} rows.`}`;
     if (peal?.all) return end < 3 ? '“Look to! Treble’s going. She’s gone!” The treble is bell 1, the smallest.' : 'Watch the gold tile below: it shows how the bells cross next.';
-    if (end < n) return `Stopped at row **${end}** of ${n}. Ring again, or find your own way home.`;
+    if (end < n) return `Stopped at row **${end}** of ${n}. Ring again, or ${end ? 'find your own way home' : 'tap a tile to go your own way'}.`;
     if (closed() && peal) return 'Here comes **12345** again …';
     if (closed() && own) return `${best && n > best ? 'New record!' : 'That’s all!'} ${n > last ? off : `One of ${n < 4 ? 'only ' : ''}${count} pieces with ${n} rows. Can you reach ${n < 10 ? 10 : n < 20 ? 20 : 30}?`}`;
     if (closed() && heard) return `That’s all! ${n > last ? off : n > known ? `One of ${count} that long, counted for this present.` : `One of ${count} pieces with ${n} rows. Now make your own below.`}`;
@@ -144,7 +145,7 @@ Toys['05'] = (root, data, kit) => {
         g.globalAlpha = b === mine || p !== q ? 1 : .35; g.beginPath(); g.moveTo(X(p), 3); g.lineTo(X(q), 21); g.stroke(); g.globalAlpha = 1; g.fillText(b + 1, X(q), 37); } }); };
   const paint = () => { go.textContent = peal?.all ? 'Stop' : 'Ring'; undo.disabled = !end || !!peal?.all; lamps(); say(words()); pic.redraw(); };
   const make = rows => { piece = yours = rows; own = true; heard = false; warn = null; party = -1; size.set(0); };  // from now on it is your own piece
-  const tap = c => { if (peal && !peal.all && closed() && peal.t < .6 * second()) return;  // a double tap must not throw away the piece that has just come home
+  const tap = c => { if (peal && !peal.all && closed() && peal.t < .6 * second()) return;  // a double tap must not throw away the piece that came home a moment ago
     halt(); if (closed()) { make([0]); end = paper = 0; }                    // the last piece is finished: begin a new one
     const v = NEXT[piece[end]][c], i = v ? piece.slice(0, end + 1).indexOf(v) : -1;
     if (i > 0) { paint(); warn = { i, age: 0 }; say(`No row twice! **${NAME[v]}** has been rung already, as row ${i}.`); run(); return; }
@@ -154,7 +155,7 @@ Toys['05'] = (root, data, kit) => {
     el('canvas', { 'aria-hidden': 'true', style: 'width:44px;height:40px' })));
   const go = button('Ring', () => { const on = peal?.all; halt(); if (on) { paint(); return; } paper = 0; ring(0, piece.length - 1, .55); }, 'gold');
   const undo = button('Undo', () => { halt(); make(piece.slice(0, end)); end--; paint(); run(); });
-  const size = stepper('rows', [0, ...new Set([10, 14, last, 30, 40, 60, 120])].sort((a, b) => a - b), 1, load, n => n ? n + ' rows' : 'Yours');
+  const size = stepper('rows', [0, ...new Set([10, 14, last, 30, 40, 60, 120])].sort((a, b) => a - b), 1, load, n => n === 120 ? 'all 120' : n ? n + ' rows' : 'Yours');
   const pace = slider('Speed', 20, 90, speed, v => { speed = v; }, v => v + ' rows a minute'); pace.style.cssText = 'display:flex;align-items:center;gap:14px'; pace.firstChild.style.flex = 'none';
   pic.el.addEventListener('click', e => { const [x, y] = pic.at(e), { left, cell, x0, cw, crown, base, step } = box, p = Math.floor((x - x0) / cw), low = y > crown - 10;
     if (x >= left - 4) { const q = Math.floor((y - 3) / cell), r = Math.max(0, Math.min(4, Math.floor((x - left) / cell))) * 24 + q, i = piece.slice(0, end + 1).indexOf(r);
@@ -190,10 +191,12 @@ Checks['05'] = async (data, say, kit) => {
 
   // 4. longer pieces are cut in the middle: two halves from rounds to the same far row x that have no other row in common.
   //    halves(x, s) = the rows in between, for every way from rounds to x in s changes, one after the other
-  const halves = (x, s) => { const far = home(new Set(), x), way = [], out = [], go = (v, k) => { if (k === s - 1) { if (far[v] === 1) out.push(...way); return; }
-    for (const w of NEXT[v]) if (!used[w] && w !== x && far[w] < s - k) { used[w] = 1; way[k] = w; go(w, k + 1); used[w] = 0; } }; go(0, 0); return out; };
+  const halves = async (x, s) => { const far = home(new Set(), x), way = [], out = [], open = (w, k) => !used[w] && w !== x && far[w] < s - k;
+    const go = (v, k) => { if (k === s - 1) { if (far[v] === 1) out.push(...way); return; } for (const w of NEXT[v]) if (open(w, k)) { used[w] = 1; way[k] = w; go(w, k + 1); used[w] = 0; } };
+    for (const a of NEXT[0]) if (open(a, 0)) { used[a] = 1; way[0] = a; for (const b of NEXT[a]) if (open(b, 1)) { used[b] = 1; way[1] = b; go(b, 2); used[b] = 0; await rest(); } used[a] = 0; }
+    return out; };
   // For every row keep a line of bits: which halves b pass through it? The lines of all rows of one half a, laid over each other, show the clashes.
-  const apart = async (x, sa, sb) => { const A = halves(x, sa), B = halves(x, sb), la = sa - 1, lb = sb - 1, na = A.length / la, nb = B.length / lb, W = nb + 31 >> 5, line = new Int32Array(120 * W), over = new Int32Array(W); let clash = 0;
+  const apart = async (x, sa, sb) => { const A = await halves(x, sa), B = await halves(x, sb), la = sa - 1, lb = sb - 1, na = A.length / la, nb = B.length / lb, W = nb + 31 >> 5, line = new Int32Array(120 * W), over = new Int32Array(W); let clash = 0;
     for (let j = 0; j < nb; j++) for (let i = 0; i < lb; i++) line[B[j * lb + i] * W + (j >> 5)] |= 1 << (j & 31);
     for (let a = 0; a < na; a++) { over.fill(0);
       for (let i = 0; i < la; i += 2) { const p = A[a * la + i] * W, q = A[a * la + Math.min(i + 1, la - 1)] * W; for (let w = 0; w < W; w++) over[w] |= line[p + w] | line[q + w]; }

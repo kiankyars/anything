@@ -2,10 +2,10 @@
 
 ## The question
 
-Draw a star with `n` points by joining every point to the next but one. The `n` lines cross in `n` tips and
-`n` inner points, `2n` places in all, and every line carries exactly 4 of them. Now write the numbers 1, 2, ..., 2n
-into the places, each once, so that **every line has the same sum**. That sum can only be `4n + 2`.
-Such a filling is called a *normal magic star of type {n/2}*. For the six-pointed star the sum is 26.
+Draw a star with `n` points by joining every point to the next but one. The `n` lines make `n` tips and `n` inner
+crossings, so `2n` places in all, and every line carries exactly 4 of them. Now write the numbers 1, 2, ..., 2n into the
+places, each once, so that **every line has the same sum**. That sum can only be `4n + 2`. Such a filling is called a
+*normal magic star of type {n/2}*. For the six-pointed star the sum is 26.
 
 How many different ones are there? Two fillings count as the same if you can turn or flip one star into the other.
 
@@ -26,6 +26,9 @@ collected [many examples](http://recmath.org/Magic%20Squares/magicstar.htm).
 
 This is the next number in the list above.
 
+A curiosity met on the way: 16 is the smallest number of points for which all the middle numbers (here 9 to 24) can sit on
+the tips. Exactly **608** of the 16-pointed stars do that. Their inner ring then alternates small, large, small, large, ...
+
 ## How it was found
 
 Filling the star line by line means walking through trillions of half-finished stars. Instead the star is cut.
@@ -36,7 +39,7 @@ Filling the star line by line means walking through trillions of half-finished s
 * List all ways to fill one half, and all ways to fill the other. For each, note only *which* numbers were used.
 * Two halves make a magic star exactly when they use complementary sets of numbers and one more sum is right.
   (The very last line is then right for free, because the total of all numbers is known.)
-* So the job is: find equal entries in two very long lists. For 16 points the lists have about 25 billion entries together.
+* So the job is: find matching entries in two very long lists. For 16 points the lists have about 25 billion entries together.
 
 Swapping every `x` for `2n+1-x` turns a magic star into another magic star. That saves another factor of nearly two.
 It also shows why every number in the list is even: no star is its own swap. (If it were, the swap would act like a turn or
@@ -46,13 +49,13 @@ star would add up to an odd number, although `(n/2)(4n+2)` is even.)
 ## How it was checked
 
 * `src/brute.cpp` (plain search, no tricks) gives the known values up to n = 12.
-  `src/mitm.cpp` gives all known values up to n = 15, and `src/quad.cpp` as well.
+  `src/mitm.cpp` gives all known values up to n = 15, and `src/quad.cpp` those from n = 10 to 14.
 * The count for n = 16 was done twice, with two different programs that match the halves in different ways and look for the
   "most extreme tip" in a different order (1, 2, 3, 4, ... against 2, 1, 4, 3, ...). The partial counts differ, as they
   should; the totals agree to the last digit.
 * `src/mc.cpp`, a third and very simple program, estimates the counts from random samples: 956 &plusmn; 5 million for n = 16.
-* `verify.py` recounts n = 5 to 11 from scratch in plain Python, recomputes small pieces of the big runs,
-  adds up all the partial counts, checks every example star, and makes its own random estimate.
+* `verify.py` recounts n = 5 to 11 and the 608 special stars from scratch in plain Python, recomputes small pieces of the big
+  runs, adds up all the partial counts, checks every example star, and makes its own random estimate.
 
 ## How to reproduce
 
@@ -60,10 +63,9 @@ star would add up to an odd number, although `(n/2)(4n+2)` is even.)
     g++ -O3 -march=native -std=c++17 -o mitm src/mitm.cpp    # needs a processor with AVX-512
     g++ -O3 -march=native -std=c++17 -o quad src/quad.cpp
     ./mitm 16 7 0 0 -1 0                                     # n = 16, a few minutes on a free core
-    ./quad 16 2,1,4,3,6,5,8,7,9 0 -1 0 5 22                  # n = 16 again, other program, other order: two minutes
-
-`data.json` holds the counts, six example stars for each n from 6 to 18, all partial counts, and small puzzles
-(a few numbers given, exactly one way to finish). In every star `P[i]` are the tips, `Q[i]` the inner points, and line `i` is
+    ./quad 16 2,1,4,3,6,5,8,7,9 0 -1 0 5 22                  # n = 16 again, other program, other order
+`data.json` holds the counts, six example stars for each n from 6 to 18, some of the 608, all partial counts, and small
+puzzles (a few numbers given, exactly one way to finish). `P[i]` are the tips, `Q[i]` the inner points, and line `i` is
 `P[i], P[i+2], Q[i], Q[i+1]` (indices go around).
 
 ## Honest caveats
@@ -72,4 +74,4 @@ star would add up to an odd number, although `(n/2)(4n+2)` is even.)
 * "New" means: not in the OEIS and not on the usual pages about magic stars as of 25 December 2026, and I found no earlier
   publication. Somebody may have counted them privately.
 * Only stars of type {n/2} are counted here (every tip joined to the next but one), not the more pointed {n/3}, {n/4}, ...
-* The two big programs were written by the same author, but they share neither the search order nor the matching method.
+* The two big programs have the same author, but they share neither the search order nor the matching method.

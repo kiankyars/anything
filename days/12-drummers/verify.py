@@ -146,4 +146,105 @@ ok &= [x for x in range(1, 5 * n + 1) if not hit[x]] == nm["holes"]
 ok &= all(sorted(h % 5 for h in nm["holes"]).count(r) == len(nm["holes"]) // 5 for r in range(5))
 report(ok, "near miss for n=%d: %d drummers placed, empty beats %s, two in every class mod 5" % (n, len(nm["voices"]), nm["holes"]))
 
+
+# ================= loops: the beats 0..5n-1 stand on a circle =================
+from math import gcd
+
+
+def loop_steps(n, one_round=False):
+    """allowed steps: 1<=d<=5n/2, five different hits (order of d >= 5), of n and 2n only n; one_round: 4d < 5n."""
+    N = 5 * n
+    out = []
+    for d in range(1, N // 2 + 1):
+        o = N // gcd(d, N)
+        if o < 5 or (o == 5 and d != n) or (one_round and 4 * d >= N):
+            continue
+        out.append(d)
+    return out
+
+
+def hits(N, d, a):
+    return frozenset((a + j * d) % N for j in range(5))
+
+
+def is_loop(n, voices, one_round=False):
+    N = 5 * n
+    allowed = set(loop_steps(n, one_round))
+    if len(voices) != n or len({d for d, a in voices}) != n or not all(d in allowed for d, a in voices):
+        return False
+    seen = set()
+    for d, a in voices:
+        h = hits(N, d, a)
+        if len(h) != 5 or seen & h:
+            return False
+        seen |= h
+    return len(seen) == N
+
+
+def all_loops(n, one_round=False):
+    """every loop of the circle with 5n beats, as a list of tilings (each a frozenset of hit sets with their step)."""
+    N = 5 * n
+    steps = loop_steps(n, one_round)
+    opts = [[] for _ in range(N)]          # opts[x] = (step index, bit mask) of every hit set through beat x
+    for i, d in enumerate(steps):
+        sets = {hits(N, d, a) for a in range(N)}
+        for h in sets:
+            m = sum(1 << x for x in h)
+            for x in h:
+                opts[x].append((i, m, h))
+    found = []
+
+    def rec(free, used, chosen):
+        if free == 0:
+            found.append(frozenset(chosen))
+            return
+        x = (free & -free).bit_length() - 1
+        for i, m, h in opts[x]:
+            if not (used >> i) & 1 and m & free == m:
+                chosen.append((steps[i], h))
+                rec(free & ~m, used | (1 << i), chosen)
+                chosen.pop()
+
+    rec((1 << N) - 1, 0, [])
+    return found
+
+
+lp = data["loops"]
+t0 = time.time()
+cnt = {n: len(all_loops(n)) for n in range(1, 8)}
+want = {n: lp["counts_T"][str(n)] for n in range(1, 8)}
+report(cnt == want, "loops recounted from scratch for n=1..7: %s  [%.1fs]" % (cnt, time.time() - t0))
+
+sm = lp["smallest"]
+report(is_loop(6, [tuple(v) for v in sm["loop"]]), "the 6-drummer loop on 30 beats %s is a valid loop" % sm["loop"])
+# all 240 loops for n=6 are one loop up to turning, mirroring and multiplying by a unit mod 30
+L6 = all_loops(6)
+units = [u for u in range(1, 30) if gcd(u, 30) == 1]
+def canon(t):
+    best = None
+    for u in units:
+        for s in range(30):
+            img = tuple(sorted(tuple(sorted((u * x + s) % 30 for x in h)) for d, h in t))
+            if best is None or img < best:
+                best = img
+    return best
+orbits = {canon(t) for t in L6}
+report(len(L6) == 240 and len(orbits) == 2, "n=6: %d loops, exactly %d classes up to turning/mirroring/multiplying by units" % (len(L6), len(orbits)))
+other = [tuple(v) for v in sm["loop_other_class"]]
+report(is_loop(6, other) and canon([(d, hits(30, d, a)) for d, a in other]) != canon([(d, hits(30, d, a)) for d, a in sm["loop"]]),
+       "the second stored 6-drummer loop is valid and belongs to the other class")
+def symmetries(v):
+    t = frozenset(hits(30, d, a) for d, a in v)
+    return [(u, s) for u in units for s in range(30) if (u, s) != (1, 0) and frozenset(frozenset((u * x + s) % 30 for x in h) for h in t) == t]
+report(symmetries(sm["loop"]) == [(19, 9)] and symmetries(other) == [(11, 25)],
+       "each has exactly one hidden symmetry: x -> 19x+9 and x -> 11x+25 (mod 30)")
+
+ok = all(is_loop(12, [tuple(v) for v in t]) for t in lp["loops12"])
+inside = [sum(4 * d < 60 for d, a in t) for t in lp["loops12"]]
+report(ok, "%d stored loops of 12 drummers on 60 beats are valid; drummers finishing inside one round: %s" % (len(lp["loops12"]), inside))
+
+t0 = time.time()
+none_round = all(len(all_loops(n, True)) == 0 for n in range(2, 10))
+report(none_round, "no loop 'within one round' (all 4d < 5n) for n=2..9  [%.1fs]" % (time.time() - t0))
+
 sys.exit(1 if FAILS else 0)

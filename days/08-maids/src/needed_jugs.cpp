@@ -34,10 +34,11 @@ static inline int num(u64 u,int c){ return u>>(5*(c-1))&15; }
 int main(int argc,char** argv){
   n=argc>1?atoi(argv[1]):8; if(argc>2) LOW=atoi(argv[2]); if(n<1||n>10) return 1; int k=1; for(int c=1;c<=n;c++){ G|=16ull<<(5*(c-1)); for(int x=1;x<=c;x++){ pid[c][x]=k; pc[k]=c; px[k]=x; k++; } }
   // the map of all pours between all arrangements (unlimited jugs)
-  unordered_map<u64,u32> id; vector<u64> code{0}, have; vector<size_t> first{0}; vector<u32> to; id[0]=0; vector<u32> tmp;
+  unordered_map<u64,u32> id; vector<u64> code{0}, have; vector<size_t> first{0}; vector<u32> to; vector<unsigned char> grp; /* grp: where the pours into an empty c-jug end */ id[0]=0; vector<u32> tmp;
   for(size_t i=0;i<code.size();i++){ St s=dec(code[i]); u64 h=0; for(int a=0;a<s.m;a++) h+=1ull<<(5*(pc[s.id[a]]-1)); have.push_back(h); tmp.clear();
     pours(s,[&](const St& t,int c){ auto r=id.emplace(enc(t),(u32)code.size()); if(r.second) code.push_back(enc(t)); tmp.push_back(r.first->second|(u32)c<<28); });
-    sort(tmp.begin(),tmp.end()); tmp.erase(unique(tmp.begin(),tmp.end()),tmp.end()); to.insert(to.end(),tmp.begin(),tmp.end()); first.push_back(to.size()); }
+    sort(tmp.begin(),tmp.end()); tmp.erase(unique(tmp.begin(),tmp.end()),tmp.end()); to.insert(to.end(),tmp.begin(),tmp.end()); first.push_back(to.size());
+    if(tmp.size()>255){ puts("too many pours"); return 1; } for(int c=0,z=0;c<=n;c++){ while(z<(int)tmp.size()&&(int)(tmp[z]>>28)<=c) z++; grp.push_back(z); } }
   u32 N=code.size(); unordered_map<u64,u32>().swap(id); printf("n=%d arrangements=%u pours=%zu\n",n,N,to.size()); fflush(stdout);
   // step 1: need[g] = minimal collections. Collections are handled in order of size, so an accepted one is final.
   vector<vector<u64>> need(N); vector<vector<pair<u32,u64>>> todo(4*n+8); todo[0].push_back({0,0});
@@ -48,14 +49,16 @@ int main(int argc,char** argv){
     vector<pair<u32,u64>>().swap(todo[z]); if(z+1<todo.size()){ auto& T=todo[z+1]; sort(T.begin(),T.end()); T.erase(unique(T.begin(),T.end()),T.end()); } }
   vector<pair<u64,u32>> by; for(u32 i=0;i<N;i++){ for(u64 u:need[i]) by.push_back({u,i}); vector<u64>().swap(need[i]); } sort(by.begin(),by.end());
   size_t sets=0; for(size_t a=0;a<by.size();a++) sets+=(a==0||by[a].first!=by[a-1].first);
-  printf("minimal pairs=%zu minimal collections=%zu\n",by.size(),sets); fflush(stdout);
+  printf("minimal pairs=%zu minimal collections=%zu   (%.1f s)\n",by.size(),sets,(double)clock()/CLOCKS_PER_SEC); fflush(stdout);
   // step 2
   vector<int> best(64,-1); vector<long> many(64,0); vector<pair<u64,u32>> ex(64); vector<u32> stamp(N,0), q; vector<unsigned short> dist(N,0); vector<char> want(N,0); u32 g=0;
   for(size_t a=0,b;a<by.size();a=b){ u64 u=by[a].first; int jugs=1; for(int c=1;c<=n;c++) jugs+=num(u,c); for(b=a;b<by.size()&&by[b].first==u;b++) want[by[b].second]=1;
     size_t left=b-a; g++; q.assign(1,0); stamp[0]=g; dist[0]=0;
     for(size_t h=0;h<q.size()&&left;h++){ u32 i=q[h]; if(want[i]){ want[i]=0; left--; if(dist[i]>best[jugs]){ best[jugs]=dist[i]; many[jugs]=0; ex[jugs]={u,i}; } if(dist[i]==best[jugs]) many[jugs]++; }
-      for(size_t e=first[i];e<first[i+1];e++){ u32 j=to[e]&0xfffffff; int c=to[e]>>28; if(stamp[j]==g||(c&&num(have[i],c)>=num(u,c))) continue; stamp[j]=g; dist[j]=dist[i]+1; q.push_back(j); } }
+      const u32* P=&to[first[i]]; const unsigned char* E=&grp[(size_t)i*(n+1)]; const int di=dist[i]+1; const u64 room=u-have[i];
+      for(int c=0;c<=n;c++){ if(c&&!num(room,c)) continue;                                        // no empty c-jug left
+        for(int e=c?E[c-1]:0;e<E[c];e++){ u32 j=P[e]&0xfffffff; if(stamp[j]!=g){ stamp[j]=g; dist[j]=di; q.push_back(j); } } } }
     if(left){ puts("inconsistent"); return 1; } }
   int M=0; for(int z=1;z<64;z++) if(best[z]>=0){ M=max(M,best[z]); printf("jugs=%d hardest=%d (%ld) e.g. S",z,best[z],many[z]); for(int c=n;c>=1;c--) for(int y=0;y<num(ex[z].first,c);y++) printf(" %d",c);
     St s=dec(code[ex[z].second]); printf("  goal"); int sum=0; for(int i=0;i<s.m;i++){ printf(" %d/%d",px[s.id[i]],pc[s.id[i]]); sum+=px[s.id[i]]; } printf("  S=%d\n",n-sum); }
-  printf("RESULT n=%d low=%d hardest=%d\n",n,LOW,M); }
+  printf("RESULT n=%d low=%d hardest=%d   (%.1f s)\n",n,LOW,M,(double)clock()/CLOCKS_PER_SEC); }

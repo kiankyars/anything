@@ -61,7 +61,7 @@ All published values come out: the sizes, the eight counts, and the proven 1 for
 |---|---|---|
 | `swan_dual.cpp` | follows the water, never the land: lakes that touch at corners, plus the sea, must form a tree | all 1-64 lakes |
 | `euler_dp.cpp` | counts all shapes, wasteful ones too, with Euler's formula only | 1-21 lakes |
-| `sat_sym.py` | a logic solver finds islands one at a time until none is left | 1-26 and 47 lakes; every mirror and turn count used for 1-33 lakes |
+| `sat_sym.py` | a logic solver finds islands one at a time until none is left | 1-26 and 47 lakes; every mirror and turn count used for 1-64 lakes |
 | `swan_gen.cpp`, `shape_check.cpp` | writes out every island, then flood-fills it: one piece, right numbers, no repeats | 1-51, 53-55 lakes (3,661,900 pictures) |
 | `verify.py` | separate Python code, builds the islands from nothing | 1-26, 32, 39 and 47 lakes |
 

@@ -20,7 +20,8 @@ Words. Square (r,c): row r, column c, counted from 0. A square of the bounding b
 
 3. SHAPE OF THE SEA. By (c) a sea square reaches the end of its row and of its column through sea, so 2 or 3 sea squares can only sit in
    box corners as: a corner square alone; a corner with one neighbour (domino); a corner with the next two in line; or a corner
-   with both its neighbours (an L). Call a corner of the box full if its corner square is land.
+   with both its neighbours (an L). So all sea squares are on the rim, and every square just inside the rim is land or lake.
+   Call a corner of the box full if its corner square is land; its two neighbours on the rim are then land as well.
    ALTERNATION. If two neighbouring squares of the rim are land, the two squares just inside them are not both land (F1) and not both
    lakes (F2). So along a stretch of land rim the squares just inside alternate land, lake, land, lake ...
    FULL CORNER. The square diagonally inside a full corner is a lake (else F1 fails at the corner).

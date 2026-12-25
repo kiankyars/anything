@@ -16,8 +16,9 @@ So: what can three Poulet hens do together?
   Only 1093 and 3511 are known; there are no others below 6.7 x 10^15 (Dorais and Klyve, 2011). See A158358, A247830.
 - A. Rotkiewicz proved there are infinitely many arithmetic rows of three Poulet numbers. His 2000 survey
   (Acta Math. Inform. Univ. Ostraviensis 8) lists the smallest rows of 3, 4 and 5: 561, 2465, 4369 / 1729 ... 188461 /
-  172081 ... 625921. In 1964 (Acta Arith. 10, 325-328) he also wrote about *geometric* rows of three pseudoprimes.
-  I could not open that paper (bot check), so the first step of the argument below may well be his.
+  172081 ... 625921. His 1964 paper "Sur les progressions arithmétiques et géométriques formées de trois nombres
+  pseudopremiers distincts" (Acta Arith. 10, 325-327) is about *geometric* rows too. I could not open it (bot check),
+  so the first step of the argument below may well be his.
 - Twin Poulet numbers: only 4369, 4371 below 2^64 (A001567).
 
 ## What is new
@@ -32,7 +33,7 @@ Also new, each checked:
 - If ten large *probable* primes in 2^3510 - 1 are really prime, there are exactly 42,728,304,372,875,246 trios
   with ratio 3511. (Conditional; see caveats.)
 - Three in a row: **no three consecutive Poulet numbers below 10^12 are evenly spaced.** The closest call is
-  7808593, 7814401, 7820201, with gaps 5808 and 5800.
+  7808593, 7814401, 7820201, with gaps 5808 and 5800. The tightest flock of three: 665281, 665333, 665401.
 - No arithmetic row of 8 Poulet numbers ends below 10^12 (asked on primepuzzles.net, Puzzle 170). The smallest rows
   of 6 and 7 (last terms 24908785921 and 526092444001) were posted there by A. Jameel in April 2026; I confirm them.
 
@@ -69,21 +70,21 @@ w, 1093w, 1093^2 w are all Poulet numbers **if and only if** w is a product of a
 
 ## Reproduce
 - `python3 verify.py` (standard library, about 15 s): 27 checks, one PASS/FAIL line each.
-- `src/make_data.py` rebuilds `data.json`; `src/pocklington.py` makes the certificates;
+- `src/make_data.py`, then `src/extras.py`, rebuild `data.json`; `src/pocklington.py` makes the certificates;
   `g++ -O3 -march=native src/pspgen.cpp -o pspgen; ./pspgen 100000000000` lists all Poulet numbers below 10^11.
 
 ## Honest caveats
 - The 7,834,968,050 count is a theorem plus a computation; both are checked above. The proof is the short one
   sketched here; verify.py checks every fact it uses.
 - "No evenly spaced consecutive triple below 10^12", the ratio-3511 part of the 158 and 235 trios, and "no row of 8"
-  rest on Pinch's list below 10^12. That list is complete: all 101,629 entries pass the Fermat test and are
-  composite (I checked), and 101,629 is the count Feitsma and Galway found independently. My own program also
-  reproduces it up to 10^11. verify.py itself can only re-derive the Poulet numbers below 3 x 10^6.
+  rest on Pinch's list below 10^12 being complete. All 101,629 entries pass the Fermat test and are composite
+  (I checked), the count matches A055550 (whose table is credited to Feitsma and Galway's search to 2^64), and my
+  own program reproduces the list exactly up to 10^11. verify.py itself re-derives Poulet numbers only below 3 x 10^6.
 - "Ratio 1093 or 3511" holds because no other Wieferich prime is below 6.7 x 10^15. A bigger Wieferich prime,
   if one exists, could give trios above 4.4 x 10^31 with a new ratio. The 1093 count is not affected.
 - The ratio-3511 total is conditional: 10 factors of 2^3510 - 1 (25 to 146 digits) are only probable primes.
   The "259 below 2^64" does not need them: one exhaustive sieve run (pspgen.cpp) showed that no prime up to
   2.2 x 10^11 with their orders of 2 is missing from the factorisation. That run was done once; the 38 trios with
   w below 10^12 are confirmed twice (published list and factor rule), the last 3 rest on that single run.
-- A rough heuristic of mine (not a proof) expected about 0.7 evenly spaced consecutive triples below 10^12;
-  we see none, and the expected number above 10^12 is well under 1, so "three hens in a row" may never happen.
+- A rough model (not a proof, `src/heuristic.py`): shuffling the gaps locally predicts about 0.3 evenly spaced
+  consecutive triples below 10^12 and roughly 0.1 more up to 2^64. Seeing none is no surprise; it may never happen.

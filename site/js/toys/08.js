@@ -6,6 +6,7 @@ const read = data => {
   return {
     puzzles: data.ladder.map(puzzle),
     records: data.any_number_of_jugs.map(puzzle),                                      // the hardest puzzle for every number of pints, whatever the jugs
+    others: [...data.eight_maids_all_goals || [], ...data.more_milk_lower_bounds || []].map(puzzle),      // only looked at by the check
     eight: data.eight_pints_by_number_of_jugs.map(q => [q.jugs, q.hardest]),           // 8 pints: number of jugs, pours of the hardest puzzle
     single: Object.fromEntries(data.hardest_single_amount.map(q => [q.n, q.pours])),   // pours that are always enough to get one amount into any jug
     four: n => data.table_by_number_of_jugs[4][n - 1],                                 // n pints and four jugs: pours of the hardest puzzle
@@ -20,18 +21,17 @@ const code = (s, p) => {
   return t.reduce((n, x, i) => n * (p.caps[i] + 1) + x, 0);
 };
 // Everything one pour away from s, then two pours away, and so on, until the goal turns up: so the way found is a shortest one.
-// Without a goal: far = pours to the arrangement that is farthest away.
 const search = async (p, s, wait, alive = () => true) => {
-  const goal = p.goal ? code(p.goal, p) : -1, list = [s], from = [0], how = [null], far = [0], seen = new Set([code(s, p)]), n = s.length; let rest = performance.now();
+  const goal = code(p.goal, p), list = [s], from = [0], how = [null], seen = new Set([code(s, p)]), n = s.length; let rest = performance.now();
   for (let h = 0; h < list.length; h++) {
     if (code(list[h], p) === goal) { const way = []; for (let i = h; i; i = from[i]) way.unshift(how[i]); return { way, seen: list.length }; }
     for (let a = 0; a < n; a++) for (let b = 0; b < n; b++) {
       const t = pour(list[h], p.caps, a, b); if (!t) continue;
-      const c = code(t, p); if (!seen.has(c)) { seen.add(c); list.push(t); from.push(h); how.push([a, b]); far.push(far[h] + 1); }
+      const c = code(t, p); if (!seen.has(c)) { seen.add(c); list.push(t); from.push(h); how.push([a, b]); }
     }
     if (h % 32 === 31 && performance.now() - rest > 12) { await wait(0); if (!alive()) return null; rest = performance.now(); }
   }
-  return { way: null, seen: list.length, far: far.at(-1) };
+  return { way: null, seen: list.length };
 };
 
 const MAID = ['P..WWW..P', 'P.WWWWW.P', 'P.NPPPN.P', 'B.PKPKP.B', 'BB.PRP.BB', '.BBBWBBB.', '..BWWWB..', '..BWWWB..', '.BBWWWBB.', '.BBWWWBB.'];
@@ -40,7 +40,7 @@ const lights = [], place = { at: 0 };                               // kept whil
 Toys['08'] = (root, data, kit) => {
   const { C, el, button, btns, stepper, canvas, loop, reduced } = kit, { puzzles } = read(data); puzzles.forEach((_, i) => { lights[i] ||= 0; });
   let at = 0, p, s, goal, past, best = 0, hints = 0, watched = false, won = false, ticket = 0;                                      // the game
-  let up = -1, tip = null, act = null, drag = null, queue = [], pause = 0, stop = null, clock = 0, party = 9, fresh = true;                    // what is moving
+  let up = -1, tip = null, act = null, drag = null, queue = [], pause = 0, stop = null, clock = 0, idle = 0, party = 9, fresh = true;                    // what is moving
   let shown = [], lift = [], face = [], jolt = [], hop = [], bits = [], spots = [], pads = [], laid = '';                           // what is drawn, jug by jug
   const mix = (a, b, t) => a + (b - a) * t, clamp = t => Math.max(0, Math.min(1, t)), ease = t => t * t * (3 - 2 * t),
     many = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`, jugOf = i => `${p.caps[i]}\u2060-\u2060pint jug`;
@@ -169,7 +169,7 @@ Toys['08'] = (root, data, kit) => {
   /* ---------- time ---------- */
   const glide = (v, to, dt, speed = 14) => Math.abs(to - v) < .004 ? to : mix(to, v, Math.exp(-dt * speed));
   const tick = (_, dt) => {
-    clock += dt; let busy = up >= 0 || tip || queue.length || fresh || drag;
+    clock += dt; idle += dt; let busy = queue.length || drag || (up >= 0 || tip || fresh) && idle < 20;      // after 20 quiet seconds the picture rests until the next tap
     if (act) { act.t += dt; const v = clamp((act.t - act.A) / act.B); shown[act.a] = act.from[act.a] - act.m * v; shown[act.b] = act.from[act.b] + act.m * v; busy = true;
       if (sound && v > 0 && v < 1 && clock > glug) { glug = clock + .07 + Math.random() * .04; sound.pluck(170 + 420 * shown[act.b] / p.caps[act.b] + Math.random() * 30, sound.now, .13, .12); }
       if (act.t >= act.A + act.B + act.C) land(); }
@@ -186,7 +186,7 @@ Toys['08'] = (root, data, kit) => {
   };
   const rest = () => { stop?.(); stop = null; };
   const wake = () => {                                              // with less motion everything jumps to where it belongs
-    if (!reduced || queue.length) { stop ||= loop(tick); return; }
+    idle = 0; if (!reduced || queue.length) { stop ||= loop(tick); return; }
     shown = [...s]; lift = s.map((_, i) => i === up ? 1 : 0); jolt.fill(0); hop.fill(1); if (!drag?.held) drag = null; floor.redraw();
   };
 
@@ -335,13 +335,23 @@ const all_jugs = async (n, wait) => {
   return { pours: d, cases, single, by_jugs, jugs: by_jugs.indexOf(d) };     // by_jugs[k] = the last pour at which a case with k jugs turned up
 };
 
+// A full jug of n pints and empty ones of b, c, d pints: how many pours to the arrangement that is farthest away? An arrangement is one number: the milk in b, c, d.
+const farthest = (n, b, c, d, seen, tag, queue) => {
+  const N = n + 1, worth = [0, N * N, N, 1], caps = [n, b, c, d], s = [n, 0, 0, 0]; let head = 0, tail = 1, depth = -1; queue[0] = 0; seen[0] = tag;
+  for (; head < tail; depth++) for (const end = tail; head < end;) {
+    const now = queue[head++]; s[3] = now % N; s[2] = (now / N | 0) % N; s[1] = now / N / N | 0; s[0] = n - s[1] - s[2] - s[3];
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) if (i !== j) { const m = Math.min(s[i], caps[j] - s[j]), t = now + m * (worth[j] - worth[i]); if (seen[t] !== tag) { seen[t] = tag; queue[tail++] = t; } }
+  }
+  return depth;
+};
+
 Checks['08'] = async (data, say, kit) => {
-  const { puzzles, records, eight, single, four } = read(data), f = kit.fmt, list = a => a.join(', ').replace(/, (\d+)$/, ' and $1'), found = {}; let looked = 0, good = 0;
-  const every = [...puzzles, ...records]; for (const p of every) {  // replay the listed way by the rules, then look for a shorter one
+  const { puzzles, records, others, eight, single, four } = read(data), f = kit.fmt, list = a => a.join(', ').replace(/, (\d+)$/, ' and $1'), found = {}; let looked = 0, good = 0;
+  const every = [...puzzles, ...records, ...others]; for (const p of every) {  // replay the listed way by the rules, then look for a shorter one
     let s = p.start; for (const [a, b] of p.way) s = s && pour(s, p.caps, a, b);
     const r = await search(p, p.start, kit.wait); looked += r.seen; good += !!s && code(s, p) === code(p.goal, p) && p.way.length === p.best && r.way?.length === p.best;
   }
-  await say(`${good} of ${every.length} puzzles (the ${puzzles.length} above and a hardest one for ${records[0].pints} to ${records.at(-1).pints} pints): `
+  await say(`${good} of ${every.length} puzzles (the ${puzzles.length} above, the records for ${records[0].pints} to ${records.at(-1).pints} pints${others.length ? `, ${others.length} more from the list` : ''}): `
     + `the listed way obeys the rules and reaches the goal, and a search through ${f(looked)} arrangements finds no shorter way.`, good === every.length);
   for (const p of records) if (p.pints > 2 && p.pints < 9) {
     const n = p.pints, r = found[n] = await all_jugs(n, kit.wait);
@@ -350,13 +360,10 @@ Checks['08'] = async (data, say, kit) => {
   }
   const most = k => Math.max(...found[8].by_jugs.slice(1, k + 1)), small = eight.filter(([k]) => k < found[8].jugs), sizes = Object.keys(found);
   await say(`8 pints and at most ${list(small.map(([k]) => k))} jugs: the hardest needs ${list(small.map(([k]) => most(k)))} pours.`, eight.every(([k, best]) => best === most(k)));
-  await say(`To get one chosen amount into any one jug, ${list(sizes.map(n => found[n].single))} pours are always enough with ${list(sizes)} pints.`, sizes.every(n => found[n].single === single[n]));
+  await say(`Getting one chosen amount into any one jug, if it can be done at all: with ${list(sizes)} pints at most ${list(sizes.map(n => found[n].single))} pours.`, sizes.every(n => found[n].single === single[n]));
   for (const n of [12, 24]) {
-    const start = [n, 0, 0, 0]; let sets = 0, far = 0, rest = performance.now();
-    for (let a = 1; a <= n; a++) for (let b = 1; b <= a; b++) for (let c = 1; c <= b; c++) {
-      const r = await search({ caps: [n, a, b, c], start }, start, kit.wait); sets++; far = Math.max(far, r.far);
-      if (performance.now() - rest > 30) { await kit.wait(0); rest = performance.now(); }
-    }
+    const seen = new Int32Array((n + 1) ** 3), queue = new Int32Array((n + 1) ** 3); let sets = 0, far = 0;
+    for (let b = 1; b <= n; b++) { for (let c = 1; c <= b; c++) for (let d = 1; d <= c; d++) far = Math.max(far, farthest(n, b, c, d, seen, ++sets, queue)); await kit.wait(0); }
     await say(`${n} pints and four jugs: all ${f(sets)} choices of sizes tried here. The hardest puzzle needs ${far} pours.`, far === four(n));
   }
   const more = records.filter(p => p.pints > 8).map(p => p.pints).join(' or '), big = puzzles.at(-1);

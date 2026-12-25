@@ -1,7 +1,8 @@
 # Day 2 - Two turtle doves: Secret Santa for couples
 
-**The new fact.** Whether two couples or two million come to your Secret Santa: if you pull names from a hat until the
-draw is fair, you need between 12 and 15.21 tries on average. The unluckiest party of all is exactly **four couples**.
+**The new fact.** Whether two couples or two million come to your Secret Santa: if you pull names from a hat again and again
+until nobody has themselves, their partner or a swap, you need between 12 and 15.21 tries on average. The unluckiest party of
+all is exactly **four couples**.
 
 ## The question
 Everybody's name goes into a hat, everybody pulls one. The draw is *legal* if
@@ -31,7 +32,7 @@ If the draw is not legal, everything goes back into the hat. How often does it w
    (8 couples) are 1,551,337,330,704 and 844,582,798,080; `src/` has 200 terms of each.
 4. **Only 14 really different ways.** Forget the names and who is who inside a couple. Then the 2,652 legal draws of four couples
    show just 14 patterns (6 with the mirror rule). For 3, 5, 6, 7 couples it is 4, 87, 839, 10,212 patterns (2, 42, 438, 5,419).
-   An OEIS editor had wished for these numbers in 2023, in the discussion of A367537. All 14 pictures are in `data.json`.
+   An OEIS editor had wished for these numbers in 2023, in the discussion of A367537. All 14 are written out in `data.json`.
 5. **A hidden link.** A367537 and A322750 determine each other: all draws are built from "linked" ones (e.g.f. = exp of e.g.f.).
 6. **A warning.** Do not just put a bad slip back and pull again. With four couples pulling in turn, 33 % of such draws get
    stuck, and among the rest some legal outcomes are 15 times as likely as others. Starting over is what makes the draw fair.
@@ -61,7 +62,7 @@ partner" and half a "no swaps" rule: 5/2 in total, which is where e^(-5/2) comes
 - All 14 known values come out right. So do all 226 values of the separate table in A322750, through the hidden link
   (`verify.py` carries the 17 values printed on the page).
 - A second program that uses no formula, only additions (households arrive one at a time), agrees for 1 to 15 couples, both rule sets.
-- The pattern counts were found with a formula for symmetries (Burnside's lemma) and again by listing the patterns directly, up to 7 couples.
+- The pattern counts come from a formula for symmetries (Burnside's lemma). Listing the patterns directly gives the same up to 7 couples.
 - The step from generating function to rule is a polynomial identity, checked exactly. The "for ever" claims rest on a finite check
   plus an induction step; `verify.py` does the finite part with exact fractions.
 - Independently of the proof of the limit, `verify.py` traps the limits: between 0.08208498 and 0.08208501, and between 0.04978702 and 0.04978712.

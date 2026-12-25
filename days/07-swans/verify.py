@@ -197,6 +197,24 @@ def rebuild_one(n):
     return fixed, forms
 
 
+def nothing_smaller(n):
+    """no island with n lakes has fewer squares than the table says, and none of that size sits in a smaller box (which would mean waste):
+    the area rule excludes almost everything, the few boxes it leaves are searched. Returns the number of searches, or None if one was found."""
+    T, searches = TABLE[n]["squares"] + 1 - 2 * n, 0
+    for S in range(6, T):
+        for W in range(3, S // 2 + 1):
+            L = S - W
+            for waste in range(T - S + 1):  # W + L + waste = T is the same size, less is smaller
+                room = (W - 1) * (L - 1) - 3 * n - waste
+                if room >= 0:
+                    if waste > 1:
+                        return None  # islands_in_box handles waste 0 and 1 only; this never happens here
+                    searches += 1
+                    if islands_in_box(W, L, waste, room, {n}):
+                        return None
+    return searches
+
+
 # ---------------------------------------------------------------- a second opinion that knows nothing about lakes
 def euler_count(W, L):
     """number of ALL one-piece sets of squares with bounding box exactly W x L, by (squares, lakes).
@@ -339,6 +357,10 @@ def main():
             good = got is not None and got[0] == TABLE[n]["fixed"] and got[1] == set(DATA["islands"][str(n)])
             report(good, f"{n:2d} lakes: nothing below {TABLE[n]['squares']} squares fits; built all {TABLE[n]['fixed']} placements = "
                    f"{TABLE[n]['islands']} different island" + ("s" if TABLE[n]["islands"] > 1 else ""))
+
+    searches = [nothing_smaller(n) for n in range(1, 60)]
+    report(None not in searches, f"1..59 lakes: nothing smaller than the table exists, and nothing of that size is wasteful "
+           f"(area rule, plus {sum(x or 0 for x in searches)} searches of small boxes, all empty)")
 
     good = True
     for n, row in TABLE.items():

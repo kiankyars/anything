@@ -149,7 +149,7 @@ Toys['02'] = (root, data, kit) => {
     while (more > 0) { const k = reduced ? more : Math.min(more, Math.max(80, more / 40 | 0)); let fair = 0; for (let i = 0; i < k; i++) { const h = shuffle(2 * n); if (!faults(h, mate, rules).length) { fair++; last = h; } }
       add(k, fair); more -= k; label = fmt(seen()[0]); wake(200); await frame(); if (me !== turn) return; }
     calm(); label = ''; show(last); if (!last) return never(); const [h, f] = seen(), off = Math.abs(h / f / odds() - 1);
-    tell(b(off < .01 ? 'Right on the mark. ' : off < .03 ? 'Very close. ' : 'Getting closer. '), `${fmt(h)} hats say 1 in ${(h / f).toFixed(1)}, counting says 1 in ${odds().toFixed(1)}.`, off < .01 ? '' : ' More hats?');
+    tell(b(off < .01 ? 'Right on the mark. ' : off < .03 ? 'Very close. ' : 'Not far off. '), `${fmt(h)} hats say 1 in ${(h / f).toFixed(1)}, counting says 1 in ${odds().toFixed(1)}.`, off < .01 ? '' : ' More hats?');
   };
   const fresh = hello => {
     calm(); label = ''; let h = null; if (count()) do h = shuffle(2 * n); while (faults(h, couples(n), rules).length); show(h);

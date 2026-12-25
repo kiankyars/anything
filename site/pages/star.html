@@ -1,4 +1,17 @@
-<div class="text"><p class="lead">The words for this present are still being written.</p></div>
+<div class="text"><p class="lead">Draw a star by joining every tip to the next but one. Now write a different number on every tip and every crossing, starting from 1 and leaving none out, so that every line has the same sum. That is a magic star. How many are there?</p></div>
 <section class="toy" aria-label="Play"></section>
-<div class="fact"><div class="text"><p class="big">…</p></div></div>
-<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Runs in your browser.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
+<div class="fact"><div class="text"><p class="big">956,536,024</p><p>is the number of magic stars with 16 tips. The list of these numbers had stopped at 15 tips since 2011, marked “more terms wanted”.</p></div></div>
+<div class="text">
+<h2>None with five</h2>
+<p>A star with 16 tips has 16 crossings, so it takes the numbers 1 to 32, and every line adds up to 66. With 6 tips there are 80 magic stars. With 7 there are fewer, only 72. And with 5 there is none at all: the ordinary Christmas star cannot be magic.</p>
+<h2>Cut the star in two</h2>
+<p>Filling the star line by line would mean walking through trillions of stars that are half finished. Instead I cut it. Choose two opposite tips and leave out the two lines that jump over them. What remains is two halves that share nothing but these two tips.</p>
+<p>List all ways to fill one half, and all ways to fill the other. Two halves fit together when one uses exactly the numbers that the other has left over. So the question becomes: how many equal entries are there in two very long lists? For 16 tips, they have about 25 billion entries.</p>
+<h2>The numbers</h2>
+<p class="terms">Magic stars with 5, 6, 7, … tips: 0, 80, 72, 112, 3014, 10882, 53528, 396930, 2434692, 15278390, 120425006, <b>956536024</b></p>
+<p class="small">Turned and flipped stars count as one. The gold number is not in the encyclopedia as of 25 December 2026.</p>
+<h2>How sure is this?</h2>
+<p>The count for 16 tips was made twice, by two programs that match the halves in different ways. Their partial results differ, as they should, and the totals agree to the last digit. A third, very simple program estimated the number from random samples and got 956 million, give or take 5 million.</p>
+<p class="small">Sources: <a href="https://oeis.org/A200720">A200720</a>, added by William Rex Marshall in 2011. Martin Gardner wrote about small magic stars in <i>Mathematical Carnival</i>.</p>
+</div>
+<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Counts the small magic stars from scratch, and adds up the lines of every star on this page.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>

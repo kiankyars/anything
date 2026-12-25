@@ -12,7 +12,8 @@ which consecutive cells share an edge and no other two cells of the snake touch.
   3 the simple rule gives a ring of n(2n-1)/3 cells for n = 5, 8, 11, ...
   4 the counting steps of the proof in README.md, on every possible row and on every stored snake
   5 the "staircase dance" gives n(2n-1)/3 - 1 cells for n = 6, 9, 12, ...
-  6 an exhaustive search: nothing longer exists, and how many longest snakes there are    (so the values are the maximum)
+  6 ready-made long snakes for all the other sizes
+  7 an exhaustive search: nothing longer exists, and how many longest snakes there are    (so the values are the maximum)
 This file shares no code with src/.
 """
 import itertools, json, os, sys, time
@@ -32,7 +33,7 @@ def is_snake(n, path, ring):
         if touching != {w for w in want if 0 <= w < m}: return False
     return True
 
-# ---------------------------------------------------------------- 6: exhaustive search with a waste budget
+# ---------------------------------------------------------------- 7: exhaustive search with a waste budget
 def search(n, B, ring):
     """All snakes whose waste (number of touching pairs of empty cells) is <= B.
     Returns (least waste or None if there is no such snake, number of snakes with waste exactly B).
@@ -233,11 +234,23 @@ def dance(n, choices, x="R", y="D"):
     for c in choices:
         if c == "S": w += x*3+(y+x)*(n-2)
         else: x, y, w = opp[y], opp[x], w+x+opp[y]*2+(opp[x]+opp[y])*(n-2)
+    return walk(n, w)
+def second_rule(n):
+    """n = 1 (mod 3): cell (i,j) is snake when (j-2i) mod n is 1, 3, or one of the pairs 5,6 / 8,9 / ... / n-2,n-1."""
+    R = {1, 3}|{r for r in range(5, n) if (r-5) % 3 < 2}
+    return {(i, j) for i in range(n) for j in range(n) if (j-2*i) % n in R}
+def walk(n, w):
     p = [(0, 0)]
     for c in w: a, b = {"R": (0, 1), "L": (0, -1), "D": (1, 0), "U": (-1, 0)}[c]; p.append(((p[-1][0]+a) % n, (p[-1][1]+b) % n))
     return p
+def ring3(n):
+    """n = 3m, n >= 6: a ring of 2n(n-1)/3 cells, one short word repeated m times."""
+    k = (n-4)//2
+    p = walk(n, ("D"+"DL"*k+"DDRR"+"UR"*k+"R" if n % 2 == 0 else "D"+"RD"*2+"D"+"LD"*(n-4))*(n//3))
+    assert p[0] == p[-1]; return p[:-1]
 def trace(n, S):
-    c = min(S); path = [c]; prev = None
+    """List the cells of S in snake order: from one end if there is one, otherwise once around."""
+    c = min([c for c in S if sum(x in S for x in around(n, c)) == 1] or S); path = [c]; prev = None
     while True:
         nx = [x for x in around(n, c) if x in S and x != prev]
         if not nx: return path
@@ -302,6 +315,19 @@ if __name__ == "__main__":
     ok = all(is_snake(n, dance(n, ch), False) and len(dance(n, ch)) == n*(2*n-1)//3-1 for n in range(21, 64, 3) for ch in ("S"*(n//3-1), "T"*(n//3-1), ("ST"*n)[:n//3-1]))
     report(ok, "staircase dances (all straight / all turns / alternating) also work for n = 21, 24, ..., 63")
     # 6
+    ok = all(is_snake(n, ring3(n), True) and len(ring3(n)) == 2*n*(n-1)//3 for n in range(6, 64, 3))
+    report(ok, "multiples of 3: a ring of 2n(n-1)/3 cells exists for n = 6, 9, ..., 63")
+    ok = True
+    for n in range(7, 62, 3):
+        S = second_rule(n)
+        if n % 2: ring = trace(n, S); ok &= is_snake(n, ring, True) and len(ring) == 2*n*(n-1)//3; path = ring[1:]
+        else: path = trace(n, (S|{(0, 2)})-{(1, 1), (1, 3)})
+        ok &= is_snake(n, path, False) and len(path) == 2*n*(n-1)//3-1
+    report(ok, "n = 7, 10, 13, ..., 61: an open snake of 2n(n-1)/3 - 1 cells exists (and a ring with one cell more when n is odd)")
+    best = lambda n: (2*n*(n-1) if n % 3 == 1 else n*(2*n-1))//3-1
+    ok = all(r["open"] == best(n)+(n in (3, 4, 7)) for n, r in table.items() if r["open"] and r["openStatus"] != "at least")
+    report(ok, "so the open recipe exists for every n >= 5; it is the exact maximum for every n in the table except 7 (and the tiny boards 3, 4)")
+    # 7
     todo = [(n, r, True) for n in (3, 4, 5, 6, 7, 8, 9, 11, 12) for r in (False, True)]+[(10, True, True), (10, False, False), (13, True, True), (14, True, True), (14, False, True)]
     if "--full" in sys.argv: todo += [(10, False, True), (15, True, True), (15, False, True), (13, False, False)]
     for n, ring, count in sorted(todo):

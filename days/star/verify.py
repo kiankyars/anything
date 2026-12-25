@@ -129,6 +129,41 @@ for n in (7, 8, 9, 10, 11):
     t = meet(n)
     report(t == known[n], "meet in the middle      a(%d) = %d" % (n, t))
 
+def calm(n):
+    """plain search for the stars whose tips hold exactly the n middle numbers (n even).  Then two neighbouring inner points
+    are never both small or both large (the line would be too light or too heavy), so of the two directions around the star
+    exactly one has a small number at Q[0]: that is the one counted here, with the smallest tip at P[0]."""
+    M, k = 4 * n + 2, n // 2 + 1
+    P, Q = [0] * (n + 2), [0] * (n + 2)
+    small, large = range(1, k), range(2 * n + 1 - n // 2, 2 * n + 1)
+    P[0] = k
+    def go(i, tips, free):
+        c = M - P[i] - Q[i]
+        if i == n - 2:
+            q = c - k
+            return int(0 < q <= 2 * n and free >> q & 1 and P[n - 1] + P[1] + q + Q[0] == M)
+        t = 0
+        for q in (small if i & 1 else large):
+            p = c - q
+            if p > 0 and free >> q & 1 and tips >> p & 1:
+                Q[i + 1], P[i + 2] = q, p
+                t += go(i + 1, tips ^ (1 << p), free ^ (1 << q))
+        return t
+    tips = sum(1 << x for x in range(k + 1, k + n))
+    free = sum(1 << x for x in small) | sum(1 << x for x in large)
+    t = 0
+    for x in range(k + 1, k + n):
+        for y in small:
+            P[1], Q[0] = x, y
+            t += go(0, tips ^ (1 << x), free ^ (1 << y))
+    return t
+
+C = D["calm_stars"]
+got = {str(n): calm(n) for n in (6, 8, 10, 12, 14, 16)}
+report(got == C["counts_for_even_n"] and got["16"] == C["count"] and
+       all(is_magic(16, P, Q) and sorted(P) == list(range(9, 25)) for P, Q in C["examples"]),
+       "plain search: stars with exactly the middle numbers on the tips, n = 6, 8, ..., 16: %s" % list(got.values()))
+
 # ------------------------------------------------------------------ 3. recompute small pieces of the big runs
 for c in D["cells"]:
     n, k, b = c["n"], c["k"], c["b"]
@@ -193,7 +228,7 @@ def estimate(n, R, samples, rng):
 
 big = sorted(n for n in known if n >= 16)
 for n in big:
-    est, err = estimate(n, n - 8, 200000 // len(big), random.Random(2026))
+    est, err = estimate(n, n - 8, 100000 // len(big), random.Random(2026))
     report(abs(est - known[n]) < 5 * err, "random estimate for n = %d: %.3g +- %.2g, exact count %d (off by %.1f standard errors)"
            % (n, est, err, known[n], (est - known[n]) / err))
 

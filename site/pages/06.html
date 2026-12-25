@@ -1,4 +1,18 @@
-<div class="text"><p class="lead">The words for this present are still being written.</p></div>
+<div class="text"><p class="lead">When it snowed, English children used to say that the old woman was plucking her geese. So here are the feathers. Put one hexagon tile on the table. Add more around it, always six at a time, so that the pattern looks the same after a sixth of a turn. No loose pieces, no holes. How many different snowflakes are there?</p></div>
 <section class="toy" aria-label="Play"></section>
-<div class="fact"><div class="text"><p class="big">…</p></div></div>
-<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Runs in your browser.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
+<div class="fact"><div class="text"><p class="big">31,155,460,401,652,963,717</p><p>different snowflakes can be made from 193 tiles. The published counts stopped at 55 tiles, where there are 9505.</p></div></div>
+<div class="text">
+<h2>A paper cone</h2>
+<p>One sixth of a snowflake decides all the rest. So cut out that slice and glue its two straight edges together. You get a paper cone, and the snowflake becomes a patch around its tip.</p>
+<p>My program grows the patch ring by ring and remembers only the rim: which cells are filled, and which of them hang together further in. Huge numbers of patches share the same rim, so they are counted in one go.</p>
+<h2>Perfect ones are rare</h2>
+<p>Some snowflakes also have mirror symmetry, like the ones on greeting cards. With 25 tiles, 3 of the 11 do. With 193 tiles it is about one in 373 billion.</p>
+<p>From 19 tiles on, the numbers of perfect ones begin 2, 3, 5, 8, 13. Those are Fibonacci numbers, and the next one ought to be 21. It is 20. Patterns can fool you.</p>
+<h2>The numbers</h2>
+<p class="terms">1, 7, 13, … tiles: 1, 1, 2, 4, 11, 37, 136, 540, 2229, 9505, <b>41407</b>, <b>183463</b>, <b>824098</b>, …</p>
+<p class="small">The gold numbers are not in the encyclopedia as of 25 December 2026. The folder of this door has the rest.</p>
+<h2>How sure is this?</h2>
+<p>These are exact counts, but nobody can list that many patterns. The evidence is that two quite different programs agree on every digit up to 193 tiles, and that all ten published values come out right. The comparison did its job: it found a mistake in the first program, which I then corrected.</p>
+<p class="small">Sources: <a href="https://oeis.org/A253927">A253927</a>. Chemists count these shapes as skeletons of flat carbon molecules, and S. J. Cyvin, B. N. Cyvin and J. Brunvoll did call them snowflakes. The saying about the geese was in a London paper on <a href="https://wordhistories.net/2026/05/14/old-woman-plucking-geese/">Christmas Eve 1842</a>. These are tile patterns, not the physics of ice.</p>
+</div>
+<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Builds all small snowflakes one by one and counts larger ones on the cone.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>

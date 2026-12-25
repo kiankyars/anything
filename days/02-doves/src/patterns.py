@@ -3,7 +3,7 @@
 
 Two draws show the same pattern if one becomes the other by renaming the couples and/or exchanging the two partners inside
 couples.  So a pattern is a set of rings (who gives to whom) plus a pairing (who is whose partner), names forgotten.
-Three ways to count patterns, sharing no code:
+Three ways to count patterns (the first shares nothing with the other two, which differ in how they count symmetric draws):
   direct(n, mirror)          fix the rings, list all pairings, glue equal ones together (quick up to 7 couples)
   patterns(n, mirror, N1)    Burnside's lemma, with a closed formula N1 for the draws that respect a given symmetry
   patterns(n, mirror, N2)    Burnside's lemma, with a plain count N2 instead (couple by couple, only additions)

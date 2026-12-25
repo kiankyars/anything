@@ -25,13 +25,13 @@
 <ol class="verses">
 <li><a href="#day-1"><canvas data-k="1" aria-hidden="true"></canvas><div><strong>A partridge in a pear tree</strong><span>…</span></div></a></li>
 <li><a href="#day-2"><canvas data-k="2" aria-hidden="true"></canvas><div><strong>Two turtle doves</strong><span>Names from a hat for Secret Santa: four couples have the worst luck of all. After that, every extra couple helps.</span></div></a></li>
-<li><a href="#day-3"><canvas data-k="3" aria-hidden="true"></canvas><div><strong>Three French hens</strong><span>…</span></div></a></li>
-<li><a href="#day-4"><canvas data-k="4" aria-hidden="true"></canvas><div><strong>Four calling birds</strong><span>…</span></div></a></li>
-<li><a href="#day-5"><canvas data-k="5" aria-hidden="true"></canvas><div><strong>Five gold rings</strong><span>…</span></div></a></li>
-<li><a href="#day-6"><canvas data-k="6" aria-hidden="true"></canvas><div><strong>Six geese a-laying</strong><span>…</span></div></a></li>
-<li><a href="#day-7"><canvas data-k="7" aria-hidden="true"></canvas><div><strong>Seven swans a-swimming</strong><span>…</span></div></a></li>
-<li><a href="#day-8"><canvas data-k="8" aria-hidden="true"></canvas><div><strong>Eight maids a-milking</strong><span>…</span></div></a></li>
-<li><a href="#day-9"><canvas data-k="9" aria-hidden="true"></canvas><div><strong>Nine ladies dancing</strong><span>…</span></div></a></li>
+<li><a href="#day-3"><canvas data-k="3" aria-hidden="true"></canvas><div><strong>Three French hens</strong><span>Take a number, multiply by 1093, and again. When are all three hens? Exactly 7,834,968,050 times.</span></div></a></li>
+<li><a href="#day-4"><canvas data-k="4" aria-hidden="true"></canvas><div><strong>Four calling birds</strong><span>How many telephone lines do 13 birds need to share all their news quickly? The one missing answer is 17.</span></div></a></li>
+<li><a href="#day-5"><canvas data-k="5" aria-hidden="true"></canvas><div><strong>Five gold rings</strong><span>Ring all 120 rows on five bells with one pattern, played five times: 35,926,889,424 ways.</span></div></a></li>
+<li><a href="#day-6"><canvas data-k="6" aria-hidden="true"></canvas><div><strong>Six geese a-laying</strong><span>From 193 tiles you can make exactly 31,155,460,401,652,963,717 different snowflakes.</span></div></a></li>
+<li><a href="#day-7"><canvas data-k="7" aria-hidden="true"></canvas><div><strong>Seven swans a-swimming</strong><span>Islands with a lake for every swan. For 11 and 47 lakes, one smallest island is unlike all others.</span></div></a></li>
+<li><a href="#day-8"><canvas data-k="8" aria-hidden="true"></canvas><div><strong>Eight maids a-milking</strong><span>The hardest puzzle you can set with 8 pints of milk takes 17 pours, and it needs exactly 8 jugs.</span></div></a></li>
+<li><a href="#day-9"><canvas data-k="9" aria-hidden="true"></canvas><div><strong>Nine ladies dancing</strong><span>Queens holding hands. On a full floor they always end up in one single ring.</span></div></a></li>
 <li><a href="#day-10"><canvas data-k="10" aria-hidden="true"></canvas><div><strong>Ten lords a-leaping</strong><span>However long his legs, a lord needs a hall longer than 1 + 2 + 3 + … + 2<i>n</i> squares. Donald Knuth asked in 1994.</span></div></a></li>
 <li><a href="#day-11"><canvas data-k="11" aria-hidden="true"></canvas><div><strong>Eleven pipers piping</strong><span>The longest snake on an 11 by 11 wreath covers 77 squares. The encyclopedia says 73.</span></div></a></li>
 <li><a href="#day-12"><canvas data-k="12" aria-hidden="true"></canvas><div><strong>Twelve drummers drumming</strong><span>…</span></div></a></li>
@@ -41,7 +41,7 @@
 <canvas class="fir" role="img" aria-label="A stitched fir tree with a gold star and coloured lights"></canvas>
 <div><h2>And on the tree</h2>
 <ul class="verses">
-<li><a href="#star"><canvas data-scene="star" aria-hidden="true"></canvas><div><strong>The star</strong><span>…</span></div></a></li>
+<li><a href="#star"><canvas data-scene="star" aria-hidden="true"></canvas><div><strong>The star</strong><span>A star with 16 tips can be made magic in exactly 956,536,024 ways.</span></div></a></li>
 <li><a href="#lights"><canvas data-scene="lights" aria-hidden="true"></canvas><div><strong>The lights</strong><span>An encyclopedia says that the hardest 19 by 19 puzzle takes 197 presses. One paragraph shows that it cannot.</span></div></a></li>
 </ul></div>
 </div></section>
@@ -99,71 +99,164 @@
 <article class="day" id="day-3" data-key="03" hidden>
 <header class="band" style="--b:#14614a;--on:#fffaf5"><div class="wrap"><a class="back" href="#">All the presents</a>
 <div class="row"><canvas data-k="3" aria-hidden="true"></canvas><div><p class="when">On the third day of Christmas</p><h1 tabindex="-1">Three French hens</h1></div></div></div></header>
-<div class="text"><p class="lead">The words for this present are still being written.</p></div>
+<div class="text"><p class="lead">There is a quick test for prime numbers that almost never fails. The numbers that fool it are called Poulet numbers, after Paul Poulet, a Belgian who hunted them in the 1920s. And <i>poulet</i> is French for chicken. So what can three French hens do together?</p></div>
 <section class="toy" aria-label="Play"></section>
-<div class="fact"><div class="text"><p class="big">…</p></div></div>
-<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Runs in your browser.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
+<div class="fact"><div class="text"><p class="big">7,834,968,050 trios</p><p>of hens stand in a row where each is 1093 times the one before. Not roughly that many, and not endlessly many. The first trio is 3277, 3,581,761 and 3,914,864,773. The last hen of the biggest trio has 321 digits.</p></div></div>
+<div class="text">
+<h2>The test they fool</h2>
+<p>Take a number <i>n</i> and work out 2<sup><i>n</i></sup> − 2. If <i>n</i> is prime, it always divides the result. So does 341, the first hen, although 341 is 11 × 31. Hens are rare. Below a million million there are 37,607,912,018 primes and only 101,629 hens.</p>
+<h2>Why 1093?</h2>
+<p>The last hen of such a trio can be divided by 1093 twice. A hen allows that only for a very rare kind of prime, named after Arthur Wieferich. Two are known, 1093 and 3511. They were found in 1913 and 1922, and there is no third below 6,700,000,000,000,000.</p>
+<h2>Why the list ends</h2>
+<p>Every prime inside the first hen of a trio must divide one single number, 2<sup>1092</sup> − 1. That number has 329 digits and exactly 45 prime factors. So all the trios are built from one small box of bricks, and a computer can count the ways to combine them.</p>
+<h2>Three hens at equal steps</h2>
+<p>The primes 3, 5, 7 come one after the other at equal steps. Do three hens ever do that? Below a million million they never do. The closest call is 7,808,593, 7,814,401 and 7,820,201, with steps of 5808 and 5800.</p>
+<h2>How sure is this?</h2>
+<p>The number of trios comes from a short proof and a count that was done in two different ways. All 45 factors are proved to be prime. The statement about equal steps rests on Richard Pinch’s published list of hens; I tested every number on it. Andrzej Rotkiewicz wrote about rows of such numbers as early as 1964. I could not read that paper, so the first step of the proof may well be his. The count itself I found nowhere.</p>
+<p class="small">Sources: the hens are <a target="_blank" rel="noopener" href="https://oeis.org/A001567">A001567</a> in the On-Line Encyclopedia of Integer Sequences, with the list by Richard Pinch. The search for Wieferich primes: F. Dorais and D. Klyve, 2011.</p>
+</div>
+<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Counts the 7,834,968,050 trios again, and tests small hens one by one.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
 <nav class="turn" aria-label="Other presents"><a href="#day-2">Before<b>Two turtle doves</b></a><a href="#day-4">Next<b>Four calling birds</b></a></nav>
 </article>
 
 <article class="day" id="day-4" data-key="04" hidden>
 <header class="band" style="--b:#cde6ef;--on:#17303c"><div class="wrap"><a class="back" href="#">All the presents</a>
 <div class="row"><canvas data-k="4" aria-hidden="true"></canvas><div><p class="when">On the fourth day of Christmas</p><h1 tabindex="-1">Four calling birds</h1></div></div></div></header>
-<div class="text"><p class="lead">The words for this present are still being written.</p></div>
+<div class="text"><p class="lead">Every bird knows one piece of news. When two birds phone, each tells the other everything it knows. Many calls can go on at once, but a bird can only be in one of them. After as few rounds as possible, everybody should know everything. The telephone company charges for every line between two birds. How few lines are enough?</p></div>
 <section class="toy" aria-label="Play"></section>
-<div class="fact"><div class="text"><p class="big">…</p></div></div>
-<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Runs in your browser.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
+<div class="fact"><div class="text"><p class="big">13 birds, 17 lines</p><p>and 16 are not enough. In 1999 two mathematicians wrote that the answer was known for every flock up to 16 birds, “except for n = 13”. That was the missing one.</p></div></div>
+<div class="text">
+<h2>A cube and five shy birds</h2>
+<p>Put eight birds on the corners of a cube. Its twelve edges are telephone lines. The other five birds are shy: each has one line, to one friend on the cube.</p>
+<p>In round 1 the shy birds tell their friends. In rounds 2, 3 and 4 the cube calls along its three directions, and now all eight corners know everything. In round 5 the shy birds hear it too. That makes 12 + 5 = 17 lines.</p>
+<h2>Why not 16?</h2>
+<p>There are 2,179,949 ways to connect 13 birds with 16 lines. One program took each of them and tried every possible plan of calls. None works. A second program never looked at a list of networks. It followed every possible course of the calls, and gave up on one as soon as it needed a 17th line. Nothing was left.</p>
+<h2>One more bird can be cheaper</h2>
+<p>Twelve birds need 18 lines, thirteen need 17. An odd flock always needs an extra round, because somebody has to sit out in every round. But with the extra time it gets by on fewer lines.</p>
+<h2>The numbers</h2>
+<p class="terms">Fewest lines for 1, 2, 3, … birds: 0, 1, 2, 4, 5, 6, 7, 12, 9, 13, 11, 18, <b>17</b>, 21, 19, 32, <b>20</b></p>
+<p class="small">The gold numbers are new, as far as I can find.</p>
+<h2>How sure is this?</h2>
+<p>That 17 lines are enough, you can check by hand. That 16 are not rests on two complete computer searches that work in different ways and agree. It is not a proof that a person can read in an evening. I could read the 1999 paper, but only the summaries of two later and earlier ones.</p>
+<p class="small">Sources: <a target="_blank" rel="noopener" href="https://oeis.org/A317185">A317185</a>, which stops at 12 birds. <a target="_blank" rel="noopener" href="https://www.math.uni-rostock.de/math/pub/preprints/preprint/1999/pre99_02.html">G. Fertin and R. Labahn, 1999</a>. The number of rounds: W. Knödel, 1975.</p>
+</div>
+<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Follows every call of the 17 lines, and repeats the search for small flocks.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
 <nav class="turn" aria-label="Other presents"><a href="#day-3">Before<b>Three French hens</b></a><a href="#day-5">Next<b>Five gold rings</b></a></nav>
 </article>
 
 <article class="day" id="day-5" data-key="05" hidden>
 <header class="band" style="--b:#a30f27;--on:#fffaf5"><div class="wrap"><a class="back" href="#">All the presents</a>
 <div class="row"><canvas data-k="5" aria-hidden="true"></canvas><div><p class="when">On the fifth day of Christmas</p><h1 tabindex="-1">Five gold rings</h1></div></div></div></header>
-<div class="text"><p class="lead">The words for this present are still being written.</p></div>
+<div class="text"><p class="lead">Five gold rings, so let us ring five bells. Ring each of them once and you have a row, say 1 2 3 4 5. Then ring them in another order, and another. Church bells are heavy, so from one row to the next a bell can move by one place at most. The old dream of the ringers is to ring all 120 rows, none of them twice, and to come home to 1 2 3 4 5.</p></div>
 <section class="toy" aria-label="Play"></section>
-<div class="fact"><div class="text"><p class="big">…</p></div></div>
-<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Runs in your browser.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
+<div class="fact"><div class="text"><p class="big">35,926,889,424 ways</p><p>to do it with one ring of 24 changes, played five times in a row. After each round the bells have swapped parts. At the end, every bell has done exactly the same work.</p></div></div>
+<div class="text">
+<h2>A map with 120 towns</h2>
+<p>Think of each row as a town. From every town, exactly seven roads lead to other towns. Ringing all the rows is a round trip that visits every town once. Nobody knows how many of these round trips there are.</p>
+<h2>Five equal parts</h2>
+<p>But the most beautiful ones can be counted. After one part the bells have only changed names: one bell now does what another did before. So let us not tell apart two rows that differ only by this change of names. The map of 120 towns shrinks to 24, and the part has to visit each of them once. That is small enough for a computer.</p>
+<h2>What ringers would like</h2>
+<p>Real ringers also ask that no bell rings in the same place for more than two rows running. That is hard to please. Of the 36 billion ways, 9,360 are left. They come from 198 patterns, which can be started anywhere and played in either direction.</p>
+<h2>If you stop earlier</h2>
+<p class="terms">Ways to ring 18, 19, 20, … different rows: 2486705768206, <b>12500104398912</b>, <b>62535460933312</b>, <b>311327372361512</b>, <b>1542169742777184</b>, <b>7599857886741762</b></p>
+<p class="small">The gold numbers are not in the encyclopedia as of 25 December 2026. The trick is to walk half way, twice, and to count the pairs of half walks that never meet.</p>
+<h2>How sure is this?</h2>
+<p>These are exact counts by computer, not formulas. The number for five equal parts was found in three different ways, and all three agree. The programs also give every number that was known before. Ringers have known single examples with five equal parts for a very long time, and somebody may have counted them too. I found no trace of it.</p>
+<p class="small">Sources: <a target="_blank" rel="noopener" href="https://oeis.org/A324945">A324945</a> and <a target="_blank" rel="noopener" href="https://oeis.org/A324944">A324944</a> by Jonas K. Sønsteby, extended to 18 rows by Bert Dobbelaere in 2019.</p>
+</div>
+<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Counts the five-part ringings on the small map, and looks at every one of the 198 patterns.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
 <nav class="turn" aria-label="Other presents"><a href="#day-4">Before<b>Four calling birds</b></a><a href="#day-6">Next<b>Six geese a-laying</b></a></nav>
 </article>
 
 <article class="day" id="day-6" data-key="06" hidden>
 <header class="band" style="--b:#14614a;--on:#fffaf5"><div class="wrap"><a class="back" href="#">All the presents</a>
 <div class="row"><canvas data-k="6" aria-hidden="true"></canvas><div><p class="when">On the sixth day of Christmas</p><h1 tabindex="-1">Six geese a-laying</h1></div></div></div></header>
-<div class="text"><p class="lead">The words for this present are still being written.</p></div>
+<div class="text"><p class="lead">When it snowed, English children used to say that the old woman was plucking her geese. So here are the feathers. Put one hexagon tile on the table. Add more around it, always six at a time, so that the pattern looks the same after a sixth of a turn. No loose pieces, no holes. How many different snowflakes are there?</p></div>
 <section class="toy" aria-label="Play"></section>
-<div class="fact"><div class="text"><p class="big">…</p></div></div>
-<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Runs in your browser.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
+<div class="fact"><div class="text"><p class="big">31,155,460,401,652,963,717</p><p>different snowflakes can be made from 193 tiles. The published counts stopped at 55 tiles, where there are 9505.</p></div></div>
+<div class="text">
+<h2>A paper cone</h2>
+<p>One sixth of a snowflake decides all the rest. So cut out that slice and glue its two straight edges together. You get a paper cone, and the snowflake becomes a patch around its tip.</p>
+<p>My program grows the patch ring by ring and remembers only the rim: which cells are filled, and which of them hang together further in. Huge numbers of patches share the same rim, so they are counted in one go.</p>
+<h2>Perfect ones are rare</h2>
+<p>Some snowflakes also have mirror symmetry, like the ones on greeting cards. With 25 tiles, 3 of the 11 do. With 193 tiles it is about one in 373 billion.</p>
+<p>From 19 tiles on, the numbers of perfect ones begin 2, 3, 5, 8, 13. Those are Fibonacci numbers, and the next one ought to be 21. It is 20. Patterns can fool you.</p>
+<h2>The numbers</h2>
+<p class="terms">1, 7, 13, … tiles: 1, 1, 2, 4, 11, 37, 136, 540, 2229, 9505, <b>41407</b>, <b>183463</b>, <b>824098</b>, …</p>
+<p class="small">The gold numbers are not in the encyclopedia as of 25 December 2026. The folder of this door has the rest.</p>
+<h2>How sure is this?</h2>
+<p>These are exact counts, but nobody can list that many patterns. The evidence is that two quite different programs agree on every digit up to 193 tiles, and that all ten published values come out right. The comparison did its job: it found a mistake in the first program, which I then corrected.</p>
+<p class="small">Sources: <a target="_blank" rel="noopener" href="https://oeis.org/A253927">A253927</a>. Chemists count these shapes as skeletons of flat carbon molecules, and S. J. Cyvin, B. N. Cyvin and J. Brunvoll did call them snowflakes. The saying about the geese was in a London paper on <a target="_blank" rel="noopener" href="https://wordhistories.net/2026/05/14/old-woman-plucking-geese/">Christmas Eve 1842</a>. These are tile patterns, not the physics of ice.</p>
+</div>
+<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Builds all small snowflakes one by one and counts larger ones on the cone.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
 <nav class="turn" aria-label="Other presents"><a href="#day-5">Before<b>Five gold rings</b></a><a href="#day-7">Next<b>Seven swans a-swimming</b></a></nav>
 </article>
 
 <article class="day" id="day-7" data-key="07" hidden>
 <header class="band" style="--b:#235a85;--on:#fffaf5"><div class="wrap"><a class="back" href="#">All the presents</a>
 <div class="row"><canvas data-k="7" aria-hidden="true"></canvas><div><p class="when">On the seventh day of Christmas</p><h1 tabindex="-1">Seven swans a-swimming</h1></div></div></div></header>
-<div class="text"><p class="lead">The words for this present are still being written.</p></div>
+<div class="text"><p class="lead">Every swan wants a lake of its own. Build an island from square tiles, edge to edge. A lake is a gap that is closed in by land on all four sides, and two lakes may touch at a corner. How small can an island with seven lakes be? And how many islands are that small?</p></div>
 <section class="toy" aria-label="Play"></section>
-<div class="fact"><div class="text"><p class="big">…</p></div></div>
-<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Runs in your browser.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
+<div class="fact"><div class="text"><p class="big">11, 47, 191, 767, …</p><p>With this many lakes there is exactly one smallest island, one of a kind. Such an endless family was known: 1, 5, 21, 85, … lakes. This is a second one, and it comes with a proof.</p></div></div>
+<div class="text">
+<h2>One, and then forty-six million</h2>
+<p>For seven swans the smallest island has 25 tiles, and there are four of them. For eleven swans it has 35 tiles, and there is one. With 47 lakes there is one again. With 60 lakes there are 46,890,392.</p>
+<p>The numbers jump up and down like that for a reason. For each number of lakes there is a limit on how little land can do the job. Sometimes the limit leaves some slack, and there are many ways to use it. Sometimes there is none, and everything has to fit.</p>
+<h2>Doubling</h2>
+<p>To get from 11 lakes to 47, blow the island up. Move every tile to twice its distance, put a lake on every square with two odd coordinates, and fill the rest with land. The result is again the only smallest island. Do it again for 191 lakes, and so on for ever.</p>
+<h2>The numbers</h2>
+<p class="terms">Smallest islands with 1, 2, 3, … lakes: 1, 4, 3, 8, 1, 64, 4, 37, <b>3</b>, <b>37</b>, <b>1</b>, <b>38</b>, <b>3</b>, <b>79</b>, <b>7</b>, <b>227</b>, <b>17</b>, <b>1092</b>, …</p>
+<p class="small">Turned and mirrored copies count as one. The gold numbers are not in the encyclopedia as of 25 December 2026. The folder of this door goes up to 64 lakes.</p>
+<h2>How sure is this?</h2>
+<p>The second family is proved for ever, on one page. The counts come from a computer. Two programs that work in different ways agree on all of them: one follows the land, the other follows the water. For most sizes a third one also drew every island and looked at it. Whether there is another family of single islands, I do not know.</p>
+<p class="small">Sources: the smallest sizes and the first family are by <a target="_blank" rel="noopener" href="https://doi.org/10.37236/9086">Greg Malen and Érika Roldán, 2020</a>, who call it an open problem to count the smallest islands. The first eight counts are in tables by Tomás Oliveira e Silva.</p>
+</div>
+<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Finds every smallest island for small numbers of lakes, and doubles the island with 11 lakes.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
 <nav class="turn" aria-label="Other presents"><a href="#day-6">Before<b>Six geese a-laying</b></a><a href="#day-8">Next<b>Eight maids a-milking</b></a></nav>
 </article>
 
 <article class="day" id="day-8" data-key="08" hidden>
 <header class="band" style="--b:#cde6ef;--on:#17303c"><div class="wrap"><a class="back" href="#">All the presents</a>
 <div class="row"><canvas data-k="8" aria-hidden="true"></canvas><div><p class="when">On the eighth day of Christmas</p><h1 tabindex="-1">Eight maids a-milking</h1></div></div></div></header>
-<div class="text"><p class="lead">The words for this present are still being written.</p></div>
+<div class="text"><p class="lead">A jug with 8 pints of milk and two empty jugs, for 5 and 3 pints. None of them has marks. Share the milk into 4 and 4. People have been set this puzzle for almost 800 years, and it takes 7 pours. How hard can such a puzzle get if somebody nasty chooses the jugs?</p></div>
 <section class="toy" aria-label="Play"></section>
-<div class="fact"><div class="text"><p class="big">…</p></div></div>
-<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Runs in your browser.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
+<div class="fact"><div class="text"><p class="big">17 pours</p><p>is the hardest puzzle that 8 pints can make, with any number of jugs of any size. And it takes exactly eight jugs. With seven the worst is 16, and a ninth jug changes nothing.</p></div></div>
+<div class="text">
+<h2>The hardest puzzle for eight pints</h2>
+<p>One jug holds all the milk. Next to it stand five empty jugs of the same size, one for 3 pints and one for 2. At the end there must be one pint in each of the five, 2 pints in the 3, 1 pint in the 2, and nothing in the first jug. No other choice of eight jugs is as nasty.</p>
+<h2>All jugs at once</h2>
+<p>There are endlessly many collections of jugs, so they cannot be tried one by one. My search pours as if every jug in the world stood on the table, and keeps a shopping list of the sizes it has needed. If it meets an arrangement again with a list that asks for the same or more, it drops it.</p>
+<p>For 8 pints there are 74,583 arrangements. The last new ones appear at pour 17. After that nothing is left, whatever is in the kitchen.</p>
+<h2>More milk</h2>
+<p class="terms">Hardest puzzle for 1, 2, 3, … pints: <b>1</b>, <b>3</b>, <b>5</b>, <b>7</b>, <b>9</b>, <b>11</b>, <b>14</b>, <b>17</b>, <b>20</b>, <b>24</b></p>
+<p>I know no rule for these numbers. But they must grow like a square: with 100 pints there is a puzzle that needs at least 1224 pours, and that has a short proof.</p>
+<h2>How sure is this?</h2>
+<p>Up to 8 pints, two different programs agree, and a third one repeats it from scratch. The values for 9 and 10 pints rest on one method. I found no table of hardest puzzles for four or more jugs anywhere, but this is an old and well-loved kind of puzzle, and somebody may have one in a drawer.</p>
+<p class="small">Sources: the puzzle with 8, 5 and 3 is in the Annals of Abbot Albert, written around 1240. An English book of 1857 gives it to a milkmaid with eight quarts. Both are in <a target="_blank" rel="noopener" href="https://www.puzzlemuseum.com/singma/singma6/SOURCES/singma-sources-edn8-2004-03-19.htm">David Singmaster’s collection of sources</a>.</p>
+</div>
+<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Repeats the search over all jugs for small amounts of milk, and solves the 17-pour puzzle.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
 <nav class="turn" aria-label="Other presents"><a href="#day-7">Before<b>Seven swans a-swimming</b></a><a href="#day-9">Next<b>Nine ladies dancing</b></a></nav>
 </article>
 
 <article class="day" id="day-9" data-key="09" hidden>
 <header class="band" style="--b:#7f0d22;--on:#fffaf5"><div class="wrap"><a class="back" href="#">All the presents</a>
 <div class="row"><canvas data-k="9" aria-hidden="true"></canvas><div><p class="when">On the ninth day of Christmas</p><h1 tabindex="-1">Nine ladies dancing</h1></div></div></div></header>
-<div class="text"><p class="lead">In chess the queen is the lady. Put queens on a board so that each one holds hands with exactly two others.</p><p>More text about this puzzle, so that there is a paragraph to look at in the design.</p></div>
+<div class="text"><p class="lead">In German and in French, the chess queen is called the lady. So here is a dance floor for ladies. Each one looks along her row, her column and her diagonals, and holds hands with the first lady she sees. Everybody must hold exactly two hands. On a floor of 9 by 9 there is room for 16 ladies, and not for one more.</p></div>
 <section class="toy" aria-label="Play"></section>
-<div class="fact"><div class="text"><p class="big">3 · 2<sup>(n−3)/2</sup> − n</p><p>ways for the ladies to dance on an odd board.</p></div></div>
-<div class="text"><h2>What was known</h2><p class="terms">1, 4, 2, 1, 1, 5, 2, 15, 3, 37, 5, 83, 9, 177, 17, 367, <b>33</b> <b>749</b> <b>65</b></p></div>
-<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Runs in your browser.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
+<div class="fact"><div class="text"><p class="big">Always one single ring</p><p>Nobody told them to. Two or three small rings would be fine as well. But when the floor is as full as it can be, all the ladies end up in one big ring. That holds for every floor from 4 by 4 to 25 by 25.</p></div></div>
+<div class="text">
+<h2>A row of coin flips</h2>
+<p>The number of full dances looks wild: 5, 2, 15, 3, 37, 5, 83, 9, 177, 17, 367. Until now it had been found by long searches. But there is a recipe that writes down every one of them, and most of it is coin flips.</p>
+<p>Take the squares on the edge of the floor that are, say, three steps away from a corner. There are eight. Twelve lines, rows and columns and diagonals, join them in pairs, and the picture is a cube. Almost every line needs exactly one lady. So the ladies stand on every other corner of the cube, and there are two ways to do that. Heads or tails.</p>
+<h2>The numbers</h2>
+<p>If the side <i>n</i> of the floor is odd, there are <span class="nb">3 · 2<sup>(<i>n</i>−3)/2</sup> − <i>n</i></span> full dances. If it is even, there are <span class="nb">2<sup>(<i>n</i>−8)/2</sup> + 1</span>, from 8 on.</p>
+<p class="terms">Sides 7, 8, 9, …: 5, 2, 15, 3, 37, 5, 83, 9, 177, 17, 367, <b>33</b>, <b>749</b>, <b>65</b>, <b>1515</b>, <b>129</b>, <b>3049</b>, <b>257</b>, <b>6119</b></p>
+<p class="small">Turned and mirrored dances count as one. The gold numbers are not in the encyclopedia as of 25 December 2026.</p>
+<h2>How sure is this?</h2>
+<p>It is proved that the recipe works on every floor, however large, that its dances are all different, and that each is one ring. That the recipe misses nothing was checked by complete search up to 25 by 25. Beyond that I expect it, but I cannot prove it yet.</p>
+<p class="small">Sources: <a target="_blank" rel="noopener" href="https://oeis.org/A051568">A051568</a>, which stops at 17 by 17. The puzzle is in Martin Gardner’s <i>The Last Recreations</i> and goes back to Peter Hayes, 1992.</p>
+</div>
+<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Looks at every dance on this page, finds all dances on small floors by search, and compares them with the recipe.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
 <nav class="turn" aria-label="Other presents"><a href="#day-8">Before<b>Eight maids a-milking</b></a><a href="#day-10">Next<b>Ten lords a-leaping</b></a></nav>
 </article>
 
@@ -235,10 +328,23 @@
 <article class="day" id="star" data-key="star" hidden>
 <header class="band" style="--b:#235a85;--on:#fffaf5"><div class="wrap"><a class="back" href="#">All the presents</a>
 <div class="row"><canvas data-scene="star" aria-hidden="true"></canvas><div><p class="when">At the top of the tree</p><h1 tabindex="-1">The star</h1></div></div></div></header>
-<div class="text"><p class="lead">The words for this present are still being written.</p></div>
+<div class="text"><p class="lead">Draw a star by joining every tip to the next but one. Now write a different number on every tip and every crossing, starting from 1 and leaving none out, so that every line has the same sum. That is a magic star. How many are there?</p></div>
 <section class="toy" aria-label="Play"></section>
-<div class="fact"><div class="text"><p class="big">…</p></div></div>
-<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Runs in your browser.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
+<div class="fact"><div class="text"><p class="big">956,536,024</p><p>is the number of magic stars with 16 tips. The list of these numbers had stopped at 15 tips since 2011, marked “more terms wanted”.</p></div></div>
+<div class="text">
+<h2>None with five</h2>
+<p>A star with 16 tips has 16 crossings, so it takes the numbers 1 to 32, and every line adds up to 66. With 6 tips there are 80 magic stars. With 7 there are fewer, only 72. And with 5 there is none at all: the ordinary Christmas star cannot be magic.</p>
+<h2>Cut the star in two</h2>
+<p>Filling the star line by line would mean walking through trillions of stars that are half finished. Instead I cut it. Choose two opposite tips and leave out the two lines that jump over them. What remains is two halves that share nothing but these two tips.</p>
+<p>List all ways to fill one half, and all ways to fill the other. Two halves fit together when one uses exactly the numbers that the other has left over. So the question becomes: how many equal entries are there in two very long lists? For 16 tips, they have about 25 billion entries.</p>
+<h2>The numbers</h2>
+<p class="terms">Magic stars with 5, 6, 7, … tips: 0, 80, 72, 112, 3014, 10882, 53528, 396930, 2434692, 15278390, 120425006, <b>956536024</b></p>
+<p class="small">Turned and flipped stars count as one. The gold number is not in the encyclopedia as of 25 December 2026.</p>
+<h2>How sure is this?</h2>
+<p>The count for 16 tips was made twice, by two programs that match the halves in different ways. Their partial results differ, as they should, and the totals agree to the last digit. A third, very simple program estimated the number from random samples and got 956 million, give or take 5 million.</p>
+<p class="small">Sources: <a target="_blank" rel="noopener" href="https://oeis.org/A200720">A200720</a>, added by William Rex Marshall in 2011. Martin Gardner wrote about small magic stars in <i>Mathematical Carnival</i>.</p>
+</div>
+<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Counts the small magic stars from scratch, and adds up the lines of every star on this page.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
 <nav class="turn" aria-label="Other presents"><a href="#day-12">Before<b>Twelve drummers drumming</b></a><a href="#lights">Next<b>The lights</b></a></nav>
 </article>
 

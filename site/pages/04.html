@@ -1,4 +1,19 @@
-<div class="text"><p class="lead">The words for this present are still being written.</p></div>
+<div class="text"><p class="lead">Every bird knows one piece of news. When two birds phone, each tells the other everything it knows. Many calls can go on at once, but a bird can only be in one of them. After as few rounds as possible, everybody should know everything. The telephone company charges for every line between two birds. How few lines are enough?</p></div>
 <section class="toy" aria-label="Play"></section>
-<div class="fact"><div class="text"><p class="big">…</p></div></div>
-<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Runs in your browser.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
+<div class="fact"><div class="text"><p class="big">13 birds, 17 lines</p><p>and 16 are not enough. In 1999 two mathematicians wrote that the answer was known for every flock up to 16 birds, “except for n = 13”. That was the missing one.</p></div></div>
+<div class="text">
+<h2>A cube and five shy birds</h2>
+<p>Put eight birds on the corners of a cube. Its twelve edges are telephone lines. The other five birds are shy: each has one line, to one friend on the cube.</p>
+<p>In round 1 the shy birds tell their friends. In rounds 2, 3 and 4 the cube calls along its three directions, and now all eight corners know everything. In round 5 the shy birds hear it too. That makes 12 + 5 = 17 lines.</p>
+<h2>Why not 16?</h2>
+<p>There are 2,179,949 ways to connect 13 birds with 16 lines. One program took each of them and tried every possible plan of calls. None works. A second program never looked at a list of networks. It followed every possible course of the calls, and gave up on one as soon as it needed a 17th line. Nothing was left.</p>
+<h2>One more bird can be cheaper</h2>
+<p>Twelve birds need 18 lines, thirteen need 17. An odd flock always needs an extra round, because somebody has to sit out in every round. But with the extra time it gets by on fewer lines.</p>
+<h2>The numbers</h2>
+<p class="terms">Fewest lines for 1, 2, 3, … birds: 0, 1, 2, 4, 5, 6, 7, 12, 9, 13, 11, 18, <b>17</b>, 21, 19, 32, <b>20</b></p>
+<p class="small">The gold numbers are new, as far as I can find.</p>
+<h2>How sure is this?</h2>
+<p>That 17 lines are enough, you can check by hand. That 16 are not rests on two complete computer searches that work in different ways and agree. It is not a proof that a person can read in an evening. I could read the 1999 paper, but only the summaries of two later and earlier ones.</p>
+<p class="small">Sources: <a href="https://oeis.org/A317185">A317185</a>, which stops at 12 birds. <a href="https://www.math.uni-rostock.de/math/pub/preprints/preprint/1999/pre99_02.html">G. Fertin and R. Labahn, 1999</a>. The number of rounds: W. Knödel, 1975.</p>
+</div>
+<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Follows every call of the 17 lines, and repeats the search for small flocks.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>

@@ -1,4 +1,17 @@
-<div class="text"><p class="lead">The words for this present are still being written.</p></div>
+<div class="text"><p class="lead">There is a quick test for prime numbers that almost never fails. The numbers that fool it are called Poulet numbers, after Paul Poulet, a Belgian who hunted them in the 1920s. And <i>poulet</i> is French for chicken. So what can three French hens do together?</p></div>
 <section class="toy" aria-label="Play"></section>
-<div class="fact"><div class="text"><p class="big">…</p></div></div>
-<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Runs in your browser.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
+<div class="fact"><div class="text"><p class="big">7,834,968,050 trios</p><p>of hens stand in a row where each is 1093 times the one before. Not roughly that many, and not endlessly many. The first trio is 3277, 3,581,761 and 3,914,864,773. The last hen of the biggest trio has 321 digits.</p></div></div>
+<div class="text">
+<h2>The test they fool</h2>
+<p>Take a number <i>n</i> and work out 2<sup><i>n</i></sup> − 2. If <i>n</i> is prime, it always divides the result. So does 341, the first hen, although 341 is 11 × 31. Hens are rare. Below a million million there are 37,607,912,018 primes and only 101,629 hens.</p>
+<h2>Why 1093?</h2>
+<p>The last hen of such a trio can be divided by 1093 twice. A hen allows that only for a very rare kind of prime, named after Arthur Wieferich. Two are known, 1093 and 3511. They were found in 1913 and 1922, and there is no third below 6,700,000,000,000,000.</p>
+<h2>Why the list ends</h2>
+<p>Every prime inside the first hen of a trio must divide one single number, 2<sup>1092</sup> − 1. That number has 329 digits and exactly 45 prime factors. So all the trios are built from one small box of bricks, and a computer can count the ways to combine them.</p>
+<h2>Three hens at equal steps</h2>
+<p>The primes 3, 5, 7 come one after the other at equal steps. Do three hens ever do that? Below a million million they never do. The closest call is 7,808,593, 7,814,401 and 7,820,201, with steps of 5808 and 5800.</p>
+<h2>How sure is this?</h2>
+<p>The number of trios comes from a short proof and a count that was done in two different ways. All 45 factors are proved to be prime. The statement about equal steps rests on Richard Pinch’s published list of hens; I tested every number on it. Andrzej Rotkiewicz wrote about rows of such numbers as early as 1964. I could not read that paper, so the first step of the proof may well be his. The count itself I found nowhere.</p>
+<p class="small">Sources: the hens are <a href="https://oeis.org/A001567">A001567</a> in the On-Line Encyclopedia of Integer Sequences, with the list by Richard Pinch. The search for Wieferich primes: F. Dorais and D. Klyve, 2011.</p>
+</div>
+<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Counts the 7,834,968,050 trios again, and tests small hens one by one.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>

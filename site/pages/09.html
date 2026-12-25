@@ -1,5 +1,16 @@
-<div class="text"><p class="lead">In chess the queen is the lady. Put queens on a board so that each one holds hands with exactly two others.</p><p>More text about this puzzle, so that there is a paragraph to look at in the design.</p></div>
+<div class="text"><p class="lead">In German and in French, the chess queen is called the lady. So here is a dance floor for ladies. Each one looks along her row, her column and her diagonals, and holds hands with the first lady she sees. Everybody must hold exactly two hands. On a floor of 9 by 9 there is room for 16 ladies, and not for one more.</p></div>
 <section class="toy" aria-label="Play"></section>
-<div class="fact"><div class="text"><p class="big">3 · 2<sup>(n−3)/2</sup> − n</p><p>ways for the ladies to dance on an odd board.</p></div></div>
-<div class="text"><h2>What was known</h2><p class="terms">1, 4, 2, 1, 1, 5, 2, 15, 3, 37, 5, 83, 9, 177, 17, 367, <b>33</b> <b>749</b> <b>65</b></p></div>
-<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Runs in your browser.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
+<div class="fact"><div class="text"><p class="big">Always one single ring</p><p>Nobody told them to. Two or three small rings would be fine as well. But when the floor is as full as it can be, all the ladies end up in one big ring. That holds for every floor from 4 by 4 to 25 by 25.</p></div></div>
+<div class="text">
+<h2>A row of coin flips</h2>
+<p>The number of full dances looks wild: 5, 2, 15, 3, 37, 5, 83, 9, 177, 17, 367. Until now it had been found by long searches. But there is a recipe that writes down every one of them, and most of it is coin flips.</p>
+<p>Take the squares on the edge of the floor that are, say, three steps away from a corner. There are eight. Twelve lines, rows and columns and diagonals, join them in pairs, and the picture is a cube. Almost every line needs exactly one lady. So the ladies stand on every other corner of the cube, and there are two ways to do that. Heads or tails.</p>
+<h2>The numbers</h2>
+<p>If the side <i>n</i> of the floor is odd, there are <span class="nb">3 · 2<sup>(<i>n</i>−3)/2</sup> − <i>n</i></span> full dances. If it is even, there are <span class="nb">2<sup>(<i>n</i>−8)/2</sup> + 1</span>, from 8 on.</p>
+<p class="terms">Sides 7, 8, 9, …: 5, 2, 15, 3, 37, 5, 83, 9, 177, 17, 367, <b>33</b>, <b>749</b>, <b>65</b>, <b>1515</b>, <b>129</b>, <b>3049</b>, <b>257</b>, <b>6119</b></p>
+<p class="small">Turned and mirrored dances count as one. The gold numbers are not in the encyclopedia as of 25 December 2026.</p>
+<h2>How sure is this?</h2>
+<p>It is proved that the recipe works on every floor, however large, that its dances are all different, and that each is one ring. That the recipe misses nothing was checked by complete search up to 25 by 25. Beyond that I expect it, but I cannot prove it yet.</p>
+<p class="small">Sources: <a href="https://oeis.org/A051568">A051568</a>, which stops at 17 by 17. The puzzle is in Martin Gardner’s <i>The Last Recreations</i> and goes back to Peter Hayes, 1992.</p>
+</div>
+<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Looks at every dance on this page, finds all dances on small floors by search, and compares them with the recipe.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>

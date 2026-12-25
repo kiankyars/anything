@@ -45,8 +45,29 @@ for n in range(2, 61):
     lemma.append({"n": n, "beats": 5 * n, "L": L, "tempos_not_div_5": L - L // 5, "multiples_of_5": L // 5, "max_u": (L // 5) // 5})
 est = [{"n": n, "log10_crude": round(crude(5, n), 2), "log10_refined": round(refined(5, n), 2)} for n in range(10, 61)]
 
+# ---- loops on a circle of 5n beats (definition in the README); T(n) = number of loops, counted with their turnings
+loop_counts = {1: 1, 2: 0, 3: 0, 4: 0, 5: 0, 6: 240, 7: 560, 8: 1280, 9: 22680}   # xcyc.cpp; n<=9 also the coordinator's loop.cpp
+loop_nodes = {1: 2, 2: 12, 3: 42, 4: 292, 5: 2503, 6: 6840, 7: 53048, 8: 206700, 9: 3240178}
+round_none = {2: 7, 3: 18, 4: 34, 5: 160, 6: 283, 7: 794, 8: 2933, 9: 16256, 10: 69086, 11: 291847, 12: 885463}  # xcyc.cpp mode 1, nodes
+loop6 = [[1, 0], [2, 14], [4, 11], [8, 5], [11, 25], [14, 12]]
+loops12 = [
+    [[1, 0], [2, 45], [3, 25], [4, 40], [6, 11], [7, 58], [8, 6], [11, 10], [13, 7], [14, 13], [21, 15], [26, 24]],
+    [[1, 0], [2, 11], [3, 27], [4, 8], [6, 29], [7, 38], [8, 26], [11, 21], [13, 18], [14, 55], [21, 25], [26, 56]],
+    [[1, 0], [2, 10], [3, 28], [4, 38], [6, 5], [7, 45], [8, 19], [9, 21], [11, 25], [12, 8], [26, 49], [29, 26]],
+    [[1, 0], [2, 50], [4, 16], [6, 25], [7, 5], [8, 14], [9, 39], [11, 7], [12, 11], [13, 42], [17, 36], [28, 17]],
+    [[1, 0], [2, 46], [3, 24], [4, 10], [6, 35], [7, 51], [8, 13], [9, 7], [11, 55], [12, 8], [26, 31], [29, 42]],
+    [[1, 0], [2, 6], [4, 32], [6, 15], [7, 31], [8, 18], [9, 49], [11, 13], [12, 5], [13, 30], [17, 20], [28, 55]],
+]
 data = {
     "title": "Twelve drummers drumming: perfect quintuplet rhythms",
+    "loops": {"rule": "beats 0..5n-1 on a circle; drummer (d,a) hits a, a+d, a+2d, a+3d, a+4d (mod 5n); every beat hit once; all steps different; "
+                       "1<=d<=5n/2 (d and -d sound the same), the five hits distinct, and of the two steps n and 2n (same rhythm) only n is allowed",
+              "counts_T": loop_counts, "nodes": loop_nodes, "counts_up_to_turning": {n: (c // (5 * n) if n > 1 else 1) for n, c in loop_counts.items()},
+              "smallest": {"n": 6, "beats": 30, "loop": loop6, "loop_other_class": [[1, 0], [2, 12], [4, 11], [8, 5], [11, 25], [14, 26]],
+                           "note": "the 240 loops for n=6 fall into exactly two classes of 120 under turning, mirroring and multiplying by a unit mod 30; "
+                                   "every one of them has a hidden symmetry x -> u*x+s of order 2 (for the two loops here: x -> 19x+9 and x -> 11x+25)"},
+              "loops12": loops12,
+              "within_one_round_none": {"n_max_checked_here": 12, "nodes": round_none, "coordinator_checked_up_to": 18}},
     "rule": "split the beats 1..5n among n drummers; each plays 5 evenly spaced beats a, a+d, ..., a+4d; all tempos d different; every beat played exactly once",
     "status": "no explicit quintuplet tiling is known; we prove there is none with n<=%d drummers" % max(set(xc_u1) | {20}),
     "smallest_possible_n_at_least": max(set(xc_u1) | {20}) + 1,

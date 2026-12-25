@@ -66,10 +66,9 @@ static void gapCosts(u64 C,int T,int j,const Runs&r,int*cost){ // j = number of 
     cost[i]=c<0?0:c; } }
 // The new labels depend only on the old label string and on the pattern of runs, not on their lengths, so the result of
 // the relabelling below is remembered (exact cache, never approximate).
-struct Memo{ static const int B=20; vector<u64> key,val; size_t n=0; Memo():key((size_t)1<<B,~0ULL),val((size_t)1<<B){}
-  static inline size_t h(u64 k){ k^=k>>29; k*=0x9E3779B97F4A7C15ULL; return (size_t)(k>>(64-B)); }
-  inline size_t find(u64 k)const{ size_t i=h(k); while(key[i]!=k && key[i]!=~0ULL) i=(i+1)&(((size_t)1<<B)-1); return i; }
-  void put(size_t i,u64 k,u64 v){ key[i]=k; val[i]=v; if(++n>((size_t)1<<B)*3/4){ fprintf(stderr,"memo full\n"); exit(1); } } };
+struct Memo{ struct E{ u64 key,val; }; int B=12; vector<E> t; size_t n=0; Memo():t((size_t)1<<12,E{~0ULL,0}){} // small, grows when half full
+  inline size_t find(u64 k)const{ u64 q=k; q^=q>>29; q*=0x9E3779B97F4A7C15ULL; size_t i=(size_t)(q>>(64-B)),m=t.size()-1; while(t[i].key!=k && t[i].key!=~0ULL) i=(i+1)&m; return i; }
+  u64 put(u64 k,u64 v){ if(++n>t.size()/2){ vector<E> o; o.swap(t); B++; t.assign((size_t)1<<B,E{~0ULL,0}); for(auto&e:o) if(e.key!=~0ULL) t[find(e.key)]=e; } t[find(k)]={k,v}; return v; } };
 static Memo memo; static const u64 L48=((u64)1<<48)-1, DEAD=(u64)1<<48, ONE=(u64)1<<49; // ONE: a single occupied component
 static u64 trans=0, nStates=0, peakStates=0; static u128 F[64];
 
@@ -103,8 +102,7 @@ static void step(Reader&in,Writer*out,int Told,bool insertion,int k,int j){
     for(u64 q=0;q<m;q++){ in.more(); u64 hd=in.u64r(); int lo=(hd>>48)&255, len=(int)(hd>>56)+1; u128 co[64]; in.block(co,len);
       for(int x=0;x<2;x++){ trans++; Runs&R=nr[x]; int ns=R.wrap?R.n-1:R.n;
         u64 mk=(hd&L48)|((u64)o.n<<48)|((u64)(c0|(o.wrap?2:0)|(o.len[0]==1?4:0)|(insertion?8:0)|(x<<4))<<53); size_t mi=memo.find(mk);
-        if(memo.key[mi]!=mk) memo.put(mi,mk,relabel(hd&L48,o,stored,rL,rR,c0,insertion,dropFirst,x,R,ns));
-        u64 mv=memo.val[mi]; if(mv&DEAD) continue; u64 L=mv&L48;
+        u64 mv= memo.t[mi].key==mk ? memo.t[mi].val : memo.put(mk,relabel(hd&L48,o,stored,rL,rR,c0,insertion,dropFirst,x,R,ns)); if(mv&DEAD) continue; u64 L=mv&L48;
         int nlo=lo+x; Acc&A=acc[x]; u32 hs=Acc::h(L); while(A.slot[hs]>=0 && A.lab[A.slot[hs]]!=L) hs=(hs+1)&(Acc::H-1);
         int id=A.slot[hs];
         if(id<0){ // new state: lower bound from the linked empty runs
@@ -132,5 +130,5 @@ int main(int argc,char**argv){
     fprintf(stderr,"ring %d peak %llu states %llu trans %.3g mem %zu MB t=%.1f\n",k,(unsigned long long)ringPeak,(unsigned long long)nStates,(double)trans,peakChunks,now()-t0);
     if(!nStates) break; }
   for(int n=0;n<=N;n++) printf("%d %s\n",n,str(F[n]).c_str());
-  fprintf(stderr,"peak states %llu, peak stream memory %zu MB, time %.1f s\n",(unsigned long long)peakStates,peakChunks,now()-t0);
+  fprintf(stderr,"peak states %llu, peak stream memory %zu MB, time %.1f s, remembered relabellings %zu\n",(unsigned long long)peakStates,peakChunks,now()-t0,memo.n);
 }
