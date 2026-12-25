@@ -11,7 +11,7 @@
   {"id":"day-9","key":"09","k":9,"folder":"09-ladies","cloth":"D","when":"On the ninth day of Christmas","title":"Nine ladies dancing","fact":"Queens holding hands. On a full floor they always end up in one single ring."},
   {"id":"day-10","key":"10","k":10,"folder":"10-lords","cloth":"Y","when":"On the tenth day of Christmas","title":"Ten lords a-leaping","fact":"However long his legs, a lord needs a hall longer than 1 + 2 + 3 + … + 2<i>n</i> squares. Donald Knuth asked in 1994."},
   {"id":"day-11","key":"11","k":11,"folder":"11-pipers","cloth":"G","when":"On the eleventh day of Christmas","title":"Eleven pipers piping","fact":"The longest snake on an 11 by 11 wreath covers 77 squares. The encyclopedia says 73."},
-  {"id":"day-12","key":"12","k":12,"folder":"12-drummers","cloth":"R","when":"On the twelfth day of Christmas","title":"Twelve drummers drumming","fact":"…"}
+  {"id":"day-12","key":"12","k":12,"folder":"12-drummers","cloth":"R","when":"On the twelfth day of Christmas","title":"Twelve drummers drumming","fact":"A round of 60 beats, shared by twelve drummers without a gap or a clash. There are 9664 ways."}
  ],
  "tree": [
   {"id":"star","key":"star","folder":"star","cloth":"B","when":"At the top of the tree","title":"The star","fact":"A star with 16 tips can be made magic in exactly 956,536,024 ways."},

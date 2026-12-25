@@ -24,12 +24,14 @@ mirror, mby = merge([("brackets, hash table", "mirror_brackets.txt"), ("componen
                      ("component labels, Python", "mirror_python.txt"), ("direct listing", "mirror_listing.txt")])
 holes, _ = merge([("labels", "turn_holes_labels.txt"), ("strands", "turn_holes_strands.txt"), ("brackets", "turn_holes_brackets.txt")]); mholes = read("mirror_holes.txt")
 
+FAMILY = {"strands, corner last": "strands", "strands, corner first": "strands", "component labels": "labels",
+          "brackets, hash table": "brackets", "direct listing": "listing"}   # two visiting orders of one program count once
 table = []
 for n, f in enumerate(turn):
     m = mirror[n]; assert (f + m) % 2 == 0
     row = {"n": n, "hexagons": 6 * n + 1, "snowflakes": str((f + m) // 2), "perfect": str(m), "lopsided": str((f - m) // 2), "fixed": str(f)}
     if n < len(holes) and n < len(mholes): row["with_holes_too"] = str((holes[n] + mholes[n]) // 2)
-    row["programs_agreeing"] = sum(n < len(l) for l in by.values())
+    row["programs_agreeing"] = len({FAMILY[what] for what, l in by.items() if n < len(l)})
     table.append(row)
 
 def rings(orbits):
@@ -69,11 +71,13 @@ data = {
  "slug": "06-geese",
  "what": "Snowflakes: connected, hole-free patterns of 6n+1 equal hexagons that look the same after a 60-degree turn. Two patterns count as the same if one is a turn or mirror image of the other.",
  "how_to_draw": "rings[k-1] is a bitmask for ring k; bit i (0 <= i < k) switches on the hexagon with axial coordinates (x,y) = (k-i, i) and its five copies under (x,y) -> (-y, x+y). The centre (0,0) is always on. For pointy-top hexagons of size s: px = s*sqrt(3)*(x + y/2), py = s*1.5*y. For patterns up to ring 30 the masks fit in 32 bits; larger ones need BigInt or floating-point division.",
- "columns": {"snowflakes": "different shapes (OEIS A253927)", "perfect": "those that also have mirror symmetry (all 12 symmetries)", "lopsided": "shapes that differ from their mirror image; a shape and its mirror image are counted once", "fixed": "patterns when mirror images count separately (= perfect + 2*lopsided)", "with_holes_too": "shapes when holes are allowed (centre hexagon still present)", "programs_agreeing": "how many different programs or program variants produced this value"},
+ "columns": {"snowflakes": "different shapes (OEIS A253927)", "perfect": "those that also have mirror symmetry (all 12 symmetries)", "lopsided": "shapes that differ from their mirror image; a shape and its mirror image are counted once", "fixed": "patterns when mirror images count separately (= perfect + 2*lopsided)", "with_holes_too": "shapes when holes are allowed (centre hexagon still present)", "programs_agreeing": "how many different programs produced this value (1 = not yet confirmed by a second program)"},
  "published_until_n": 9,
  "checked": {what: len(l) - 1 for what, l in by.items()}, "perfect_checked": {what: len(l) - 1 for what, l in mby.items()},
  "table": table, "perfect": [str(x) for x in mirror],
  "random_how": "Examples marked 'random' are exact uniform random draws from ALL fixed patterns of that size (src/ring_sampler.cpp); 'random perfect' likewise from all perfect ones (src/sample_perfect.py). Seeds are fixed; repeats are skipped.",
+ "snow_crystals_per_year": {"rough_guess": "1000000000000000000000000", "by": "Jon Nelson, cloud physicist; he said he may be off by one or two zeros", "source": "https://www.nbcnews.com/id/wbna16759121",
+                            "first_n_with_more_snowflakes": next((r["n"] for r in table if int(r["snowflakes"]) > 10 ** 24), None)},
  "examples": examples}
 json.dump(data, open(os.path.join(HERE, "..", "data.json"), "w"), separators=(",", ":"))
 print("snowflakes up to n =", len(turn) - 1, data["checked"]); print("perfect up to n =", len(mirror) - 1, data["perfect_checked"])

@@ -74,7 +74,7 @@ LADDER = [
  ("Five jugs", [8, 8, 8, 5, 3], [2, 1, 0, 4, 1], 16, "The hardest 8-pint puzzle with five jugs (and no puzzle with six or seven jugs is harder)."),
  ("Eight maids a-milking", [8] * 6 + [3, 2], [0, 1, 1, 1, 1, 1, 2, 1], 17, "The hardest 8-pint puzzle there is, with any number of jugs of any sizes. It needs eight jugs."),
  ("Twelve pints, four jugs", [12, 12, 7, 5], [3, 0, 6, 3], 20, "The hardest 12-pint puzzle with four jugs."),
- ("Ten pints, nine jugs", [10] * 7 + [5, 2], [2, 1, 1, 1, 1, 1, 0, 2, 1], 24, "The hardest 10-pint puzzle there is, with any number of jugs. It is the only one that needs 24 pours."),
+ ("Ten pints, nine jugs", [10] * 7 + [5, 2], [2, 1, 1, 1, 1, 1, 0, 2, 1], 24, "The hardest 10-pint puzzle there is, with any number of jugs. Apart from adding spare jugs that do not help, it is the only one that needs 24 pours."),
  ("Two dozen pints, four jugs", [24, 13, 13, 11], [3, 5, 5, 11], 40, "Same milk as Tartaglia's 6-pour puzzle, also four jugs: the hardest one takes 40."),
  ("Eight gallons, four jugs", [64, 59, 2, 2], [62, 0, 1, 1], 119, "64 pints. One pint in each of the two small jugs, the rest in the big one. The hardest 64-pint puzzle with four jugs."),
 ]

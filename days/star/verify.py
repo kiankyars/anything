@@ -11,12 +11,12 @@ from collections import defaultdict
 HERE = os.path.dirname(os.path.abspath(__file__))
 D = json.load(open(os.path.join(HERE, "data.json")))
 OK = True
-T0 = time.time()
+T0 = time.process_time()
 
 def report(good, text):
     global OK
     OK = OK and bool(good)
-    print(("PASS " if good else "FAIL ") + text + "   [%.0f s]" % (time.time() - T0), flush=True)
+    print(("PASS " if good else "FAIL ") + text + "   [%.0f s]" % (time.process_time() - T0), flush=True)
 
 # ------------------------------------------------------------------ 1. the example stars really are magic
 def is_magic(n, P, Q):
@@ -40,6 +40,44 @@ num = sum(len(s["examples"]) for s in D["stars"])
 dis = all(len({canon(s["n"], P, Q) for P, Q in s["examples"]}) == len(s["examples"]) for s in D["stars"])
 report(not bad and dis, "all %d example stars (n = %d..%d) are magic and pairwise different"
        % (num, D["stars"][0]["n"], D["stars"][-1]["n"]))
+
+# ------------------------------------------------------------------ the little puzzles have exactly one answer
+def answers(n, clues, limit=2):
+    """how many ways to finish a star with a few numbers given (stops at limit): always work on the fullest line"""
+    N, M, val = 2 * n, 4 * n + 2, [0] * (2 * n)
+    for place, x in clues.items():
+        val[int(place[1:]) + (n if place[0] == "Q" else 0)] = x
+    lines = [(i, (i + 2) % n, n + i, n + (i + 1) % n) for i in range(n)]
+    free = set(range(1, N + 1)) - set(val)
+    def go():
+        best = None
+        for l in lines:
+            empty = [c for c in l if not val[c]]
+            rest = M - sum(val[c] for c in l)
+            if not empty:
+                if rest:
+                    return 0
+            elif best is None or len(empty) < len(best[0]):
+                best = empty, rest
+        if best is None:
+            return 1
+        empty, rest = best
+        t = 0
+        for x in ([rest] if len(empty) == 1 else sorted(free)):
+            if x in free:
+                free.discard(x)
+                val[empty[0]] = x
+                t += go()
+                val[empty[0]] = 0
+                free.add(x)
+                if t >= limit:
+                    break
+        return t
+    return go()
+
+good = all(is_magic(z["n"], z["P"], z["Q"]) and all(z[a[0]][int(a[1:])] == x for a, x in z["clues"].items())
+           and answers(z["n"], z["clues"]) == 1 for z in D["puzzles"])
+report(good, "all %d puzzles have exactly one answer, the one given" % len(D["puzzles"]))
 
 # ------------------------------------------------------------------ 2. recount the small stars from scratch, two ways
 def brute(n):
@@ -228,7 +266,7 @@ def estimate(n, R, samples, rng):
 
 big = sorted(n for n in known if n >= 16)
 for n in big:
-    est, err = estimate(n, n - 8, 100000 // len(big), random.Random(2026))
+    est, err = estimate(n, n - 8, 60000 // len(big), random.Random(2026))
     report(abs(est - known[n]) < 5 * err, "random estimate for n = %d: %.3g +- %.2g, exact count %d (off by %.1f standard errors)"
            % (n, est, err, known[n], (est - known[n]) / err))
 

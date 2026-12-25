@@ -7,9 +7,8 @@ at most 174 presses, and we found one that really needs 164.
 ## The question
 In Lights Out, pressing a lamp toggles it and its neighbours above, below, left and right.
 On an n x n board some patterns of lit lamps can be switched off completely and some cannot.
-For a solvable pattern, a perfect player uses the fewest possible presses.
-a(n) is the largest number of presses a perfect player ever needs on the n x n board:
-OEIS [A353071](https://oeis.org/A353071).
+A perfect player uses the fewest possible presses, and a(n) is the largest number of presses
+a perfect player ever needs for a solvable n x n pattern: OEIS [A353071](https://oeis.org/A353071).
 
 ## What was known
 - William Boyles, [Most Clicks Problem in Lights Out](https://arxiv.org/abs/2201.03452) (2022),
@@ -29,12 +28,12 @@ OEIS [A353071](https://oeis.org/A353071).
    formula 60k^2 - 20k - 3 gives at k = 2, but nullity 8 does not apply here.)
 2. **a(23): 261 <= a(23) <= 265** (was 239 <= a(23) <= 305).
 3. **New exact terms:** a(24) = 375, a(34) = 763, a(35) = 721, and a(41) = 1191 (that one is
-   covered by Boyles' theorem). a(29) is 443 or 444. Upper bounds: a(30) <= 441, a(32) <= 503,
-   a(33) <= 538, a(39) <= 746. The other n <= 41 have nullity 0, so a(n) = n^2.
+   covered by Boyles' theorem). a(29) is 443 or 444. Also 521 <= a(33) <= 538, and upper
+   bounds a(30) <= 441, a(32) <= 503, a(39) <= 746. The other n <= 41 have nullity 0, so a(n) = n^2.
 4. **Boyles' conjectured formulas, proved for the board sizes they name:**
    if n = 5k - 1 has nullity 4, then a(n) = 17k^2 - 10k; and
    if n = 12k - 1 has nullity 6, then a(n) = 88k^2 - 24k + 1.
-   For nullity 8 (n = 10k - 1 or 17k - 1) and nullity 10 (n = 30k - 1), the conjectured formula
+   If n = 10k - 1 or 17k - 1 has nullity 8, or n = 30k - 1 has nullity 10, the conjectured formula
    is proved to be a lower bound, and the true value is at most 1 more.
    (Whether these nullities can occur at other sizes is still open.)
 
@@ -67,10 +66,10 @@ OEIS [A353071](https://oeis.org/A353071).
   by type, gives the lower bound. These agree for nullity 4 and differ by 1 for nullity 8 and 10.
 
 ## How it was checked
-- `verify.py` (standard library, about 10 s) recomputes every kernel by Gaussian elimination.
+- `verify.py` (standard library, a few seconds) recomputes every kernel by Gaussian elimination.
   It walks through all 2^k solutions of every stored hard puzzle, recomputes every peeling bound
-  from the stored chain, and checks the whole table against the OEIS values. It also
-  brute-forces the split lemma on 300 random small codes.
+  from the stored chain, re-solves the 14-cell block of the 23 x 23 bound by brute force, checks
+  the table against the OEIS values, and tests the split lemma on 300 random small codes.
 - It also confirms that one tempting shortcut is false: "two identical columns add exactly 1 to
   a covering radius" fails for the [7,4] Hamming code (it adds 2). Nothing here relies on it.
 
@@ -78,7 +77,8 @@ OEIS [A353071](https://oeis.org/A353071).
     python3 verify.py                                     # checks everything in data.json
     cd src; for n in 4 5 9 11 14 16 17 19 23 24 29 30 32 33 34 35 39 41 44 49 50; do python3 export.py $n; done
     g++ -O3 -march=native -o ls2 ls2.cpp; ./ls2 types19.txt 540 7 12 > run19.txt
-    python3 certify.py 19 run19.txt; python3 peel.py 300 19; python3 make_data.py
+    python3 certify.py 19 run19.txt; python3 peel.py 300 19
+    python3 hybrid.py 23 300 16 5; python3 make_data.py  # hybrid.py uses OR-tools for speed
 
 ## Honest caveats
 - a(19) and a(23) are **not** settled: the truth may be anywhere in [164, 174] and [261, 265].

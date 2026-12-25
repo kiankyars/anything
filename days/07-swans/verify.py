@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Checks for "Seven swans a-swimming: smallest islands with n lakes".  Python 3 standard library only.
 
-    python3 verify.py            about 10 seconds; rebuilds from nothing every smallest island with up to 26 lakes, and with 32, 39 and 47
-    python3 verify.py 21         a quicker version, up to 21 lakes (and 32, 39, 47)
+    python3 verify.py            about 10 seconds of computing; rebuilds from nothing every smallest island
+                                 with up to 21 lakes, and with 32, 39 and 47
+    python3 verify.py 26         the same up to 26 lakes; about 15 seconds of computing
 
 An island is a set of unit squares joined edge to edge. A lake is a pocket of water that cannot reach the open sea by
 moving through edges. Two lakes may touch at a corner. "Different" means: not a turned or mirrored copy.
@@ -12,7 +13,7 @@ import json, os, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = json.load(open(os.path.join(HERE, "data.json")))
 TABLE = {row["lakes"]: row for row in DATA["table"]}
-UPTO = int(sys.argv[1]) if len(sys.argv) > 1 else 26
+UPTO = int(sys.argv[1]) if len(sys.argv) > 1 else 21
 T0, BAD = time.time(), 0
 
 
@@ -88,36 +89,38 @@ def islands_in_box(W, L, waste, max_sea, wanted_lakes):
         r, c = divmod(pos, W)
         up, left, last = cells[c], (cells[c - 1] if c else SEA0), c == W - 1
         res = []
-        # land
-        add = (up == SEA1) + (left < 2 and started)
-        new = list(cells)
-        if up > 2 and left > 2:
-            if up == left:
-                add += 1  # a closed loop of land
-            else:
-                new = [up if v == left else v for v in new]
-            new[c] = up
-        else:
-            new[c] = up if up > 2 else left if left > 2 else 99
+
+        def put(v):
+            return cells[:c] + (v,) + cells[c + 1:]
+
+        # land: waste is a notch (land again below or right of the sea) or a closed loop (up and left are already joined)
+        add = (up == SEA1) + (left < 2 and started) + (up > 2 and up == left)
         if used + add <= waste:
-            res.append(("#", (tidy(new), not last, used + add, sea, extra)))
+            if up > 2 and left > 2 and up != left:
+                new = tidy([up if v == left else v for v in cells])  # two pieces of land become one
+            elif up > 2:
+                new = cells
+            elif left > 2:
+                new = put(left)
+            else:
+                new = tidy(put(99))  # a new piece of land
+            res.append(("#", (new, not last, used + add, sea, extra)))
         if up > 2 and cells.count(up) == 1:
             return res  # water here would cut a piece of land off for good
         # sea
         if up != LAKE and left != LAKE and sea < max_sea and (started or not last):
-            new = list(cells)
-            new[c] = SEA1 if up else SEA0
-            res.append((".", (tidy(new), started and not last, used, sea + 1, extra)))
+            new = put(SEA1 if up else SEA0)
+            res.append((".", (tidy(new) if up > 2 else new, started and not last, used, sea + 1, extra)))
         # lake
         if 0 < r < L - 1 and 0 < c < W - 1 and up > 1 and left > 1:
             add = (up == LAKE) + (left == LAKE)
             if used + add <= waste:
-                new = list(cells)
-                new[c] = LAKE
-                res.append(("o", (tidy(new), True, used + add, sea, extra + add)))
+                new = put(LAKE)
+                res.append(("o", (tidy(new) if up > 2 else new, True, used + add, sea, extra + add)))
         return res
 
-    def alive(pos, state):
+    def options(pos, state):
+        """the moves from here that can still be completed to an island (remembered, so shared work is done once)"""
         got = memo[pos].get(state)
         if got is None:
             if pos == W * L:
@@ -126,11 +129,7 @@ def islands_in_box(W, L, waste, max_sea, wanted_lakes):
                 got = used == waste and rest % 3 == 0 and rest // 3 in wanted_lakes and min(cells) > 0 \
                     and LAKE not in cells and len(set(v for v in cells if v > 2)) == 1
             else:
-                got = False
-                for _, nxt in moves(pos, state):
-                    if alive(pos + 1, nxt):
-                        got = True
-                        break
+                got = [m for m in moves(pos, state) if options(pos + 1, m[1])]
             memo[pos][state] = got
         return got
 
@@ -140,13 +139,11 @@ def islands_in_box(W, L, waste, max_sea, wanted_lakes):
         if pos == W * L:
             found.append("/".join("".join(picture[r * W:r * W + W]) for r in range(L)))
             return
-        for ch, nxt in moves(pos, state):
-            if alive(pos + 1, nxt):
-                picture[pos] = ch
-                walk(pos + 1, nxt)
+        for picture[pos], nxt in memo[pos][state]:
+            walk(pos + 1, nxt)
 
     start = ((SEA0,) * W, False, 0, 0, 0)
-    if alive(0, start):
+    if options(0, start):
         walk(0, start)
     return found
 

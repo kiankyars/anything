@@ -66,7 +66,7 @@ Toys['08'] = (root, data, kit) => {
   const lean = (J, q) => q >= .5 ? Math.atan2(2 * J.H * (1 - q), J.W) : Math.atan2(J.H, 2 * J.W * q);
   const pose = i => {                                               // where the pouring corner of jug i is now, how far it leans, which way it faces (1 = spout on the right), how full it is
     const J = spots[i], q = shown[i] / p.caps[i], o = drag?.i === i ? drag : { x: 0, y: 0 }, shake = jolt[i] > 0 ? Math.sin(jolt[i] * 40) * jolt[i] * .28 : 0;
-    const x0 = J.x + J.W * .05 * face[i] + o.x, y0 = J.y - J.H + o.y - lift[i] * 20 - Math.sin(Math.max(0, Math.min(1, hop[i])) * Math.PI) * 16 + (i === up && !reduced ? Math.sin(clock * 5) * 2.5 : 0);
+    const x0 = J.x + J.W * .05 * face[i] + o.x, y0 = J.y - J.H + o.y - lift[i] * (spots.at(-1).r ? 11 : 20) - Math.sin(Math.max(0, Math.min(1, hop[i])) * Math.PI) * 16 + (i === up && !reduced ? Math.sin(clock * 5) * 2.5 : 0);
     if (act?.a !== i) return { J, x: x0 + face[i] * J.W / 2, y: y0, th: shake, f: face[i], q };
     const T = spots[act.b], going = act.t < act.A, e = ease(act.t < act.A + act.B ? clamp(act.t / act.A) : 1 - clamp((act.t - act.A - act.B) / act.C)), f = going ? mix(face[i], act.dir, e) : act.dir;
     return {
@@ -198,12 +198,12 @@ Toys['08'] = (root, data, kit) => {
   cow.setAttribute('aria-hidden', 'true'); cow.style.cssText = 'width:52px;height:52px';
   const sway = (frames, ms) => { if (!reduced) cow.animate(frames.map(transform => ({ transform })), { duration: ms, easing: 'ease-in-out' }); };
   const nod = () => sway(['none', 'translateY(-14px) rotate(-6deg)', 'none', 'translateY(-14px) rotate(6deg)', 'none'], 700);
-  const no = i => { jolt[i] = .42; sound?.drum(70, sound.now, .3); sway(['none', 'rotate(-9deg)', 'rotate(9deg)', 'rotate(-6deg)', 'none'], 420); };
+  const no = i => { jolt[i] = .42; sound?.drum(170, sound.now, .35); sway(['none', 'rotate(-9deg)', 'rotate(9deg)', 'rotate(-6deg)', 'none'], 420); };
   // Sound is off until somebody taps the cow. Then you hear the milk: the fuller a jug, the shorter the air above the milk and the higher the note.
   let sound = null, glug = 0, quiet = null;
   const moo = () => {
     const { ctx, now: t } = sound, o = ctx.createOscillator(), f = ctx.createBiquadFilter(), a = ctx.createGain(); o.type = 'sawtooth'; f.type = 'lowpass';
-    for (const [param, ...points] of [[o.frequency, [0, 145], [.3, 200], [1.1, 160]], [f.frequency, [0, 240], [.35, 850], [1.1, 320]], [a.gain, [0, 0], [.1, .22], [.8, .2], [1.15, 0]]])
+    for (const [param, ...points] of [[o.frequency, [0, 145], [.3, 200], [1.1, 160]], [f.frequency, [0, 300], [.35, 1200], [1.1, 420]], [a.gain, [0, 0], [.1, .22], [.8, .2], [1.15, 0]]])
       points.forEach(([s, v], i) => i ? param.linearRampToValueAtTime(v, t + s) : param.setValueAtTime(v, t));
     o.connect(f).connect(a).connect(ctx.out); o.start(t); o.stop(t + 1.2); quiet = () => a.disconnect();
   };
@@ -254,15 +254,18 @@ Toys['08'] = (root, data, kit) => {
     watched = won = false; bits = []; best = p.best;
     if (!same) { shown = s.map(() => 0); face = s.map(() => 1); pads = s.map((_, i) => pad(i)); stage.replaceChildren(floor.el, ...pads); laid = ''; } lift = s.map(() => 0);
     jolt = s.map(() => 0); hop = s.map(() => 1);
-    dim.textContent = (i ? p.note : RULE) + (goal.some((x, i) => i && x !== goal[i - 1] && p.caps[i] === p.caps[i - 1] && p.start[i] === p.start[i - 1]) ? ' Empty jugs of one size are alike and may swap places.' : '');
-    tell(i ? p.name + '.' : 'Bring the milk to the gold lines. Tap a jug to lift it.'); if (floor.w) floor.redraw(); wake();
+    const swap = goal.some((x, i) => i && x !== goal[i - 1] && p.caps[i] === p.caps[i - 1] && p.start[i] === p.start[i - 1]);      // two jugs that are alike but have different goals
+    dim.textContent = i ? p.note : RULE;
+    tell(i ? `${p.name}.${swap ? ' Empty jugs of one size may swap goals.' : ''}` : 'Bring the milk to the gold lines. Tap a jug to lift it.'); if (floor.w) floor.redraw(); wake();
   };
   const ask = async then => {                                       // find a best way from here, unless something else happens first
     halt(); const my = ticket, r = await search(p, s, kit.wait, () => my === ticket); if (!r || my !== ticket) return;
     up = -1; fresh = false; r.way ? then(r.way) : tell('From here the goal is out of reach. Undo a pour.'); wake();
   };
   const hint = () => ask(way => {
-    hints++; tip = way[0]; tell(`Pour the ${jugOf(tip[0])} into the ${jugOf(tip[1])}${way.length === 1 ? ', and you are done.' : `, then ${many(way.length - 1, 'more pour')}.`}`);
+    hints++; tip = way[0]; const [a, b] = tip, alike = tip.some(i => p.caps.filter(c => c === p.caps[i]).length > 1);
+    const more = way.length - 1, wide = p.caps[a] > 9 && p.caps[b] > 9;      // two long numbers leave no room for the last word on a small phone
+    tell((alike ? `Follow the dots: jug ${a + 1} into jug ${b + 1}` : `Pour the ${jugOf(a)} into the ${jugOf(b)}`) + (!more ? ', and you are done.' : wide && !alike ? `, then ${more} more.` : `, then ${many(more, 'more pour')}.`));
   });
   const gold = button('Hint', () => { if (won) { pick.set(at + 1); load(at + 1); } else hint(); }, 'gold');
   const undo = button('Undo', () => { halt(); if (!past.length) return; s = past.pop(); won = false; goal = [...p.goal]; up = -1; tip = null; bits = []; tell('One pour back.'); wake(); }, 'alt');

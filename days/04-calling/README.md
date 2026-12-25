@@ -30,7 +30,7 @@ Round 5: the shy birds hear everything.
 | birds | 13 | 14 | 15 | 16 | 17 |
 |---|---|---|---|---|---|
 | rounds | 5 | 4 | 5 | 4 | 6 |
-| fewest lines | **17** (new) | 21 | 19 | 32 | **20** (new) |
+| fewest lines | **17** (new) | 21 | 19 | 32 | 20 (see caveats) |
 
 ## How it was found
 Two different programs, both exhaustive.
@@ -59,5 +59,7 @@ Two different programs, both exhaustive.
   and the abstracts, but not the full text of the 1993 and 2000 papers.
 - The lower bound rests on computer search, not on a proof you can read. `verify.py` alone does not repeat all of it.
 - 14, 15 and 16 were already known. I recomputed them.
+- 17 birds: 20 lines are certainly enough (`verify.py` checks it). That 19 are too few was found by one program only, so far
+  without a finished second check. Treat it as "very probably 20", not as a result.
 - In every odd flock up to 17 the best network can be "a best even club plus shy friends" (13 = 8 + 5, 17 = 10 + 7).
   Whether that goes on for ever, I do not know.

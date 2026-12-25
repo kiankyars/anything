@@ -8,7 +8,7 @@
   3. random coin flips on big boards (up to 101 x 101): still legal, still one ring, and the empty and doubled
      diagonals are the ones announced in proof.md;
   4. the dances stored in data.json for the 9 x 9 board are the complete list.
-The complete searches for n = 11..25 are in src/ (C++), they take too long for this file.
+The complete searches for bigger boards are in src/ (C++), they take too long for this file.
 """
 import json, os, random, sys, time
 from itertools import product
@@ -281,9 +281,8 @@ def main():
         if n in (5, 7, 8, 9, 10):
             ok = ok and classes == {canonical(s, n)[0] for s in recipe(n)}
             text += ", exactly the list given by the recipe"
-        if n >= 5:
-            ok = ok and all(ring_sizes(s, n) == [2 * n - 2] for s in S)
-            text += ", always one single ring"
+        ok = ok and all(ring_sizes(s, n) == [2 * n - 2] for s in S)
+        text += ", always one single ring"
         report(ok, text)
         if n == 9:
             path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data.json")

@@ -1,8 +1,8 @@
 # Twelve drummers drumming
 
-**Twelve drummers can share a loop of sixty beats so that each plays five evenly spaced beats, no two keep the same step,
-and every beat is played exactly once. On a straight line nobody has managed it yet, and we prove it cannot be done
-with 21 drummers or fewer.**
+**Put sixty beats on a circle. Twelve drummers can share them: each hits five beats by starting somewhere and jumping
+ahead by the same number of beats four times, no two use the same jump, and every beat is hit exactly once.
+On a straight line nobody has managed this yet, and a computer search shows it is impossible with 21 drummers or fewer.**
 
 ## The question
 The composer Tom Johnson asked this in 2004. Take 5n beats in a row and n drummers. Each drummer plays five beats
@@ -21,8 +21,9 @@ What was known:
 **1. Loops exist (beats on a circle).** Put the beats 0, 1, ..., 5n-1 on a circle, like the seconds of a minute.
 A drummer with step d starting at a hits a, a+d, ..., a+4d, counting round the circle. We ask: every beat hit once,
 all steps different. Two technical rules: d and -d sound the same (one jumps forward, one backward), so 1 <= d <= 5n/2;
-and steps n and 2n both give "every n-th beat", so only n is allowed. (This circular version was set up in our team;
-Johnson had looked at wrap-around tilings for triplets only.) The number T(n) of such loops is
+and steps n and 2n both give "every n-th beat", so only n is allowed. Johnson called wrap-around tilings "open" and
+looked at them for duplets and triplets in his 2004 IRCAM lecture ([copy at the OEIS](https://oeis.org/A261517/a261517_2.pdf));
+we found nothing on quintuplet loops. The number T(n) of such loops is
 
 | n (drummers) | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -34,8 +35,8 @@ Turning the circle gives 5n copies of each loop, so up to turning there are 8, 1
   `1:0 2:14 4:11 8:5 11:25 14:12` (step:start). Up to turning, mirroring and multiplying the circle by a number
   prime to 30, the 240 loops form **exactly two** classes. Each loop has a hidden symmetry: the first one is left
   unchanged by x -> 19x + 9 (mod 30).
-- **Twelve drummers on 60 beats**: there are many (over 15,000 found with a drummer starting at beat 0; the full count
-  is still running). In some, ten of the twelve drummers finish their five beats inside one round, e.g.
+- **Twelve drummers on 60 beats**: there are many. Our team's counting program finds T(12) = 579,840 loops
+  (9,664 up to turning). This number comes from one program so far; the loops we store are all checked. In some, ten of the twelve drummers finish their five beats inside one round, e.g.
   `1:0 2:45 3:25 4:40 6:11 7:58 8:6 11:10 13:7 14:13 21:15 26:24`.
 
 **2. If every drummer must finish inside one round** (4d < 5n), there is no loop for 2 <= n <= 12 (checked here) and
@@ -57,8 +58,9 @@ none up to n = 18 (our team's other program).
   gives the same T(n) for n = 1..9, and `verify.py` counts n = 1..7 again from scratch in plain Python and checks the
   two-class statement for n = 6 by listing all 240 loops.
 - Line: `src/xc.cpp` (dancing links with the residue structure built in) and `src/lr.cpp` (a different method: fill the
-  leftmost or rightmost empty beat) agree on every case they both ran. Both reproduce the known counts first:
-  A261516 for n = 5..12 and A261517 for n = 15, 16. On triplets their split by u matches a plain search exactly.
+  leftmost or rightmost empty beat) agree on every case they both ran. First they reproduce known counts: xc gives
+  A261516 for n = 5..12 and A261517 for n = 15, 16; on triplets (n = 7..11) both split the A261516 counts by u in the
+  same way as a plain search.
   The case n <= 20 (u = 0) was confirmed by four programs, two of them by a second researcher in our team.
   The case n = 21, u = 1 has so far been run by `xc.cpp` only.
 - The near miss in `data.json` (19 drummers on 105 beats, 10 holes) shows how close one can get at n = 21.
@@ -73,4 +75,4 @@ C++: `g++ -O3 -march=native -o xc src/xc.cpp && ./xc 5 21 2` (u = 1), `./xc 5 20
   We could not read J.-P. Davalan's 2011 tables (*Perspectives of New Music* 49), which may contain small cases.
 - "No line tiling for n <= 21" is a computer proof by exhaustive search. n <= 20 is confirmed by several programs;
   n = 21 by one program so far. The first quintuplet line tiling, if the counting guess is right, needs about 30 drummers.
-- The count for twelve drummers on sixty beats is not finished; we only claim "many" and show checked examples.
+- T(12) = 579,840 is computed once; T(n) for n <= 9 is computed by two programs, and n <= 7 also in plain Python.

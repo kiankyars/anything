@@ -25,7 +25,7 @@ static string str(u128 v){ if(!v) return "0"; string s; while(v){ s+=char('0'+(i
 static double now(){ return chrono::duration<double>(chrono::steady_clock::now().time_since_epoch()).count(); }
 static int N,HOLES,SLACK=0;
 // ---------- chunked byte streams ----------
-static const size_t CH=1u<<20, MAXREC=1100;   // one record needs at most 8+1+64*16+16 bytes
+static const size_t CH=1u<<20, MAXREC=1100;   // one record needs at most 8+3+64*16+16 bytes
 struct Chunk{ u8*p; u32 used; };
 static vector<u8*> pool_; static size_t liveChunks=0,peakChunks=0;
 static u8* getChunk(){ liveChunks++; peakChunks=max(peakChunks,liveChunks); if(!pool_.empty()){ u8*p=pool_.back(); pool_.pop_back(); return p; } u8*p=(u8*)malloc(CH); if(!p){fprintf(stderr,"oom\n");exit(1);} return p; }
@@ -66,32 +66,38 @@ static void gapCosts(u64 C,int T,int j,const Runs&r,int*cost){ // j = number of 
     cost[i]=c<0?0:c; } }
 // The new labels depend only on the old label string and on the pattern of runs, not on their lengths, so the result of
 // the relabelling below is remembered (exact cache, never approximate).
-struct Memo{ struct E{ u64 key,val; }; int B=12; vector<E> t; size_t n=0; Memo():t((size_t)1<<12,E{~0ULL,0}){} // small, grows when half full
-  inline size_t find(u64 k)const{ u64 q=k; q^=q>>29; q*=0x9E3779B97F4A7C15ULL; size_t i=(size_t)(q>>(64-B)),m=t.size()-1; while(t[i].key!=k && t[i].key!=~0ULL) i=(i+1)&m; return i; }
-  u64 put(u64 k,u64 v){ if(++n>t.size()/2){ vector<E> o; o.swap(t); B++; t.assign((size_t)1<<B,E{~0ULL,0}); for(auto&e:o) if(e.key!=~0ULL) t[find(e.key)]=e; } t[find(k)]={k,v}; return v; } };
-static Memo memo; static const u64 L48=((u64)1<<48)-1, DEAD=(u64)1<<48, ONE=(u64)1<<49; // ONE: a single occupied component
+static const u8 DEAD=1, ONE=2; // DEAD: a piece was lost or a hole closed; ONE: a single occupied component
+struct Memo{ struct E{ u64 lab,meta,out; u64 flag; }; static const u64 NONE=~0ULL; int B=12; vector<E> t; size_t n=0; Memo():t((size_t)1<<12,E{0,NONE,0,0}){} // small, grows when half full
+  inline size_t find(u64 L,u64 m)const{ u64 q=L*0x9E3779B97F4A7C15ULL; q^=q>>32; q=(q+m)*0xD6E8FEB86659FD93ULL; size_t i=(size_t)(q>>(64-B)),M=t.size()-1; while(t[i].meta!=NONE && (t[i].lab!=L||t[i].meta!=m)) i=(i+1)&M; return i; }
+  E put(E e){ if(++n>t.size()/2){ vector<E> o; o.swap(t); B++; t.assign((size_t)1<<B,E{0,NONE,0,0}); for(auto&x:o) if(x.meta!=NONE) t[find(x.lab,x.meta)]=x; } t[find(e.lab,e.meta)]=e; return e; } };
+static Memo memo;
+// Names of the components, one per run of equal cells, 4 bits each. Names are given in order of appearance, so the first
+// run of either colour (runs 0 and 1) always has name 0 and is not stored: 64 bits are enough for 18 runs (n <= 40).
+static const int MAXRUNS=18;
+static inline int nameOf(u64 L,int i){ return i<2?0:(int)((L>>(4*(i-2)))&15); }
 static u64 trans=0, nStates=0, peakStates=0; static u128 F[64];
 
-static u64 relabel(u64 packed,const Runs&o,int stored,int rL,int rR,int c0,bool insertion,int dropFirst,int x,const Runs&R,int ns){
-  u8 lab[40]; for(int i=0;i<stored;i++) lab[i]=(packed>>(3*i))&7; if(o.wrap) lab[o.n-1]=lab[0];
+static u64 relabel(u64 packed,u64&flag,const Runs&o,int stored,int rL,int rR,int c0,bool insertion,int dropFirst,int x,const Runs&R,int ns){
+  u8 lab[40]; for(int i=0;i<stored;i++) lab[i]=(u8)nameOf(packed,i); if(o.wrap) lab[o.n-1]=lab[0];
   // the new cell (colour x) touches the previous new cell (run rL), the oldest cell (run 0, about to leave) and the next one (run rR)
   int t=15,a1=-1,a2=-1,a3=-1; if(o.col[rL]==x) a1=lab[rL]; if(o.col[rR]==x) a2=lab[rR]; if(!insertion && c0==x) a3=lab[0];
   if(a1>=0) t=min(t,a1); if(a2>=0) t=min(t,a2); if(a3>=0) t=min(t,a3);
   if(t<15) for(int i=0;i<o.n;i++) if(o.col[i]==x && (lab[i]==a1||lab[i]==a2||lab[i]==a3)) lab[i]=t;
   if(!insertion && c0!=x && o.len[0]==1){ // the oldest cell leaves: its component must still be on the frontier
     bool alive=false; for(int i=2;i<o.n;i+=2) if(lab[i]==lab[0]) alive=true;
-    if(!alive && !(HOLES && c0==0)) return DEAD; } // lost island, or an empty region closed off (a hole)
+    if(!alive && !(HOLES && c0==0)){ flag=DEAD; return 0; } } // lost island, or an empty region closed off (a hole)
   int cntr=0; u8 nl[40]; for(int i=dropFirst;i<o.n;i++) nl[cntr++]=lab[i]; if(o.col[rL]!=x) nl[cntr++]=t;
-  if(cntr!=R.n || (R.wrap && nl[0]!=nl[cntr-1]) || ns>16){ fprintf(stderr,"run mismatch\n"); exit(1); }
+  if(cntr!=R.n || (R.wrap && nl[0]!=nl[cntr-1])){ fprintf(stderr,"run mismatch\n"); exit(1); }
+  if(ns>MAXRUNS){ fprintf(stderr,"too many runs\n"); exit(1); }
   u8 mp[2][16]; memset(mp,255,sizeof(mp)); int nx[2]={0,0}; u64 L=0; // name the components 0,1,2,... in order of appearance
-  for(int i=0;i<ns;i++){ u8&z=mp[R.col[i]][nl[i]]; if(z==255){ z=nx[R.col[i]]++; if(z>7){ fprintf(stderr,"too many components\n"); exit(1); } } L|=(u64)z<<(3*i); }
-  return L|(nx[1]==1?ONE:0); }
+  for(int i=0;i<ns;i++){ u8&z=mp[R.col[i]][nl[i]]; if(z==255){ z=nx[R.col[i]]++; if(z>14){ fprintf(stderr,"too many components\n"); exit(1); } } if(i>=2) L|=(u64)z<<(4*(i-2)); else if(z){ fprintf(stderr,"naming error\n"); exit(1); } }
+  flag= nx[1]==1?ONE:0; return L; }
 static void step(Reader&in,Writer*out,int Told,bool insertion,int k,int j){
   // Told: number of frontier cells before; after the step there are k cells, j of them in the new ring
   int T=k; u64 cnt=0; in.start();
   bool pending=false; u64 curKey=0; u64 outC[2]={0,0};
   Runs nr[2]; int cost[2][64]; bool prepared=false;
-  auto flush=[&](){ for(int x=0;x<2;x++){ Acc&A=acc[x]; if(A.n){ Writer&w=out[x]; w.need(); w.u64w(outC[x]); w.u64w((u64)A.n); for(int i=0;i<A.n;i++){ w.need(); int l=A.lo[i],h=A.hi[i]; const u128*c=&A.co[A.off[i]]; while(h>l && c[h-l]==0) h--; w.u64w(A.lab[i]|((u64)l<<48)|((u64)(h-l)<<56)); w.block(c,h-l+1); } cnt+=A.n; A.clear(); } } };
+  auto flush=[&](){ for(int x=0;x<2;x++){ Acc&A=acc[x]; if(A.n){ Writer&w=out[x]; w.need(); w.u64w(outC[x]); w.u64w((u64)A.n); for(int i=0;i<A.n;i++){ w.need(); int l=A.lo[i],h=A.hi[i]; const u128*c=&A.co[A.off[i]]; while(h>l && c[h-l]==0) h--; w.u64w(A.lab[i]); w.w[0]=(u8)l; w.w[1]=(u8)(h-l); w.w+=2; w.left-=2; w.block(c,h-l+1); } cnt+=A.n; A.clear(); } } };
   while(in.more()){
     u64 C=in.u64r(); u64 m=in.u64r(); u64 key=insertion?C:(C>>1);
     if(pending && key!=curKey){ flush(); prepared=false; }
@@ -99,19 +105,20 @@ static void step(Reader&in,Writer*out,int Told,bool insertion,int k,int j){
     if(!prepared){ for(int x=0;x<2;x++){ outC[x]= insertion? (C|((u64)x<<Told)) : ((C>>1)|((u64)x<<(Told-1))); getRuns(outC[x],T,nr[x]); gapCosts(outC[x],T,j,nr[x],cost[x]); } prepared=true; }
     Runs o; getRuns(C,Told,o); int rL=o.n-1; int rR= insertion?0:(o.len[0]>=2?0:1); if(rR>=o.n) rR=o.n-1; int c0=o.col[0];
     int stored=o.wrap?o.n-1:o.n; int dropFirst=(!insertion && o.len[0]==1)?1:0;
-    for(u64 q=0;q<m;q++){ in.more(); u64 hd=in.u64r(); int lo=(hd>>48)&255, len=(int)(hd>>56)+1; u128 co[64]; in.block(co,len);
+    for(u64 q=0;q<m;q++){ in.more(); u64 hd=in.u64r(); int lo=in.r[0], len=in.r[1]+1; in.r+=2; u128 co[64]; in.block(co,len);
       for(int x=0;x<2;x++){ trans++; Runs&R=nr[x]; int ns=R.wrap?R.n-1:R.n;
-        u64 mk=(hd&L48)|((u64)o.n<<48)|((u64)(c0|(o.wrap?2:0)|(o.len[0]==1?4:0)|(insertion?8:0)|(x<<4))<<53); size_t mi=memo.find(mk);
-        u64 mv= memo.t[mi].key==mk ? memo.t[mi].val : memo.put(mk,relabel(hd&L48,o,stored,rL,rR,c0,insertion,dropFirst,x,R,ns)); if(mv&DEAD) continue; u64 L=mv&L48;
+        u64 meta=(u64)(c0|(o.wrap?2:0)|(o.len[0]==1?4:0)|(insertion?8:0)|(x<<4)|(o.n<<5)); size_t mi=memo.find(hd,meta);
+        Memo::E mv=memo.t[mi]; if(mv.meta!=meta){ mv.lab=hd; mv.meta=meta; mv.flag=0; mv.out=relabel(hd,mv.flag,o,stored,rL,rR,c0,insertion,dropFirst,x,R,ns); memo.put(mv); }
+        if(mv.flag&DEAD) continue; u64 L=mv.out;
         int nlo=lo+x; Acc&A=acc[x]; u32 hs=Acc::h(L); while(A.slot[hs]>=0 && A.lab[A.slot[hs]]!=L) hs=(hs+1)&(Acc::H-1);
         int id=A.slot[hs];
         if(id<0){ // new state: lower bound from the linked empty runs
-          int sum[8]={0},mx[8]={0},tot=0; for(int i=0;i<ns;i++) if(!R.col[i]){ int z=(L>>(3*i))&7; sum[z]+=cost[x][i]; mx[z]=max(mx[z],cost[x][i]); } for(int z=0;z<8;z++) tot+=sum[z]-mx[z];
+          int sum[16]={0},mx[16]={0},tot=0; for(int i=0;i<ns;i++) if(!R.col[i]){ int z=nameOf(L,i); sum[z]+=cost[x][i]; mx[z]=max(mx[z],cost[x][i]); } for(int z=0;z<16;z++) tot+=sum[z]-mx[z];
           tot-=SLACK; if(tot<0) tot=0; int nhi=N-tot; if(nlo>nhi) continue;
           id=A.n++; if(A.n>=Acc::H*3/4){ fprintf(stderr,"acc full\n"); exit(1); } A.slot[hs]=id; A.where[id]=hs; A.lab[id]=L; A.lo[id]=nlo; A.hi[id]=nhi; A.off[id]=(u32)A.used; int ln=nhi-nlo+1; if(A.used+ln>A.co.size()) A.co.resize(A.co.size()*2); memset(&A.co[A.used],0,ln*sizeof(u128)); A.used+=ln;
         } else if(nlo<A.lo[id]){ int ln=A.hi[id]-nlo+1; if(A.used+ln>A.co.size()) A.co.resize(A.co.size()*2); memset(&A.co[A.used],0,ln*sizeof(u128)); for(int s=A.lo[id];s<=A.hi[id];s++) A.co[A.used+s-nlo]=A.co[A.off[id]+s-A.lo[id]]; A.off[id]=(u32)A.used; A.used+=ln; A.lo[id]=nlo; }
         u128*d=&A.co[A.off[id]]; int l=A.lo[id],h=min(A.hi[id],lo+len-1+x); for(int s=nlo;s<=h;s++) d[s-l]+=co[s-nlo];
-        if(j==T && (mv&ONE)) for(int s=nlo;s<=min(N,lo+len-1+x);s++) F[s]+=co[s-nlo]; // ring complete and all occupied runs already joined
+        if(j==T && (mv.flag&ONE)) for(int s=nlo;s<=min(N,lo+len-1+x);s++) F[s]+=co[s-nlo]; // ring complete and all occupied runs already joined
       } }
   }
   flush(); out[0].finish(); out[1].finish(); nStates=cnt; peakStates=max(peakStates,cnt);
@@ -120,7 +127,7 @@ int main(int argc,char**argv){
   N=atoi(argv[1]); HOLES=atoi(argv[2]); if(argc>3) SLACK=atoi(argv[3]); double t0=now();
   F[0]=1; F[1]+=1; // centre alone; centre + first ring
   const char*ck=argc>5?argv[4]:nullptr; double maxs=argc>5?atof(argv[5]):1e18; int k0=2;
-  Reader in; { Writer w; w.need(); w.u64w(1); w.u64w(1); w.u64w(0|((u64)1<<48)); { u128 one=1; w.block(&one,1); } w.finish(); in.c=w.c; }
+  Reader in; { Writer w; w.need(); w.u64w(1); w.u64w(1); w.u64w(0); w.w[0]=1; w.w[1]=0; w.w+=2; w.left-=2; { u128 one=1; w.block(&one,1); } w.finish(); in.c=w.c; }
   if(ck) if(FILE*f=fopen(ck,"rb")){ // resume
     while(!in.c.empty()){ putChunk(in.c.front().p); in.c.pop_front(); } u64 hd[4]; if(fread(hd,8,4,f)!=4||(int)hd[0]!=N||(int)hd[1]!=HOLES){ fprintf(stderr,"bad checkpoint\n"); return 1; }
     k0=(int)hd[2]; if(fread(F,sizeof(F),1,f)!=1) return 1; for(u64 i=0;i<hd[3];i++){ Chunk c; c.p=getChunk(); if(fread(&c.used,4,1,f)!=1||fread(c.p,1,c.used,f)!=c.used){ fprintf(stderr,"short checkpoint\n"); return 1; } in.c.push_back(c); } fclose(f); fprintf(stderr,"resumed before ring %d\n",k0); }

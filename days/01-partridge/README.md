@@ -53,3 +53,31 @@ more odd sizes than fixed points. What is left is n = 7 and 8 on the wreath, and
 * `src/ribbon.cpp` does the ribbon on its unrolled double copy. `src/brute.cpp` is a naive counter with no clever ideas at all.
 * On glued sheets squares could sit at fractional positions. But a whole ring of squares can always be slid until its positions
   are whole numbers, so searching whole numbers is enough.
+* All fast programs were first tested on 16 x 16 and 18 x 18 sheets that *do* have solutions; they agree with the naive counter.
+
+| n = 7 search | program | positions tried | solutions |
+|---|---|---|---|
+| tube | `skyline.cpp`, with memory | 2 million | 0 |
+| tube | an earlier, separately written skyline search | 38 million | 0 |
+| ribbon | `corners.cpp` | 329 million | 0 |
+| wreath | `corners.cpp` | 294 million | 0 |
+
+n = 2 to 6 were done by at least two programs on every sheet. `verify.py` repeats n = 2 to 5 on all four sheets in plain Python,
+and n = 6 for the flat box and the tube.
+
+## Reproduce
+
+```
+python3 verify.py                                                            # under a minute
+g++ -O3 -march=native -DN=7 -DMODE=1 -o tube7 src/skyline.cpp && ./tube7 20  # seconds
+g++ -O3 -march=native -DN=7 -DMODE=2 -DSTRONG=14 -o ribbon7 src/corners.cpp && ./ribbon7 0 1           # minutes
+g++ -O3 -march=native -DN=7 -DMODE=3 -DSTRONG=14 -DROWB=6 -o wreath7 src/corners.cpp && ./wreath7 0 1  # minutes
+```
+(The C++ needs a processor with AVX-512.)
+
+## Honest caveats
+
+* The n = 7 results are exhaustive computer searches, not proofs a person can read. For the ribbon and the wreath, n = 7 was
+  searched completely by one program only (the tube by two).
+* We say "no symmetry" for the flat box, the tube and the wreath. For the ribbon we only claim that mirror symmetry is impossible.
+* The 78 x 78 picture (n = 12) on the front page is just one solution of very many. It is not a record of any kind.

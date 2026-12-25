@@ -57,12 +57,19 @@ loops12 = [
     [[1, 0], [2, 50], [4, 16], [6, 25], [7, 5], [8, 14], [9, 39], [11, 7], [12, 11], [13, 42], [17, 36], [28, 17]],
     [[1, 0], [2, 46], [3, 24], [4, 10], [6, 35], [7, 51], [8, 13], [9, 7], [11, 55], [12, 8], [26, 31], [29, 42]],
     [[1, 0], [2, 6], [4, 32], [6, 15], [7, 31], [8, 18], [9, 49], [11, 13], [12, 5], [13, 30], [17, 20], [28, 55]],
+    # largest step only 21
+    [[1, 0], [2, 40], [3, 19], [6, 29], [7, 9], [8, 49], [11, 34], [14, 10], [16, 55], [18, 14], [19, 20], [21, 51]],
+    [[1, 0], [3, 44], [4, 9], [6, 33], [8, 11], [9, 5], [11, 15], [12, 6], [16, 20], [17, 38], [18, 22], [21, 7]],
+    [[1, 0], [3, 41], [4, 9], [6, 33], [8, 11], [9, 56], [11, 15], [12, 6], [16, 20], [17, 38], [18, 22], [21, 7]],
+    # smallest total of steps found (112)
+    [[1, 0], [2, 5], [3, 43], [4, 16], [6, 17], [7, 19], [8, 42], [9, 21], [13, 59], [17, 36], [19, 18], [23, 22]],
+    [[1, 0], [2, 50], [3, 8], [4, 31], [6, 22], [7, 16], [8, 49], [9, 6], [13, 59], [17, 19], [19, 29], [23, 9]],
 ]
 data = {
     "title": "Twelve drummers drumming: perfect quintuplet rhythms",
     "loops": {"rule": "beats 0..5n-1 on a circle; drummer (d,a) hits a, a+d, a+2d, a+3d, a+4d (mod 5n); every beat hit once; all steps different; "
                        "1<=d<=5n/2 (d and -d sound the same), the five hits distinct, and of the two steps n and 2n (same rhythm) only n is allowed",
-              "counts_T": loop_counts, "nodes": loop_nodes, "counts_up_to_turning": {n: (c // (5 * n) if n > 1 else 1) for n, c in loop_counts.items()},
+              "counts_T": loop_counts, "T12_one_program": {"T": 579840, "up_to_turning": 9664, "note": "computed once (team program loop.cpp), not yet double-checked"}, "nodes": loop_nodes, "counts_up_to_turning": {n: (c // (5 * n) if n > 1 else 1) for n, c in loop_counts.items()},
               "smallest": {"n": 6, "beats": 30, "loop": loop6, "loop_other_class": [[1, 0], [2, 12], [4, 11], [8, 5], [11, 25], [14, 26]],
                            "note": "the 240 loops for n=6 fall into exactly two classes of 120 under turning, mirroring and multiplying by a unit mod 30; "
                                    "every one of them has a hidden symmetry x -> u*x+s of order 2 (for the two loops here: x -> 19x+9 and x -> 11x+25)"},
@@ -86,6 +93,11 @@ data = {
                              [16, 6], [17, 9], [18, 21], [20, 11], [21, 3], [23, 4], [25, 5]],
                   "holes": [2, 15, 18, 23, 47, 61, 81, 85, 94, 104]},
 }
+# flat keys for the toy
+data["counts"] = {str(n): c for n, c in loop_counts.items()}
+data["loop6"] = loop6
+data["loops12"] = loops12
+data["line_none_up_to"] = max(set(xc_u1) | {20})
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data.json")
 json.dump(data, open(out, "w"), indent=1)
 print("wrote", out, os.path.getsize(out), "bytes")

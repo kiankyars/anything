@@ -5,7 +5,13 @@
 Draw a star with `n` points by joining every point to the next but one. The `n` lines make `n` tips and `n` inner
 crossings, so `2n` places in all, and every line carries exactly 4 of them. Now write the numbers 1, 2, ..., 2n into the
 places, each once, so that **every line has the same sum**. That sum can only be `4n + 2`. Such a filling is called a
-*normal magic star of type {n/2}*. For the six-pointed star the sum is 26.
+*normal magic star of type {n/2}*. For the six-pointed star the sum is 26. Here is one; follow its six lines:
+
+                    1
+              8   6   9   3
+                12     11
+              7   4  10   5
+                    2
 
 How many different ones are there? Two fillings count as the same if you can turn or flip one star into the other.
 
@@ -26,8 +32,10 @@ collected [many examples](http://recmath.org/Magic%20Squares/magicstar.htm).
 
 This is the next number in the list above.
 
-A curiosity met on the way: 16 is the smallest number of points for which all the middle numbers (here 9 to 24) can sit on
-the tips. Exactly **608** of the 16-pointed stars do that. Their inner ring then alternates small, large, small, large, ...
+Drawing them all, one star every second, day and night, would take a little over thirty years.
+
+A curiosity met on the way: 16 is the smallest number of points for which the tips can hold just the middle numbers (here 9
+to 24). Exactly **608** of the 16-pointed stars do that. Their inner ring then alternates small, large, small, large, ...
 
 ## How it was found
 
@@ -49,7 +57,7 @@ star would add up to an odd number, although `(n/2)(4n+2)` is even.)
 ## How it was checked
 
 * `src/brute.cpp` (plain search, no tricks) gives the known values up to n = 12.
-  `src/mitm.cpp` gives all known values up to n = 15, and `src/quad.cpp` those from n = 10 to 14.
+  `src/mitm.cpp` gives all known values from n = 6 to 15, and `src/quad.cpp` those from n = 10 to 15.
 * The count for n = 16 was done twice, with two different programs that match the halves in different ways and look for the
   "most extreme tip" in a different order (1, 2, 3, 4, ... against 2, 1, 4, 3, ...). The partial counts differ, as they
   should; the totals agree to the last digit.

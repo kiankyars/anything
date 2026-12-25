@@ -10,7 +10,9 @@ possible number of rounds.  A "line" joins two birds and can be used again in la
 Question: how few lines are enough?
 """
 import json, os, sys, time
+from fractions import Fraction
 from itertools import combinations
+from math import factorial, gcd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = json.load(open(os.path.join(HERE, "data.json")))
@@ -321,6 +323,50 @@ def networks(n, m, T):
         yield from rec(k, adj, [], n - k)
 
 
+def count_connected(n, m):
+    """How many different connected networks with n birds and m lines exist?  (Polya counting, no list needed)"""
+    def partitions(k, largest):
+        if k == 0:
+            yield []
+        for p in range(min(k, largest), 0, -1):
+            for rest in partitions(k - p, p):
+                yield [p] + rest
+
+    def times(a, b):
+        c = [0] * (m + 1)
+        for i, x in enumerate(a):
+            if x:
+                for j in range(m + 1 - i):
+                    c[i + j] += x * b[j]
+        return c
+
+    graphs = [[Fraction(1)] + [Fraction(0)] * m]                  # graphs[k][e]: networks with k birds, e lines, connected or not
+    for k in range(1, n + 1):
+        total = [Fraction(0)] * (m + 1)
+        for part in partitions(k, k):
+            weight, cycles = 1, []                                # cycles of the renaming on the pairs of birds
+            for p in set(part):
+                weight *= p ** part.count(p) * factorial(part.count(p))
+            for i, p in enumerate(part):
+                cycles += [p] * ((p - 1) // 2) + ([p // 2] if p % 2 == 0 else [])
+                for q in part[i + 1:]:
+                    cycles += [p * q // gcd(p, q)] * gcd(p, q)
+            poly = [1] + [0] * m
+            for c in cycles:
+                for e in range(m, c - 1, -1):
+                    poly[e] += poly[e - c]
+            total = [t + Fraction(x, weight) for t, x in zip(total, poly)]
+        graphs.append(total)
+    logs = [None]                                                 # logarithm of the generating function
+    for k in range(1, n + 1):
+        a = [k * x for x in graphs[k]]
+        for i in range(1, k):
+            a = [x - i * y for x, y in zip(a, times(logs[i], graphs[k - i]))]
+        logs.append([x / k for x in a])
+    mobius = [0, 1, -1, -1, 0, -1, 1, -1, 0, 0, 1, -1, 0, -1, 1, 1, 0, -1]
+    return sum(Fraction(mobius[j], j) * logs[n // j][m // j] for j in range(1, n + 1) if n % j == 0 and m % j == 0)
+
+
 def nobody_can(n, m):
     """True if no network with n birds and m lines works.  Returns also the number of networks examined."""
     T, count = least_rounds(n), 0
@@ -348,6 +394,16 @@ def main():
     ok = all(len(s) == 5 and play(13, s) == (17, True) for s in all13)
     names = {canon(13, adjacency(13, s)) for s in all13}
     report(ok and len(names) == len(all13) == 294, "13 birds: all %d listed 17-line networks work, and no two are the same" % len(names))
+
+    near = DATA["near_miss13"]
+    knows = [1 << b for b in range(13)]
+    for calls in near["schedule"]:
+        for a, b in calls:
+            knows[a] = knows[b] = knows[a] | knows[b]
+    ok = play(13, near["schedule"])[0] == 16 and sum(map(popcount, knows)) == 168 and not knows[near["bird"]] >> near["misses"] & 1
+    report(ok, "13 birds, 16 lines: the near miss delivers 168 of the 169 facts (bird %d never hears the news of bird %d)" % (near["bird"], near["misses"]))
+    report([count_connected(13, m) for m in (12, 13, 14, 15, 16)] == [1301, 13999, 93569, 489387, 2179949],
+           "13 birds: Polya's formula gives 2,179,949 connected networks with 16 lines, as many as method 1 went through")
 
     # fewer rounds are impossible: in an odd flock somebody is silent in round 1, and her news at most doubles afterwards
     report(all(2 ** (least_rounds(n) - 1 - (n % 2)) < n for n in range(2, 65)), "rounds: the doubling argument shows that fewer rounds never suffice (n<=64)")

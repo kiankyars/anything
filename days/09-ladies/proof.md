@@ -1,8 +1,8 @@
 # The proofs
 
-What is proved here for **every** board size: the maximum 2n-2, two facts about all full dances, and that the recipe always works
-(so the formulas are lower bounds for every n). That the recipe misses nothing is *not* proved here for every n; it was checked by
-complete computer search for n <= 25 (see README).
+What is proved here for **every** board size: the maximum 2n-2, two facts about all full dances, that the recipe always works
+(so the formulas are lower bounds for every n), and the "flip lemma" that makes complete searches on big boards possible.
+That the recipe misses nothing is *not* proved here for every n; it was checked by complete computer search for n <= NMAX.
 
 **Notation.** m = n-1. Squares are (r, c) with 0 <= r, c <= m, row 0 on top. The lines are the rows, the columns, the *sum* diagonals
 r+c = 0..2m and the *difference* diagonals r-c = -m..m: 6n-2 lines. A line with t >= 1 queens has exactly t-1 handholds on it.
@@ -90,4 +90,28 @@ Odd n: for each q there are 2^(k-q) sets A, q choices of p in type I and q-1 in 
   The extra dance has one occupied corner, with 3 queens on one side of it and (m+1)/2 >= 4 on the other: different from the others, and not symmetric. []
 
 **Conclusion.** For every odd n >= 5 there are at least 3*2^((n-3)/2) - n, and for every even n >= 8 at least 2^((n-8)/2) + 1 essentially different full dances.
-For n <= 25 complete search shows that there are no others.
+
+## 5. The flip lemma, and how the search reaches big boards
+Take a square part of the board, rows r0..r0+s and columns c0..c0+s, and 1 <= x < s/2. On its four sides lie the classes (coordinates inside the part)
+A = {(0,x), (x,s), (s,s-x), (s-x,0)} and B = {(0,s-x), (s-x,s), (s,x), (x,0)}. As in section 2 both classes use the same 12 lines, one queen on each.
+
+**Flip lemma.** Let a dance contain all of B, and let each of the four side lines also hold a queen before position x and one after position s-x. Then replacing B by A
+gives another dance.
+*Proof.* Each queen of B has neighbours on both sides along her side line. These are her two hands, so she is alone on her other three lines. So each of the 12 lines holds
+just its queen of B, and after the swap just its queen of A. The queens of A have two hands along the sides and no others. For any other queen nothing changes: she is not on the 12 lines, and along
+a side line the outermost queens, which decide who has a neighbour to the left and to the right, have stayed. []
+
+Read a board row by row: such a flip moves the first changed queen to the left. So after finitely many flips from B to A every full dance becomes a *normal* one, in which no B can be flipped any more
+(for the five parts: whole board, s = m, and the four corner parts with s = m-1). Flips can be undone, and they never touch a corner square of the board.
+
+**The recipe is closed under flips.** A flip needs at least three queens on each of the four side lines. In 3a rows 1, m-1 and columns 1, m-1 hold one queen each, so only the whole board is possible; row 0 ends at column m-3, so
+x >= 4, and the flip changes one coin. In 3b row m holds two queens and columns 1, m-1 one, so no flip is possible. In type I row m-1 and column 1 hold one queen and row 0 ends at p-1 < m/2; what is left is the
+part with rows 1..m, columns 0..m-1, where column m-1 starts in row q+1, so x > q: again one coin. In type II row m-1 and column m-1 hold one queen, row 0 ends at p; what is left is
+rows 1..m, columns 1..m, where column 1 ends in row m-q, so x > q: one coin. []
+
+So: **if all normal full dances of an n x n board belong to the recipe (up to turning and flipping the board), then all full dances do.** The program `src/flips.cpp` lists all normal full dances. There are few of them
+(for odd n: 2k^2 with k = (n-3)/2, for even n: 4, each dance counted with its mirror image), and in practice the number of cases it has to try grows only like a power of n. It found that every normal full dance is in the recipe for all n <= NMAX.
+
+**Cover count.** The search also uses this identity, which follows from counting queens on diagonals as in Theorem 2. For 0 <= K < m/2 let E_s, X_s be the number of empty diagonals and of surplus queens on the 4(K+1) diagonals at distance <= K from
+a corner, and E_l, X_l the same for the 4K+2 diagonals at distance <= K from the two main ones. A queen whose distances to the nearest horizontal and to the nearest vertical side are, in increasing order, a <= b gets a mark if b-a <= K < a+b and a mark if m-a-b <= K. Then the
+number of marks is exactly E_s + X_l - E_l - X_s - 2, so never more than 4.

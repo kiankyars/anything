@@ -45,7 +45,7 @@ The sequence 1, 4, 3, 8, 1, 64, 4, 37, 3, 37, 1, 38, ... is not in the OEIS as o
 of the terms after the eighth (I searched the OEIS, arXiv and the web).
 
 **Seven swans on hexagon tiles:** there the smallest island with seven lakes has 24 tiles and is one of a kind, a honeycomb flower that
-looks the same from every side. For 1 to 8 lakes the counts are 1, 1, 1, 1, 1, 3, 1, 1.
+looks the same from every side. For 1 to 9 lakes the counts are 1, 1, 1, 1, 1, 3, 1, 1, 4.
 
 ## How it was found
 Count edges. An island of s squares with n lakes in a W x L box always has s >= W + L - 1 + 2n. The gap between the two sides counts
@@ -63,10 +63,10 @@ All published values come out: the sizes, the eight counts, and the proven 1 for
 | `euler_dp.cpp` | counts all shapes, wasteful ones too, with Euler's formula only | 1-21 lakes |
 | `sat_sym.py` | a logic solver finds islands one at a time until none is left | 1-26 and 47 lakes; every mirror and turn count used for 1-64 lakes |
 | `swan_gen.cpp`, `shape_check.cpp` | writes out every island, then flood-fills it: one piece, right numbers, no repeats | 1-51, 53-55 lakes (3,661,900 pictures) |
-| `verify.py` | separate Python code, builds the islands from nothing | 1-26, 32, 39 and 47 lakes |
+| `verify.py` | separate Python code, builds the islands from nothing | 1-21, 32, 39 and 47 lakes (22-26 with `verify.py 26`); nothing smaller or wasteful for 1-59 |
 
 ## Reproduce
-`python3 verify.py` (plain Python, about 10 seconds). Everything else: `bash src/reproduce.sh /some/empty/folder 24` (needs g++ and the
+`python3 verify.py` (plain Python, about 10 seconds of computing). Everything else: `bash src/reproduce.sh /some/empty/folder 24` (needs g++ and the
 python-sat package; 24 means boxes up to width + length = 24, which gives 39 lakes; 30 gives all 64).
 
 ## Honest caveats

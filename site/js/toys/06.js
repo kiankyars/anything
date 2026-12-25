@@ -1,11 +1,13 @@
 // Six geese a-laying: a snowflake is one feather made of hexagons, turned six times around a middle hexagon.
 {
 /* ---- the only place that knows how data.json is laid out ---- */
-const read = data => ({
-  all: n => data.table[n]?.snowflakes, perfect: n => data.table[n]?.perfect, top: data.table.length - 1, printed: data.published_until_n,
-  flakes: (data.examples ?? []).map(e => ({ n: e.n, perfect: e.perfect, list: e.rings.flatMap((mask, k) => [...Array(k + 1).keys()].filter(i => Math.floor(mask / 2 ** i) % 2).map(i => k * (k + 1) / 2 + i + 1)) })),
-});
-// The counts for 1, 7, 13 ... 55 hexagons were in print before (OEIS A253927; Cyvin, Brunvoll and Cyvin 1989 and 1992).
+// Counts that fewer than three runs of the researcher's programs agree on are left out: "beyond our count".
+const read = data => {
+  const table = data.table.filter(row => !(row.programs_agreeing < 3));
+  return { all: n => table[n]?.snowflakes, perfect: n => table[n]?.perfect, top: table.length - 1, printed: data.published_until_n,
+    flakes: (data.examples ?? []).map(e => ({ n: e.n, perfect: e.perfect, list: e.rings.flatMap((mask, k) => [...Array(k + 1).keys()].filter(i => Math.floor(mask / 2 ** i) % 2).map(i => k * (k + 1) / 2 + i + 1)) })) };
+};
+// The counts for 1, 7, 13 ... 55 tiles were published before (OEIS A253927, from papers by Cyvin, Brunvoll and Cyvin, 1989 and 1992).
 const PRINTED = [1, 1, 2, 4, 11, 37, 136, 540, 2229, 9505];
 
 /* ---- hexagons (q, r); a sixth of a turn takes (q, r) to (-r, q + r) ---- */
@@ -152,7 +154,7 @@ Toys['06'] = (root, data, kit) => {
       const x = room * (i + .5), it = mine[late + i], mark = it && it[0] === here;
       if (it) put(it[1].img, x, y, z * (mark && !reduced ? 2.2 - 1.2 * soft(clamp((now - news) / .5)) : 1)); else { g.fillStyle = C.light; g.beginPath(); hexagon(g, x, y, 4); g.fill(); }
       g.fillStyle = C.gold; if (mine.length === total && total > 1) g.fillRect(room * i, h - 3, room, 3); else if (mark) g.fillRect(x - z * .3, h - 3, z * .6, 3); }
-  }, 'A honeycomb of felt hexagons with a snowflake in the middle, and six stitched geese in the corners');
+  }, 'A honeycomb with a snowflake of felt tiles in the middle, and six stitched geese in the corners');
 
   /* words */
   const b = t => el('b', {}, t), say = el('p', { class: 'say', 'aria-live': 'polite' }), whole = t => el('span', { style: 'white-space:nowrap' }, t), tally = el('span', { style: 'flex:1 1 0;line-height:1.2' });
@@ -161,17 +163,17 @@ Toys['06'] = (root, data, kit) => {
     if (say.offsetHeight > tall) say.style.minHeight = (tall = say.offsetHeight) + 'px'; };
   const count = () => { const k = found[want]?.size ?? 0, all = info.all(want); tally.textContent = all > 1e6 ? `${k} found` : `${k} of ${fmt(all)} found`; };
   const tell = twins => {                                                          // twins: its mirror image was added a moment ago
-    const n = on.size, hex = 6 * n + 1, all = info.all(n), ok = !see.loose.length && !see.holes.length; here = '';
-    if (!n) speak('One hexagon alone. Tap a light one beside it, and its five partners come along.');
-    else if (see.loose.length) speak(b('Not in one piece. '), `${6 * see.loose.length} hexagons float free. Join them to the rest, or tap them away.`);
-    else if (!ok) speak(b('It has holes. '), `Fill the ${6 * see.holes.length} hexagons marked with a cross, and it is a snowflake.`);
+    const n = on.size, sum = 6 * n + 1, all = info.all(n), ok = !see.loose.length && !see.holes.length; here = '';
+    if (!n) speak('One tile alone. Tap a light hexagon beside it, and six tiles come at once.');
+    else if (see.loose.length) speak(b('Not in one piece. '), `${6 * see.loose.length} tiles float free. Join them to the rest, or tap them away.`);
+    else if (!ok) speak(b('It has holes. '), `Fill the ${6 * see.holes.length} places marked with a cross, and it is a snowflake.`);
     if (n && ok) {
       const mine = found[n] ||= new Map(), list = [...on.keys()], old = mine.has(here = name(list)); if (!old) mine.set(here, { list, img: mini(list) }); news = now;
       const more = old ? ['. You have found this one before.'] : +all === +info.perfect(n) ? [', and both are ', whole('mirror-perfect.')] : twins ? [', and ', whole('mirror-perfect.')]
         : see.perfect ? [`, one of ${fmt(info.perfect(n))} that are `, whole('mirror-perfect.')] : [n > info.printed ? '. That count is new.' : '. In a mirror it whirls the other way.'];
       const words = all === undefined ? ['That is beyond our count.'] : +all === 1 ? ['The only snowflake of this size.'] : [`One of ${fmt(all)} snowflakes${all < 1e6 && !twins ? ' of this size' : ''}`, ...more];
-      if (old || +all === 1 || mine.size !== +all) speak(b(`${twins ? 'With its mirror image: ' : ''}${n} × 6 + 1 = ${hex} hexagons. `), ...words);
-      else { feast(mine); speak(b(all > 2 ? `You have all ${all}! ` : 'You have both! '), `There is no other snowflake with ${hex} hexagons. With ${hex + 6} there are ${fmt(info.all(n + 1))}.`); }
+      if (old || +all === 1 || mine.size !== +all) speak(b(`${twins ? 'With its mirror image: ' : ''}${n} × 6 + 1 = ${sum} tiles. `), ...words);
+      else { feast(mine); speak(b(all > 2 ? `You have all ${all}! ` : 'You have both! '), `There is no other snowflake with ${sum} tiles. With ${sum + 6} there are ${fmt(info.all(n + 1))}.`); }
       if (see.perfect && !mirror && !old && n > 3) cheer();              // mirror-perfect by luck: the geese are pleased
     }
     count();
@@ -202,7 +204,7 @@ Toys['06'] = (root, data, kit) => {
   const cheer = () => { hop = hop.map((_, i) => now + .1 * i); };
   const feast = mine => { cheer(); [...mine.values()].slice(-SHELF).forEach(({ img }, i) => flurry(img, { x: (i + .5) * pic.w / SHELF, y: pic.h, z: 40 })); };
   const unfold = () => { fall = null; busy = now + 1.7; for (const [c, f] of on) f.t = now + .03 * see.level.get(c); tell(); };      // the tips follow a little later than the middle
-  const waft = (t, from) => { fall = { t, goose: from }; here = ''; count(); speak(b(`A feather of ${want} ${want > 1 ? 'hexagons' : 'hexagon'}. `), 'Six turned copies around the gold middle make a snowflake.'); };
+  const waft = (t, from) => { fall = { t, goose: from }; here = ''; count(); speak(b(`A feather of ${want} ${want > 1 ? 'tiles' : 'tile'}. `), 'Six turned copies around the gold middle make a snowflake.'); };
   const pluck = (from = plucks++ % 6) => {
     touched = true; letGo(); fall = null; on = feather(random(want, mirror)); settle(true); hop[from] = now; if (reduced) { tell(); pic.redraw(); return; }
     waft(now, from); };
@@ -227,16 +229,18 @@ Toys['06'] = (root, data, kit) => {
     mirror = !mirror; twin.setAttribute('aria-pressed', mirror); touched = true; if (fall) unfold(); const n = on.size;
     if (mirror) for (const [c, f] of [...on]) if (!on.has(MIRROR[c])) on.set(MIRROR[c], { at: [-f.at[0], f.at[0] + f.at[1]], t: now });
     const { loose, holes } = look(on); if (on.size > n && !loose.length) for (const c of holes) on.set(c, { at: AT[c], t: now + .3 });
-    settle(false); if (on.size > n) tell(true); else if (mirror) speak(b('Mirror on. '), 'One tap may bring twelve hexagons now, and every feather opens ', whole('mirror-perfect.')); else speak(b('Mirror off. '), 'Six at a time again, and feathers may whirl.');
+    settle(false); if (on.size > n) tell(true); else if (mirror) speak(b('Mirror on. '), 'One tap may bring twelve tiles now, and every feather opens ', whole('mirror-perfect.')); else speak(b('Mirror off. '), 'Six at a time again, and feathers may whirl.');
     pic.redraw(); }, 'alt'); twin.setAttribute('aria-pressed', 'false');
   root.append(say, pic.el, btns(button('Pluck a feather', () => pluck(), 'gold'), twin, button('Clear', () => { touched = true; letGo(); fall = null; on = new Map(); settle(true); tell(); pic.redraw(); }, 'alt')), size,
-    el('p', { class: 'dim' }, 'Tap a hexagon and its five partners follow. Tap the gold middle to give the flake a sixth of a turn. A flake and its mirror image count as one.'));
+    el('p', { class: 'dim' }, 'Tap a hexagon to add or take away six tiles at once. Tap the gold middle for a sixth of a turn. A flake and its mirror image count as one.'));
 
-  /* start: snow from the samples in the data. At first sight a goose drops a feather by itself: one of the prettiest flakes with 43 hexagons, later others */
+  /* start: snow from the samples in the data. At first sight a goose drops a feather by itself: one of the prettiest flakes with 43 tiles, later others */
   const early = info.flakes.filter(f => f.n > 3 && f.n < 13), pretty = early.filter(f => f.perfect && f.n > 6), any = list => list[Math.floor(rand() * list.length)].list;
   for (let i = 0; i < 10 && early.length; i++) { flurry(mini(any(early))); Object.assign(snow[i], { y: rand(), a: rand() * 6 }); }
   on = feather(found[7] && pretty.length ? any(pretty) : [1, 2, 4, 7, 11, 12, 15]); settle(true); if (reduced) tell(); else waft(1e9, 1);
-  const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (fall?.t === 1e9 && e.intersectionRatio >= .4) hop[1] = fall.t = now; }, { threshold: [0, .4] }); io.observe(pic.el);
+  const io = new IntersectionObserver(([e]) => {
+    seen = e.isIntersecting; if (fall?.t === 1e9 && (e.intersectionRatio >= .7 || e.intersectionRect.height > innerHeight * .6)) hop[1] = fall.t = now;      // most of the picture is in view, or most of a low screen is filled
+  }, { threshold: [0, .3, .5, .7] }); io.observe(pic.el);
   const stop = reduced ? null : loop((t, dt) => {
     if (!seen || !pic.w) return; now += dt; view = Math.abs(view - 1) < .004 ? 1 : view + (1 - view) * Math.min(1, dt * 9); crumbs = crumbs.filter(k => now - k.t < .9);
     for (const f of snow) { f.a += f.w * dt; if (f.from && now - f.t < 1.1) continue; free(f); f.y += f.z * .36 * dt / pic.h; f.x += Math.sin(now * .6 + f.p) * 6 * dt / pic.w; if (f.y > 1.08) { f.y = -.08; f.x = rand(); } }
@@ -261,14 +265,14 @@ Checks['06'] = async (data, say, kit) => {
     simple.push(good); fine.push(best); crowd = next;
   }
   const ours = simple.every((v, n) => v === +info.all(n) && fine[n] === +info.perfect(n)), theirs = simple.join() === PRINTED.join();
-  await say(`Built piece by piece, here and now: ${simple.join(', ')} snowflakes with 1, 7, 13 and so on up to ${6 * simple.length - 5} hexagons, ${fine.join(', ')} of them mirror-perfect. `
-    + `The totals printed from 1989 to 1992 are ${theirs ? 'the same' : 'different'}, ${theirs === ours ? 'and' : 'but'} our table ${ours ? 'begins that way too' : 'says something else'}.`, ours && theirs);
+  await say(`Built piece by piece, here and now: ${simple.join(', ')} snowflakes with 1, 7, 13 and so on up to ${6 * simple.length - 5} tiles. Of these, ${fine.join(', ')} are mirror-perfect. `
+    + `The published totals are ${theirs ? 'the same' : 'different'}, ${theirs === ours ? 'and' : 'but'} our table ${ours ? 'begins that way too' : 'says something else'}.`, ours && theirs);
   // 2. The fast way, one sixth at a time, as far as this device gets in a few seconds.
   const run = async g => { for (;;) { const x = g.next(); if (x.done) return x.value; await breathe(); } };
   let n = simple.length, took = 0;
   for (; n <= info.top && (n === simple.length || secs() + took * 5 < 9); n++) {
     const t = secs(), turned = (await run(census(n, false)))[n], perfect = (await run(census(n, true)))[n], all = (turned + perfect) / 2, ok = all === +info.all(n) && perfect === +info.perfect(n); took = secs() - t;
-    await say(`${6 * n + 1} hexagons: ${fmt(all)} snowflakes, ${fmt(perfect)} of them mirror-perfect. ${ok ? `${n > info.printed ? 'A new number, and our' : 'Our'} table has the same.` : `But our table says ${fmt(info.all(n))} and ${fmt(info.perfect(n))}.`}`, ok);
+    await say(`${6 * n + 1} tiles: ${fmt(all)} snowflakes, ${fmt(perfect)} of them mirror-perfect. ${ok ? `${n > info.printed ? 'A new number, and our' : 'Our'} table has the same.` : `But our table says ${fmt(info.all(n))} and ${fmt(info.perfect(n))}.`}`, ok);
   }
   // 3. The pictures.
   const names = new Set(); let bad = 0, perfect = 0;
@@ -276,10 +280,10 @@ Checks['06'] = async (data, say, kit) => {
   const twice = info.flakes.length - names.size;
   await say(bad || twice ? `Of ${info.flakes.length} example flakes ${bad} are wrong, and ${twice} appear twice.`
     : `${info.flakes.length} example flakes in the data, ${perfect} of them mirror-perfect: each has the right size, is one piece and has no hole, and no two are the same.`, !bad && !twice);
-  // 4. Is the plucking fair? Eleven snowflakes have 25 hexagons.
+  // 4. Is the plucking fair? Eleven snowflakes have 25 tiles.
   const draw = plucker(kit.rng(6)), tally = new Map(); for (let i = 0; i < 1100; i++) { const k = name(draw(4, false)); tally.set(k, (tally.get(k) || 0) + 1); await breathe(); }
   const often = [...tally.values()], low = Math.min(...often), high = Math.max(...often);
-  await say(`Plucking is very nearly fair: 1,100 feathers of 4 hexagons gave ${often.length} different snowflakes, each between ${low} and ${high} times. A perfectly fair draw gives each about 100 times.`, often.length === +info.all(4) && low > 65 && high < 135);
-  if (n <= info.top) await say(`Not repeated here: the counts from ${6 * n + 1} to ${6 * info.top + 1} hexagons. Each step up takes this program about five times longer, so those come from a faster method on a bigger computer.`);
+  await say(`Plucking is very nearly fair: 1,100 feathers of 4 tiles gave ${often.length} different snowflakes, each between ${low} and ${high} times. A perfectly fair draw gives each about 100 times.`, often.length === +info.all(4) && low > 65 && high < 135);
+  if (n <= info.top) await say(`Not repeated here: the counts from ${6 * n + 1} to ${6 * info.top + 1} tiles. Each step up takes this program about five times longer, so those come from a faster method on a bigger computer.`);
 };
 }

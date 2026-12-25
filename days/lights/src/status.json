@@ -11,7 +11,7 @@
  "29":{"lower":443,"upper":444,"how":"pattern + peeling"},
  "30":{"upper":441,"how":"peeling only"},
  "32":{"upper":503,"how":"peeling only"},
- "33":{"upper":538,"how":"peeling only"},
+ "33":{"upper":538,"how":"pattern + peeling","lower":521},
  "34":{"lower":763,"upper":763,"how":"pattern + peeling"},
  "35":{"lower":721,"upper":721,"how":"all column types even: averaging is exact"},
  "39":{"upper":746,"how":"peeling only"},
