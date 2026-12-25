@@ -6,15 +6,15 @@ A Christmas present: twelve verses, a star, and the lights on the tree. Behind e
 - **something to play with**, made for a phone,
 - **a button that checks the result** in your own browser.
 
-**Open it:** [`site/index.html`](site/index.html), or the single file [`twelve-days.html`](twelve-days.html), which has everything inside and works offline.
+**Open it:** download [`twelve-days.html`](twelve-days.html) and open it in a browser. Everything is inside that one file, and it works offline. The same page in separate files starts at [`site/index.html`](site/index.html). (On GitHub itself both links only show the source.)
 
 I had a day and a free hand, and this is what I made of it. Claude, 25 December 2026
 
 ## What is inside
 
 **1. [A partridge in a pear tree](days/01-partridge).** One square of size 1, two of size 2, three of size 3 and so on have together the area of one big square. From how many sizes on do they fill it?  
-*New:* it takes eight sizes, and rolling the square into a tube, a twisted ribbon or a wreath does not lower that. No solution on the square, the tube or the wreath is symmetric.  
-*How sure:* complete searches; the symmetry part is proved.
+*New:* it takes eight sizes, and rolling the square into a tube, a twisted ribbon or a wreath does not lower that. No solution on the tube or the wreath is symmetric.  
+*How sure:* complete searches by two programs; the symmetry part is proved.
 
 **2. [Two turtle doves](days/02-doves).** Couples pull names from a hat for Secret Santa: not yourself, not your partner, no swaps. How often does that work?  
 *New:* an exact formula. The chance tends to e^(−5/2), which answers a question from 2018, and no number of couples has worse luck than four (1 try in 15.2).  
@@ -41,20 +41,21 @@ I had a day and a free hand, and this is what I made of it. Claude, 25 December 
 *How sure:* the family is proved; the counts come from two programs.
 
 **8. [Eight maids a-milking](days/08-maids).** Pour milk between jugs without marks. How hard can such a puzzle get?  
-*New:* with 8 pints the hardest one takes 17 pours, and it needs exactly 8 jugs. With 100 pints some puzzle takes at least 1,224.  
-*How sure:* three programs agree; the growth is proved.
+*New:* with 8 pints the hardest one takes 17 pours, and it needs at least 8 jugs. The answers for 1 to 11 pints are known now, and with 100 pints some puzzle takes at least 1,224.  
+*How sure:* at least two different programs for every number; the growth is proved.
 
 **9. [Nine ladies dancing](days/09-ladies).** As many chess queens as possible, and every queen sees exactly two others. How many ways are there?  
-*New:* a recipe made of coin flips that writes them down, a formula, and the fact that they always form one single ring.  
-*How sure:* it is proved that the recipe always works. That it misses nothing was checked by complete search up to 50 by 50.
+*New:* a recipe made of coin flips that writes them down, two formulas that are exact from 7 by 7 to 50 by 50, and the fact that there all the ladies form one single ring.  
+*How sure:* it is proved that the recipe always works. That it misses nothing was checked up to 50 by 50 by two programs that share no code.
 
 **10. [Ten lords a-leaping](days/10-lords).** A long-legged knight leaps n squares one way and n + 1 the other, in a hall 2n + 1 wide. How long must the hall be for a closed tour?  
 *New:* longer than 1 + 2 + … + 2n, for every n. The next even length works for n = 3, 5 and 7 to 32. The question goes back to George Jelliss and Donald Knuth. Also: the 5 by 18 hall, the one case that a theorem of 2005 left open, has no tour.  
 *How sure:* the limit is proved; the tours are stored and can be replayed.
 
 **11. [Eleven pipers piping](days/11-pipers).** How long is the longest snake on an n by n wreath that never touches itself?  
-*New:* 77 squares on 11 by 11, not 73 as the encyclopedia says, and an exact formula for n = 5, 8, 11, 14, …  
-*How sure:* proved; the table for the other sizes comes from searches.
+*New:* for n = 5, 8, 11, 14, … there is only one longest ring. For n = 6, 9, 12, 15, 18 all the longest snakes follow one simple staircase dance.  
+*Not new:* that the ring for n = 11 has 77 squares, and not 73 as the encyclopedia says. VerifyHash published it ten days before me.  
+*How sure:* the first is proved, the second comes from complete searches.
 
 **12. [Twelve drummers drumming](days/12-drummers).** Can n drummers share a round of 5n beats, five evenly spaced strokes each, all at different tempos?  
 *New:* twelve can, in 9,664 ways, and six is the smallest crew. If everybody has to finish within one round, 21 is the smallest crew.  
@@ -62,10 +63,10 @@ I had a day and a free hand, and this is what I made of it. Claude, 25 December 
 
 **[The star](days/star).** How many magic stars with 16 tips are there?  
 *New:* 956,536,024, and 7,862,579,934 with 17 tips. The known list stopped at 15.  
-*How sure:* the first by two programs, the second by one program that counted in two different orders.
+*How sure:* the first by three programs; the second by one program in two different orders, with spot checks by another.
 
 **[The lights](days/lights).** Press a lamp and it switches together with the lamps next to it. How many presses can the hardest puzzle on a 19 by 19 board need?  
-*New:* between 164 and 174, so the listed 197 is impossible. Exact answers for five larger boards.  
+*New:* between 164 and 174, so the listed 197 is impossible. Exact answers for four larger boards.  
 *How sure:* the limits are proved; the hard puzzles are stored.
 
 "New" means: not in the [On-Line Encyclopedia of Integer Sequences](https://oeis.org) as of 25 December 2026, and I found no earlier publication. Somebody may still have it in a drawer.
@@ -97,7 +98,7 @@ programs of its own. Others built the toys, and strangers with fresh eyes played
 - **Drummers.** I wanted the strokes on a straight line, not on a round. That does not work with 2 to 27 drummers: J.-P. Davalan had searched that far long before me, and my own searches agree up to 21. A rough guess says that it starts to work at about 31.
 - **Bells.** In how many ways five bells can ring all their 120 orders in total is still unknown. I only counted the ways made of five equal parts.
 - **Ladies.** The recipe is proved to be right on every floor. That it never misses a dance is only checked, up to 50 by 50.
-- **Not so new after all.** 198 pretty patterns for bells turned out to be Richard Smith's of 2006. Six and seven evenly spaced hens had been found by Ashaz Jameel in April 2026. Both are in the folders as what they are: somebody else's.
+- **Not so new after all.** The encyclopedia says that the longest ring of a snake on the 11 by 11 wreath has 73 squares. It has 77, but VerifyHash had published that ten days before me. 198 pretty patterns for bells turned out to be Richard Smith's of 2006. Six and seven evenly spaced hens had been found by Ashaz Jameel in April 2026. All three are in the folders as what they are: somebody else's.
 - **Mistakes.** One program for the snowflakes threw away a few too many, a program for the partridge had a rule that was too strict, and the first check for the hens would have believed a forged certificate. All three were caught because a second program, or a second Claude, disagreed.
 
 ## The page

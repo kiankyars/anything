@@ -19,8 +19,7 @@ How many different ones are there? Two fillings count as the same if you can tur
 ## What was known
 
 There is no magic pentagram. There are 80 magic stars with 6 points, 72 with 7, 112 with 8. The list was known up to 15 points:
-
-`0, 80, 72, 112, 3014, 10882, 53528, 396930, 2434692, 15278390, 120425006`
+`0, 80, 72, 112, 3014, 10882, 53528, 396930, 2434692, 15278390, 120425006`.
 
 It is [A200720](https://oeis.org/A200720) in the On-Line Encyclopedia of Integer Sequences, added by William Rex Marshall
 in 2011 with the keyword "more" (more terms wanted). Martin Gardner wrote about the small ones in *Mathematical Carnival*.
@@ -56,25 +55,23 @@ Filling the star line by line means walking through trillions of half-finished s
 
 Swapping every `x` for `2n+1-x` turns a magic star into another magic star. That saves another factor of nearly two.
 It also shows why every number in the list is even: the stars come in pairs, because no star is its own swap. (If one were,
-its swap would be a turn or flip that moves every place and, done twice, changes nothing. Every flip keeps some place fixed.
-That leaves the half turn, for even n. But then `n/2` neighbouring lines would have an odd sum, although it must be
-`(n/2)(4n+2)`, an even number.)
+the swap would be a turn or flip that moves every place and, done twice, changes nothing. Every flip keeps some place fixed,
+so only the half turn is left. But then `n/2` neighbouring lines would have an odd sum, not `(n/2)(4n+2)`, which is even.)
 
 ## How it was checked
 
-* `src/brute.cpp` (plain search, no tricks) gives the known values up to n = 12.
-  `src/mitm.cpp` gives all known values from n = 6 to 15, and `src/quad.cpp` those from n = 10 to 15.
+* `src/brute.cpp` (plain search, no tricks) gives the known values up to n = 12, `src/mitm.cpp` all known values from n = 6
+  to 15, and `src/quad.cpp` those from n = 10 to 15.
 * The count for n = 16 was done twice, with two different programs that match the halves in different ways and look for the
   "most extreme tip" in a different order (1, 2, 3, 4, ... against 2, 1, 4, 3, ...). The single steps give different
   numbers, as they should. After every second step the two counts must agree, and they do, to the last digit.
 * As a check from outside, a third program, `src/recount.cpp`, was written separately (same cut, own code) and repeated the
   whole count for n = 16. All 207 partial counts of the first run came out the same, and so did the total.
-* The count for n = 17 was done twice with `quad.cpp`, in these two orders; again everything agrees. One
-  large piece (about 191 million stars) was also recounted with `mitm.cpp`, with the same result.
+* The count for n = 17 was done twice with `quad.cpp`, in these two orders; again everything agrees. As spot checks,
+  `recount.cpp` repeated 64 of its 225 partial counts (together 609 million stars) and `mitm.cpp` a large one. All were equal.
 * `src/mc.cpp` estimates the counts from random samples: 956 &plusmn; 5 million for n = 16, 7,829 &plusmn; 52 million for n = 17.
 * `verify.py` recounts n = 5 to 11, the 608 calm stars and four small pieces of the big runs (the largest holds 19,311 stars)
-  in plain Python, adds up all the partial counts, and checks the twins, the examples and the puzzles. It cannot repeat the
-  full counts; for that, use the programs in `src/`.
+  in plain Python, adds up all partial counts, and checks twins, examples and puzzles. The full counts need `src/`.
 
 ## How to reproduce
 

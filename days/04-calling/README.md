@@ -58,10 +58,11 @@ With two computer programs that work in quite different ways. Both try *everythi
   For 14 birds both find exactly one, as Labahn proved. (It is the famous Heawood graph.)
 - For 13 birds both listed the networks with 17 lines. The two lists are the same 294 networks. (For this count program 1
   ran in an earlier form, built into `geng`.)
-- A counting formula of Pólya says how many networks there are with 13 birds and 16 lines: 2,179,949. So none was skipped.
+- A counting formula of Pólya says how many connected networks 13 birds and 16 lines can make: 2,179,949. None was skipped.
 - A referee wrote a separate program before looking at these two (`src/referee.cpp` is a tidied copy). It takes the birds
   with only one line off first, and it tests a network with a formula instead of playing the calls. That leaves 117,396
-  networks with 16 lines. None works. With 17 lines it finds the same 294 networks.
+  networks with 16 lines. None works. A longer run without this shortcut tested all 2,179,949 networks: again none.
+  With 17 lines the program finds the same 294 networks.
 - `verify.py` is one more program, in plain Python. It replays all the networks given here, redoes the small cases and
   shows from scratch that 14 lines are not enough for 13 birds. With `--full` it also compiles program 2 and repeats the
   whole search for 16 lines.

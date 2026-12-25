@@ -14,7 +14,7 @@ Two tables in the On-Line Encyclopedia of Integer Sequences (OEIS), started by P
 
 The 77 is not my discovery. I found it on my own, but a last search showed that others had published it ten days earlier:
 
-* VerifyHash, 15 December 2026: [the 77, the ring formula n(2n − 1)/3 for n = 5, 8, 11, …, and 140 for n = 15](https://doi.org/10.5281/zenodo.25235509);
+* VerifyHash (on Zenodo), 15 December 2026: [the 77, the ring formula n(2n − 1)/3 for n = 5, 8, 11, …, and 140 for n = 15](https://doi.org/10.5281/zenodo.25235509);
   [one square less for open snakes](https://doi.org/10.5281/zenodo.25229279); long open snakes [for multiples of 3](https://doi.org/10.5281/zenodo.25234907)
   and [for n = 10, 16, 22, …](https://doi.org/10.5281/zenodo.25234967); [long rings for the other sizes](https://doi.org/10.5281/zenodo.25235681).
   These notes and [one more](https://doi.org/10.5281/zenodo.25235077) also quote exact open values for every n from 10 to 18 except 16.
@@ -47,7 +47,8 @@ one more staircase, twice as many snakes. (VerifyHash's snake for these sizes is
 
 **3. Three exact values** (bold in the table). The notes above have them only as "at least".
 
-**4. How many longest snakes there are,** for open snakes up to n = 18 (`data.json`). On 11 × 11: 7744 open snakes, 44 rings.
+**4. How many longest snakes there are,** for open snakes up to n = 18 (`data.json`). On 11 × 11: 7744 open snakes, 44 rings. For
+n = 5, 8, 11, 14 and 17 the number of longest open snakes is exactly 4n²(5n − 7)/3. Does that go on? I do not know.
 
 | n | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -79,9 +80,9 @@ before it closes. The other proofs (the only ring, open snakes, recipes for ever
 
 Every OEIS value came out again, except the 73. Brute force agrees for n = 3 to 6. Four search programs were written separately:
 three add one row at a time, the fourth sweeps along diagonals. At least three of them agree on every maximum in the table, except
-for n = 16: there two agree on the ring and one has finished the open snake. A SAT solver, which uses none of their ideas, counted
-the longest open snakes again for n = 4 to 9, 11, 12 and 14. `python3 verify.py` (standard library, about 20 seconds of computing)
-re-checks every stored snake and recipe and does most of the table up to n = 14 again. The big searches are in `src/`.
+the open snake for n = 16, which only one has finished. A SAT solver, which uses none of their ideas, counted the longest open snakes
+again for n = 4 to 9, 11, 12 and 14. `python3 verify.py` (standard library, about 20 seconds of computing) re-checks every stored
+snake and recipe and does most of the table up to n = 14 again. The big searches are in `src/`.
 
 ## Honest caveats
 

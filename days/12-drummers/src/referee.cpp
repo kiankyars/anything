@@ -4,7 +4,7 @@
 //   mode C: circle, 1 <= d <= Kn/2, the K hits differ, and of the steps whose K hits close up into a regular polygon only d = n
 //   steps : all = every step of that mode, each used at most once;  free = only steps not divisible by K (K = 5: enough for n <= 20)
 //           or a comma list
-// usage: referee K n L|R|C all|free|d1,d2,... [-v] [-parts P p] [-fix d:a,d:a,...]        (needs K*n <= 127 and AVX-512)
+// usage: referee K n L|R|C all|free|d1,d2,... [-v] [-parts P p] [-fix d:a,d:a,...]        (K*n <= 127; AVX-512 with VBMI2 and VPOPCNTDQ)
 //
 // Method. For every step and every stroke number j there is one row of beats: bit b is set while the placement of that step
 // whose stroke j falls on beat b is still possible.  Putting a drummer down removes all clashing placements with one AND per row

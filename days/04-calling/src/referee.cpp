@@ -4,6 +4,7 @@
 //
 //   g++ -O3 -march=native -o referee referee.cpp
 //   for p in 0 1 2 3 4 5 6; do geng -c -q -d2 $((13-p)) $((16-p)):$((16-p)); done | ./referee 13
+//   geng -c -q 13 16:16 | ./referee 13        (slower: tests every network as it is, no birds taken off first)
 //
 // (few lines)  Count how many birds can hear the news of a bird v: a first call with a friend in round i brings it to at most
 //    2^(5-i) more birds, a repeated call in round i costs 2^(5-i) again, because the friend could have told somebody new.

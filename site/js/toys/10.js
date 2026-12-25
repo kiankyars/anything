@@ -68,7 +68,7 @@ Toys['10'] = (root, data, kit) => {
 
   const small3 = sizes.filter(n => n <= 3);   // short enough for a person to try
   let h, you = false, path = [0], at = 0, fly = 0, going = false, rush = 0, speed = 4, music = false, sung = 0;   // at = leaps made, fly = how much of the next one
-  let cam = 0, free = false, away = 0, party = 0, tour = -1, hint = -1, dirty = true, idle = 0, view = {}, big = null, small = null, sewn = 0, why = false, rest = 0, told = false;
+  let cam = 0, free = false, away = 0, party = 0, tour = -1, hint = -1, dirty = true, idle = 0, view = {}, big = null, small = null, sewn = 0, batch = 1500, why = false, rest = 0, told = false;
   const total = () => h.rows * h.cols;
 
   /* ---------- the cloth ---------- */
@@ -81,7 +81,7 @@ Toys['10'] = (root, data, kit) => {
   const spot = (q, u) => [(q % h.cols + .5) * u, ((q / h.cols | 0) + .5) * u];
   const thread = (g, u, i, x, y, X, Y, s = spools[(i * 6 * (h.n < 7 ? 1 : h.n < 10 ? 2 : 3) / total() | 0) % 6]) => { const t = Math.max(.8, Math.min(u * .2, Math.max(5.5, u * .13))); // a new colour now and then; dark edge, thread, and a light twist where there is room
     for (const [width, ink] of [[t * 1.75, s[0]], [t, s[1]], [t * .28, s[2]]]) { if (width < .5) continue; g.lineWidth = width; g.strokeStyle = ink; g.beginPath(); g.moveTo(x, y); g.lineTo(X, Y); g.stroke(); } };
-  const sew = i => { for (const s of [big, small]) if (s) thread(s.g, s.u, i, ...spot(path[i], s.u), ...spot(path[i + 1], s.u)); };
+  const sew = i => { for (const s of [big, small]) if (s && (s === big || i % Math.ceil(total() / 2e4) === 0)) thread(s.g, s.u, i, ...spot(path[i], s.u), ...spot(path[i + 1], s.u)); };
   const most = () => Math.max(0, view.long - view.w);
   const where = () => { const a = path[at], b = path[at + 1] ?? a, t = b === a || reduced ? 0 : Math.min(1, fly / .8), e = t * t * (3 - 2 * t), [x, y] = spot(a, view.u), [X, Y] = spot(b, view.u);
     return { x: view.pad + x + (X - x) * e - cam, y: view.top + y + (Y - y) * e, up: Math.sin(Math.PI * t), t }; };
@@ -90,7 +90,7 @@ Toys['10'] = (root, data, kit) => {
     if (!h) return; if (view.w !== w || view.hh !== hh || view.h !== h) { view = { ...measure(w, hh), h }; big = null; }
     const v = view, d = Math.min(3, devicePixelRatio || 1);
     if (!big) { big = sheet(linen[0], v.u, Math.min(d, Math.sqrt(6e6 / total()) / v.u, 8e3 / h.cols / v.u)); small = v.all ? null : sheet(linen[1], v.su, d); sewn = 0; if (you) for (const q of path) { const [x, y] = spot(q, v.u); big.g.fillStyle = 'rgba(140,195,164,.55)'; big.g.fillRect(x - v.u / 2, y - v.u / 2, v.u, v.u); } }
-    for (let i = 0; i < 1500 && sewn < at; i++) sew(sewn++);
+    for (let i = 0; i < batch && sewn < at; i++) sew(sewn++);
     cam = Math.max(0, Math.min(most(), cam));
     // the close-up
     g.save(); g.beginPath(); g.rect(0, 0, w, v.cloth); g.clip(); g.fillStyle = C.white; g.fillRect(0, 0, w, v.cloth);
@@ -130,7 +130,7 @@ Toys['10'] = (root, data, kit) => {
     if (tour >= 0 && party <= 0 && !free) { const T = Math.min(70, Math.max(8, most() / 55)); tour += dt / T; if (tour >= 1) tour = -1; }          // once along the finished cloth and back
     if (!free) { const p = where(), to = Math.max(0, Math.min(most(), rush ? 0 : tour > 0 ? most() * (.5 - .5 * Math.cos(tour * 2 * Math.PI)) : p.x + cam - view.w / 2)), gap = to - cam; if (reduced ? Math.abs(gap) > view.w * .3 : Math.abs(gap) > .4) { cam = reduced ? to : cam + gap * (1 - Math.exp(-dt * (you ? 6 : 2.8))); dirty = true; } }
     if (free && moving && !hold && (away += dt) > 2.5) free = false;                                  // after a look around, back to him
-    if (sewn < at) dirty = true;
+    if (sewn < at) { batch = Math.max(150, Math.min(4000, batch * (dt > .045 ? .7 : 1.1))); dirty = true; }   // as many threads per frame as this phone can sew without stumbling
     if (dirty) { dirty = false; pic.redraw(); }
   });
 

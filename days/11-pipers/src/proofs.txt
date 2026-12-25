@@ -86,3 +86,8 @@ F. HOW TO READ THE SEARCHES
    W = 11, 24, 26, 14, 30, 17.  For two rings a smaller run was enough: n = 16 with W = 38 and n = 18 with W = 30 find nothing, so 158 and
    206 squares are impossible.  For even n the board can be coloured like a chessboard, so a ring always has an even number of squares,
    and 157 and 205 are impossible too.  Section D gives a ring of 204 for n = 18 and section E one of 156 for n = 16.
+   Cross-checks: "check_rows n ring|open W enum" and "check_diagonals ..." do the same with other code.
+     Both count the same longest open snakes for n = 3..12 and 14 and the same longest rings for n = 3..15 and 17.
+     Both find no ring of 206 squares for n = 18.
+     check_rows finds no ring of 158 for n = 16; it counts the longest open snakes for n = 15 and 17, and exactly 80 = 4n rings of 260 for n = 20.
+     check_diagonals finds no open snake of 104 squares for n = 13, 145 for n = 15, 187 for n = 17 and 210 for n = 18.

@@ -1,5 +1,6 @@
 // puzzles.cpp -- star puzzles with exactly one answer: take a random magic star, wipe numbers one by one as long as the
 // answer stays unique (checked by complete search), and print clues + answer.
+// usage: ./puzzles tries < stars.txt     (each line: n, the n tips, the n inner points; tries = attempts per star)
 #include <cstdio>
 #include <cstdlib>
 #include <cstdint>

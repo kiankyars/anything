@@ -2,7 +2,7 @@
 """verify.py -- checks for "Twelve drummers drumming" (perfect quintuplet rhythmic tilings).
 
 Standard library only.  One PASS/FAIL line per check; exit code 1 if anything fails.
-"python3 verify.py long" also recounts T(9) and goes up to n=16 for "within one round" (about 2 more minutes of CPU time).
+"python3 verify.py long" also recounts T(9) and goes up to n=16 for "within one round" (about 3 more minutes of CPU time).
 A perfect rhythmic tiling of the beats 1..k*n: n voices, each plays k evenly spaced beats a, a+d, ..., a+(k-1)d,
 all tempos (spacings) d different, every beat played by exactly one voice.
 """
@@ -164,6 +164,16 @@ def loop_steps(n, one_round=False):
     return out
 
 
+def patterns_up_to_turning(n):
+    """smallest step of every five-stroke pattern on 5n beats, patterns that are turnings of each other counted once"""
+    N, seen = 5 * n, {}
+    for d in range(1, N):
+        P = {j * d % N for j in range(5)}
+        if len(P) == 5:
+            seen.setdefault(min(tuple(sorted((x - y) % N for x in P)) for y in P), d)
+    return sorted(seen.values())
+
+
 def hits(N, d, a):
     return frozenset((a + j * d) % N for j in range(5))
 
@@ -217,6 +227,8 @@ want = {n: lp["counts_T"][str(n)] for n in range(1, 8)}
 report(cnt == want, "loops recounted from scratch for n=1..7: %s  [%.1fs]" % (cnt, time.time() - t0))
 
 sm = lp["smallest"]
+report(all(patterns_up_to_turning(n) == loop_steps(n) for n in range(1, 61)),
+       "the step rules say exactly: no two drummers play the same pattern, not even turned (n=1..60)")
 report(is_loop(6, [tuple(v) for v in sm["loop"]]), "the 6-drummer loop on 30 beats %s is a valid loop" % sm["loop"])
 # all 240 loops for n=6 are one loop up to turning, mirroring and multiplying by a unit mod 30
 L6 = all_loops(6)
@@ -336,5 +348,6 @@ for n in range(2, top + 1):                    # the steps are forced (checks 1-
     D = [d for d in range(1, (5 * n - 1) // 4 + 1) if d % 5]
     ok &= len(D) == n and completions(n, D, [(D[-1], 0)]) == 0
 report(ok, "no loop 'within one round' for n=2..%d (forced steps)  [%.1fs]" % (top, time.time() - t0))
+print("NOTE not checked here, needs the C++ programs in src/: none within one round for n=%d..20, none on the line for n=21" % (top + 1))
 
 sys.exit(1 if FAILS else 0)

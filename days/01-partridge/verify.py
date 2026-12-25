@@ -5,7 +5,7 @@
 
 What it does NOT do: repeat the big n = 7 searches. Those need the C++ programs in src/ (minutes of computer time).
 """
-import collections, json, os, sys, time
+import collections, json, math, os, sys, time
 
 sys.setrecursionlimit(10000)
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -69,6 +69,11 @@ report(is_partridge(tube, 8, 'tube'), 'the tube picture: 36 squares fill a 36 x 
 sliced = [sum(any((x+i) % 36 == c for i in range(1, k)) for x, y, k in tube) for c in range(36)]
 report(min(sliced) >= 1 and min(sliced) == D['tube8_min_sliced'], f'every straight cut along the tube slices at least {min(sliced)} squares, so it cannot be unrolled into a flat solution')
 
+above = [s for s in tube if s[1] >= 8]         # no square crosses height 8, so the ring below it can be turned by itself
+rest = [sum(any((x+i) % 36 == c for i in range(1, k)) for x, y, k in above) for c in range(36)]
+report(all(y+k <= 8 for x, y, k in tube if y < 8) and min(rest) >= 1,
+       f'turning its bottom ring does not help: in the part above, every straight cut still slices at least {min(rest)} squares')
+
 
 flat = D['flat8']
 report(is_partridge(flat, 8, 'flat') and is_partridge(flat, 8, 'tube') and is_partridge(flat, 8, 'ribbon') and is_partridge(flat, 8, 'wreath'),
@@ -76,6 +81,22 @@ report(is_partridge(flat, 8, 'flat') and is_partridge(flat, 8, 'tube') and is_pa
 
 
 # ---------- 2. small cases again, by a deliberately simple method ----------
+def cover(at, stock):
+    """at[c]: the places (bit mask, size-1) whose first cell is c. Always fill the first empty cell; count all complete fillings."""
+    left = list(stock)
+
+    def go(free):
+        if not free: return 1
+        total = 0
+        for m, k in at[(free & -free).bit_length()-1]:
+            if left[k] and m & free == m:
+                left[k] -= 1
+                total += go(free ^ m)
+                left[k] += 1
+        return total
+    return go((1 << len(at))-1)
+
+
 def naive_count(surface, T, stock):
     """Exact cover: always fill the first empty cell, try every square in every position that covers it and fits.
     On the glued sheets the single 1x1 is held in the first column (tube, ribbon) or in the first cell (wreath)."""
@@ -90,19 +111,7 @@ def naive_count(surface, T, stock):
                 m = 0
                 for a, b in cs: m |= 1 << (b*T+a)
                 at[(m & -m).bit_length()-1].append((m, k-1))      # filed under its first cell: all earlier cells are full by then
-    full = (1 << (T*T))-1
-    left = list(stock)
-
-    def go(free):
-        if not free: return 1
-        total = 0
-        for m, k in at[(free & -free).bit_length()-1]:
-            if left[k] and m & free == m:
-                left[k] -= 1
-                total += go(free ^ m)
-                left[k] += 1
-        return total
-    return go(full)
+    return cover(at, stock)
 
 
 control = {'flat': 16, 'tube': 32, 'ribbon': 28, 'wreath': 48}
@@ -110,6 +119,56 @@ got = {s: naive_count(s, 16, (1, 0, 3, 2, 3, 2, 1)) for s in control}
 report(got == control, f'control: a 16 x 16 sheet that does have solutions gives {got}, the same as the fast programs')
 for s in ('flat', 'tube', 'ribbon', 'wreath'):
     report(all(naive_count(s, n*(n+1)//2, tuple(range(1, n+1))) == 0 for n in (2, 3, 4, 5)), f'{s}: no solution for n = 2, 3, 4, 5')
+
+
+def leaning_count(a, b, stock):
+    """The wreath with all squares leaning: whole-number plane where (x, y), (x+a, y+b) and (x-b, y+a) are the same cell. The 1x1 is held."""
+    n, g = len(stock), math.gcd(a, b)
+    loop = (a*a+b*b)//g                                        # every row closes up after `loop` cells, and there are g different rows
+    i = next(i for i in range(loop) if (g-i*b) % a == 0)
+    slide = (i*a-(g-i*b)//a*b) % loop                          # going up g rows is the same as going `slide` cells to the right
+    where = lambda x, y: (y % g)*loop+(x-y//g*slide) % loop
+    turn = lambda r, s: (r << s | r >> (loop-s)) & row         # one row, moved s cells to the right
+    row, top = (1 << loop)-1, loop*(g-1)
+    col = sum(1 << loop*y for y in range(g))
+    left = lambda f: (f & ~col) >> 1 | (f & col) << (loop-1)   # move all marked cells one step to the left, right, down, up
+    right = lambda f: (f & ~(col << (loop-1))) << 1 | (f >> (loop-1)) & col
+    down = lambda f: f >> loop | turn(f & row, slide) << top
+    up = lambda f: (f & ((1 << top)-1)) << loop | turn(f >> top, loop-slide)
+    put = [[sum(1 << c for c in {where(c % loop+i, c//loop+j) for i in range(k) for j in range(k)}) for c in range(g*loop)] for k in range(1, n+1)]
+
+    def go(free, left_over):                                   # always fill the cell that the fewest places can cover
+        if not free: return 1
+        fits, p, seen = [], free, [free]+[0]*6                 # seen[i]: cells that at least i places cover
+        for k in range(n):
+            if k: p &= left(p); p &= down(p)
+            if not left_over[k]: continue
+            fits.append((k, p))                                # p: lower-left cells where this size fits
+            r = p
+            for _ in range(k+1):
+                q = r
+                for _ in range(k+1):
+                    for i in range(6, 0, -1): seen[i] |= seen[i-1] & q
+                    q = right(q)
+                r = up(r)
+        if free & ~seen[1]: return 0
+        pick = next((z for z in (seen[i] & ~seen[i+1] for i in range(1, 6)) if z), free)
+        c = (pick & -pick).bit_length()-1
+        spots = [(k, q) for k, p in fits for i in range(k+1) for j in range(k+1) for q in [where(c % loop-i, c//loop-j)] if p >> q & 1]
+        return sum(go(free & ~put[k][q], left_over[:k]+(left_over[k]-1,)+left_over[k+1:]) for k, q in spots)
+    return go((1 << g*loop)-2, (stock[0]-1,)+tuple(stock[1:]))
+
+
+report(leaning_count(1, 2, (1, 1)) == 1 and leaning_count(16, 0, (1, 0, 3, 2, 3, 2, 1)) == control['wreath'],
+       'control: the search for leaning squares finds the known pattern of one 1x1 and one 2x2, and the upright count above')
+report([n for n in range(2, 9) if any(math.isqrt(t*t-a*a)**2 == t*t-a*a for t in [n*(n+1)//2] for a in range(1, t))] == [4, 5]
+       and leaning_count(6, 8, (1, 2, 3, 4)) == 0 and leaning_count(9, 12, (1, 2, 3, 4, 5)) == 0,
+       'wreath with leaning squares: possible at all only for n = 4 and 5 (up to n = 8), and there is no solution')
+least = lambda length, n: -(-length//n)                        # a column of this length needs at least so many squares of size n or less
+report(all((n*(n+1)//2-1)*least(n*(n+1)//2, n) + 1+least(n*(n+1)//2-1, n) > sum(k*k for k in range(1, n+1)) for n in (2, 4)),
+       'n = 2 and n = 4 fail on every sheet by counting alone: the columns would have to cross more squares than there are')
+report(all((sum(range(3, n+1, 2))+n*(n+1)//2) % 2 for n in range(2, 1000)),
+       'ribbon: on a mirror line the odd sizes from 3 up can never add up to T together with pairs (checked up to n = 999)')
 
 
 def skyline_count(n, T, stock, tube):

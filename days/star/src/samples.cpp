@@ -1,4 +1,5 @@
 // samples.cpp -- a handful of magic stars for each n: random beginning, exact completion, one completion picked at random.
+// usage: ./samples how_many n1 n2 n3 ...
 #include <cstdio>
 #include <cstdlib>
 #include <cstdint>

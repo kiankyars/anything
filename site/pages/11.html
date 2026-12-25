@@ -1,27 +1,27 @@
 <div class="text"><p class="lead">Snake charmers are pipers, so this present is about snakes. Glue the left edge of a square board to the right edge and the top to the bottom, like a wreath. Lay a snake along the squares. It may bend, but it must never touch itself, not even side by side. How long can it get?</p></div>
 <section class="toy" aria-label="Play"></section>
-<div class="fact"><div class="text"><p class="big">77, not 73</p><p>On the 11 by 11 wreath, the longest snake that bites its own tail covers 77 squares. The encyclopedia has said 73 since 2022.</p></div></div>
+<div class="fact"><div class="text"><p class="big">Only one longest ring</p><p>On the 11 by 11 wreath, the longest snake that bites its own tail covers 77 squares. There is only one: any other ring of 77 is this one, shifted, turned or mirrored. The same is true for 5 by 5, 8 by 8, 14 by 14 and so on, forever.</p></div></div>
 <div class="text">
-<h2>A rule for 5, 8, 11, 14, …</h2>
-<p>For these board sizes there is now an exact answer, for ever: the longest ring has <span class="nb"><i>n</i>(2<i>n</i> − 1)/3</span> squares, and the longest snake with a head and a tail has exactly one less. For <span class="nb"><i>n</i> = 11</span> that is <span class="nb">11 × 21 / 3 = 77.</span></p>
-<h2>Why nothing longer fits</h2>
-<p>A square of a ring touches the ring on two sides, so its other two sides face empty squares. An empty square can serve four sides of the snake at once, unless it sits next to another empty square. Then a side is wasted. So a long snake is a snake that wastes little.</p>
-<p>The thriftiest way to fill a row is two squares of snake, one gap, two squares, one gap. But 5, 8, 11, 14, … leave a remainder of 2 when you divide by 3, so that pattern never closes around the wreath. Every row has to do something odd. A careful count shows that this costs at least one wasted side per row on average, and the snake in the picture wastes exactly that much. Nothing can beat it.</p>
-<h2>New numbers</h2>
+<h2>Two to the right</h2>
+<p>Start a row with a gap, then two squares of snake, a gap, two squares, and so on. Each row below is the same, moved two squares to the right. After 11 rows, all 77 squares form one ring. Any other move breaks it, except 9, the mirror image.</p>
+<h2>Why there is no second one</h2>
+<p>Every square of a ring has two empty squares beside it. An empty square can serve four squares of snake, unless it lies next to another empty one. Such a pair is a waste.</p>
+<p>The thriftiest row is two squares of snake, a gap, two squares, a gap. But 5, 8, 11, 14, … leave a remainder of 2 when you divide by 3, so that never closes around the wreath. A careful count shows the price: at least one wasted pair per row, on average. This ring pays exactly that. Then there is no choice left: each row must be the one above, moved by two.</p>
+<h2>The staircase dance</h2>
+<p>On boards of 6, 9, 12, 15 and 18, all the longest snakes with a head and a tail do one dance: right, down, right, down, almost once around, then over to the next staircase, straight on or with a turn. Every choice works. That makes 8, 16, 32, 64 and 128 snakes, not counting shifts.</p>
+<h2>Ten days late</h2>
+<p>The On-Line Encyclopedia of Integer Sequences says 73 for 11 by 11. I found 77, but VerifyHash had published it on 15 December 2026, with the rule for 5, 8, 11, …: <span class="nb"><i>n</i>(2<i>n</i> − 1)/3</span> squares. I found no earlier publication of the rest: that there is only one such ring, the dance, how many longest snakes there are, and the bold numbers.</p>
 <table><tr><th>board</th><th class="n">snake</th><th class="n">ring</th></tr>
-<tr><td>9 by 9</td><td class="n">50</td><td class="n">48</td></tr>
-<tr><td>10 by 10</td><td class="n"><b>59</b></td><td class="n">58</td></tr>
-<tr><td>11 by 11</td><td class="n"><b>76</b></td><td class="n"><b>77</b></td></tr>
-<tr><td>12 by 12</td><td class="n"><b>91</b></td><td class="n">88</td></tr>
-<tr><td>13 by 13</td><td class="n"><b>103</b></td><td class="n">104</td></tr>
-<tr><td>14 by 14</td><td class="n"><b>125</b></td><td class="n">126</td></tr>
-<tr><td>15 by 15</td><td class="n"><b>144</b></td><td class="n"><b>140</b></td></tr>
+<tr><td>11 by 11</td><td class="n">76</td><td class="n">77</td></tr>
+<tr><td>12 by 12</td><td class="n">91</td><td class="n">88</td></tr>
+<tr><td>13 by 13</td><td class="n">103</td><td class="n">104</td></tr>
+<tr><td>14 by 14</td><td class="n">125</td><td class="n">126</td></tr>
+<tr><td>15 by 15</td><td class="n">144</td><td class="n">140</td></tr>
 <tr><td>16 by 16</td><td class="n"><b>159</b></td><td class="n"><b>156</b></td></tr>
-<tr><td>17 by 17</td><td class="n"><b>186</b></td><td class="n"><b>187</b></td></tr>
-<tr><td>18 by 18</td><td class="n"><b>209</b></td><td class="n"><b>204</b></td></tr></table>
-<p class="small">Bold numbers are new. They are not in the encyclopedia as of 25 December 2026, and I found no earlier publication.</p>
+<tr><td>17 by 17</td><td class="n">186</td><td class="n">187</td></tr>
+<tr><td>18 by 18</td><td class="n">209</td><td class="n"><b>204</b></td></tr></table>
 <h2>How sure is this?</h2>
-<p>You can check the 77 by eye: every square of the ring touches exactly two others. The rule for 5, 8, 11, … is proved. The other sizes come from complete searches by computer. Up to 12 by 12 two programs agree, and also for 14 by 14. A few of the larger entries rest on one program so far.</p>
-<p class="small">Sources: <a href="https://oeis.org/A357358">A357358</a> (rings) and <a href="https://oeis.org/A357359">A357359</a> (snakes), started by Pontus von Brömssen in 2022, with later values by Elijah Beregovsky.</p>
+<p>The single ring is proved for every size, but no mathematician has read the proof yet. The other boards rest on complete searches, with at least three programs. Only on 16 by 16 it is two for the ring and one for the snake. VerifyHash quotes older data that I could not open, so one of my finds may be in there.</p>
+<p class="small">Sources: <a href="https://oeis.org/A357358">A357358</a> (rings) and <a href="https://oeis.org/A357359">A357359</a> (snakes), started by Pontus von Brömssen in 2022; VerifyHash on <a href="https://doi.org/10.5281/zenodo.25235509">rings</a> and <a href="https://doi.org/10.5281/zenodo.25229279">snakes</a>, 2026; <a href="https://arxiv.org/abs/2612.04002">Kroger and Validi</a>, 2026.</p>
 </div>
-<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Walks along every stored snake and ring, searches the small boards completely, and shows that on 11 by 11 nothing beats 77.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
+<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Walks along every stored snake and ring. Then it searches 5, 8, 11 and 14 completely and finds only one longest ring on each, compares the staircase dances with all longest snakes on 6 and 9, and counts the longest snakes on the small boards.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>

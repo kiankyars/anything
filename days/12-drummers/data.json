@@ -14,13 +14,13 @@
    "9": 22680,
    "10": 32000
   },
-  "counts_checked": "n<=12: loop.cpp and referee.cpp (written separately); n<=9 also xcyc.cpp, n<=11 also a second researcher's program",
+  "counts_checked": "n<=12: loop.cpp and referee.cpp (written separately); n<=10 also xcyc.cpp, n<=11 also a second researcher's program",
   "counts_T_more": {
    "11": 282040,
    "12": 579840,
    "programs": "loop.cpp and referee.cpp (n=11 also a second researcher's program)"
   },
-  "rule_note": "the rule about n and 2n matters twice for n<=12: without it n=2 has one loop (steps 2 and 4: 0 2 4 6 8 and 1 5 9 3 7) and n=12 has 592 more up to turning",
+  "rule_note": "in one sentence: no two drummers play the same pattern, not even turned (same as the step rules, verify.py checks n<=60); the rule about n and 2n matters twice for n<=12: without it n=2 has one loop (steps 2 and 4: 0 2 4 6 8 and 1 5 9 3 7) and n=12 has 592 more up to turning",
   "nodes": {
    "1": 2,
    "2": 12,
@@ -806,9 +806,10 @@
    "note": "found by the team program beats.cpp; every drummer plays five strokes evenly spaced in time within one round"
   },
   "within_one_round_none": {
-   "none_for_n": "2..19 (referee.cpp and a second researcher's dancing links for every n; also xcyc.cpp n<=19, beats.cpp n=19, verify.py n<=14); n=20: none by beats.cpp (one complete run, 8.2e9 nodes), second program pending",
+   "none_for_n": "2..20, so 21 is the smallest (n<=19: referee.cpp, xcyc.cpp and a second researcher's dancing links; n=20: referee.cpp, 1.02e9 nodes, and beats.cpp, 8.21e9 nodes; also beats.cpp n=19, verify.py n<=14)",
    "rule": "same loops, but every drummer must finish inside one round: 4d < 5n",
-   "n_max_checked_here": 16,
+   "n_max_checked": 20,
+   "n_max_xcyc": 19,
    "nodes_all_steps": {
     "2": 7,
     "3": 18,
@@ -837,7 +838,10 @@
     "13": 10810,
     "14": 23941,
     "15": 1316371,
-    "16": 676968
+    "16": 676968,
+    "17": 6083938,
+    "18": 17070080,
+    "19": 186164833
    },
    "checked_by_second_team_program_up_to": 19
   }

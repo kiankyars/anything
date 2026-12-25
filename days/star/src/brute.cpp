@@ -2,6 +2,7 @@
 // Points: outer P_0..P_{n-1}, inner Q_0..Q_{n-1};  line i = {P_i, P_{i+2}, Q_i, Q_{i+1}},  sum 4n+2.
 // Counts labelled stars with 1 at P_0 (n1) and with 1 at Q_0 (n2); each class (mod the 2n rotations and
 // reflections) is counted exactly twice in one of them, so a(n) = (n1+n2)/2.
+// usage: ./brute n1 n2 n3 ...
 #include <cstdio>
 #include <cstdlib>
 #include <cstdint>

@@ -1,7 +1,12 @@
 // Seven swans a-swimming: every swan wants a lake of its own. What is the smallest island with n lakes, and how many are there?
 {
-// The only place that knows the layout of data.json. read(data)[7] = { n: squares, different: islands, fixed: islands if turned and mirrored copies count too, pictures: [rows, ...], all: is that every one? }
+// The only two places that know the layout of data.json.
+// read(data)[7] = { n: squares, different: islands, fixed: islands if turned and mirrored copies count too, pictures: [rows, ...], all: is that every one? }
 const read = data => Object.fromEntries(data.table.map(r => [r.lakes, { n: r.squares, different: r.islands, fixed: r.fixed, all: !!data.islands[r.lakes], pictures: (data.islands[r.lakes] || data.samples[r.lakes] || []).map(p => p.split('/')) }]));
+// The endless families of islands that are the only ones of their size, each the double of the one before: [[lakes, rows], ...]
+const families = data => [data.family, data.family.older_family, data.family.third_family].map(f => f.pictures.map((p, i) => [f.lakes[i], p.split('/')]));
+// No island with k lakes can have fewer squares than this (why: see the check). It is often reached.
+const bound = k => { let least = Infinity; for (let w = 3; w < k + 6; w++) least = Math.min(least, w + Math.max(w, Math.ceil(3 * k / (w - 1)) + 1)); return least - 1 + 2 * k; };
 
 /* ---------- islands ---------- */
 const SIDES = [[0, -1, 0, 0], [1, 0, 1, 0], [0, 1, 1, 1], [-1, 0, 0, 1]];   // top, right, bottom, left of a square: the way out, and the corner where the side starts
@@ -44,8 +49,9 @@ const SWAN = ['..WW.....', '.OWWW....', '....W....', '...WW....', '..WW..WW.', '
   WAVE = ['I..II..I', '.II..II.'], BACK = ['.II..II.', 'I..II..I'];
 
 Toys['07'] = (root, data, kit) => {
-  const { C, el, button, btns, stepper, canvas, loop, reduced, fmt } = kit, { THREAD, sprite, shade } = Stitch, best = read(data), hem = w => Math.max(54, w * .12);
+  const { C, el, button, btns, stepper, canvas, loop, reduced, fmt } = kit, { THREAD, sprite, shade } = Stitch, best = read(data), last = Math.max(...Object.keys(best)), hem = w => Math.max(54, w * .12);
   const art = [{}, { W: THREAD.Y }].map(swap => [SWAN, UP, DOWN].map(m => sprite(m, 12, swap))), waves = [WAVE, BACK].map(m => sprite(m, 8));
+  for (const [k, r] of families(data).flat()) best[k] ||= { n: r.join('').split('#').length - 1, different: 1, all: true, pictures: [r] };   // the families go on where the table ends
   let N = 9, land = new Uint8Array(81), shown = land.slice(), seen = flood(N, land), h = 7, nr = 0, by = 'us', own = false, fresh = true, big = false;
   let swans = [], rings = [], flips = [], pace = 0, grow = null, wet = [], stale = true, clock = 0, idle = 0; const ground = document.createElement('canvas');
   const say = el('p', { class: 'say', 'aria-live': 'polite', style: 'min-height:clamp(1.45em,(560px - 100vw)*999,2.9em)' });
@@ -97,10 +103,10 @@ Toys['07'] = (root, data, kit) => {
   const report = prize => {
     const k = seen.lakes.length, n = seen.squares, b = best[k], p = seen.pieces.length, next = best[k + 1], lakes = many(k, 'lake');
     if (!n) tell('Open water. Drag a finger to raise land. Close a ring and a swan will come.');
-    else if (by === 'us') tell(...(big ? [bold(`Doubled! ${lakes} with ${n} squares. `), b.different === 1 ? 'Again the least, and the only one there is.' : 'Once more nobody can do it with fewer.'] : fresh ? [bold(`${many(k, 'swan')} on ${lakes}, and only ${n} squares of land. `), 'Tap a square of land!'] : [bold(`${lakes} with ${n} squares. `), 'Nobody can do it with fewer. ', b.different === 1 ? 'The only such island.' : b.all ? `Island ${nr % b.different + 1} of ${fmt(b.different)}.` : `One of ${fmt(b.different)} ways.`]));
+    else if (by === 'us') tell(...(big ? [bold(`Doubled! ${lakes} with ${n} squares. `), b.different === 1 ? 'Again the least, and the only one there is.' : 'Once more nobody can do it with fewer.'] : fresh ? [bold(`${many(k, 'swan')} on ${lakes}, and only ${n} squares of land. `), 'Tap a square of land!'] : [bold(`${lakes} with ${n} squares. `), 'Nobody can do it with fewer. ', b.different === 1 ? 'The only such island.' : b.all ? `Island ${nr % b.different + 1} of ${fmt(b.different)}.` : b.different ? `One of ${fmt(b.different)} ways.` : '']));
     else if (p > 1) tell(`${k ? lakes + ', but ' : ''}${p} pieces of land. `, touching() ? 'A corner is not enough to join them.' : 'Join them edge to edge to make one island.');
     else if (!k) tell(`${many(n, 'square')} of land, no lake yet. Close a ring and a swan will come.`);
-    else if (n !== b?.n) tell(`${lakes} with ${n} squares. `, !b ? '' : n === b.n + 1 ? `Only one too many: the best is ${b.n}.` : `The best is ${b.n}.`);
+    else if (n !== b?.n) tell(`${lakes} with ${n} squares. `, !b ? `The list ends at ${last} lakes. At least ${bound(k)} are needed here.` : n === b.n + 1 ? `Only one too many: the best is ${b.n}.` : `The best is ${b.n}.`);
     else if (prize === 'first') tell(bold('A golden swan! '), `${n} squares is the least for ${lakes}. `, next ? `Now ${k + 1} lakes with ${next.n}?` : '');
     else tell(bold(`${lakes} with ${n} squares: as small as can be! `), prize ? won[k].size < b.different ? `You built ${won[k].size} of the ${fmt(b.different)} islands.` : b.different === 1 ? 'The only such island.' : `You built all ${b.different} islands!` : own || brush >= 0 ? '' : 'Can you build one from open water?');
   };
@@ -119,15 +125,16 @@ Toys['07'] = (root, data, kit) => {
     const X = N - r[0].length >> 1, Y = N - r.length >> 1; land = new Uint8Array(N * N); r.forEach((row, y) => [...row].forEach((c, x) => { land[(Y + y) * N + X + x] = +(c === '#'); })); return [X, Y, f];
   };
   const sweep = slow => { flips = [...land.keys()].filter(q => land[q] !== shown[q]).sort((a, b) => a % N + (a / N | 0) - b % N - (b / N | 0)); pace = slow ? flips.length / .45 : N * N / .5; if (reduced) finish(); };
-  const stays = r => { if (side(r) > 8) return false; const f = test(twice(r)); return best[f.lakes.length]?.n === f.squares; };   // still one of the smallest when doubled?
+  const WIDE = 13, small = f => f.pieces.length === 1 && f.squares === (best[f.lakes.length]?.n ?? bound(f.lakes.length)), stays = r => side(r) <= WIDE && small(test(twice(r)));   // still one of the smallest when doubled?
   const album = {}, pages = k => album[k] ||= best[k].pictures.map(r => [stays(r) ? 0 : new Set(eight(r)).size, r]).sort((a, b) => a[0] - b[0]).map(v => v[1]);       // first those, then the most symmetric
   const show = i => { const list = pages(h); let r = list[i % list.length]; for (let k = i / list.length | 0; k-- > 0;) r = turn(r); nr = i; by = 'us'; own = big = false; displayed.add(name(r)); finish(); place(r, room(h)); sweep(); update(); label(); };   // after the last one they come back turned
   const double = () => {
-    finish(); fresh = false; const { rows, x, y } = crop(N, land), old = land, M = N, r = twice(rows), f = test(r), k = f.lakes.length, id = name(r), top = f.pieces.length === 1 && best[k]?.n === f.squares, homes = swans.map(s => s.home);
+    finish(); fresh = false; const { rows, x, y } = crop(N, land), old = land, M = N, r = twice(rows), f = test(r), k = f.lakes.length, id = name(r), top = small(f), homes = swans.map(s => s.home);
+    if (side(rows) > WIDE) { const b = best[seen.lakes.length], only = b?.different === 1 && b.n === seen.squares; tell(bold(`Doubled again: ${many(k, 'lake')} with ${fmt(f.squares)} squares. `), only ? 'Once more the only one, and so on for ever. ' : '', 'Too fine for this screen.'); return; }
     const [X, Y, from] = place(r, Math.max(room(k), side(r) + 2 | 1)), to = q => [X + 2 * (q % M - x), Y + 2 * ((q / M | 0) - y)], wet = new Set(seen.lakes.flat());
     grow = reduced ? null : { t: 0, from, squares: [...old.keys()].filter(q => old[q] || wet.has(q)).map(q => [(q % M + .25) * from - .25, ((q / M | 0) + .25) * from - .25, ...to(q), !old[q]]) }; shown.fill(0);
     swans.forEach((s, i) => { if (homes[i] >= 0) { const [a, b] = to(homes[i]); s.home = b * N + a; go(s, a + .5, b + .5, false, .7); } });
-    if (top && !best[k].pictures.length) { best[k].pictures.push(r); numbers.push(k); numbers.sort((a, b) => a - b); }                      // the data has no picture for this number, but now we have one
+    if (top && !best[k]?.pictures.length) { (best[k] ||= { n: f.squares, pictures: [] }).pictures.push(r); numbers.push(k); numbers.sort((a, b) => a - b); }   // the data has no picture for this number, but now we have one
     if (best[k]?.pictures.length) { h = k; pick.set(numbers.indexOf(k)); nr = pages(k).findIndex(p => name(p) === id); } big = top && (by === 'us' || !own); by = big ? 'us' : 'you'; if (big) displayed.add(id); if (reduced) finish(); update(); if (!big) reward(); label();
   };
 
@@ -147,7 +154,7 @@ Toys['07'] = (root, data, kit) => {
 
   const more = button('', () => { fresh = false; show(by === 'us' ? nr + 1 : Math.max(0, nr)); }, 'gold'), larger = button('Double it', double, 'alt'); more.style.cssText = 'flex:1;padding-inline:8px'; larger.style.cssText = 'padding-inline:14px';
   const clear = button('Clear', () => { fresh = big = false; finish(); land.fill(0); by = 'you'; sweep(); update(); label(); }, 'alt'); clear.style.cssText = 'margin-left:auto';
-  const label = () => { more.textContent = by !== 'us' ? `Smallest with ${many(h, 'lake')}` : best[h].pictures.length > 1 ? `Another with ${many(h, 'lake')}` : 'Turn it around'; const r = seen.squares && crop(N, land).rows; larger.disabled = !r || side(r) < 2 || side(r) > 8; };
+  const label = () => { more.textContent = by !== 'us' ? `Smallest with ${many(h, 'lake')}` : best[h].pictures.length > 1 ? `Another with ${many(h, 'lake')}` : 'Turn it around'; const r = seen.squares && crop(N, land).rows; larger.disabled = !r || side(r) < 2; };
   const numbers = Object.keys(best).map(Number).filter(k => best[k].pictures.length), pick = stepper('Lakes', numbers, h - 1, v => { h = v; fresh = false; show(0); }), acts = btns(more, larger); pick.append(clear); acts.style.maxWidth = pick.style.maxWidth = '27rem';
   root.append(say, sea.el, acts, pick, el('p', { class: 'dim' }, 'Tap or drag to raise or sink land. Corners do not join land, but they do stop water. Build a smallest island yourself to win its golden swan.'));
   show(0); if (all() && !feast) parade();

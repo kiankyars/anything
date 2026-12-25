@@ -9,7 +9,7 @@ PUB={0:{3:5,4:8,5:14,6:21,7:28,8:39,9:50},                                      
 CONFIRMED={"open":{"brute force":range(3,7),"search 1":range(3,19),"search 2":[*range(3,16),17,18],"SAT":[4,5,6,7,8,9,11,12,14],
                    "cross-check by rows":[*range(3,13),14,15,17],"cross-check by diagonals":[*range(3,16),17,18]},
            "closed":{"brute force":range(3,7),"search 1":range(3,19),"search 2":range(3,19),"SAT":[8,9,11],
-                     "cross-check by rows":[*range(3,16),17,18],"cross-check by diagonals":[*range(3,16),17,18]}}
+                     "cross-check by rows":range(3,19),"cross-check by diagonals":[*range(3,16),17,18]}}
 Z="https://doi.org/10.5281/zenodo."
 PRIOR=[  # earlier publications, found on 25 Dec 2026 after the work was done
  {"who":"Samuel Kroger and Hamidreza Validi","date":"2026-12-02","what":"exact open snakes for n = 10, 20, 23: 59, 259, 344","url":"https://arxiv.org/abs/2612.04002"},
@@ -22,7 +22,7 @@ PRIOR=[  # earlier publications, found on 25 Dec 2026 after the work was done
 NEW=["for n = 5, 8, 11, ... the longest ring is unique up to shifts, turns and mirror images (exactly 4n rings)",
  "the staircase dances for n = 6, 9, 12, ...; for n = 6, 9, 12, 15, 18 they are all the longest open snakes: 8, 16, 32, 64, 128 not counting shifts",
  "three exact maxima: open snake n = 16 (159), rings n = 16 (156) and n = 18 (204)",
- "the numbers of longest snakes (openCount, closedCount)"]
+ "the numbers of longest snakes (openCount, closedCount); for n = 5, 8, 11, 14, 17 openCount = 4n^2(5n-7)/3, a pattern without a proof"]
 def nb(n,c): i,j=c; return [((i+1)%n,j),((i-1)%n,j),(i,(j+1)%n),(i,(j-1)%n)]
 def order(n,S):
     "cells in snake order: from an end if there is one, otherwise once around"

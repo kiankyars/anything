@@ -13,8 +13,9 @@
 //   ./walks home m1 m2 32 [part parts]   ways home with n = m1+m2 rows (m1 = m2 or m1 = m2+1), one line per half-way row (44 classes;
 //                                        the same numbers as closed_by_halfway_row in data.json).  "0 44" does only the first class.
 //                                        10 10: 10 s for n = 20.   12 12: 5 to 15 s per class for n = 24.
-//   ./walks open m 32 [i0 i1]            ways to ring 2m+1 rows.  9: 6 s for n = 19.  With i0 i1: only the share of rows i0..i1-1 in the
-//                                        order of peeling (pieces for big m: total = W*W + sum of the shares, modulo 2^64).
+//   ./walks open m1 m2 32 [i0 i1]        ways to ring n = m1+m2+1 rows (m1 = m2 or m1 = m2+1).  9 9: 6 s for n = 19.  With i0 i1: only the
+//                                        share of rows i0..i1-1 in the order of peeling (pieces that need less memory; the result is
+//                                        allpairs + the sum of the shares, modulo 2^64).  For n = 23: 0 29, 29 59, 59 119.
 #include <immintrin.h>
 #include <cstdio>
 #include <cstdlib>
@@ -271,6 +272,154 @@ static u64 closedAt(int v, int m1, int m2, size_t& raw, size_t& dis) {  // inter
   dis += A.size() - 1;
   return G<W>(A.data(), A.size() - 1, mem_);
 }
+// all pairs of an m1-walk and an m2-walk from the same row without another common row; W = 1 if m1 = m2, else 2
+template <int W>
+static void openPairs(int m1, int m2, int i0, int i1, clock_t t0) {
+  vector<u64> fr(120, 0);
+  u64 made[2] = {0, 0};  // how many walks of each kind
+  int kind = 0, fm = min(m1, 8);
+  auto cnt = [&](int d) {
+    for (int i = 0; i < d; i++) fr[st_[i]]++;
+  };
+  walk(0, fm, 0, -1, cnt);
+  vector<int> o;
+  for (int x = 1; x < 120; x++) o.push_back(x);
+  sort(o.begin(), o.end(), [&](int a, int b) {
+    if (fr[a] != fr[b]) return fr[a] < fr[b];
+    int A = min(a, mir[a]), B = min(b, mir[b]);
+    if (A != B) return A < B;
+    return a < b;
+  });
+  // keep mirror pairs together; do not cut a pair at a range end
+  if (i1 < 119 && mir[o[i1 - 1]] == o[i1] && mir[o[i1]] != o[i1]) {
+    fprintf(stderr, "range end cuts a mirror pair\n");
+    exit(1);
+  }
+  if (i0 > 0 && mir[o[i0 - 1]] == o[i0] && mir[o[i0]] != o[i0]) {
+    fprintf(stderr, "range start cuts a mirror pair\n");
+    exit(1);
+  }
+  for (int i = 0; i < 119; i++) bitof[o[i]] = i < i0 ? (K)0 : (K)1 << (118 - i);
+  K need = 0;
+  for (int i = i0; i < i1; i++) need |= (K)1 << (118 - i);
+  typedef En<K, W> T;
+  vector<T> A, B;
+  size_t raw = 0;
+  const size_t CH = 8000000;
+  A.reserve(CH);
+  auto flush = [&]() {
+    if (A.empty()) return;
+    compress<W>(A);
+    if (B.empty()) {
+      B.swap(A);
+    } else {
+      vector<T> D(A.size() + B.size());
+      size_t n = mergeto<K, W>(A.data(), A.size() - 1, B.data(), B.size() - 1, D.data());
+      D[n].k = ~(K)0;
+      D.resize(n + 1);
+      B.swap(D);
+    }
+    A.clear();
+  };
+  auto put = [&](int d) {
+    made[kind]++;
+    K k = 0;
+    for (int i = 0; i < d; i++) k |= bitof[st_[i]];
+    if (!(k & need)) return;
+    raw++;
+    T e;
+    memset(&e, 0, sizeof e);
+    e.k = k;
+    e.w[kind] = 1;
+    A.push_back(e);
+    if (A.size() == CH) flush();
+  };
+  walk(0, m1, 0, -1, put);
+  if (W == 2) {
+    kind = 1;
+    walk(0, m2, 0, -1, put);
+  }
+  flush();
+  { vector<T>().swap(A); }
+  size_t dis = B.empty() ? 0 : B.size() - 1;
+  double tg = secs(t0);
+  u64 tot = 0;
+  vector<T> L;
+  L.swap(B);
+  size_t n = dis;
+  for (int i = i0; i < i1 && n;) {
+    int v = o[i];
+    bool pair = mir[v] != v;
+    if (pair && (i + 1 >= 119 || o[i + 1] != mir[v])) {
+      fprintf(stderr, "order problem\n");
+      exit(1);
+    }
+    auto lb = [&](K x) {
+      size_t lo = 0, hi = n;
+      while (lo < hi) {
+        size_t mm = (lo + hi) / 2;
+        if (L[mm].k < x) lo = mm + 1;
+        else hi = mm;
+      }
+      return lo;
+    };
+    T sent;
+    memset(&sent, 0, sizeof sent);
+    sent.k = ~(K)0;
+    K b1 = (K)1 << (118 - i);
+    if (!pair) {
+      size_t s = lb(b1);
+      vector<T> X(L.begin() + s, L.begin() + n);
+      for (auto& e : X) e.k ^= b1;
+      X.push_back(sent);
+      tot -= G<W>(X.data(), X.size() - 1, mem_);
+      vector<T> O(n + 1);
+      L[s].k = ~(K)0;
+      size_t q = mergeto<K, W>(L.data(), s, X.data(), X.size() - 1, O.data());
+      O[q] = sent;
+      O.resize(q + 1);
+      L.swap(O);
+      n = q;
+      i++;
+    } else {
+      K b2 = (K)1 << (118 - i - 1);
+      size_t s01 = lb(b2), s10 = lb(b1), s11 = lb(b1 | b2);  // 00 | 01 | 10 | 11
+      auto seg = [&](size_t a, size_t b) {
+        vector<T> X(L.begin() + a, L.begin() + b);
+        for (auto& e : X) e.k &= ~(b1 | b2);
+        X.push_back(sent);
+        return X;
+      };
+      vector<T> X00 = seg(0, s01), X01 = seg(s01, s10), X10 = seg(s10, s11), X11 = seg(s11, n);
+      { vector<T>().swap(L); }
+      if (X11.size() > 1) tot += G<W>(X11.data(), X11.size() - 1, mem_);
+      vector<T> Y(X10.size() + X11.size());
+      size_t q = mergeto<K, W>(X10.data(), X10.size() - 1, X11.data(), X11.size() - 1, Y.data());
+      Y[q] = sent;
+      Y.resize(q + 1);
+      tot -= 2 * G<W>(Y.data(), q, mem_);
+      vector<T> Z(X00.size() + X01.size());
+      q = mergeto<K, W>(X00.data(), X00.size() - 1, X01.data(), X01.size() - 1, Z.data());
+      Z[q] = sent;
+      Z.resize(q + 1);
+      {
+        vector<T>().swap(X00);
+        vector<T>().swap(X01);
+      }
+      vector<T> O(Z.size() + Y.size());
+      q = mergeto<K, W>(Z.data(), Z.size() - 1, Y.data(), Y.size() - 1, O.data());
+      O[q] = sent;
+      O.resize(q + 1);
+      L.swap(O);
+      n = q;
+      i += 2;
+    }
+  }
+  u64 all = made[0] * made[W - 1];
+  if (i0 == 0 && i1 == 119) printf("open(%d) = %llu  ", m1 + m2 + 1, all + tot);
+  printf("[%d+%d] rows [%d,%d) allpairs %llu share %llu walks %zu distinct %zu work %llu+%llu leaf %d list %.1fs total %.1fs\n", m1, m2, i0, i1, all,
+         tot, raw, dis, work_, work128, LEAF, tg, secs(t0));
+}
 int main(int argc, char** argv) {
   string mode = argv[1];
   clock_t t0 = clock();
@@ -321,146 +470,10 @@ int main(int argc, char** argv) {
            m2, raw, dis, work_, work128, LEAF, secs(t0));
   }
   if (mode == "open") {
-    int m = atoi(argv[2]);
-    LEAF = atoi(argv[3]);
-    int i0 = argc > 4 ? atoi(argv[4]) : 0, i1 = argc > 5 ? atoi(argv[5]) : 119;
-    vector<u64> fr(120, 0);
-    u64 W = 0;
-    int fm = min(m, 8);
-    auto cnt = [&](int d) {
-      for (int i = 0; i < d; i++) fr[st_[i]]++;
-    };
-    walk(0, fm, 0, -1, cnt);
-    vector<int> o;
-    for (int x = 1; x < 120; x++) o.push_back(x);
-    sort(o.begin(), o.end(), [&](int a, int b) {
-      if (fr[a] != fr[b]) return fr[a] < fr[b];
-      int A = min(a, mir[a]), B = min(b, mir[b]);
-      if (A != B) return A < B;
-      return a < b;
-    });
-    // keep mirror pairs together; do not cut a pair at a range end
-    if (i1 < 119 && mir[o[i1 - 1]] == o[i1] && mir[o[i1]] != o[i1]) {
-      fprintf(stderr, "range end cuts a mirror pair\n");
-      return 1;
-    }
-    if (i0 > 0 && mir[o[i0 - 1]] == o[i0] && mir[o[i0]] != o[i0]) {
-      fprintf(stderr, "range start cuts a mirror pair\n");
-      return 1;
-    }
-    for (int i = 0; i < 119; i++) bitof[o[i]] = i < i0 ? (K)0 : (K)1 << (118 - i);
-    K need = 0;
-    for (int i = i0; i < i1; i++) need |= (K)1 << (118 - i);
-    typedef En<K, 1> T;
-    vector<T> A, B;
-    size_t raw = 0;
-    const size_t CH = 8000000;
-    A.reserve(CH);
-    auto flush = [&]() {
-      if (A.empty()) return;
-      compress<1>(A);
-      if (B.empty()) {
-        B.swap(A);
-      } else {
-        vector<T> D(A.size() + B.size());
-        size_t n = mergeto<K, 1>(A.data(), A.size() - 1, B.data(), B.size() - 1, D.data());
-        D[n].k = ~(K)0;
-        D.resize(n + 1);
-        B.swap(D);
-      }
-      A.clear();
-    };
-    auto put = [&](int d) {
-      W++;
-      K k = 0;
-      for (int i = 0; i < d; i++) k |= bitof[st_[i]];
-      if (!(k & need)) return;
-      raw++;
-      T e;
-      e.k = k;
-      e.w[0] = 1;
-      A.push_back(e);
-      if (A.size() == CH) flush();
-    };
-    walk(0, m, 0, -1, put);
-    flush();
-    { vector<T>().swap(A); }
-    size_t dis = B.empty() ? 0 : B.size() - 1;
-    double tg = secs(t0);
-    u64 tot = 0;
-    vector<T> L;
-    L.swap(B);
-    size_t n = dis;
-    for (int i = i0; i < i1 && n;) {
-      int v = o[i];
-      bool pair = mir[v] != v;
-      if (pair && (i + 1 >= 119 || o[i + 1] != mir[v])) {
-        fprintf(stderr, "order problem\n");
-        return 1;
-      }
-      auto lb = [&](K x) {
-        size_t lo = 0, hi = n;
-        while (lo < hi) {
-          size_t mm = (lo + hi) / 2;
-          if (L[mm].k < x) lo = mm + 1;
-          else hi = mm;
-        }
-        return lo;
-      };
-      T sent;
-      memset(&sent, 0, sizeof sent);
-      sent.k = ~(K)0;
-      K b1 = (K)1 << (118 - i);
-      if (!pair) {
-        size_t s = lb(b1);
-        vector<T> X(L.begin() + s, L.begin() + n);
-        for (auto& e : X) e.k ^= b1;
-        X.push_back(sent);
-        tot -= G<1>(X.data(), X.size() - 1, mem_);
-        vector<T> O(n + 1);
-        L[s].k = ~(K)0;
-        size_t q = mergeto<K, 1>(L.data(), s, X.data(), X.size() - 1, O.data());
-        O[q] = sent;
-        O.resize(q + 1);
-        L.swap(O);
-        n = q;
-        i++;
-      } else {
-        K b2 = (K)1 << (118 - i - 1);
-        size_t s01 = lb(b2), s10 = lb(b1), s11 = lb(b1 | b2);  // 00 | 01 | 10 | 11
-        auto seg = [&](size_t a, size_t b) {
-          vector<T> X(L.begin() + a, L.begin() + b);
-          for (auto& e : X) e.k &= ~(b1 | b2);
-          X.push_back(sent);
-          return X;
-        };
-        vector<T> X00 = seg(0, s01), X01 = seg(s01, s10), X10 = seg(s10, s11), X11 = seg(s11, n);
-        { vector<T>().swap(L); }
-        if (X11.size() > 1) tot += G<1>(X11.data(), X11.size() - 1, mem_);
-        vector<T> Y(X10.size() + X11.size());
-        size_t q = mergeto<K, 1>(X10.data(), X10.size() - 1, X11.data(), X11.size() - 1, Y.data());
-        Y[q] = sent;
-        Y.resize(q + 1);
-        tot -= 2 * G<1>(Y.data(), q, mem_);
-        vector<T> Z(X00.size() + X01.size());
-        q = mergeto<K, 1>(X00.data(), X00.size() - 1, X01.data(), X01.size() - 1, Z.data());
-        Z[q] = sent;
-        Z.resize(q + 1);
-        {
-          vector<T>().swap(X00);
-          vector<T>().swap(X01);
-        }
-        vector<T> O(Z.size() + Y.size());
-        q = mergeto<K, 1>(Z.data(), Z.size() - 1, Y.data(), Y.size() - 1, O.data());
-        O[q] = sent;
-        O.resize(q + 1);
-        L.swap(O);
-        n = q;
-        i += 2;
-      }
-    }
-    if (i0 == 0 && i1 == 119) printf("open(%d)=%llu ", 2 * m + 1, W * W + tot);
-    printf("m %d rows [%d,%d) W %llu contribution %llu walks %zu distinct %zu left %zu work %llu+%llu leaf %d gen %.1fs total %.1fs\n", m,
-           i0, i1, W, tot, raw, dis, n, work_, work128, LEAF, tg, secs(t0));
+    int m1 = atoi(argv[2]), m2 = atoi(argv[3]);
+    LEAF = atoi(argv[4]);
+    int i0 = argc > 5 ? atoi(argv[5]) : 0, i1 = argc > 6 ? atoi(argv[6]) : 119;
+    if (m1 == m2) openPairs<1>(m1, m2, i0, i1, t0);
+    else openPairs<2>(m1, m2, i0, i1, t0);
   }
 }

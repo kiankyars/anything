@@ -75,7 +75,6 @@ except for three separate corners. Take N = 9*2^k + 1, so n = 27*4^k - 1. Halvin
 three different smallest islands (26 lakes, 71 squares), and in only one of them are the 3 sea squares three separate corners; in the other two
 they are a domino and a corner. So there is exactly one smallest island with 27*4^k - 1 lakes. Unlike the theorem, this uses a computer count
 (verify.py repeats it). Direct check of the first case, 107 lakes and 251 squares, without steps 4 to 8: only the 18 x 20 box with 2 sea squares
-and the 19 x 19 box with 3 are possible. The first holds no perfect island (swan_dual.cpp and the SAT solver agree). In the second the SAT
-solver finds none unless the sea is three separate corners, and then a separate count gives 8 placements: one island and its turned and
-mirrored copies. The next even seed is not one of a kind: the 16 x 16 box (74 lakes) has 312 different islands with three separate
-corners (two programs agree), so 299, 1199, 4799, ... = 75*4^k - 1 lakes have exactly 312 smallest islands each.
+and the 19 x 19 box with 3 are possible. "swan_dual 18 20 2" finds nothing and "swan_dual 19 19 3" finds 8 placements (a minute): the doubled
+26-lake island and its turned and mirrored copies. The next even seed is not one of a kind: the 16 x 16 box (74 lakes) has 312 different
+islands with three separate corners (two programs agree), so 299, 1199, 4799, ... = 75*4^k - 1 lakes have exactly 312 smallest islands each.

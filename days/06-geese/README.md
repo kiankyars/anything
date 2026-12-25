@@ -33,8 +33,7 @@ The confirmed count now runs up to **241 tiles**. For that size there are exactl
 | 39 | 235 | 2,220,526,929,750,558,359,586,361 | 11,814,578,224 |
 | 40 | 241 | 11,009,462,519,090,087,731,434,260 | 24,150,739,899 |
 
-All sizes are in `data.json`. As far as we know, everything from 61 tiles on is new.
-Some things we like:
+All sizes are in `data.json`. As far as we know, everything from 61 tiles on is new. Some things we like:
 
 * With 235 tiles there are more than 10^24 different snowflakes. By one physicist's rough guess, about 10^24 snow
   crystals fall on Earth in a year. Every one of them could have its own design.
@@ -58,7 +57,7 @@ Some things we like:
 * Two quite different fast programs agree digit for digit up to 241 tiles. One remembers how the outline hangs together, the
   other gives every connected piece a name. The first one was also run in another order, up to 199 tiles.
 * Two more programs were written later from the definition alone, as a check. `second_opinion` works from the outside in and
-  gives the same numbers up to 229 tiles (it keeps their last 64 binary digits). `signed_outline` never looks at what hangs
+  gives the same F up to 229 tiles (it keeps the last 64 binary digits). `signed_outline` never looks at what hangs
   together: it adds up weights that cancel for every pattern with a loose piece or a hole. It agrees up to 121 tiles.
 * On known ground the method works too. With holes allowed it gives [John Mason's numbers](https://oeis.org/A000228/a000228_2.pdf)
   up to 31 tiles. On the flat plane instead of the cone it gives the known counts of hexagon shapes ([A001207](https://oeis.org/A001207)).
@@ -80,6 +79,7 @@ cd src; for f in *.cpp; do g++ -O3 -march=native -o ${f%.cpp} $f; done
 ./second_opinion 26      # the later check from the outside in; ./signed_outline 20 is the one with the cancelling weights
 ```
 
+The first two and the later checks print F, where mirror images count separately. The table above shows (F + P)/2.
 The random snowflakes in `data.json` are fair draws: every pattern was equally likely (mirror images count as two patterns).
 
 ## Honest caveats

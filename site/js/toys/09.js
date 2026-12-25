@@ -1,10 +1,12 @@
 // Nine ladies dancing: queens that each hold hands with exactly two others.
 {
-const DIRS = [[0, 1], [1, 0], [1, 1], [1, -1], [0, -1], [-1, 0], [-1, -1], [-1, 1]], range = (a, b, step = 1) => { const out = []; for (let i = a; i <= b; i += step) out.push(i); return out; };
-// hands(n, set) -> for every lady the nearest lady she sees in each of the eight directions
-const hands = (n, set) => { const out = new Map(); for (const q of set) { const r = q / n | 0, c = q % n, seen = [];
-  for (const [dr, dc] of DIRS) for (let y = r + dr, x = c + dc; y >= 0 && y < n && x >= 0 && x < n; y += dr, x += dc) if (set.has(y * n + x)) { seen.push(y * n + x); break; }
-  out.set(q, seen); } return out; };
+const WAYS = [[0, 1], [1, 1], [1, 0], [1, -1], [0, -1], [-1, -1], [-1, 0], [-1, 1]]; // the eight directions; i ^ 4 is the opposite of i
+const range = (a, b, step = 1) => { const out = []; for (let i = a; i <= b; i += step) out.push(i); return out; };
+// A floor has n x n squares, numbered row by row from 0. hands(n, set) -> for every lady the nearest lady she sees in each direction
+const hands = (n, set) => { const here = new Uint8Array(n * n), out = new Map(); for (const q of set) here[q] = 1;
+  for (const q of set) { const seen = [], r = q / n | 0, c = q % n;
+    for (const [a, b] of WAYS) for (let y = r + a, x = c + b; y >= 0 && y < n && x >= 0 && x < n; y += a, x += b) if (here[y * n + x]) { seen.push(y * n + x); break; }
+    out.set(q, seen); } return out; };
 // when everybody holds two hands the ladies fall into rings; each ring is listed in dancing order, clockwise
 const rings = (n, h) => { const left = new Set(h.keys()), out = []; while (left.size) { const first = left.values().next().value, ring = []; let q = first, from = -1;
   do { ring.push(q); left.delete(q); const next = h.get(q)[0] === from ? h.get(q)[1] : h.get(q)[0]; from = q; q = next; } while (q !== first && ring.length < 999);
@@ -23,88 +25,153 @@ const place = (n, { type, p, q, bits, free }) => { const m = n - 1, sum = type =
     : type === 3 ? [[m, 0], [m, m], [0, 1], [1, 0], [m - 1, 0], [2, m - 1], ...A.flatMap(a => [[0, a], [m, m - a], [m - a, 0], [a, m]])]
     : [[0, 0], [0, 1], [0, 3], ...range(4, m - 3, 2).map(j => [1, j]), [1, m], ...range(2, m - 1, 2).map(i => [i, 0]), ...range(3, m - 2, 2).map(i => [i, m]), [m - 2, 2], ...range(5, m - 2, 2).map(j => [m - 1, j]), [m, 2], [m, m - 1]];
   return Q.map(([r, c]) => r * n + c); };
-const formula = n => n % 2 ? 3 * 2 ** ((n - 3) / 2) - n : 2 ** ((n - 8) / 2) + 1;
+const formula = n => n % 2 ? 3 * 2 ** ((n - 3) / 2) - n : 2 ** ((n - 8) / 2) + 1; // from 7 on, and for 5
+
+// the only place that knows how data.json is laid out
+const book = data => { const all = { ...data.boards, 9: data.nine, ...data.big_examples };
+  return { count: n => data.counts.find(c => c.n === n)?.different, top: data.exhaustively_checked_to, two: data.found_by_two_programs_to, known: Math.max(...data.counts.filter(c => !c.new).map(c => c.n)),
+    stored: Object.keys(all).map(Number), dances: n => all[n].map(d => d.rings.map(ring => ring.map(([r, c]) => r * n + c))) }; };
 // the floors 3, 4 and 6 are too small for the recipe; their dances come from the data
-const SMALL = [3, 4, 6], squares = (n, dance) => dance.rings.flat().map(([r, c]) => r * n + c), dances = (data, n) => SMALL.includes(n) ? data.boards[n].map(d => ({ given: squares(n, d), free: 0 })) : recipe(n);
+const SMALL = [3, 4, 6], TOP = 25, listOf = (facts, n) => SMALL.includes(n) ? facts.dances(n).map(d => ({ given: d.flat(), free: 0 })) : recipe(n), squaresOf = (n, d) => d.given || place(n, d);
+// a dance as one long number, the same for all its turned and mirrored copies: the smallest of the eight pictures
+const views = {}, turned = (n, Q) => { const m = n - 1, all = views[n] ||= range(0, 7).map(g => range(0, n * n - 1).map(q => { let r = q / n | 0, c = q % n; if (g & 1) r = m - r; if (g & 2) c = m - c; return 1n << BigInt(g & 4 ? c * n + r : r * n + c); }));
+  let best = null; for (const v of all) { let s = 0n; for (const q of Q) s += v[q]; if (best === null || s < best) best = s; } return best; };
+
+// four ladies who changed places and the four squares they left are the corners of a cube: OLD[i] and NOW[i] are opposite corners, and the other twelve pairs are its edges
+const OLD = [[0, 0, 0], [0, 1, 1], [1, 0, 1], [1, 1, 0]], NOW = [[1, 1, 1], [1, 0, 0], [0, 1, 0], [0, 0, 1]];
 
 Toys['09'] = (root, data, kit) => {
-  const { C, el, button, btns, stepper, canvas, loop, sound, reduced, fmt } = kit;
-  let n = 9, list = dances(data, n), set = new Set(), h = new Map(), at = -1, stop = null, phase = 0, circles = [], glide = null, coin = 0, note = '';
-  const say = el('p', { class: 'say', 'aria-live': 'polite', style: 'min-height:2.9em' }), dresses = [Stitch.sprite(9, 8), Stitch.sprite(9, 8, { W: '#f3b52f', Y: '#c4122f' }), Stitch.sprite(9, 8, { W: '#e5405a', Y: '#fffaf5' })];
-  const mix = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t);
+  const { C, el, button, btns, stepper, canvas, loop, sound, reduced, fmt } = kit, facts = book(data);
+  let n = 9, list = [], at = -1, set = new Set(), h = new Map(), circles = []; // the floor, its dances, which one we see (-1 = the visitor's own), the ladies, their hands, the rings
+  let dancing = false, phase = 0, turn = 0, third = -1, wave = 0, glide = null, cube = null, coin = 0, player = null, music = false, seen = true;
+  const say = el('p', { class: 'say', 'aria-live': 'polite', style: 'min-height:2.9em' });
+  const [white, gold, red, blue] = [{}, { W: C.gold, Y: '#c4122f' }, { W: C.red, Y: C.white }, { W: C.blue, Y: C.white }].map(dress => Stitch.sprite(9, 8, dress));
+  const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], ease = t => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+  const line = (g, a, b) => { g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke(); }, dot = (g, [x, y], r) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+
   const floor = canvas(1, (g, w) => {
-    const u = w / n, mid = q => [(q % n + .5) * u, ((q / n | 0) + .5) * u];
+    const u = w / n, mid = q => [(q % n + .5) * u, ((q / n | 0) + .5) * u], where = new Map(), hop = new Map(), t = dancing && !reduced ? ease(phase / .9) : 0;
     for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) { g.fillStyle = (r + c) % 2 ? C.light : '#185d49'; g.fillRect(c * u, r * u, u + .5, u + .5); }
-    const where = new Map([...set].map(q => [q, mid(q)])), t = stop ? ease(Math.min(1, phase / .72)) : 0, moving = new Set();
-    if (stop) for (const ring of circles) ring.forEach((q, i) => { const a = mid(q), b = mid(ring[(i + 1) % ring.length]); where.set(q, [mix(a[0], b[0], t), mix(a[1], b[1], t)]); });
-    if (glide) for (const [q, old] of glide.from) { const a = mid(old), b = mid(q), s = ease(Math.min(1, glide.t)); where.set(q, [mix(a[0], b[0], s), mix(a[1], b[1], s)]); moving.add(q); }
-    g.lineWidth = Math.max(3, u * .13); g.lineCap = 'round';
-    for (const [q, seen] of h) for (const p of seen) if (q < p) { const [x, y] = where.get(q), [X, Y] = where.get(p), good = seen.length === 2 && h.get(p).length === 2; g.strokeStyle = good ? C.gold : 'rgba(255,250,245,.5)'; g.beginPath(); g.moveTo(x, y); g.lineTo(X, Y); g.stroke(); }
-    const hop = stop ? Math.sin(Math.PI * t) * u * .16 : 0;
-    for (const q of [...set].sort((a, b) => a - b).sort((a, b) => moving.has(a) - moving.has(b))) { const [x, y] = where.get(q), k = h.get(q).length, s = u * (moving.has(q) ? 1.2 : .94); g.drawImage(dresses[k === 2 ? 1 : k > 2 ? 2 : 0], x - s / 2, y - s / 2 - hop, s, s);
-      if (k !== 2) { const d = Math.max(u * .19, 7); g.fillStyle = C.ink; g.beginPath(); g.arc(x + u * .3, y - u * .3, d, 0, 7); g.fill(); g.fillStyle = C.white; g.font = `700 ${d * 1.5}px Schibsted Grotesk, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(k, x + u * .3, y - u * .29); } }
-  }, 'The dance floor');
-  const waltz = beat => { const s = music && sound(); if (!s) return; const chord = [[196, 247, 294], [220, 262, 330], [147, 220, 294], [196, 247, 294]][beat % 4], t = s.now + .02; s.pluck(chord[0] / 2, t, .22, .6); s.pluck(chord[1], t + .27, .1, .3); s.pluck(chord[2], t + .27, .1, .3); s.pluck(chord[1], t + .54, .1, .3); s.pluck(chord[2], t + .54, .1, .3); };
-  let music = false, beat = 0;
-  const rest = () => { stop?.(); stop = null; phase = 0; glide?.stop(); glide = null; dance.textContent = 'Dance'; };
-  const update = () => {
-    h = hands(n, set); const two = [...h.values()].filter(v => v.length === 2).length, all = set.size > 0 && two === set.size; circles = all ? rings(n, h) : [];
-    dance.disabled = !all; flip.disabled = at < 0 || !list[at].free; const best = 2 * n - 2;
-    say.replaceChildren(...(at >= 0 ? [note, el('b', {}, `Dance ${fmt(at + 1)} of ${fmt(list.length)}: `), `${set.size} ladies in ${circles.length === 1 ? 'one ring' : circles.length + ' rings'}, the most that fit.`]
-      : !set.size ? ['Tap a square to send a lady onto the floor.']
-      : all ? [el('b', {}, 'Everyone holds exactly two hands. '), set.size === best ? `And ${best} ladies is the most this floor can hold!` : `${set.size} ladies dance. There is room for ${best}.`]
-      : [`${set.size} ${set.size === 1 ? 'lady' : 'ladies'} on the floor, ${two} holding exactly two hands. Room for ${best}.`])); note = '';
-    floor.redraw();
+    for (const q of set) where.set(q, mid(q));
+    if (dancing) for (const ring of circles) ring.forEach((q, i) => { where.set(q, mix(mid(q), mid(ring[(i + 1) % ring.length]), t)); hop.set(q, Math.sin(Math.PI * t) * .16); });
+    else if (glide) for (const [q, old] of glide.from) where.set(q, mix(mid(old), mid(q), ease(glide.t)));
+    else if (wave) for (const ring of circles) ring.forEach((q, i) => { const x = wave * 9 % (ring.length + 16) - i; if (x > 0 && x < 3) hop.set(q, Math.sin(Math.PI * x / 3) * .17); }); // a small wave runs around the ring
+    g.lineCap = 'round'; g.lineWidth = Math.max(3, u * .13);
+    for (const [q, near] of h) for (const p of near) if (q < p) { g.strokeStyle = near.length === 2 && h.get(p).length === 2 ? C.gold : 'rgba(255,250,245,.5)'; line(g, where.get(q), where.get(p)); }
+    if (cube) { const s = ease((cube.t - .7) / 1.2), size = w * .27, flat = ([x, y, z]) => [w / 2 + (x - .72 + z * .44) * size, w / 2 + (.7 - y - z * .4) * size], A = cube.old.map((q, i) => mix(mid(q), flat(OLD[i]), s)), B = cube.now.map((q, i) => mix(mid(q), flat(NOW[i]), s));
+      g.strokeStyle = C.white; g.lineWidth = 2.2; A.forEach((a, i) => B.forEach((b, j) => { if (i !== j) line(g, a, b); })); const r = Math.max(5, w * .016); g.fillStyle = C.white; for (const a of A) dot(g, a, r * .7); g.fillStyle = C.gold; for (const b of B) dot(g, b, r * 1.35); }
+    const leads = new Set(circles.map(ring => ring[turn % ring.length])), walks = q => glide?.from.has(q) || leads.has(q);
+    for (const q of [...set].sort((a, b) => walks(a) - walks(b) || a - b)) { const [x, y] = where.get(q), k = h.get(q).length, s = u * (glide?.from.has(q) ? 1.2 : .94);
+      g.drawImage(k > 2 ? red : k < 2 ? white : leads.has(q) ? blue : gold, x - s / 2, y + u * .47 - s - (hop.get(q) || 0) * u, s, s);
+      if (k !== 2) { const d = Math.max(u * .19, 7); g.fillStyle = C.ink; dot(g, [x + u * .3, y - u * .3], d); g.fillStyle = C.white; g.font = `700 ${Math.max(12, d * 1.5)}px Schibsted Grotesk, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(k, x + u * .3, y - u * .29); } }
+  }, 'A dance floor seen from above, with the ladies and the hands they hold');
+
+  // one clock for everything that moves; it rests while the floor is out of sight
+  const beat = reduced ? 1.4 : .82, plink = i => { const chord = [[196, 247, 294], [220, 262, 330], [147, 220, 294], [196, 247, 294]][turn % 4]; if (i) { player.pluck(chord[1], undefined, .1, .3); player.pluck(chord[2], undefined, .1, .3); } else player.pluck(chord[0] / 2, undefined, .22, .6); };
+  const clock = loop((t, dt) => { if (!seen) return;
+    if (dancing) { phase += dt / beat; if (phase >= 1) { phase %= 1; turn++; third = -1; } if (music && player && (phase * 3 | 0) !== third) plink(third = phase * 3 | 0); }
+    else if (glide) { glide.t += dt / .7; if (glide.t >= 1) glide = null; }
+    else if (cube && cube.t < 2 && !reduced) cube.t += dt; // first the twelve lines lie on the floor, then they fold up
+    else if (circles.length && !cube && !reduced) wave += dt; else return;
+    floor.redraw(); });
+  const watch = new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; }); watch.observe(floor.el);
+
+  const rest = () => { dancing = false; phase = wave = 0; glide = cube = null; dance.textContent = 'Dance'; };
+  const update = note => {
+    h = hands(n, set); const best = 2 * n - 2, two = [...h.values()].filter(v => v.length === 2).length, all = set.size > 0 && two === set.size; circles = all ? rings(n, h) : []; dance.disabled = !all;
+    const mine = at < 0 && all && set.size === best && n <= 15 ? list.findIndex(d => turned(n, squaresOf(n, d)) === turned(n, [...set])) : -1, one = circles.length === 1 ? 'in one single ring' : `in ${circles.length} rings`;
+    say.replaceChildren(...(at >= 0 ? [el('b', {}, `Dance ${fmt(at + 1)} of ${fmt(facts.count(n))}: `), note || `${set.size} ladies in one ring, the most that fit.`]
+      : !set.size ? [el('b', {}, 'Your turn. '), `Tap a square to send a lady onto the floor. ${n > 5 ? 'A floor of 4 × 4 is a good start.' : `Up to ${best} can dance here.`}`]
+      : mine >= 0 ? [el('b', {}, `You found dance ${mine + 1} of ${facts.count(n)}! `), `All ${best} ladies hold exactly two hands, ${one}.`]
+      : all ? [el('b', {}, 'Everyone holds exactly two hands, '), one + '. ' + (set.size === best ? `And ${best} ladies is the most this floor can hold!` : `${set.size} ladies dance. There is room for ${best}.`)]
+      : [`${set.size} ${set.size === 1 ? 'lady' : 'ladies'} on the floor, ${two} holding exactly two hands. At most ${best} can dance.`])); floor.redraw(); return all && set.size === best;
   };
-  const showDance = i => { rest(); at = (i + list.length) % list.length; set = new Set(list[at].given || place(n, list[at])); update(); };
+  const showDance = (i, note) => { rest(); at = (i + list.length) % list.length; set = new Set(squaresOf(n, list[at])); turn = 0; update(note); };
+  const clear = () => { rest(); at = -1; set = new Set(); update(); };
+  const go = () => { rest(); dancing = true; third = -1; dance.textContent = 'Stop'; };
   // turn one coin over: four ladies walk along their walls to the mirrored places
-  const flipCoin = () => { const now = list[at], bits = now.bits ^ 1 << coin++ % now.free, old = set; showDance(list.findIndex(d => d.type === now.type && d.p === now.p && d.q === now.q && d.bits === bits));
-    note = 'Four ladies moved. '; update(); if (reduced) return; const gone = [...old].filter(q => !set.has(q)), from = new Map(), far = (a, b) => { const r = Math.abs((a / n | 0) - (b / n | 0)), c = Math.abs(a % n - b % n); return r && c ? 999 : r + c; };
-    for (const q of set) if (!old.has(q)) from.set(q, gone.reduce((a, b) => far(b, q) < far(a, q) ? b : a));
-    const g = glide = { from, t: 0, stop: loop((t, dt) => { g.t += dt / .7; if (g.t >= 1) { g.stop(); glide = null; } floor.redraw(); }) }; floor.redraw(); };
-  floor.el.addEventListener('click', e => { rest(); const [x, y] = floor.at(e), u = floor.w / n, q = Math.min(n - 1, y / u | 0) * n + Math.min(n - 1, x / u | 0); at = -1; set.has(q) ? set.delete(q) : set.add(q); update(); });
-  const flip = button('Flip a coin', flipCoin), dance = button('Dance', () => { if (stop) { rest(); floor.redraw(); return; } rest(); dance.textContent = 'Stop'; beat = 0; waltz(0);
-    stop = loop((t, dt) => { phase += dt; if (phase >= .82) { phase -= .82; beat++; waltz(beat); } floor.redraw(); }); }, 'gold');
-  const tune = button('Music', () => { music = !music; tune.setAttribute('aria-pressed', music); if (music) sound(); }, 'alt'); tune.setAttribute('aria-pressed', 'false');
-  root.append(say, floor.el, btns(dance, flip, button('Next dance', () => showDance(at + 1))), stepper('Floor', range(3, 25), n - 3, v => { n = v; list = dances(data, n); showDance(0); }, v => v + ' × ' + v),
-    btns(tune, button('Clear the floor', () => { rest(); at = -1; set = new Set(); update(); }, 'alt')),
-    el('p', { class: 'dim' }, 'A lady takes the hand of the first lady she sees in each direction: along the rows, the columns and the diagonals. The number shows how many hands she holds when it is not two.'));
-  showDance(0);
-  return () => { rest(); floor.stop(); };
+  const flipCoin = () => { if (at < 0) showDance(0); const now = list[at]; if (!now.free) { showDance(at, 'no coin to flip in this one. Try the next dance, or a larger floor.'); return; }
+    const bits = now.bits ^ 1 << coin++ % now.free, old = set; showDance(list.findIndex(d => d.type === now.type && d.p === now.p && d.q === now.q && d.bits === bits), 'four ladies moved. Eight squares, joined by twelve lines, make a cube.');
+    const gone = [...old].filter(q => !set.has(q)), came = [...set].filter(q => !old.has(q)), far = (a, b) => { const r = Math.abs((a / n | 0) - (b / n | 0)), c = Math.abs(a % n - b % n); return r && c ? 999 : r + c; };
+    const from = new Map(came.map(q => [q, gone.reduce((a, b) => far(b, q) < far(a, q) ? b : a)])); cube = { now: came, old: came.map(q => from.get(q)), t: 0 }; if (!reduced) glide = { from, t: 0 }; floor.redraw(); };
+  floor.el.addEventListener('click', e => { rest(); const [x, y] = floor.at(e), u = floor.w / n, q = Math.min(n - 1, Math.max(0, y / u | 0)) * n + Math.min(n - 1, Math.max(0, x / u | 0)); at = -1; turn = 0; set.has(q) ? set.delete(q) : set.add(q); if (update() && !reduced) go(); });
+
+  const dance = button('Dance', () => { if (dancing) { rest(); update(); return; } if (music) player = sound(); go(); if (at >= 0) update('follow the lady in blue. One ring takes her to every place.'); }, 'gold'); dance.style.minWidth = '5.2em';
+  const tune = button('Music', () => { music = !music; tune.setAttribute('aria-pressed', music); if (music) { player = sound(); if (!dancing && !dance.disabled) dance.click(); } }, 'alt'); tune.setAttribute('aria-pressed', 'false');
+  root.append(say, el('div', { style: 'display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-start' }, el('div', { style: 'flex:3 1 324px;max-width:500px' }, floor.el), el('div', { style: 'flex:1 1 200px;display:grid;gap:14px' },
+    btns(dance, button('Flip a coin', flipCoin), button('Next dance', () => showDance(at + 1))),
+    stepper('Floor', range(3, TOP), n - 3, v => { n = v; list = listOf(facts, n); coin = 0; at < 0 ? clear() : showDance(0); }, v => v + ' × ' + v),
+    btns(tune, button('Clear the floor', clear, 'alt')),
+    el('p', { class: 'dim' }, 'Every lady takes the hand of the first lady she sees in each direction. A number tells how many hands she holds if it is not two.'))));
+  list = listOf(facts, n); showDance(0);
+  return () => { clock(); watch.disconnect(); floor.stop(); };
 };
 
 // ---- the check
-const words = ['r', 'c', 's', 'd'], turned = (n, Q) => { const m = n - 1, all = []; for (let g = 0; g < 8; g++) all.push(Q.map(q => { let r = q / n | 0, c = q % n; if (g & 1) r = m - r; if (g & 2) c = m - c; return g & 4 ? c * n + r : r * n + c; }).sort((a, b) => a - b).join()); return all.sort()[0]; };
-const legal = (n, Q) => { const h = new Set(Q); if (h.size !== 2 * n - 2 || Q.length !== h.size || Q.some(q => !(q >= 0 && q < n * n))) return 0; const all = hands(n, h); for (const v of all.values()) if (v.length !== 2) return 0; return rings(n, all).length; };
-// Every full dance on a small floor, by search. Only one fact is used: N ladies with two hands each stand on exactly 3N lines, so of the 6n-2 lines four stay empty.
+// how many rings there are if Q is a full dance on an n x n floor; 0 if it is none
+const legal = (n, Q) => { const set = new Set(Q); if (set.size !== 2 * n - 2 || Q.length !== set.size || Q.some(q => !(q >= 0 && q < n * n))) return 0; const h = hands(n, set); for (const v of h.values()) if (v.length !== 2) return 0; return rings(n, h).length; };
+// ALL full dances on an n x n floor (up to turning and mirroring), by complete search. It knows neither the recipe nor the coins, only three facts, proved in proof.md:
+//  1. The 2n-2 ladies leave exactly four of the 6n-2 rows, columns and diagonals empty.
+//  2. The budget. For t = 1 ... n-1 take the diagonals with |row - column| >= t or |row + column - (n-1)| >= n - t. There are 2n of them and no square lies on two, so with only four
+//     empty lines at most two ladies can stand off these lines or be the second one on such a line. An empty line that is not among them costs one of the two as well.
+//  3. A lady with two hands must not see anybody else, and a square that sees three ladies stays free.
+// The search takes the line that still needs a lady and has the fewest open squares, tries every square of it, and in the end tries to leave the line empty.
 const search = async (n, wait) => {
-  const best = 2 * n - 2, all = range(0, n * n - 1), rays = all.map(q => DIRS.map(([a, b]) => { const out = []; for (let r = (q / n | 0) + a, c = q % n + b; r >= 0 && r < n && c >= 0 && c < n; r += a, c += b) out.push(r * n + c); return out; }).filter(r => r.length));
-  const lines = {}; for (const q of all) { const r = q / n | 0, c = q % n; [r, c, r + c, r - c].forEach((v, i) => (lines[words[i] + v] ||= []).push(q)); }
-  const found = [], todo = [new Uint8Array(n * n)]; let clock = performance.now(); // a square is 0 open, 1 lady, 2 empty
-  next: while (todo.length) { if (performance.now() - clock > 40) { await wait(0); clock = performance.now(); }
-    const s = todo.pop(); let ladies = 0;
-    for (let again = true; again;) { again = false; ladies = 0; let open = 0; for (const v of s) if (v === 1) ladies++; else if (!v) open++;
-      if (ladies > best || ladies + open < best) continue next; if (ladies === best && open) { for (const q of all) if (!s[q]) s[q] = 2; again = true; continue; }
-      for (const q of all) if (s[q] < 2) { let sees = 0; const maybe = []; for (const ray of rays[q]) if (ray.some(p => s[p] === 1)) sees++; else if (ray.some(p => !s[p])) maybe.push(ray);
-        if (s[q] === 1) { if (sees > 2 || sees + maybe.length < 2) continue next; if (sees === 2 && maybe.length) { for (const ray of maybe) for (const p of ray) if (!s[p]) s[p] = 2; again = true; } } else if (sees > 2) { s[q] = 2; again = true; } } }
-    let empty = 0, pick = null; for (const l of Object.values(lines)) if (!l.some(q => s[q] === 1)) { const o = l.filter(q => !s[q]); if (!o.length) empty++; else if (!pick || o.length < pick.length) pick = o; }
-    if (empty > 4) continue; if (!pick) { const q = s.indexOf(0); if (q >= 0) { const a = s.slice(), b = s.slice(); a[q] = 1; b[q] = 2; todo.push(a, b); } else if (empty === 4 && ladies === best) found.push(all.filter(q => s[q] === 1)); continue; }
-    pick.forEach((q, i) => { const a = s.slice(); a[q] = 1; for (let j = 0; j < i; j++) a[pick[j]] = 2; todo.push(a); }); if (empty < 4) { const a = s.slice(); for (const q of pick) a[q] = 2; todo.push(a); } }
-  return new Set(found.map(Q => turned(n, Q))); };
+  const m = n - 1, S = n * n, N = 2 * m, K = 6 * n - 2, squares = range(0, S - 1), ones = range(0, 255).map(x => WAYS.filter((_, i) => x >> i & 1).length);
+  // A floor is one row of numbers: is a square open; in which directions does it see a lady (+256: a lady stands here); open squares and ladies on every line; what is left of the budgets; the list of the ladies; ...
+  const SEES = S, OPEN = 2 * S, HIT = OPEN + K, LEFT = HIT + K, LIST = LEFT + n, LADIES = LIST + N, EMPTY = LADIES + 1, NEWS = LADIES + 2, DEAD = LADIES + 3;
+  const rays = squares.map(q => WAYS.map(([a, b]) => { const out = []; for (let r = (q / n | 0) + a, c = q % n + b; r >= 0 && r < n && c >= 0 && c < n; r += a, c += b) out.push(r * n + c); return out; }));
+  const of = [], on = range(1, K).map(() => []), from = [], to = [], rim = [], near = [], far = [], edge = q => Math.min(q / n | 0, q % n, m - (q / n | 0), m - q % n); // of = the four lines of a square, on = the squares of a line
+  for (const q of squares) { const r = q / n | 0, c = q % n, x = near[q] = Math.abs(r - c), y = far[q] = m - Math.abs(r + c - m); // she is off the lines of fact 2 for near < t <= far
+    [[r, 1, m, r], [n + c, 1, m, c], [2 * n + r - c + m, x + 1, m, x], [4 * n - 1 + r + c, 1, y, y]].forEach(([l, a, b, z]) => { of.push(l); on[l].push(q); from[l] = a; to[l] = b; rim[l] = Math.min(z, m - z); }); }
+  for (const l of on) l.sort((p, q) => edge(p) - edge(q) || p - q);
+  const spend = (b, t, end) => { for (; t <= end; t++) { if (!b[LEFT + t]) { b[DEAD] = 1; return; } if (!--b[LEFT + t]) b[NEWS] = 1; } };
+  const shut = (b, q) => { if (!b[q]) return; b[q] = 0; for (let i = 4 * q; i < 4 * q + 4; i++) { const l = of[i]; if (!--b[OPEN + l] && !b[HIT + l]) { if (++b[EMPTY] > 4) b[DEAD] = 1; else spend(b, from[l], to[l]); } } };
+  const calm = (b, q) => { for (let d = 0; d < 8; d++) if (!(b[SEES + q] >> d & 1)) for (const x of rays[q][d]) shut(b, x); }; // she has two hands: nobody else may come into her sight
+  const put = (b, q) => { if (b[LADIES] === N) { b[DEAD] = 1; return; } b[LIST + b[LADIES]++] = q; b[NEWS] = 1;
+    spend(b, near[q] + 1, far[q]); if (b[HIT + of[4 * q + 2]]) spend(b, 1, near[q]); if (b[HIT + of[4 * q + 3]]) spend(b, far[q] + 1, m);
+    for (let i = 4 * q; i < 4 * q + 4; i++) b[HIT + of[i]]++; shut(b, q); b[SEES + q] |= 256;
+    for (let d = 0; d < 8; d++) for (const x of rays[q][d]) { const bit = 1 << (d ^ 4); if (b[SEES + x] & bit) break; const now = b[SEES + x] |= bit, k = ones[now & 255];
+      if (now & 256) { if (k > 2) b[DEAD] = 1; else if (k === 2) calm(b, x); break; } if (k > 2) shut(b, x); }
+    const k = ones[b[SEES + q] & 255]; if (k > 2) b[DEAD] = 1; else if (k === 2) calm(b, q); };
+  const spent = new Uint8Array(n); // spent[t] = how many budgets up to t are used up
+  const settle = b => { while (!b[DEAD] && b[NEWS]) { b[NEWS] = 0; for (let t = 1; t < n; t++) spent[t] = spent[t - 1] + (b[LEFT + t] ? 0 : 1); if (!spent[m]) break; // close every square that would cost too much
+      for (const q of squares) if (b[q]) { const x = spent[near[q]], y = spent[far[q]]; if (y > x || x && b[HIT + of[4 * q + 2]] || spent[m] > y && b[HIT + of[4 * q + 3]]) shut(b, q); } }
+    for (let i = LIST; !b[DEAD] && i < LIST + b[LADIES]; i++) { const q = b[i]; let k = ones[b[SEES + q] & 255]; for (let d = 0; d < 8 && k < 2; d++) if (!(b[SEES + q] >> d & 1) && rays[q][d].some(x => b[x])) k++; if (k < 2) b[DEAD] = 1; } }; // can she still get two hands?
+  const start = new Uint16Array(DEAD + 1).fill(1, 0, S).fill(2, LEFT + 1, LEFT + n); on.forEach((l, i) => { start[OPEN + i] = l.length; });
+  const todo = [], found = [], low = [9], high = [], corners = [0, m, S - n, S - 1]; let clock = performance.now();
+  for (const set of [[], [0], [0, m], [0, S - 1], [0, m, S - 1], corners]) { const b = start.slice(); for (const q of corners) if (set.includes(q)) put(b, q); for (const q of corners) if (!set.includes(q)) shut(b, q); settle(b); todo.push(b); } // which corners are taken: six cases, the others are turned or mirrored
+  while (todo.length) { if (performance.now() - clock > 60) { await wait(0); clock = performance.now(); }
+    const b = todo.pop(); if (b[DEAD]) continue; if (b[LADIES] === N) { found.push([...b.subarray(LIST, LADIES)]); continue; }
+    high[n] = 9; for (let t = 1; t < n; t++) low[t] = Math.min(low[t - 1], b[LEFT + t]); for (let t = m; t; t--) high[t] = Math.min(high[t + 1], b[LEFT + t]); // the smallest budget up to t, and from t on
+    let pick = -1, best = 1e9; for (let l = 0; l < K; l++) if (b[OPEN + l] && !b[HIT + l]) { const mayStayEmpty = b[EMPTY] < 4 && (to[l] < m ? low[to[l]] : high[from[l]]) > 0, cost = 1000 * (b[OPEN + l] + mayStayEmpty) + rim[l]; if (cost < best) { best = cost; pick = l; } }
+    if (pick < 0) continue; // every line has a lady or stays empty, so a new lady would see four others
+    for (const q of on[pick]) if (b[q] && !b[DEAD]) { const next = b.slice(); put(next, q); settle(next); if (!next[DEAD]) todo.push(next); shut(b, q); settle(b); }
+    todo.push(b); }
+  return found.filter(Q => legal(n, Q));
+};
 
 Checks['09'] = async (data, say, kit) => {
-  const { fmt, wait } = kit; let ok = true, looked = 0;
-  const stored = { ...data.boards, 9: data.nine, ...data.big_examples };
-  for (const n of Object.keys(stored).map(Number)) { const forms = new Set(); for (const d of stored[n]) { const Q = squares(n, d); looked++; ok &&= legal(n, Q) === 1 && d.rings.length === 1; forms.add(turned(n, Q)); } ok &&= forms.size === stored[n].length; }
-  await say(`Looked at all ${looked} stored dances: every lady holds exactly two hands, every floor is full, and it is always one single ring.`, ok);
-  const same = (a, b) => a.size === b.size && [...a].every(x => b.has(x)), counts = Object.fromEntries(data.counts.map(c => [c.n, c.different]));
-  for (const n of [3, 4, 5, 6, 7, 8, 9]) { const found = await search(n, wait), given = new Set(dances(data, n).map(d => turned(n, d.given || place(n, d))));
-    await say(`${n} by ${n}: a complete search finds ${found.size} full ${found.size === 1 ? 'dance' : 'dances'}, ${SMALL.includes(n) ? 'as stored' : 'and the recipe gives the same'}.`, same(found, given) && found.size === counts[n]); }
-  let made = 0, fine = true, clock = performance.now();
-  for (let n = 5; n <= 25; n++) if (!SMALL.includes(n)) { const list = recipe(n), forms = new Set(); for (const d of list) { const Q = place(n, d); fine &&= legal(n, Q) === 1; forms.add(turned(n, Q)); made++; if (performance.now() - clock > 40) { await wait(0); clock = performance.now(); } }
-    fine &&= forms.size === list.length && list.length === formula(n) && counts[n] === list.length; }
-  await say(`Made all ${fmt(made)} dances of the recipe up to 25 by 25: all correct, all different, each one single ring, and as many as the formula says.`, fine);
-  const top = data.exhaustively_checked_to, two = data.found_by_two_programs_to;
-  await say(`Not checked here: that the recipe misses nothing from 10 by 10 on. Complete searches on a larger computer showed that up to ${top} by ${top}${two < top ? `, with two programs up to ${two} by ${two}` : ''}.`);
+  const { fmt, wait } = kit, facts = book(data), began = performance.now(), by = n => `${n} by ${n}`, lists = {}; let clock = began, looked = 0, made = 0, wrong = 0;
+  const breathe = async () => { if (performance.now() - clock > 60) { await wait(0); clock = performance.now(); } };
+  // 1. every stored dance: legal, one ring, the ladies listed in dancing order, no dance twice
+  for (const n of facts.stored) { const seen = lists[n] = new Set(), all = facts.dances(n); looked += all.length;
+    for (const d of all) { const Q = d.flat(); if (d.length !== 1 || legal(n, Q) !== 1) continue; const h = hands(n, new Set(Q)); if (Q.every((q, i) => h.get(q).includes(Q[(i + 1) % Q.length]))) seen.add(turned(n, Q)); }
+    wrong += all.length - seen.size; }
+  await say(wrong ? `${wrong} of the ${looked} dances stored with this page are wrong.` : `All ${looked} dances stored with this page are right: every lady holds exactly two hands, every floor is full, and it is always one single ring.`, !wrong);
+  // 2. every dance of the recipe: legal, one ring, no dance twice, and as many as the formula and the table say
+  wrong = 0; for (let n = 5; n <= TOP; n++) if (!SMALL.includes(n)) { const seen = lists[n] = new Set(), all = recipe(n); made += all.length;
+    for (const d of all) { const Q = place(n, d); if (legal(n, Q) === 1) seen.add(turned(n, Q)); await breathe(); }
+    if (seen.size !== all.length || seen.size !== formula(n) || seen.size !== facts.count(n)) wrong = n; }
+  await say(wrong ? `The recipe and the numbers on this page do not agree for ${by(wrong)}.` : `The recipe wrote down ${fmt(made)} dances, on all floors up to ${by(TOP)}: all right, all different, each one single ring, and as many as the formulas say.`, !wrong);
+  // 3. did the recipe miss one? Search floor after floor, as far as we get in about ten seconds
+  let n = 3, last = 0, some = [], fine = true;
+  for (; n <= TOP; n++) { const t = performance.now(); if (n > facts.known + 2 && t - began + 1.5 * last > 1e4) break;
+    const found = new Set((await search(n, wait)).map(Q => turned(n, Q))), same = found.size === lists[n].size && found.size === facts.count(n) && [...found].every(x => lists[n].has(x)); last = performance.now() - t;
+    if (!same) await say(`${by(n)}: the search finds ${fmt(found.size)} full dances, and they are not the ones on this page.`, fine = false); else some.push(found.size);
+    if (n === 12) await say(`Searched every floor from ${by(3)} to ${by(12)} from scratch: ${some.join(', ')} full dances. None is missing on this page.`, fine);
+    else if (n === facts.known) await say(`${by(13)} to ${by(n)}: ${some.slice(10).join(', ')}. None is missing. This is where the encyclopedia stops.`, fine);
+    else if (n > facts.known && same) await say(`${by(n)}: ${fmt(found.size)} full dances, exactly those of the recipe. A new number.`, true); }
+  await say(`Not checked here: that the recipe misses nothing from ${by(n)} on. On a larger computer complete searches showed it up to ${by(facts.top)}, ${facts.two < facts.top ? `up to ${by(facts.two)} with two different programs` : 'with two different programs'}.`);
 };
 }

@@ -2,6 +2,7 @@
 // Put 1 at P_0 (or at Q_0), choose the first R lines at random (each time uniformly among the legal choices, weight =
 // product of the numbers of choices), then count ALL completions of that beginning exactly by depth-first search.
 // The mean of weight * completions is exactly the number of labelled stars with 1 at that point; a(n) = (n1 + n2)/2.
+// usage: ./mc n R seconds seed     (R = number of random lines, below n - 2; for example ./mc 16 8 60 1)
 #include <cstdio>
 #include <cstdlib>
 #include <cstdint>

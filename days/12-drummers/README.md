@@ -1,9 +1,9 @@
 # Twelve drummers drumming
 
 **Twenty-one drummers can share a repeating round of 105 beats. In every round each of them plays one group of five
-evenly spaced strokes, no two use the same spacing, and every beat is played by exactly one drummer. With 2 to 19
-drummers this is impossible, and most likely with 20 too (one complete search so far). If a group may run on into later
-rounds, six drummers on 30 beats are enough. On a straight line, without repeats, nobody has found such a rhythm yet.**
+evenly spaced strokes, no two use the same spacing, and every beat is played by exactly one drummer. No smaller band can
+do this, apart from a lone drummer on five beats. If a group may run on into later rounds, six drummers on 30 beats are
+enough. On a straight line, without repeats, no such rhythm seems to be known yet.**
 
 ## The question
 The composer Tom Johnson asked this in 2004. Take 5n beats in a row and n drummers. Each drummer plays five beats
@@ -26,9 +26,9 @@ What was known:
 
 ## What is new
 **1. Loops (beats on a circle).** Put the beats 0, 1, ..., 5n-1 on a circle, like the seconds of a minute. A drummer
-with step d starting at a hits a, a+d, ..., a+4d, counting round the circle. Every beat must be hit once and all
-steps must differ. Two rules make "different step" mean "different rhythm": d and -d sound the same (forward or
-backward), so 1 <= d <= 5n/2; and steps n and 2n both hit every n-th beat, so only n is allowed.
+with step d starting at a hits a, a+d, ..., a+4d, counting round the circle. Every beat must be hit once, and no two
+drummers may play the same pattern, not even turned to another place. In terms of steps: all different, 1 <= d <= 5n/2
+(d and -d give the same pattern), and never 2n (steps n and 2n both hit every n-th beat).
 T(n) counts the loops, each turning of the circle separately (this precise setup is ours):
 
 | n (drummers) | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
@@ -36,7 +36,7 @@ T(n) counts the loops, each turning of the circle separately (this precise setup
 | T(n) | 1 | 0 | 0 | 0 | 0 | 240 | 560 | 1280 | 22680 | 32000 | 282040 | 579840 |
 | up to turning | 1 | 0 | 0 | 0 | 0 | 8 | 16 | 32 | 504 | 640 | 5128 | 9664 |
 
-(For n >= 2 each loop has exactly 5n different turnings.) The rule about n and 2n matters twice: without it two drummers
+(For n >= 2 each loop has exactly 5n different turnings.) The rule about 2n matters twice here: without it two drummers
 could share 10 beats (0 2 4 6 8 and 1 5 9 3 7, steps 2 and 4), and twelve would have 592 more loops up to turning.
 - **Six drummers on 30 beats** is the smallest band (a lone drummer on 5 beats aside), e.g.
   `1:0 2:14 4:11 8:5 11:25 14:12` (step:start). Half of the 240 loops use the steps 1, 2, 4, 8, 11, 14, the other
@@ -49,8 +49,8 @@ could share 10 beats (0 2 4 6 8 and 1 5 9 3 7, steps 2 and 4), and twelve would 
 **2. Every drummer inside one round** (4d < 5n, as in Johnson's open triplet example). Now the five strokes of a group are
 evenly spaced in time; then 5n-4d beats pass until the drummer's next group. With 21 drummers on 105 beats it works:
 `16:0 1:1 8:6 17:61 22:25 10:74 23:10 6:11 20:20 9:50 24:99 12:27 25:67 5:21 13:44 4:81 26:72 19:82 11:43 15:73 3:46`.
-It uses the steps 1..26 except 2, 7, 14, 18, 21. **There is none for 2 <= n <= 19.** For n = 20 `beats.cpp` finished its
-search (8.2 billion positions, none), so 21 looks like the smallest crew; we call it settled when a second program agrees.
+It uses the steps 1..26 except 2, 7, 14, 18, 21. **There is none for 2 <= n <= 20, so 21 is the smallest crew.** The last
+case, n = 20, took two different programs 1.0 and 8.2 billion positions; neither found a loop.
 Why 21? Up to n = 20 the facts below leave only one possible set of steps; at n = 21 there are suddenly about 20,000 sets.
 A rough counting guess expects less than one loop up to turning for n = 20, and about 14,000 for n = 21.
 
@@ -67,9 +67,9 @@ A rough counting guess expects less than one loop up to turning for n = 20, and 
 
 ## How it was found and checked
 - `src/referee.cpp` is a later, independent program, written from the definition alone as a check. It gives the same T(n) for
-  n <= 12, none within one round for n <= 19, and none on the line for n <= 21 (all tempos allowed, no lemma used).
+  n <= 12, none within one round for n <= 20, and none on the line for n <= 21 (all tempos allowed, no lemma used).
   It also reproduces A261516 for n = 5..13 and A261517 for n = 15, 16, and rebuilds the 21-drummer loop from four of its drummers.
-- Loops: `src/loop.cpp` found the numbers; `src/xcyc.cpp` (dancing links) agrees for n <= 9, a second researcher's
+- Loops: `src/loop.cpp` found the numbers; `src/xcyc.cpp` (dancing links) agrees for n <= 10, a second researcher's
   program for n <= 11. `verify.py` recounts n <= 8 in plain Python and lists all 240 loops for n = 6.
 - Within one round: `src/beats.cpp` found the 21-drummer loop (random restarts); `verify.py` checks it beat by beat. "None" also
   comes from `xcyc.cpp` and a second researcher's program (n <= 19), `beats.cpp` (n = 19, 20) and `verify.py` (n <= 14).
@@ -78,12 +78,13 @@ A rough counting guess expects less than one loop up to turning for n = 20, and 
 
 ## Reproduce
 `python3 verify.py` (standard library, about 15 s of CPU) prints one PASS line per check and exits 1 on a failure.
-C++ with AVX-512: `g++ -O3 -march=native -std=c++17 -o referee src/referee.cpp`, then `./referee 5 12 C all` (T(12)),
-`./referee 5 19 R free` (within one round), `./referee 5 21 L all` (line), `./referee 3 11 L all` (a known triplet count): seconds
-each. Others: `g++ -O3 -o xcyc src/xcyc.cpp && ./xcyc 9 0`, `g++ -O3 -o xc src/xc.cpp && ./xc 5 20 1`. `src/make_data.py` writes data.json.
+C++ (a processor with AVX-512, Ice Lake or newer): `g++ -O3 -march=native -std=c++17 -o referee src/referee.cpp`, then
+`./referee 5 12 C all` (T(12)), `./referee 5 19 R free` (within one round), `./referee 5 21 L all` (line) and
+`./referee 3 11 L all` (a known triplet count) take seconds each; `./referee 5 20 R free` takes about two minutes.
+Others: `g++ -O3 -o xcyc src/xcyc.cpp && ./xcyc 9 0`, `g++ -O3 -o xc src/xc.cpp && ./xc 5 20 1`. `src/make_data.py` writes data.json.
 
 ## Honest caveats
 - The circle version with these rules is our own definition. Not in the OEIS as of 25 Dec 2026, and we found no earlier
   publication; but we could not open Davalan's pages or the tables of his article (*Perspectives of New Music* 49, 2011).
-- "None" always means a complete computer search, not a proof on paper. At least two programs agree each time, except n = 20.
+- "None" always means a complete computer search, not a proof on paper. At least two different programs agree each time.
 - Our own counting guess puts the first line tiling at about 31 drummers. It is only a guess.

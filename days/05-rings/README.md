@@ -65,9 +65,10 @@ the simpler game with only one swap at a time there is just an
   computed again by a plain program that compares all pairs of half walks, and for 22 rows with an uneven cut. The largest
   numbers (23 rows; 23 and 24 rows with the way home) were computed again only by the same program, with the rows peeled off
   in another order.
-- A second program for the table was also written separately (`src/second_opinion_walks.cpp`). It finds the published numbers, and
-  the same new ones for 19 rows (both columns) and for 20 rows with the way home. For 21 to 24 rows with the way home it
-  recounted 3 of the 44 kinds of half-way row each, drawn by lot. All agree.
+- A second program for the table was also written separately (`src/second_opinion_walks.cpp`). It agrees on the published numbers
+  it was tried on: the ways home for 4 to 18 rows, and the ways to ring 3, 5, 7 and so on up to 17 rows. It gives the same new
+  numbers for 19 rows (both columns) and for 20 rows with the way home. For 21 to 24 rows with the way home it recounted
+  3 of the 44 kinds of half-way row each, drawn by lot. All agree.
 
 **Reproduce.** `python3 verify.py` needs about 20 seconds of computing. With `--deep` it also recounts the five-part number for
 one family, and the ways home for 19 rows, in full. That needs about four minutes. All checks pass in both modes.

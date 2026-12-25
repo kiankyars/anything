@@ -455,16 +455,6 @@ def main():
         report(sum(w for s, w in found) == len(S) and {canonical(s, n)[0] for s, w in found} == classes, "n=%d: the search with budgets finds the same list" % n)
         if n == 9:
             nine = classes
-    for n in (18, 19, 11, 12, 13, 14, 15, 16, 17):
-        if n != 18 and time.time() - T0 > 25:
-            print("(skipping the rest of the complete searches: slow machine)")
-            break
-        found = budget_search(n)
-        classes = {canonical(s, n)[0] for s, w in found}
-        ok = all(is_dance(s, n) and ring_sizes(s, n) == [2 * n - 2] for s, w in found) and classes == {canonical(s, n)[0] for s in recipe(n)}
-        report(ok and sum(w for s, w in found) == 8 * len(classes) and len(classes) == KNOWN.get(n, formula(n)),
-               "n=%d complete search with budgets: %d placements, %d different ones (%s), exactly the list given by the recipe, always one single ring" % (
-                   n, sum(w for s, w in found), len(classes), "known value %d" % KNOWN[n] if n in KNOWN else "NEW"))
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data.json")) as f:
         data = json.load(f)
     report(len(data["nine"]) == 15 and {canonical([tuple(c) for r in e["rings"] for c in r], 9)[0] for e in data["nine"]} == nine,
@@ -495,6 +485,20 @@ def main():
             print("(skipping the rest of these: slow machine)")
             break
         report(big_board_check(n, 12, rnd), "n=%d: 12 random recipe dances of %d ladies are legal, one ring, diagonals as in proof.md" % (n, 2 * n - 2))
+
+    def complete_search(n):
+        found = budget_search(n)
+        classes = {canonical(s, n)[0] for s, w in found}
+        ok = all(is_dance(s, n) and ring_sizes(s, n) == [2 * n - 2] for s, w in found) and classes == {canonical(s, n)[0] for s in recipe(n)}
+        report(ok and sum(w for s, w in found) == 8 * len(classes) and len(classes) == KNOWN.get(n, formula(n)),
+               "n=%d complete search with budgets: %d placements, %d different ones (%s), exactly the list given by the recipe, always one single ring" % (
+                   n, sum(w for s, w in found), len(classes), "known value %d" % KNOWN[n] if n in KNOWN else "NEW"))
+
+    for n in (18, 19, 11, 12, 13, 14, 15, 16, 17):        # 18 is the first new number; the others only if there is time
+        if n != 18 and time.time() - T0 > 30:
+            print("(skipping the rest of the complete searches: slow machine)")
+            break
+        complete_search(n)
     print("done in %.1f s, %d failures" % (time.time() - T0, BAD))
     sys.exit(1 if BAD else 0)
 
