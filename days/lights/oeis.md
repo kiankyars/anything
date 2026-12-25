@@ -26,3 +26,4 @@ The author of that proof may want to add this comment and link in person. Please
 
 ## Supporting material
 Certificates and a checker: `days/lights/data.json` and `days/lights/verify.py`.
+A formal proof of 164 <= a(19) <= 174 in Lean 4 (core only): `days/lights/lean/Lights19.lean`.

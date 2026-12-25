@@ -269,6 +269,13 @@ for n in sorted({run["n"] for run in D["runs"]}):            # after every secon
     parts = [(twice_count(a[i:i + 2]) // 2, twice_count(b[i:i + 2]) // 2) for i in range(0, len(a), 2)]
     report(all(x == y for x, y in parts), "n = %d, the two orders agree on every pair of stages: %s" % (n, [x for x, y in parts]))
 
+third = D["third_count"]; st = third["stages"]              # the other program, cut at the other opposite tip
+one = next(run["stages"] for run in D["runs"] if run["n"] == third["n"])
+report(len(st) == len(one) and all(r["S"] == sum(x[0] for x in r["by_b"].values()) == q["S"] and r["H"] == sum(x[1] for x in r["by_b"].values()) == q["H"]
+                                   for r, q in zip(st, one)) and twice_count(st) == 2 * known[third["n"]],
+       "n = %d, third count with %s: %d of %d pieces are other numbers, but every stage has the same sum, together %d" % (third["n"], third["program"],
+           sum(r["by_b"][b] != q["by_b"][b] for r, q in zip(st, one) for b in r["by_b"]), sum(len(r["by_b"]) for r in st), twice_count(st) // 2))
+
 # ------------------------------------------------------------------ 5. the twin star types {n/m} have the same count
 def lines_of(n, m):
     """places: 0..n-1 are the tips, n..2n-1 the crossings next to them (n+i sits between tips i and i+1)"""

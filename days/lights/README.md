@@ -72,6 +72,11 @@ shows that the formula is right or one too low. The computer-checked proof shows
   needs k odd), gives the lower bound. These agree for nullity 4 and differ by 1 for 8 and 10.
 
 ## How it was checked
+- **Both bounds for 19 x 19 are proved in Lean 4**, a language in which a small program, the kernel, checks every step of a
+  proof. `lean/Lights19.lean` proves that every solvable puzzle can be solved with at most 174 presses, that no puzzle needs
+  197, that one puzzle needs exactly 164, and so 164 <= a(19) <= 174. It uses core Lean only, no library, no `sorry` and no
+  `native_decide`, so even the count over all 65536 solutions is done by the kernel. To trust it you need not read the proof,
+  only the five short definitions at the top of the file and the statements at its end.
 - `verify.py` (standard library, a few seconds) recomputes every kernel by Gaussian elimination.
   It walks through all 2^k solutions of every stored hard puzzle, recomputes every peeling bound
   from the stored chain, re-solves the 14-cell block of the 23 x 23 bound by brute force, checks
@@ -81,6 +86,7 @@ shows that the formula is right or one too low. The computer-checked proof shows
 
 ## Reproduce
     python3 verify.py                                     # checks everything in data.json
+    cd lean; lean Lights19.lean                           # the formal proof, with Lean 4.15.0: about a minute, no message except the axioms
     cd src; for n in 4 5 9 11 14 16 17 19 23 24 29 30 32 33 34 35 39 41 44 49 50; do python3 export.py $n; done
     g++ -O3 -march=native -o ls2 ls2.cpp; ./ls2 types19.txt 540 7 12 > run19.txt
     python3 certify.py 19 run19.txt; python3 peel.py 300 19

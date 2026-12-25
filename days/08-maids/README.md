@@ -54,7 +54,8 @@ arrangement, and a shopping list. The list says, for each size, the most jugs of
 moment. You can follow a run of pours with your own jugs exactly when they cover its list. A pair is dropped if the same
 arrangement was reached earlier with a list that asks for nothing more. So the pairs that survive at step d are the puzzles
 that need d pours. A jug bigger than n works like a jug of size n, and at most n jugs can hold milk at once, so the search
-ends. For 8 pints there are 74,583 arrangements. The last survivors appear at step 17. After that: nothing.
+ends. For 8 pints there are 74,583 arrangements. The last survivors appear at step 17. After that: nothing. Counting only the puzzles
+in which every jug helps, there are 240,581. The number of them that need 1, 2, ... 17 pours: 8, 93, 666, 3,493, 11,281, 24,446, 37,767, 43,983, 41,314, 32,788, 22,167, 12,582, 6,372, 2,659, 777, 173, 12.
 
 ## Why it grows at least like a square
 Take one jug of odd size b, one of size 2, and many big ones (n pints or more). Fill b, remove 2 at a time until 1 pint is

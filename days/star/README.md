@@ -32,7 +32,7 @@ many more points [exist since 2001](http://recmath.org/Magic%20Squares/bigstars.
 * **A 16-pointed star has exactly 956,536,024 different magic fillings** (numbers 1 to 32, every line adds up to 66).
   This is the next number in the list above. Drawing them all, one every second, day and night, would take a little over
   thirty years. (If turned and flipped copies count as well, there are 32 times as many: 30,609,152,768.)
-* **A 17-pointed star has exactly 7,862,579,934** (numbers 1 to 34, every line adds up to 70). See the caveats, though.
+* **A 17-pointed star has exactly 7,862,579,934** (numbers 1 to 34, every line adds up to 70).
 * **A twin for free.** Join every tip to the sixth next one instead, {16/6}, and put the numbers on the tips and on the 16
   crossings next to them. Some star types can be turned into each other like this, line by line:
   [Jon Wharf](http://recmath.org/Magic%20Squares/wharf.htm) listed such pairs in 2003, Howroyd gave a rule and all pairs up to
@@ -70,8 +70,10 @@ so only the half turn is left. But then `n/2` neighbouring lines would have an o
   numbers, as they should. After every second step the two counts must agree, and they do, to the last digit.
 * As a check from outside, a third program, `src/recount.cpp`, was written separately (same cut, own code) and repeated the
   whole count for n = 16. All 207 partial counts of the first run came out the same, and so did the total.
-* The count for n = 17 was done twice with `quad.cpp`, in these two orders; again everything agrees. As spot checks,
-  `recount.cpp` repeated 64 of its 225 partial counts (together 609 million stars) and `mitm.cpp` a large one. All were equal.
+* The count for n = 17 was done three times: twice with `quad.cpp`, in these two orders, and then once more in full with
+  `recount.cpp`. An odd star has two tips opposite the start, and the last count cuts at the other one. So its 225 partial
+  counts are other numbers, but each of the nine stages must give the same sum. All nine do, to the last digit. (Cut at the
+  same tip, `recount.cpp` also got the same number for all 64 partial counts that we compared one by one.)
 * `src/mc.cpp` estimates the counts from random samples: 956 &plusmn; 5 million for n = 16, 7,829 &plusmn; 52 million for n = 17.
 * `verify.py` recounts n = 5 to 11, the 608 calm stars and four small pieces of the big runs (the largest holds 19,311 stars)
   in plain Python, adds up all partial counts, and checks twins, examples and puzzles. The full counts need `src/`.
@@ -84,6 +86,7 @@ so only the half turn is left. But then `n/2` neighbouring lines would have an o
     ./quad 16 2,1,4,3,6,5,8,7,9 0 -1 0 5 22                  # n = 16 again, other program, other order
     ./recount 16 0                                           # n = 16, third program
     ./quad 17 - 0 -1 1 5 23                                  # n = 17, about fifteen minutes; second order as above
+    ./recount 17 0                                           # n = 17, other program, other cut; about an hour on one core
 
 `data.json` holds the counts, six example stars for each n from 6 to 18, some of the 608, some twins, all partial counts, and
 26 small puzzles (a few numbers given, exactly one way to finish). `P[i]` are the tips, `Q[i]` the inner points, and line `i`
@@ -91,8 +94,8 @@ is `P[i], P[i+2], Q[i], Q[i+1]` (indices go around).
 
 ## Honest caveats
 
-* This is a computer count, not a formula. Its certainty rests on the independent recounts above. For 17 points both full
-  counts used the same program (`quad.cpp`), so that number rests on less than the one for 16.
+* This is a computer count, not a formula. Its certainty rests on the independent recounts above:
+  three programs for 16 points, two for 17.
 * "New" means: not in the OEIS and not on the usual pages about magic stars as of 25 December 2026, and I found no earlier
   publication. Somebody may have counted them privately.
 * Only stars of type {n/2} (and the twins above) are counted here, not {16/3}, {16/4}, {16/5} or {16/7}.

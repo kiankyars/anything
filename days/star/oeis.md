@@ -31,5 +31,5 @@ This is only a draft. Nothing has been sent to the OEIS.
 **KEYWORD**: nonn,more (unchanged)
 
 How the terms were computed and checked: see README.md in this folder.
-a(16): three separately written programs agree. a(17): one program, run twice in different orders; other programs repeated only
-parts of it. Please mention this if you submit a(17).
+a(16): three separately written programs agree. a(17): two separately written programs agree; one of them ran twice, in two different
+orders, the other cuts the star at a different tip.

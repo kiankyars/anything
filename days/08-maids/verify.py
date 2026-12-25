@@ -57,7 +57,7 @@ def all_collections(n):
     An arrangement is the sorted list of (capacity, content) of the non-empty jugs; the start jug holds the rest.
     "Jugs used" u: for each capacity 1..n the peak number of such jugs that held milk at the same time (5 bits each).
     A pair is kept only if no pair with the same arrangement and fewer-or-equal jugs came earlier.
-    Returns (hardest arrangement, {number of jugs: hardest}, [hardest per amount])."""
+    Returns (hardest arrangement, {number of jugs: hardest}, [hardest per amount], [puzzles per number of pours in which every jug helps])."""
     G = sum(16 << (5 * i) for i in range(n))                       # guard bits: w <= v in every field  <=>  ((v|G)-w)&G == G
     index = {(): 0}; states = [()]; kept = [[0]]; seen = [{0}]; moves = [None]
     amount = [[] for _ in range(n + 1)]; tested = [set() for _ in range(n + 1)]; hardest_amount = [0] * (n + 1)
@@ -84,8 +84,9 @@ def all_collections(n):
         for c, js in fresh.items():
             groups.append((31 << 5 * (c - 1), (1 + sum(q == c for q, x in s)) << 5 * (c - 1), list(js)))
         return groups
-    layer = {0: {0}}; d = 0; by_jugs = {}
+    layer = {0: {0}}; d = 0; by_jugs = {}; puzzles = []
     while layer:
+        puzzles.append(sum(not any(w != u and ((u | G) - w) & G == G for w in us) for us in layer.values() for u in us))
         for u in set().union(*layer.values()):
             k = 1
             while u: k += u & 15; u >>= 5
@@ -111,7 +112,7 @@ def all_collections(n):
                             else:
                                 kj.append(v); nxt.setdefault(j, set()).add(v)
         layer = nxt
-    return d - 1, by_jugs, hardest_amount[1:]
+    return d - 1, by_jugs, hardest_amount[1:], puzzles[1:]
 
 def main():
     t0 = time.process_time()
@@ -148,13 +149,14 @@ def main():
     # 3. any number of jugs
     want = {p["n"]: p for p in DATA["any_number_of_jugs"]}; wanta = {a["n"]: a["pours"] for a in DATA["hardest_single_amount"]}
     for n in range(1, 9):
-        M, by, amounts = all_collections(n); needed = min(k for k in by if by[k] == M)
+        M, by, amounts, puzzles = all_collections(n); needed = min(k for k in by if by[k] == M)
         check(M == want[n]["best"] and needed == want[n]["jugs_needed"], "%d pint%s, ANY jugs: hardest puzzle %d pour%s, needs %d jugs" % (n, "s" * (n > 1), M, "s" * (M > 1), needed))
         check(max(amounts) == wanta[n], "%d pint%s, ANY jugs: every single amount that can be measured takes at most %d pours" % (n, "s" * (n > 1), max(amounts)))
         if n == 8:
             best = 0; table = {}
             for k in sorted(by): best = max(best, by[k]); table[k] = best
             check(all(table[k] == row[k] for k in row), "8 pints: hardest puzzle with 2..8 jugs is %s" % [table[k] for k in range(2, 9)])
+            check(puzzles == DATA["eight_pints_puzzles"]["by_pours_1_to_17"], "8 pints: %d puzzles in which every jug helps; for 1 to 17 pours: %s" % (sum(puzzles), puzzles))
 
     # 4. champions of the table by number of jugs (this confirms "at least"; "at most" is every_set.cpp)
     for k, champs in DATA["table_champions"].items():
