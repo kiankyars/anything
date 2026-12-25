@@ -42,8 +42,8 @@ const canvas = (ratio, draw, label = '') => {
   return { el: e, redraw, resize: () => { w = 0; size(); }, stop: () => ro.disconnect(), get w() { return w; }, get h() { return h; },
     at: ev => { const b = e.getBoundingClientRect(); return [(ev.clientX - b.left) * w / b.width, (ev.clientY - b.top) * h / b.height]; } };
 };
-// animation loop: fn(secondsSinceStart, dt); pauses while the tab is hidden; returns stop()
-const loop = fn => { let on = true, t = 0, last = 0; const f = now => { if (!on) return; const dt = last ? Math.min(.1, (now - last) / 1000) : 0; last = now; t += dt; fn(t, dt); requestAnimationFrame(f); }; requestAnimationFrame(f); return () => { on = false; }; };
+// animation loop: fn(secondsSinceStart, dt); pauses while the tab is hidden; one failed frame does not end it; returns stop()
+const loop = fn => { let on = true, t = 0, last = 0; const f = now => { if (!on) return; requestAnimationFrame(f); const dt = last ? Math.min(.1, (now - last) / 1000) : 0; last = now; t += dt; fn(t, dt); }; requestAnimationFrame(f); return () => { on = false; }; };
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const fmt = n => { const s = String(n), m = s.match(/^(-?)(\d+)(.*)$/); return m && m[2].length > 4 ? m[1] + m[2].replace(/\B(?=(\d{3})+$)/g, ',') + m[3] : s; };
 const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };

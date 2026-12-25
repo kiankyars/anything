@@ -4,8 +4,9 @@
 
 Draw a star with `n` points by joining every point to the next but one. The `n` lines make `n` tips and `n` inner
 crossings, so `2n` places in all, and every line carries exactly 4 of them. Now write the numbers 1, 2, ..., 2n into the
-places, each once, so that **every line has the same sum**. That sum can only be `4n + 2`. Such a filling is called a
-*normal magic star of type {n/2}*. For the six-pointed star the sum is 26. Here is one; follow its six lines:
+places, each once, so that **every line has the same sum**. That sum can only be `4n + 2`, because every number sits on
+exactly two lines. Such a filling is called a *normal magic star of type {n/2}*. For the six-pointed star the sum is 26.
+Here is one; follow its six lines:
 
                     1
               8   6   9   3
@@ -22,8 +23,8 @@ There is no magic pentagram. There are 80 magic stars with 6 points, 72 with 7, 
 `0, 80, 72, 112, 3014, 10882, 53528, 396930, 2434692, 15278390, 120425006`
 
 It is [A200720](https://oeis.org/A200720) in the On-Line Encyclopedia of Integer Sequences, added by William Rex Marshall
-in 2011 and marked "more terms wanted". Martin Gardner wrote about the small ones in *Mathematical Carnival*. Harvey Heinz
-[collected and counted](http://recmath.org/Magic%20Squares/magicstar.htm) many kinds of magic stars, and
+in 2011 with the keyword "more" (more terms wanted). Martin Gardner wrote about the small ones in *Mathematical Carnival*.
+Harvey Heinz [collected and counted](http://recmath.org/Magic%20Squares/magicstar.htm) many kinds of magic stars, and
 [Andrew Howroyd](http://recmath.org/Magic%20Squares/howroyd.htm) counted up to 13 points in 2005.
 
 ## What is new
@@ -31,12 +32,15 @@ in 2011 and marked "more terms wanted". Martin Gardner wrote about the small one
 * **A 16-pointed star has exactly 956,536,024 different magic fillings** (numbers 1 to 32, every line adds up to 66).
   This is the next number in the list above. Drawing them all, one every second, day and night, would take a little over
   thirty years. (If turned and flipped copies count as well, there are 32 times as many: 30,609,152,768.)
+* **A 17-pointed star has exactly 7,862,579,934** (numbers 1 to 34, every line adds up to 70). See the caveats, though.
 * **A twin for free.** Join every tip to the sixth next one instead, {16/6}, and put the numbers on the tips and on the 16
-  crossings next to them. Howroyd found in 2005 that such pairs of star types can be turned into each other, line by line.
-  So this much spikier star has exactly 956,536,024 fillings as well.
+  crossings next to them. Some star types can be turned into each other like this, line by line:
+  [Jon Wharf](http://recmath.org/Magic%20Squares/wharf.htm) listed such pairs in 2003, Howroyd gave a rule and all pairs up to
+  20 points in 2005. So this much spikier star has exactly 956,536,024 fillings as well, and {17/6} has as many as {17/2}.
 * **The calm ones.** 16 is the smallest number of points for which the tips can hold just the middle numbers (here 9 to 24).
-  Exactly **608** of the 16-pointed stars do that (plain search, `src/calm.cpp`). Their inner ring then goes small, large,
-  small, large, ...
+  Exactly **608** of the 16-pointed stars do that. Their inner ring then goes small, large, small, large, ...
+  For 6, 8, ..., 14 points a complete search (`src/calm.cpp`) finds none. For an odd number of points it can never work: an
+  odd ring cannot alternate, so two small or two large numbers become neighbours, and their line is too light or too heavy.
 
 ## How it was found
 
@@ -51,9 +55,10 @@ Filling the star line by line means walking through trillions of half-finished s
 * So the job is: find matching entries in two very long lists. For 16 points the lists have about 25 billion entries together.
 
 Swapping every `x` for `2n+1-x` turns a magic star into another magic star. That saves another factor of nearly two.
-It also shows why every number in the list is even: no star is its own swap. (If it were, the swap would act like a turn or
-flip that moves every place. Flips always keep some place fixed. The half turn moves everything, but then the lines of half the
-star would add up to an odd number, although `(n/2)(4n+2)` is even.)
+It also shows why every number in the list is even: the stars come in pairs, because no star is its own swap. (If one were,
+its swap would be a turn or flip that moves every place and, done twice, changes nothing. Every flip keeps some place fixed.
+That leaves the half turn, for even n. But then `n/2` neighbouring lines would have an odd sum, although it must be
+`(n/2)(4n+2)`, an even number.)
 
 ## How it was checked
 
@@ -62,17 +67,23 @@ star would add up to an odd number, although `(n/2)(4n+2)` is even.)
 * The count for n = 16 was done twice, with two different programs that match the halves in different ways and look for the
   "most extreme tip" in a different order (1, 2, 3, 4, ... against 2, 1, 4, 3, ...). The single steps give different
   numbers, as they should. After every second step the two counts must agree, and they do, to the last digit.
-* `src/mc.cpp`, a third and very simple program, estimates the counts from random samples: 956 &plusmn; 5 million for n = 16.
-* `verify.py` recounts n = 5 to 11 and the 608 special stars from scratch in plain Python, recomputes small pieces of the big
-  runs, adds up all the partial counts, checks the twin, the examples and the puzzles, and makes its own random estimate.
+* As a check from outside, a third program, `src/recount.cpp`, was written separately (same cut, own code) and repeated the
+  whole count for n = 16. All 207 partial counts of the first run came out the same, and so did the total.
+* The count for n = 17 was done twice with `quad.cpp`, in these two orders; again everything agrees. One
+  large piece (about 191 million stars) was also recounted with `mitm.cpp`, with the same result.
+* `src/mc.cpp` estimates the counts from random samples: 956 &plusmn; 5 million for n = 16, 7,829 &plusmn; 52 million for n = 17.
+* `verify.py` recounts n = 5 to 11, the 608 calm stars and four small pieces of the big runs (the largest holds 19,311 stars)
+  in plain Python, adds up all the partial counts, and checks the twins, the examples and the puzzles. It cannot repeat the
+  full counts; for that, use the programs in `src/`.
 
 ## How to reproduce
 
     python3 verify.py                                        # about a minute
-    g++ -O3 -march=native -std=c++17 -o mitm src/mitm.cpp    # needs a processor with AVX-512
-    g++ -O3 -march=native -std=c++17 -o quad src/quad.cpp
+    g++ -O3 -march=native -std=c++17 -o mitm src/mitm.cpp    # needs a processor with AVX-512; same for quad and recount
     ./mitm 16 7 0 0 -1 0                                     # n = 16, a few minutes on a free core
     ./quad 16 2,1,4,3,6,5,8,7,9 0 -1 0 5 22                  # n = 16 again, other program, other order
+    ./recount 16 0                                           # n = 16, third program
+    ./quad 17 - 0 -1 1 5 23                                  # n = 17, about fifteen minutes; second order as above
 
 `data.json` holds the counts, six example stars for each n from 6 to 18, some of the 608, some twins, all partial counts, and
 26 small puzzles (a few numbers given, exactly one way to finish). `P[i]` are the tips, `Q[i]` the inner points, and line `i`
@@ -80,10 +91,8 @@ is `P[i], P[i+2], Q[i], Q[i+1]` (indices go around).
 
 ## Honest caveats
 
-* This is a computer count, not a formula. Its certainty rests on the independent recounts above.
+* This is a computer count, not a formula. Its certainty rests on the independent recounts above. For 17 points both full
+  counts used the same program (`quad.cpp`), so that number rests on less than the one for 16.
 * "New" means: not in the OEIS and not on the usual pages about magic stars as of 25 December 2026, and I found no earlier
   publication. Somebody may have counted them privately.
-* Only stars of type {n/2} (and the twin above) are counted here, not {16/3}, {16/4}, {16/5} or {16/7}.
-* The two big programs have the same author, but they share neither the search order nor the matching method.
-* For 17 points a first full count (`quad.cpp`, order 1, 2, 3, ...) gives 7,862,579,934. The second count was not finished
-  when this was written, so that number is not claimed here.
+* Only stars of type {n/2} (and the twins above) are counted here, not {16/3}, {16/4}, {16/5} or {16/7}.

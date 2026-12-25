@@ -4,9 +4,25 @@ import json, os, re, sys
 OUT=sys.argv[1] if len(sys.argv)>1 else "data.json"
 PUB={0:{3:5,4:8,5:14,6:21,7:28,8:39,9:50},                                       # OEIS A357359 on 25 Dec 2026
      1:dict(zip(range(3,15),[6,8,15,20,28,40,48,58,73,88,104,126]))}             # OEIS A357358 on 25 Dec 2026
-# who confirmed which maximum ("search 1" = snake_dp.cpp, "search 2" = search2.cpp and the search in verify.py, "SAT" = snake_sat.py / count_sat.py)
-CONFIRMED={"open":{"brute force":range(3,7),"search 1":range(3,19),"search 2":[*range(3,16),17,18],"SAT":[4,5,6,7,8,9,11,12,14]},
-           "closed":{"brute force":range(3,7),"search 1":range(3,19),"search 2":range(3,19),"SAT":[8,9,11]}}
+# who confirmed which maximum ("search 1" = snake_dp.cpp, "search 2" = search2.cpp and the search in verify.py, "SAT" = snake_sat.py / count_sat.py,
+# "cross-check by rows" = check_rows.cpp, "cross-check by diagonals" = check_diagonals.cpp)
+CONFIRMED={"open":{"brute force":range(3,7),"search 1":range(3,19),"search 2":[*range(3,16),17,18],"SAT":[4,5,6,7,8,9,11,12,14],
+                   "cross-check by rows":[*range(3,13),14,15,17],"cross-check by diagonals":[*range(3,16),17,18]},
+           "closed":{"brute force":range(3,7),"search 1":range(3,19),"search 2":range(3,19),"SAT":[8,9,11],
+                     "cross-check by rows":[*range(3,16),17,18],"cross-check by diagonals":[*range(3,16),17,18]}}
+Z="https://doi.org/10.5281/zenodo."
+PRIOR=[  # earlier publications, found on 25 Dec 2026 after the work was done
+ {"who":"Samuel Kroger and Hamidreza Validi","date":"2026-12-02","what":"exact open snakes for n = 10, 20, 23: 59, 259, 344","url":"https://arxiv.org/abs/2612.04002"},
+ {"who":"VerifyHash","date":"2026-12-15","what":"longest ring = n(2n-1)/3 for n = 5, 8, 11, ... (so 77 for n = 11, where the OEIS says 73), and 140 for n = 15","url":Z+"25235509"},
+ {"who":"VerifyHash","date":"2026-12-15","what":"longest open snake = n(2n-1)/3 - 1 for n = 5, 8, 11, ...","url":Z+"25229279"},
+ {"who":"VerifyHash","date":"2026-12-15","what":"an open snake of n(2n-1)/3 - 1 cells for n = 12, 15, 18, ...; quotes earlier exact values for n = 12, 15, 18, 21","url":Z+"25234907"},
+ {"who":"VerifyHash","date":"2026-12-15","what":"an open snake of 2n(n-1)/3 - 1 cells for n = 10, 16, 22, ... (at least 159 for n = 16)","url":Z+"25234967"},
+ {"who":"VerifyHash","date":"2026-12-15","what":"an upper bound for open snakes, n = 7, 10, 13, ...; quotes earlier exact values for n = 10 and 13","url":Z+"25235077"},
+ {"who":"VerifyHash","date":"2026-12-15","what":"rings of 2n(n-1)/3 or 2n(n-1)/3 - 4 cells for the other sizes (at least 156 for n = 16, 204 for n = 18); exactly 228 for n = 19","url":Z+"25235681"}]
+NEW=["for n = 5, 8, 11, ... the longest ring is unique up to shifts, turns and mirror images (exactly 4n rings)",
+ "the staircase dances for n = 6, 9, 12, ...; for n = 6, 9, 12, 15, 18 they are all the longest open snakes: 8, 16, 32, 64, 128 not counting shifts",
+ "three exact maxima: open snake n = 16 (159), rings n = 16 (156) and n = 18 (204)",
+ "the numbers of longest snakes (openCount, closedCount)"]
 def nb(n,c): i,j=c; return [((i+1)%n,j),((i-1)%n,j),(i,(j+1)%n),(i,(j-1)%n)]
 def order(n,S):
     "cells in snake order: from an end if there is one, otherwise once around"
@@ -81,8 +97,9 @@ for n in range(3,24):
 T={r["n"]:r for r in table}
 d={"slug":"11-pipers",
  "board":"n x n board with opposite edges glued (torus, doughnut, wreath). Cells are [row,column], 0-based. Row 0 is next to row n-1, column 0 next to column n-1. Lists are in snake order.",
- "words":{"open":"longest snake with a head and a tail (induced path)","closed":"longest ring: snake biting its own tail (induced cycle)","Waste":"touching pairs of empty cells","Count":"number of longest snakes on the board; shifts, turns and mirror images counted separately","openCountUpToShifts":"openCount / n^2","Status":"'proved for every such n' and 'complete search' mean exactly the maximum; 'at least' means only that this long snake exists","ConfirmedBy":"which independent checks agree that nothing longer exists"},
- "headline":{"n":11,"ring":77,"ringPublishedBefore":73,"open":76},
+ "words":{"open":"longest snake with a head and a tail (induced path)","closed":"longest ring: snake biting its own tail (induced cycle)","Waste":"touching pairs of empty cells","Count":"number of longest snakes on the board; shifts, turns and mirror images counted separately","openCountUpToShifts":"openCount / n^2","Published":"value in the OEIS on 25 December 2026 (73 for the ring at n = 11 is wrong); null = not in the OEIS, but see priorWork","Status":"'proved for every such n' and 'complete search' mean exactly the maximum; 'at least' means only that this long snake exists","ConfirmedBy":"which independent checks agree that nothing longer exists"},
+ "headline":{"n":11,"ring":77,"ringPublishedBefore":73,"open":76,"ringFirstPublished":"VerifyHash, 15 December 2026","new":"the ring of 77 is the only one, up to shifts, turns and mirror images"},
+ "priorWork":PRIOR,"newHere":NEW,
  "rule":{"empty":"row i, column j is empty when (j - 2*i) mod n is a multiple of 3; all other cells are snake","plain":"every row is the row above moved two squares to the right","works":"n = 5, 8, 11, 14, ... gives the longest ring, n(2n-1)/3 cells, unique up to shifts, turns and mirror images"},
  "dial":{"idea":"fill row 0 with .XX.XX. ... .XX.X (empty at 0,3,6,...) and move every row a squares further right than the row above; the number of snake squares is always the same","read":"dial[n][a] = [squares that do not have exactly 2 snake neighbours, number of separate pieces]; [0,1] is a perfect ring",**{str(n):{str(a):dial(n,a) for a in range(n)} for n in (5,8,11,14)}},
  "dance":{"sizes":[6,9,12,15,18],"cells":"n(2n-1)/3 - 1","start":"moves (R D) repeated n-2 times, then R: one staircase of 2n-3 moves","choices":"n/3 - 1 crossings, each S or T",

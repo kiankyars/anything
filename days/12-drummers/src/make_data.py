@@ -91,7 +91,7 @@ data = {
               "loops12": loops12,
               "within_one_round_found": {"n": 21, "beats": 105, "loop": loop21, "steps_left_out": [2, 7, 14, 18, 21],
                                          "note": "found by the team program beats.cpp; every drummer plays five strokes evenly spaced in time within one round"},
-              "within_one_round_none": {"none_for_n": "2..19 (referee.cpp and a second researcher's dancing links for every n; also xcyc.cpp n<=19, beats.cpp n=19, verify.py n<=14); n=20 open","rule": "same loops, but every drummer must finish inside one round: 4d < 5n",
+              "within_one_round_none": {"none_for_n": "2..19 (referee.cpp and a second researcher's dancing links for every n; also xcyc.cpp n<=19, beats.cpp n=19, verify.py n<=14); n=20: none by beats.cpp (one complete run, 8.2e9 nodes), second program pending","rule": "same loops, but every drummer must finish inside one round: 4d < 5n",
                                         "n_max_checked_here": max(round_forced), "nodes_all_steps": round_none, "nodes_forced_steps": round_forced,
                                         "checked_by_second_team_program_up_to": 19}},
     "rule": "split the beats 1..5n among n drummers; each plays 5 evenly spaced beats a, a+d, ..., a+4d; all tempos d different; every beat played exactly once",

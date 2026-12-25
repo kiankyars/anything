@@ -12,7 +12,7 @@ Question: how few lines are enough?
 """
 import json, os, subprocess, sys, tempfile, time
 from fractions import Fraction
-from itertools import combinations
+from itertools import combinations, product
 from math import factorial, gcd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -401,23 +401,34 @@ def main():
     for calls in near["schedule"]:
         for a, b in calls:
             knows[a] = knows[b] = knows[a] | knows[b]
-    ok = play(13, near["schedule"])[0] == 16 and sum(map(popcount, knows)) == 168 and not knows[near["bird"]] >> near["misses"] & 1
-    report(ok, "13 birds, 16 lines: the near miss delivers 168 of the 169 facts (bird %d never hears the news of bird %d)" % (near["bird"], near["misses"]))
+    ok = len(near["schedule"]) == 5 and play(13, near["schedule"])[0] == 16
+    ok = ok and sum(map(popcount, knows)) == 168 and not knows[near["bird"]] >> near["misses"] & 1
+    report(ok, "13 birds, 16 lines, 5 rounds: the near miss fills 168 of the 169 boxes (bird %d never hears the news of bird %d)" % (near["bird"], near["misses"]))
     report([count_connected(13, m) for m in (12, 13, 14, 15, 16)] == [1301, 13999, 93569, 489387, 2179949],
            "13 birds: Polya's formula gives 2,179,949 connected networks with 16 lines, as many as method 1 went through")
 
     # fewer rounds are impossible: in an odd flock somebody is silent in round 1, and her news at most doubles afterwards
     report(all(2 ** (least_rounds(n) - 1 - (n % 2)) < n for n in range(2, 65)), "rounds: the doubling argument shows that fewer rounds never suffice (n<=64)")
 
-    # counting: a bird with d lines tells at most 1 + 2^(T-1) + ... + 2^(T-d) birds
+    # counting: the first call with a friend in round i carries a bird's news to at most 2^(T-i) birds; a repeated call in round i
+    # loses 2^(T-i) again, because the friend could have told somebody new.  Read backwards in time, the same sum bounds how
+    # much news the bird can collect.  How few friends allow ANY pattern of calls (0 = silent) that reaches n in both directions?
     def degree_bound(n):
         T, d = least_rounds(n), 0
-        while 1 + sum(2 ** (T - i) for i in range(1, d + 1)) < n:
+
+        def reach(pattern):
+            met, total = set(), 1
+            for i, friend in enumerate(pattern, 1):
+                if friend:
+                    total += -2 ** (T - i) if friend in met else 2 ** (T - i)
+                    met.add(friend)
+            return total
+        while not any(min(reach(p), reach(p[::-1])) >= n for p in product(range(d + 1), repeat=T)):
             d += 1
         return -(-n * d // 2)
-    report(all(degree_bound(n) == table[n]["lines"] for n in (2, 4, 6, 8, 14, 16)), "counting alone proves the values for 2, 4, 6, 8, 14 and 16 birds")
+    report(all(degree_bound(n) == table[n]["lines"] for n in (2, 4, 6, 8, 12, 14, 16)), "counting alone proves the values for 2, 4, 6, 8, 12, 14 and 16 birds")
 
-    # trees never work (the smallest odd cases have n lines, i.e. exactly one ring) -- checked by adding one line to trees:
+    # 5, 7, 9 and 11 birds need n lines, that is, a network with exactly one ring; a network without a ring (a tree) never works:
     for n in (5, 7, 9, 11):
         good = 0
         for adj in networks(n, n, least_rounds(n)):

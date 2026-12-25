@@ -19,6 +19,7 @@ Prepared on 25 Dec 2026 from the entries A051568 (offset 3) and A051758 (offset 
 %e A051568   Q . . . . . . . .
 %e A051568   Q . . . . . . . .
 %e A051568   Q . . . Q Q Q Q .
+%Y A051568 Cf. A050488 (a(n) = A050488((n-3)/2) for odd n from 5 to 49), A000051 (a(n) = A000051((n-8)/2) for even n from 8 to 50).
 %E A051568 a(18)-a(50) from _Your Name_, Dec 25 2026
 ```
 
@@ -31,6 +32,6 @@ Prepared on 25 Dec 2026 from the entries A051568 (offset 3) and A051758 (offset 
 ## Notes for the contributor
 - For n = 6 the value 1 is not covered by the even formula (it starts at n = 8); n = 3 and n = 4 are also exceptions.
 - Values up to n = 25 were found by plain complete search (`src/rings.cpp`), with independent checks by `corners.cpp` (n <= 15) and `cpsat.py` (n = 5..18);
-  n = 26 and 27 by `src/rings2.cpp`. All of them were found again by `src/flips.cpp`, which uses the flip lemma of `proof.md`.
-- Values for 28 <= n <= 50 rest on `src/flips.cpp` alone: please run them again with a second program before submitting them.
+  n = 26 and 27 by `src/rings2.cpp`, all values up to n = 50 by `src/flips.cpp`, which uses the flip lemma of `proof.md`.
+- All values n = 3..50 were counted again by `src/budget.cpp`, which shares no code with the others and does not use the flip lemma (n = 50 takes half a minute).
 - The recipe and the hand proofs are in `proof.md`.

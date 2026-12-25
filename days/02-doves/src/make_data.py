@@ -100,7 +100,7 @@ data = {
         "quote": "Is there a way to compute the percentage of graphs satisfying the condition in the limit as n approaches infinity?",
         "answer": "Yes: e^(-5/2) = 8.2085 percent.",
         "coincidence": "The entry thanks the seven other members of the gift group that inspired it: eight people, so presumably four "
-                       "couples, the unluckiest party there is (in that version, where all couples must be linked, 11/168 = 1 in 15.27)."},
+                       "couples, the unluckiest number of couples there is (in that version, where all couples must be linked, 11/168 = 1 in 15.27)."},
     "do_not_patch": {
         "what": "People pull one after another, couple by couple; a forbidden name goes back and is pulled again at once. "
                 "Exact enumeration (rules 1+2).",

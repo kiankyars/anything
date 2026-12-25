@@ -1,5 +1,10 @@
 PROOFS  (the counting proof of the upper bound for rings is in README.md)
 
+Relation to earlier work (found on 25 December 2026, after these proofs were written): the sizes in A, D and E, and the bound in README.md, were
+published by VerifyHash on 15 December 2026 (links in README.md) with other proofs; the pattern in E is the same as theirs.  I found no
+earlier source for B (only one longest ring) or for C (2^(n/3-1) dances instead of one snake; the published snake for multiples of 3
+is the dance with one turn and then straight on every time, checked for n = 12, 15, ..., 99).
+
 Squares are (row i, column j), counted from 0, everything modulo n.  "Snake" and "empty" describe squares.
 run = maximal block of snake squares in a row; lone square = run of length 1; extra length = sum of L-2 over runs with L >= 2;
 wasted pair = two touching empty squares; W = number of wasted pairs.

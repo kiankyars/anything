@@ -132,6 +132,23 @@ E5 = {g: glue(ROWS, SWAPS, g) for g in G5}
 check(len(G5) == 6 and all(len(E) == 24 and all(t != u for u in range(24) for t, k in E[u]) for E in E5.values()),
       "five equal parts: 6 possible groups of renamings, each glues the 120 rows into 24 classes with 7 roads each")
 
+
+def same_map(E, F, u):
+    """is F, seen from its class 0, the same map as E seen from its class u?  (follow equal changes side by side)"""
+    pair, todo = {0: u}, [0]
+    for x in todo:
+        for (s, _), (t, _) in zip(F[x], E[pair[x]]):
+            if s not in pair:
+                pair[s] = t
+                todo.append(s)
+            elif pair[s] != t:
+                return False
+    return len(set(pair.values())) == len(E)
+
+
+seats = [sum(same_map(E5[G5[0]], E5[g], u) for u in range(24)) for g in G5]
+check(seats == [4] * 6, "the 6 small maps are one map seen from its 24 classes, 4 for each group; a closed tour can start anywhere, so all 6 groups give the same number")
+
 # the ones that also obey the old rule (no bell in one place for more than two rows running): list them all
 AFTER = [[d for d in range(7) if not set(NAME[c]) & set(NAME[d])] for c in range(7)]
 strict = []
@@ -211,6 +228,8 @@ def count_tours(E, p, begin=""):
     return H
 
 
+H = count_tours(glue(ROWS, SWAPS[3:], G5[0]), 5)      # single swaps only; every ring has 24 starting points, 4 in each of the 6 groups
+check(sum(H[1:]) // 4 == 4 * (3799 - 26) + 2 * 26, "five equal parts with one swap at a time: %d rings. Richard Smith published 3799 in 2006 with mirror images and backward versions counted once (26 of them have only 2 versions, not 4), which is the same" % (sum(H[1:]) // 4))
 G6 = renamings(ROWS, 6)
 H = count_tours(glue(ROWS, SWAPS, G6[0]), 6)
 check(len(G6) == 10 and 10 * (H[1] + H[5]) == int(DATA["six_parts"]["total"]), "six equal parts: recounted in full, 10 x %d = %d" % (H[1] + H[5], 10 * (H[1] + H[5])))

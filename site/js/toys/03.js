@@ -126,7 +126,7 @@ Toys['03'] = (root, data, kit) => {
     if (P.even) [330, 415.3, 494, 660].forEach((q, j) => sn.bell(q, t + j * .13, .12)); else { sn.pluck(f(g1), t, .14, .45); sn.pluck(f(g2), t + .13, .14, .45); } };
   const tell = () => {
     const v = view; if (v.mine != null || v.lone != null) return; sing();
-    if (v.g != null) { const t = D.geo[v.g], [a, b, c] = t.hens.map(fmt); say.replaceChildren(el('b', {}, 'Evenly spaced, by multiplying! '), `${a} × ${t.u} = ${b}, and × ${t.u} again = ${c}.`,
+    if (v.g != null) { const t = D.geo[v.g], [a, b, c] = t.hens.map(fmt); say.replaceChildren(el('b', {}, 'Evenly spaced, by multiplying! '), `${a}\u00a0×\u00a0${t.u} =\u00a0${b}, and ×\u00a0${t.u} again =\u00a0${c}.`,
       v.g === 0 && D.total ? ` There are exactly ${fmt(D.total)} trios like this with ${t.u}${D.digits ? `; the biggest has ${D.digits} digits` : ''}.` : ''); return; }
     const [g1, g2] = poseOf(v).gaps, diff = Math.abs(g1 - g2), no = v.t ? 0 : v.i + 1, rec = v.t ? true : records.includes(v.i) && v.i > 0;
     const lead = no ? `Trio ${fmt(no)}: gaps ` : 'Gaps ';
@@ -171,7 +171,7 @@ Toys['03'] = (root, data, kit) => {
   const test = async () => {
     const my = ++job, raw = box.value.replace(/[\s,.'_]/g, ''); stop(); if (mode) setMode(0, true);
     if (!/^\d{1,18}$/.test(raw)) { out.replaceChildren(raw ? 'Whole numbers up to 18 digits, please.' : 'Type a number first.'); return; }
-    const n = BigInt(raw), two = el('span', {}, '2', el('sup', {}, fmt(n)), ' − 2');
+    const n = BigInt(raw), two = el('span', {}, '2', el('sup', {}, fmt(n)), '\u00a0−\u00a02');
     if (n < 2n) { out.replaceChildren(`${n} is too small to be prime or a hen. Try a bigger number.`); return; }
     const fools = pow(2n, n, n) === 2n % n, prime = isPrime(n), k = n <= H[last + 2] ? H.findIndex(x => x >= n) : -1;
     // show it on the perch: a gold bird, or an egg between the two hens on either side
@@ -201,7 +201,7 @@ Toys['03'] = (root, data, kit) => {
   });
   const tuneBtn = button('Sound', () => { tune = !tune; tuneBtn.setAttribute('aria-pressed', tune); sing(); }, 'alt'); tuneBtn.setAttribute('aria-pressed', 'false');
   // the twist: on a perch that counts by multiplying, the trios w, 1093w, 1093²w sit perfectly evenly
-  const DIM = [['A hen is an odd number n that is not prime but still divides 2', el('sup', {}, 'n'), ' − 2, as every prime does. Tap or drag the perch to walk. Sound plucks the two gaps like strings. Looking for a rooster? Test 161038.'],
+  const DIM = [['A hen is an odd number n that is not prime but still divides 2', el('sup', {}, 'n'), '\u00a0−\u00a02, as every prime does. Tap or drag the perch to walk. Sound plucks the two gaps like strings. Looking for a rooster? Test\u00a0161038.'],
     ['On this perch a step to the right multiplies instead of adding. So the bars compare how many times bigger each hen is than the one before. Tap Next for more trios.']];
   const dim = el('p', { class: 'dim' }, ...DIM[0]);
   const setMode = (i, quiet) => { stop(); mode = i; modeRow.set(i); dim.replaceChildren(...DIM[i]); if (!quiet) { out.replaceChildren(); move(i ? { g: 0 } : { i: 0 }, 'drop', 800).then(cheer); } };
@@ -257,7 +257,7 @@ Checks['03'] = async (data, say, kit) => {
     return part === n - 1n && pow(w, n - 1n, n) === 1n; };
   const whole = D.fac.reduce((x, [p, e]) => x * p ** BigInt(e), 1n) === 2n ** 1092n - 1n, large = D.fac.filter(([p]) => p >= SW);
   const proved = D.fac.every(([p]) => p < SW ? isPrime(p) : !!D.certs[p] && BigInt(D.certs[p].n) === p && cert(D.certs[p]));
-  await say(rich(`The ${D.fac.length} different prime factors of 2^1092 − 1 in the data, ${D.fac.filter(([, e]) => e === 2).length} of them used twice, ${whole ? 'multiply back to exactly that number' : 'do not multiply back to that number'}. ${proved ? `Each one is proved prime here, the ${large.length} largest by checking a certificate step by step` : 'Not every one of them can be proved prime here'}.`), whole && proved);
+  await say(rich(`The ${D.fac.length} different prime factors of 2^1092\u00a0−\u00a01 in the data, ${D.fac.filter(([, e]) => e === 2).length} of them used twice, ${whole ? 'multiply back to exactly that number' : 'do not multiply back to that number'}. ${proved ? `Each one is proved prime here, the ${large.length} largest by checking a certificate step by step` : 'Not every one of them can be proved prime here'}.`), whole && proved);
   await breathe();
   // 6. the rule (proved in the notes): w, 1093w, 1093²w are all hens exactly when w is a product of at least two different primes of 2^1092 - 1,
   //    not 1093, 7 or 13, that leaves remainder 1 when divided by 364 and by the order of 2 of each of its primes q (the smallest L with q | 2^L - 1)

@@ -57,6 +57,9 @@ Some things we like:
 * All ten published values come out right, and a direct listing, one snowflake at a time, agrees up to 85 tiles.
 * Two quite different fast programs agree digit for digit up to 241 tiles. One remembers how the outline hangs together, the
   other gives every connected piece a name. The first one was also run in another order, up to 199 tiles.
+* Two more programs were written later from the definition alone, as a check. `second_opinion` works from the outside in and
+  gives the same numbers up to 229 tiles (it keeps their last 64 binary digits). `signed_outline` never looks at what hangs
+  together: it adds up weights that cancel for every pattern with a loose piece or a hole. It agrees up to 121 tiles.
 * On known ground the method works too. With holes allowed it gives [John Mason's numbers](https://oeis.org/A000228/a000228_2.pdf)
   up to 31 tiles. On the flat plane instead of the cone it gives the known counts of hexagon shapes ([A001207](https://oeis.org/A001207)).
 * The cross-checks did catch a bug: the first program's "minimum number of tiles" was once too large by one. It is fixed.
@@ -74,15 +77,17 @@ cd src; for f in *.cpp; do g++ -O3 -march=native -o ${f%.cpp} $f; done
 ./label_stream 28 0      # the same with the second program
 ./cone_tm wedge 40       # perfect snowflakes, and ./wedge_labels 40 is the second program for them
 ./brute 12               # direct listing
+./second_opinion 26      # the later check from the outside in; ./signed_outline 20 is the one with the cancelling weights
 ```
 
-The random snowflakes in `data.json` are fair draws: every pattern of that size had the same chance.
+The random snowflakes in `data.json` are fair draws: every pattern was equally likely (mirror images count as two patterns).
 
 ## Honest caveats
 
 * These are tile patterns, not ice physics. The large numbers are exact counts, but nobody can list that many patterns:
   the evidence is agreement between programs.
 * Not in the OEIS as of 25 Dec 2026, and we found no earlier publication of counts beyond 55 tiles. We could not open the
-  old chemistry papers. A search summary says the 1989 one already draws all perfect snowflakes up to 55 tiles.
+  old chemistry papers, nor [a later one](https://doi.org/10.1016/0166-1280(93)85016-r) from 1993 on "some classes" of such
+  shapes. A search summary says the 1989 one already draws all perfect snowflakes up to 55 tiles.
 * The 10^24 is a very rough guess by the cloud physicist Jon Nelson: "If another scientist says that I'm off by one or
   two zeros, then I won't quibble" ([source](https://www.nbcnews.com/id/wbna16759121)).

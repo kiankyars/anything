@@ -137,7 +137,7 @@ def main():
     big = [max(distances((8,) + (8,) * j + (3, 2)).values()) for j in range(5, 9)]
     check(big == [17] * 4, "jugs 8 + (five to eight 8s) + 3 + 2: hardest arrangement 17 each time (more than eight 8s can never all hold milk)")
 
-    # 2. eight pints, every choice of 3, 4, 5 jugs, no symmetry tricks
+    # 2. eight pints, every choice of 2 to 6 jugs, no symmetry tricks
     row = {r["jugs"]: r["hardest"] for r in DATA["eight_pints_by_number_of_jugs"]}
     def choices(k, top=8): return [()] if k == 0 else [(c,) + r for c in range(1, top + 1) for r in choices(k - 1, c)]
     for k in (2, 3, 4, 5, 6):

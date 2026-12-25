@@ -2,8 +2,8 @@
 
 **Twenty-one drummers can share a repeating round of 105 beats. In every round each of them plays one group of five
 evenly spaced strokes, no two use the same spacing, and every beat is played by exactly one drummer. With 2 to 19
-drummers this is impossible (20 is still open). If a group may run on into later rounds, six drummers on 30 beats are
-enough. On a straight line, without repeats, nobody has found such a rhythm yet.**
+drummers this is impossible, and most likely with 20 too (one complete search so far). If a group may run on into later
+rounds, six drummers on 30 beats are enough. On a straight line, without repeats, nobody has found such a rhythm yet.**
 
 ## The question
 The composer Tom Johnson asked this in 2004. Take 5n beats in a row and n drummers. Each drummer plays five beats
@@ -49,10 +49,10 @@ could share 10 beats (0 2 4 6 8 and 1 5 9 3 7, steps 2 and 4), and twelve would 
 **2. Every drummer inside one round** (4d < 5n, as in Johnson's open triplet example). Now the five strokes of a group are
 evenly spaced in time; then 5n-4d beats pass until the drummer's next group. With 21 drummers on 105 beats it works:
 `16:0 1:1 8:6 17:61 22:25 10:74 23:10 6:11 20:20 9:50 24:99 12:27 25:67 5:21 13:44 4:81 26:72 19:82 11:43 15:73 3:46`.
-It uses the steps 1..26 except 2, 7, 14, 18, 21. **There is none for 2 <= n <= 19.** n = 20 is still being searched, so
-we cannot yet say that 21 is the smallest crew. Why 21? Up to n = 20 the facts below leave only one possible set of steps;
-at n = 21 there are suddenly about 20,000 sets. A rough counting guess expects less than one loop up to turning for
-n = 20, and about 14,000 for n = 21.
+It uses the steps 1..26 except 2, 7, 14, 18, 21. **There is none for 2 <= n <= 19.** For n = 20 `beats.cpp` finished its
+search (8.2 billion positions, none), so 21 looks like the smallest crew; we call it settled when a second program agrees.
+Why 21? Up to n = 20 the facts below leave only one possible set of steps; at n = 21 there are suddenly about 20,000 sets.
+A rough counting guess expects less than one loop up to turning for n = 20, and about 14,000 for n = 21.
 
 ## Two facts behind it, and a re-check of the straight line
 - *Lemma.* Five beats must fit in 5n, so the largest tempo is L = floor((5n-1)/4). L is exactly the n-th number that
@@ -72,7 +72,7 @@ n = 20, and about 14,000 for n = 21.
 - Loops: `src/loop.cpp` found the numbers; `src/xcyc.cpp` (dancing links) agrees for n <= 9, a second researcher's
   program for n <= 11. `verify.py` recounts n <= 8 in plain Python and lists all 240 loops for n = 6.
 - Within one round: `src/beats.cpp` found the 21-drummer loop (random restarts); `verify.py` checks it beat by beat. "None" also
-  comes from `xcyc.cpp` and a second researcher's program (n <= 19), `beats.cpp` (n = 19) and `verify.py` (n <= 14).
+  comes from `xcyc.cpp` and a second researcher's program (n <= 19), `beats.cpp` (n = 19, 20) and `verify.py` (n <= 14).
 - Line: `src/xc.cpp` (dancing links) and `src/lr.cpp` (fill the leftmost or rightmost empty beat) agree wherever both ran.
   Searches that tried to *find* a tiling found none; the best came within two drummers at n = 21 (in `data.json`).
 
@@ -85,5 +85,5 @@ each. Others: `g++ -O3 -o xcyc src/xcyc.cpp && ./xcyc 9 0`, `g++ -O3 -o xc src/x
 ## Honest caveats
 - The circle version with these rules is our own definition. Not in the OEIS as of 25 Dec 2026, and we found no earlier
   publication; but we could not open Davalan's pages or the tables of his article (*Perspectives of New Music* 49, 2011).
-- "None" always means a complete computer search, done by at least two programs, not a proof on paper.
+- "None" always means a complete computer search, not a proof on paper. At least two programs agree each time, except n = 20.
 - Our own counting guess puts the first line tiling at about 31 drummers. It is only a guess.

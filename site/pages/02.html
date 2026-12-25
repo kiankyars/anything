@@ -1,21 +1,21 @@
 <div class="text"><p class="lead">Secret Santa among couples. Every name goes into a hat and everybody pulls one. The draw is fair if nobody pulls themselves or their partner, and no two people pull each other. If not, all names go back into the hat.</p></div>
 <section class="toy" aria-label="Play"></section>
-<div class="fact"><div class="text"><p class="big">1 try in 15.2</p><p>is what four couples get. Every other party of couples and single guests is luckier, from two couples to two million, as long as a fair draw exists.</p></div></div>
+<div class="fact"><div class="text"><p class="big">1 try in 15.2</p><p>is fair when four couples play. No other party of couples and single guests has such bad luck, from two couples to two million, as long as a fair draw exists at all.</p></div></div>
 <div class="text">
 <h2>Bad luck has a limit</h2>
-<p>Two couples get a fair draw once in 12 tries, three couples once in 15, four once in 15.2. After that, every extra couple makes it a little easier, for ever. The chance settles at <i>e</i><sup>−5/2</sup>, about 8.2 percent, or one try in 12.18.</p>
+<p>Two couples get a fair draw once in 12 tries, three couples once in 15, four once in 15.2. After that, every extra couple makes it a little easier, forever. The chance settles at 8.2 percent, or one try in 12.18. The exact value is <i>e</i><sup>−5/2</sup>, where <i>e</i> is the number 2.718…</p>
 <h2>Where the 5/2 comes from</h2>
-<p>Picture a big party and one blind draw. On average, one person gets their own name, one gets their partner, and there is half a swap: 5/2 accidents. When rare, almost unrelated accidents add up to 5/2 on average, the chance that none happens is close to <i>e</i><sup>−5/2</sup>.</p>
+<p>Picture a big party and one blind draw. On average, one person gets their own name, one gets their partner, and there is half a swap: 5/2 accidents. Each possible accident is unlikely and has almost nothing to do with the others. If 5/2 of them happen on average, the chance that none happens is then close to <i>e</i><sup>−5/2</sup>.</p>
 <h2>Why four</h2>
-<p>The proof builds each chance from the ones before: take the chance with one couple fewer, add two small extras, subtract a correction. For three and four couples the correction wins. From the fifth couple on it melts away, and the extras always win.</p>
+<p>The proof lets the couples arrive one by one. Each new couple brings a gain in luck, minus a correction. For the third and the fourth couple the correction is bigger than the gain. From the fifth couple on the correction melts away, and the gain always wins.</p>
 <h2>A question from Christmas 2018</h2>
-<p>At Christmas 2018 Russell Webb added a close cousin of this game to the On-Line Encyclopedia of Integer Sequences, and asked: “Is there a way to compute the percentage of graphs satisfying the condition in the limit as n approaches infinity?” Eight years later there was still no answer. It is <i>e</i><sup>−5/2</sup>.</p>
+<p>At Christmas 2018 Russell Webb added a close cousin of this game to the On-Line Encyclopedia of Integer Sequences, and asked: “Is there a way to compute the percentage of graphs satisfying the condition in the limit as n approaches infinity?” In plain words: how often is a draw fair at a huge party? Eight Christmases later there was still no answer. It is <i>e</i><sup>−5/2</sup>.</p>
 <p>The entry thanks the seven other members of Webb’s gift group. If these eight were four couples, they had found the unluckiest number of couples there is.</p>
 <h2>The numbers</h2>
 <p class="terms">Fair draws for 2, 3, 4, … couples: 2, 48, 2652, 251328, 34213080, 6362490816, <b>1551337330704</b>, <b>480482366593536</b></p>
 <p class="small">Gold numbers are not in the encyclopedia as of 25 December 2026.</p>
 <h2>How sure is this?</h2>
-<p>The count, the limit and the four couples are proved, but no mathematician has read the proof yet. A second program without any formula agrees up to 15 couples. The limit is an easy guess for experts, and the fractions printed next to Webb’s question already dip at four couples. I found no proof of either.</p>
+<p>I have a proof for the numbers, for the limit and for the bad luck of four couples, but no mathematician has read it yet. A second program without any formula agrees up to 15 couples. Experts could guess the limit, and the fractions printed next to Webb’s question already dip at four couples. I found no proof of either.</p>
 <p class="small">Sources: <a href="https://oeis.org/A367537">A367537</a> and <a href="https://oeis.org/A367538">A367538</a> (Jeremy Alm), <a href="https://oeis.org/A322750">A322750</a> (Russell Webb). Without the swap rule it is a classic: S. Penrice, “Derangements, permanents, and Christmas presents”, 1991.</p>
 </div>
 <section class="check"><div class="text"><h3>Check it here</h3><p class="small">Tries every possible draw for up to 5 couples, counts 6 to 9 couples a second way, goes on step by step to two million couples, mixes in single guests, and tests the hat itself.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>

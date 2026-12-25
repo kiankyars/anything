@@ -10,49 +10,55 @@ many squares can it cover? An *open* snake has a head and a tail. A *ring* bites
 
 Two tables in the On-Line Encyclopedia of Integer Sequences (OEIS), started by Pontus von Brömssen in 2022:
 [A357359](https://oeis.org/A357359), open snakes for n = 3 to 9, and [A357358](https://oeis.org/A357358), rings for n = 3 to
-14 (later terms by Elijah Beregovsky). Both note that about two thirds of the board can be filled.
+14 (later terms by Elijah Beregovsky). For n = 11 the ring table says 73. The right number is **77**.
 
-## What is new
+The 77 is not my discovery. I found it on my own, but a last search showed that others had published it ten days earlier:
 
-**1. A correction, right at eleven.** The table gives 73 for the longest ring on the 11 × 11 doughnut. It is **77**:
+* VerifyHash, 15 December 2026: [the 77, the ring formula n(2n − 1)/3 for n = 5, 8, 11, …, and 140 for n = 15](https://doi.org/10.5281/zenodo.25235509);
+  [one square less for open snakes](https://doi.org/10.5281/zenodo.25229279); long open snakes [for multiples of 3](https://doi.org/10.5281/zenodo.25234907)
+  and [for n = 10, 16, 22, …](https://doi.org/10.5281/zenodo.25234967); [long rings for the other sizes](https://doi.org/10.5281/zenodo.25235681).
+  These notes and [one more](https://doi.org/10.5281/zenodo.25235077) also quote exact open values for every n from 10 to 18 except 16.
+* [Samuel Kroger and Hamidreza Validi](https://arxiv.org/abs/2612.04002), 2 December 2026: exact open snakes for n = 10, 20 and 23.
+
+## What is new here
+
+I found no earlier publication of these four things (searched on 25 December 2026).
+
+**1. There is only one longest ring.** For n = 5, 8, 11, 14, … (remainder 2 when divided by 3) the longest ring is unique, apart
+from shifting, turning and mirroring. For n = 11 it is this one, with its 77 squares:
 
     .XX.XX.XX.X      Every row is the row above, moved two squares to the right.
     .X.XX.XX.XX      Follow the X's, also across the edges: each of them touches
     XX.X.XX.XX.      exactly two others, and all 77 form one single ring.
     X.XX.X.XX.X
-    .XX.XX.X.XX
-    XX.XX.XX.X.
+    .XX.XX.X.XX      Move each row by any other number of squares and the 77 squares
+    XX.XX.XX.X.      no longer form a ring. Only 2 works, and its mirror image 9.
     X.XX.XX.XX.
     X.X.XX.XX.X
     .XX.X.XX.XX
     XX.XX.X.XX.
     X.XX.XX.X.X
 
-Move each row by any other number of squares and the 77 squares no longer form a snake. Only 2 works, and its mirror image 9.
-
-**2. A formula that works forever.** For n = 5, 8, 11, 14, … (remainder 2 when divided by 3) the longest ring has exactly
-**n(2n − 1)/3** squares, and it is the only one, apart from shifting, turning and mirroring. The longest open snake has exactly
-one square less.
-
-**3. The staircase dance.** For n = 6, 9, 12, … go right, down, right, down, … for 2n − 3 moves, almost once around. Then cross to
+**2. The staircase dance.** For n = 6, 9, 12, … go right, down, right, down, … for 2n − 3 moves, almost once around. Then cross to
 the next staircase: either three more squares straight on, or one more square and a turn back. Repeat until all n/3 staircases
 are used. Every such dance is a snake of n(2n − 1)/3 − 1 squares. For n = 6, 9, 12, 15, 18 a complete search shows that
 nothing is longer and that the dances are *all* the longest snakes. Not counting shifts there are 8, 16, 32, 64, 128 of them:
-one more staircase, twice as many snakes.
+one more staircase, twice as many snakes. (VerifyHash's snake for these sizes is one of the dances: one turn, then straight on.)
 
-**4. A long snake for every board.** For n = 7, 10, 13, … there is always an open snake of 2n(n − 1)/3 − 1 squares. So now every
-size from 5 on has a ready-made one, and for every n from 8 to 18 it is the longest possible. (On 7 × 7 one more square fits.)
+**3. Three exact values** (bold in the table). The notes above have them only as "at least".
 
-**5. New table entries** (bold). They were not in the OEIS on 25 December 2026, and I found no earlier publication.
+**4. How many longest snakes there are,** for open snakes up to n = 18 (`data.json`). On 11 × 11: 7744 open snakes, 44 rings.
 
 | n | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| open | 5 | 8 | 14 | 21 | 28 | 39 | 50 | **59** | **76** | **91** | **103** | **125** | **144** | **159** | **186** | **209** |
-| ring | 6 | 8 | 15 | 20 | 28 | 40 | 48 | 58 | **77** | 88 | 104 | 126 | **140** | **156** | **187** | **204** |
+| open | 5 | 8 | 14 | 21 | 28 | 39 | 50 | *59* | *76* | *91* | *103* | *125* | *144* | **159** | *186* | *209* |
+| ring | 6 | 8 | 15 | 20 | 28 | 40 | 48 | 58 | *77* | 88 | 104 | 126 | *140* | **156** | *187* | **204** |
+
+Slanted: not in the OEIS on 25 December 2026, but already given in the sources above.
 
 ## Why nothing longer fits when n = 5, 8, 11, …
 
-Call two touching empty squares a *wasted pair*; let W be their number. Take a ring of k squares.
+A different proof from the published one. Call two touching empty squares a *wasted pair*; let W be their number. Take a ring of k squares.
 
 1. Count the contacts between snake and empty squares twice: 3k = 2n² − W. A long snake is a snake with little waste.
 2. Cut a row into runs of snake squares. A run of length L and the gap after it use L + 1 columns, plus one for each wasted pair
@@ -61,30 +67,24 @@ Call two touching empty squares a *wasted pair*; let W be their number. Take a r
    lone + ½ (extra + wasted) ≥ 1. (A row that is all snake is a ring by itself, with only n squares.)
 3. Inner squares of a run already have two neighbours, so the squares above and below them are empty. Each end square turns up or
    down once. This leaves at least 2(L − 2) wasted pairs directly above and below the run. A sideways pair has only one run above
-   it and one below, so: sideways waste ≥ total extra length of the rows. The same holds for columns.
+   it and one below, so: total extra length of the rows ≤ sideways waste. The same holds for columns and upright waste.
 4. A lone square of a row is an inner square of an upright run. So lone squares = extra length of the columns ≤ upright waste.
-5. Add up the n rows: n ≤ upright waste + ½ (sideways + sideways waste) = W. So 3k ≤ 2n² − n.
+5. Add up the n rows: n ≤ upright waste + ½ (sideways waste + sideways waste) = W. So 3k ≤ 2n² − n.
 
-**The rule in the picture reaches it.** Row i, column j is empty when (j − 2i) mod n is a multiple of 3. The snake goes right, up,
-right, up, … with one extra "up" per lap. A lap climbs (n + 1)/3 rows. That number has no factor in common with n, so the snake
-visits every row before it closes. The other proofs (open snakes, only one ring, all the recipes, more rings) are in `src/proofs.txt`.
+The ring in the picture reaches this: row i, column j is empty when (j − 2i) mod n is a multiple of 3. It goes right, up, right, up, …
+with one extra "up" per lap, so a lap climbs (n + 1)/3 rows. That number has no factor in common with n, so the ring visits every row
+before it closes. The other proofs (the only ring, open snakes, recipes for every n ≥ 5) are in `src/proofs.txt`.
 
 ## How it was checked
 
-Every published value came out again, except the 73. Brute force over all snakes agrees for n = 3 to 6. For bigger boards two
-search programs were written separately (the second first in Python, then in C++). They add one row at a time. A SAT solver, which
-uses none of the ideas above, counted the longest open snakes again for n = 4 to 9, 11, 12 and 14, and found no 11 × 11 ring of 78.
-
-* Both search programs agree on all rings for n = 3 to 18, and on all open snakes for n = 3 to 18 except n = 16.
-* One search program so far: the open snake for n = 16.
-
-`python3 verify.py` (standard library, about 20 seconds of computing) re-checks every stored snake and recipe, and re-proves and
-re-counts most of the table up to n = 14 with its own search. The big searches: `g++ -O3 -march=native -o snake_dp src/snake_dp.cpp`,
-then `./snake_dp 11 11 1` (n, allowed waste, ring or not); the same for `src/search2.cpp`. SAT: `python3 src/count_sat.py 11 76`.
+Every OEIS value came out again, except the 73. Brute force agrees for n = 3 to 6. Four search programs were written separately:
+three add one row at a time, the fourth sweeps along diagonals. At least three of them agree on every maximum in the table, except
+for n = 16: there two agree on the ring and one has finished the open snake. A SAT solver, which uses none of their ideas, counted
+the longest open snakes again for n = 4 to 9, 11, 12 and 14. `python3 verify.py` (standard library, about 20 seconds of computing)
+re-checks every stored snake and recipe and does most of the table up to n = 14 again. The big searches are in `src/`.
 
 ## Honest caveats
 
-* Only n = 5, 8, 11, … is proved to be the maximum for every size. For the other sizes the recipes prove "at least" for every n, and
-  "exactly" comes from complete searches, up to n = 18. The doubling 8, 16, 32, 64, 128 is also a search result, not a theorem.
-* The two search programs share one idea (counting waste row by row), though no code.
-* I do not know where the 73 came from. The ring of 77 simply shows that it is not the maximum.
+* The VerifyHash notes quote older data sets that I could not open. One of the four new things may already be in there.
+* Only n = 5, 8, 11, … is proved for every size. Elsewhere "nothing longer", and "the dances are all", come from complete searches.
+* I do not know where the 73 came from.

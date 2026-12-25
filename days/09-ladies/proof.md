@@ -2,7 +2,8 @@
 
 What is proved here for **every** board size: the maximum 2n-2, two facts about all full dances, that the recipe always works
 (so the formulas are lower bounds for every n), and the "flip lemma" that makes complete searches on big boards possible.
-That the recipe misses nothing is *not* proved here for every n; it was checked by complete computer search for n <= 50.
+That the recipe misses nothing is *not* proved here for every n; it was checked by complete computer search for n <= 50, by two programs that
+rest on different lemmas (sections 5 and 6).
 
 **Notation.** m = n-1. Squares are (r, c) with 0 <= r, c <= m, row 0 on top. The lines are the rows, the columns, the *sum* diagonals
 r+c = 0..2m and the *difference* diagonals r-c = -m..m: 6n-2 lines. A line with t >= 1 queens has exactly t-1 handholds on it.
@@ -121,8 +122,31 @@ Then the number of marks is E_s + X_l - E_l - X_s - 2, so it is never more than 
 *Proof.* One of her diagonals is at distance a+b from a corner and at distance m-a-b from a main diagonal; the other is at distance b-a from a main diagonal and at least m/2 from every corner. So her marks are
 (number of long diagonals through her) - (number of short ones). Now add up: the long diagonals carry 4K+2 - E_l + X_l queens, the short ones 4K+4 - E_s + X_s. And by the count in Theorem 2, X_l <= e-2 and E_s <= e <= 4. []
 
-## 6. What is missing for a proof for every n
+## 6. The budget: a second search that knows nothing about coins
+`src/budget.cpp` (and `budget_search` in `verify.py`, in plain Python) goes through all full dances again, without the recipe, the flips or the cover count.
+It uses Theorem 1 and the following.
+
+**Budget lemma.** For a square write d = r-c and a = r+c-m; then |d|+|a| = m - 2(distance to the edge) <= m. For 1 <= t <= m call the differences with |d| >= t and the
+sums with |a| >= m+1-t *outer for t*. In a full dance let E_t be the number of empty outer lines, X_t the number of handholds on outer lines, and I_t the number of queens
+on no outer line. Then E_t = 2 + X_t + I_t.
+*Proof.* There are 2(m+1-t) + 2t = 2m+2 outer lines, and no square is on two of them, because |d|+|a| <= m. So the outer lines carry 2m+2 - E_t + X_t queens,
+and that is 2m - I_t. []
+
+Only four lines are empty. So for every t there are at most two queens that are "inner" or surplus. While the board is being filled, the number
+(empty outer lines so far) + (lines that may still become empty) - 2 - X_t - I_t is the *budget* of t. It starts at 2 and never grows. A square that would
+overdraw a budget is closed at once. (Adding up the lemma over all t gives once more, as in Theorem 2, that the distances to the edge add up to at most n-1.)
+
+**Memory.** In how many ways a half filled board can be finished depends only on its free squares, on the directions in which each of them already sees a queen, and on the
+queens that still miss a hand. `budget.cpp` remembers this number, so boards with the same future are counted once, and millions of coin flips cost next to nothing.
+(It recognises a board by a 128 bit fingerprint, so a mix-up is not strictly impossible, only absurdly unlikely. `budget_search` in `verify.py` works without any
+memory and gives the same numbers up to n = 19.)
+
+**What it shows.** The program counts all placements, turned and mirrored copies included. For n = 5 and 7 <= n <= 50 it finds exactly 8 times the formula. By section 4 the
+recipe with its images already gives that many different placements. So nothing is missing, and all full dances of these sizes are single rings.
+
+## 7. What is missing for a proof for every n
 A plan, **not** a proof. There are at most four empty lines and at most two handholds on diagonals. So on a big board there is a long stretch of distances x where none of them occurs. If one can
 show that in such a stretch the four walls are straight, then the coins there are free, all of them can be set to "heads", and one of them can be cut out of the board (two rows, two columns, four queens).
-That would turn a full dance for n into one for n-2, and the searches above would be the start of an induction. The open point is to exclude strange walls (for example two wavy walls next to each other)
+That would turn a full dance for n into one for n-2, and the searches above would be the start of an induction. The budget lemma should help: E_t and X_t can only change
+at the (at most six) empty or doubled diagonals, so the number I_t of inner queens stays constant in between. The open point is to exclude strange walls (for example two wavy walls next to each other)
 in long stretches. Up to n = 50 they do not occur.

@@ -1,6 +1,6 @@
 # Day 5: five gold rings, or: five bells and one ring of 24
 
-**The question.** Five bells hang in a tower. Ring each of them once and you have rung a *row*, starting with `12345`.
+**The question.** Five bells hang in a tower. Ring each of them once and you have rung a *row*. The first row is `12345`.
 There are 5 x 4 x 3 x 2 x 1 = 120 possible rows. Bells are heavy, so from one row to the next a bell can move by at
 most one place. That leaves 7 possible *changes* at every step. The old dream of the ringers is the *extent*: all 120
 rows, none of them twice, and back to `12345` at the end.
@@ -10,13 +10,16 @@ Play it five times, and with luck you have heard all 120 rows and you are home. 
 same job, one after the other. (Only five equal parts can do that for five bells.) **How many such rings are there?**
 
 **The answer.** There are exactly **35,926,889,424** ways to ring all 120 rows on five bells by playing the same 24
-changes five times in a row. If it does not matter where in the ring you start, that is **1,496,953,726** different rings
-(played backwards counts as another one). Ringers give names to the ones they ring. The
+changes five times in a row. If it does not matter where in the ring you start, that is **1,496,953,726** different rings.
+(Played backwards, or seen in a mirror, a ring counts as another one.) Ringers give names to the ones they ring. The
 [library](https://methods.cccbr.org.uk/) of the Central Council of Church Bell Ringers holds 112 of them (22 December
 2026), from *Orpheus* to *To the Pub*. The other 1,496,953,614 have no name there.
 
-**Who was here before.** Ringers love these rings. One, called *Crambo*, is in a book from Fabian Stedman's time, the 17th
-century. Around 1984 John David listed several thousand by hand. In August 2006 Richard Smith let a computer
+**Who was here before.** Ringers love these rings. Two of them, *Orpheus* and *Crambo*, stand row by row in Fabian
+Stedman's [*Campanalogia*](https://www.gutenberg.org/ebooks/73423) of 1677. (In the online text of *Crambo* two neighbouring
+rows have changed places.) Around 1984 John David
+[listed](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2006-August/014090.html) several thousand symmetrical ones
+by hand, and guessed that there must be over a million in all. In August 2006 Richard Smith let a computer
 [list them all](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2006-August/020869.html). He put mirror images,
 backward versions and near-twins ("Kent/Oxford variants") into one bag and counted 52,227,975 bags. If no bell may stay in
 one place for more than two rows, he found [101](http://ex-parrot.com/~richard/doubles/extents/principles-2-blows.txt).
@@ -43,15 +46,18 @@ the simpler game with only one swap at a time there is just an
 
 **How it was found.**
 - *Five parts.* After one part the bells have only changed names. So treat rows that differ by such a renaming as one.
-  The map of 120 rows shrinks to 24, and the ring must visit each of the 24 once. That is small enough for a table over
-  all half tours.
+  The map of 120 rows shrinks to 24 places. The ring must visit each of them once, and must not be home after the first
+  part. That is small enough for a table over all half tours. There are six families of renamings. Each ring has 24
+  starting points, and 4 of them fall into each family. So every family gives the same number, 5,987,814,904.
 - *The table of n.* Walk half way, twice. A ringing of 23 rows is two walks of 11 changes that leave the middle row and never
   meet again. We count the pairs that do not meet by peeling off the 119 other rows one at a time.
 
 **How it was checked.**
-- The five-part number was computed in three ways: two half tours from the table; a list of all first halves, each
-  completed by the table; and a sum with alternating signs over all 8,388,608 sets of places on the small map (Karp's
-  method). All agree.
+- The five-part number was computed in three ways: two half tours from the table; a list of all first halves, each completed by
+  the table (both for four families, the other two are their mirror images); and a sum with alternating signs over all
+  8,388,608 sets of places on the small map (Karp's method, one family). All agree.
+- Then a second program was written without looking at the first ones (`src/second_opinion.cpp`). It works on the 120 real
+  rows. It was run for all six families, and each gives the same number.
 - The same way of gluing finds Richard Smith's 101 rings, one by one, and his count of 3,799 rings with only one swap at a time.
 - On four bells the same idea gives 216, 88 and 24 extents with 2, 3 and 4 equal parts. Listing all 10,792 one by one agrees.
 - The table programs give all 18 + 18 published numbers, and every new number was computed twice. The ways for 19 to 22 rows
@@ -59,10 +65,12 @@ the simpler game with only one swap at a time there is just an
   computed again by a plain program that compares all pairs of half walks, and for 22 rows with an uneven cut. The largest
   numbers (23 rows; 23 and 24 rows with the way home) were computed again only by the same program, with the rows peeled off
   in another order.
+- A second program for the table was also written separately (`src/second_opinion_walks.cpp`). It finds the published numbers, and
+  the same new ones for 19 rows (both columns) and for 20 rows with the way home. For 21 to 24 rows with the way home it
+  recounted 3 of the 44 kinds of half-way row each, drawn by lot. All agree.
 
-**Reproduce.** `python3 verify.py` needs about 20 seconds of computing. All its checks pass. With `--deep` it also recounts the
-five-part number for one of the six groups, and the ways home for 19 rows, in full. That takes several minutes, and this long
-run had not ended yet when these lines were written.
+**Reproduce.** `python3 verify.py` needs about 20 seconds of computing. With `--deep` it also recounts the five-part number for
+one family, and the ways home for 19 rows, in full. That needs about four minutes. All checks pass in both modes.
 The C++ programs in `src/` (`g++ -O3 -march=native`, some need AVX-512) say at the top how to run them.
 
 **Honest caveats.** These are exact computer counts, not formulas. "New" means: not in the OEIS on 25 December 2026, and

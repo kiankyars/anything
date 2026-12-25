@@ -41,7 +41,7 @@ If the draw is not legal, everything goes back into the hat. How often does it w
    stuck, and the 15 never falls below 8. Starting over is what makes the draw fair.
 
 A small coincidence: the 2018 entry thanks the seven other members of the gift group that inspired it. That makes eight
-people, so presumably four couples - the unluckiest party there is, in his version of the rules too (11/168 = 1 in 15.27).
+people, so presumably four couples - the unluckiest number of couples there is, in his version of the rules too (11/168 = 1 in 15.27).
 
 | couples | legal draws (rules 1+2) | tries | legal draws (rules 1+2+3) | tries |
 |--:|--:|--:|--:|--:|

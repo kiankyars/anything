@@ -88,22 +88,22 @@
 <div class="row"><canvas data-k="2" aria-hidden="true"></canvas><div><p class="when">On the second day of Christmas</p><h1 tabindex="-1">Two turtle doves</h1></div></div></div></header>
 <div class="text"><p class="lead">Secret Santa among couples. Every name goes into a hat and everybody pulls one. The draw is fair if nobody pulls themselves or their partner, and no two people pull each other. If not, all names go back into the hat.</p></div>
 <section class="toy" aria-label="Play"></section>
-<div class="fact"><div class="text"><p class="big">1 try in 15.2</p><p>is what four couples get. Every other party of couples and single guests is luckier, from two couples to two million, as long as a fair draw exists.</p></div></div>
+<div class="fact"><div class="text"><p class="big">1 try in 15.2</p><p>is fair when four couples play. No other party of couples and single guests has such bad luck, from two couples to two million, as long as a fair draw exists at all.</p></div></div>
 <div class="text">
 <h2>Bad luck has a limit</h2>
-<p>Two couples get a fair draw once in 12 tries, three couples once in 15, four once in 15.2. After that, every extra couple makes it a little easier, for ever. The chance settles at <i>e</i><sup>−5/2</sup>, about 8.2 percent, or one try in 12.18.</p>
+<p>Two couples get a fair draw once in 12 tries, three couples once in 15, four once in 15.2. After that, every extra couple makes it a little easier, forever. The chance settles at 8.2 percent, or one try in 12.18. The exact value is <i>e</i><sup>−5/2</sup>, where <i>e</i> is the number 2.718…</p>
 <h2>Where the 5/2 comes from</h2>
-<p>Picture a big party and one blind draw. On average, one person gets their own name, one gets their partner, and there is half a swap: 5/2 accidents. When rare, almost unrelated accidents add up to 5/2 on average, the chance that none happens is close to <i>e</i><sup>−5/2</sup>.</p>
+<p>Picture a big party and one blind draw. On average, one person gets their own name, one gets their partner, and there is half a swap: 5/2 accidents. Each possible accident is unlikely and has almost nothing to do with the others. If 5/2 of them happen on average, the chance that none happens is then close to <i>e</i><sup>−5/2</sup>.</p>
 <h2>Why four</h2>
-<p>The proof builds each chance from the ones before: take the chance with one couple fewer, add two small extras, subtract a correction. For three and four couples the correction wins. From the fifth couple on it melts away, and the extras always win.</p>
+<p>The proof lets the couples arrive one by one. Each new couple brings a gain in luck, minus a correction. For the third and the fourth couple the correction is bigger than the gain. From the fifth couple on the correction melts away, and the gain always wins.</p>
 <h2>A question from Christmas 2018</h2>
-<p>At Christmas 2018 Russell Webb added a close cousin of this game to the On-Line Encyclopedia of Integer Sequences, and asked: “Is there a way to compute the percentage of graphs satisfying the condition in the limit as n approaches infinity?” Eight years later there was still no answer. It is <i>e</i><sup>−5/2</sup>.</p>
+<p>At Christmas 2018 Russell Webb added a close cousin of this game to the On-Line Encyclopedia of Integer Sequences, and asked: “Is there a way to compute the percentage of graphs satisfying the condition in the limit as n approaches infinity?” In plain words: how often is a draw fair at a huge party? Eight Christmases later there was still no answer. It is <i>e</i><sup>−5/2</sup>.</p>
 <p>The entry thanks the seven other members of Webb’s gift group. If these eight were four couples, they had found the unluckiest number of couples there is.</p>
 <h2>The numbers</h2>
 <p class="terms">Fair draws for 2, 3, 4, … couples: 2, 48, 2652, 251328, 34213080, 6362490816, <b>1551337330704</b>, <b>480482366593536</b></p>
 <p class="small">Gold numbers are not in the encyclopedia as of 25 December 2026.</p>
 <h2>How sure is this?</h2>
-<p>The count, the limit and the four couples are proved, but no mathematician has read the proof yet. A second program without any formula agrees up to 15 couples. The limit is an easy guess for experts, and the fractions printed next to Webb’s question already dip at four couples. I found no proof of either.</p>
+<p>I have a proof for the numbers, for the limit and for the bad luck of four couples, but no mathematician has read it yet. A second program without any formula agrees up to 15 couples. Experts could guess the limit, and the fractions printed next to Webb’s question already dip at four couples. I found no proof of either.</p>
 <p class="small">Sources: <a target="_blank" rel="noopener" href="https://oeis.org/A367537">A367537</a> and <a target="_blank" rel="noopener" href="https://oeis.org/A367538">A367538</a> (Jeremy Alm), <a target="_blank" rel="noopener" href="https://oeis.org/A322750">A322750</a> (Russell Webb). Without the swap rule it is a classic: S. Penrice, “Derangements, permanents, and Christmas presents”, 1991.</p>
 </div>
 <section class="check"><div class="text"><h3>Check it here</h3><p class="small">Tries every possible draw for up to 5 couples, counts 6 to 9 couples a second way, goes on step by step to two million couples, mixes in single guests, and tests the hat itself.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
@@ -115,14 +115,14 @@
 <div class="row"><canvas data-k="3" aria-hidden="true"></canvas><div><p class="when">On the third day of Christmas</p><h1 tabindex="-1">Three French hens</h1></div></div></div></header>
 <div class="text"><p class="lead">There is a quick test for primes that almost never fails. The numbers that fool it are called Poulet numbers, after Paul Poulet, a Belgian who hunted them in the 1920s. And <i>poulet</i> is French for chicken. So what can three French hens do together? Walk them along the perch, then try Multiplying.</p></div>
 <section class="toy" aria-label="Play"></section>
-<div class="fact"><div class="text"><p class="big">7,834,968,050 trios</p><p>of hens in which each is 1093 times the one before. Not endlessly many: exactly this many. The smallest is 3277, 3,581,761 and 3,914,864,773. The largest ends with a hen of 321 digits.</p></div></div>
+<div class="fact"><div class="text"><p class="big">7,834,968,050 trios</p><p>of hens in which each is 1093 times the one before. Not endlessly many: exactly this many. The smallest is 3277, then 3,581,761, then 3,914,864,773. The largest ends with a hen of 321 digits.</p></div></div>
 <div class="text">
 <h2>The test they fool</h2>
-<p>Take an odd number <i>n</i> and work out 2<sup><i>n</i></sup> − 2. If <i>n</i> is prime, it always divides the result. So does 341, the first hen, although 341 is <span class="nb">11 × 31</span>. Hens are rare: below a million million there are 37,607,912,018 primes and only 101,629 hens.</p>
+<p>Take an odd number <i>n</i> and work out <span class="nb">2<sup><i>n</i></sup> − 2</span>. If <i>n</i> is prime, it always divides the result. So does 341, the first hen, although 341 is <span class="nb">11 × 31</span>. Hens are rare: below a million million there are 37,607,912,018 primes and only 101,629 hens.</p>
 <h2>Why 1093?</h2>
 <p>The last hen of such a trio can be divided by 1093 twice. A hen allows that only for a very rare kind of prime, named after Arthur Wieferich. Two are known, 1093 and 3511, and both make trios. No third one exists below 6,700,000,000,000,000.</p>
-<h2>Why the list ends</h2>
-<p>Every prime inside the first hen of a 1093 trio divides one single number, 2<sup>1092</sup> − 1. It has 329 digits and 45 different prime factors. So all these trios are built from one small box of bricks, and a computer can count them.</p>
+<h2>Why there is a last trio</h2>
+<p>Every prime inside the first hen of a 1093 trio divides one single number, <span class="nb">2<sup>1092</sup> − 1</span>. It has 329 digits and 45 different prime factors. So all these trios are built from one small box of bricks, and a computer can count them.</p>
 <h2>Equal gaps: not yet seen</h2>
 <p>The primes 3, 5, 7 follow each other with equal gaps. Do three hens in a row ever do that? Below a million million, never. The closest call is 7,808,593, 7,814,401 and 7,820,201, with gaps of 5808 and 5800. With hens in between, it happens: 561, 2465 and 4369 are 1904 apart.</p>
 <h2>How sure is this?</h2>
@@ -282,22 +282,22 @@
 <section class="toy" aria-label="Play"></section>
 <div class="fact"><div class="text"><p class="big">1 + 2 + 3 + … + 2<i>n</i></p><p>squares are never enough, however long his legs are. From <span class="nb"><i>n</i> = 7</span> to <span class="nb"><i>n</i> = 32</span>, the next even length always is.</p></div></div>
 <div class="text">
-<h2>Ten lords</h2>
+<h2>The tenth lord</h2>
 <p>For the lord who leaps 10 one way and 11 the other, add up <span class="nb">1 + 2 + … + 20 = 210.</span> The next even number is 212. So his hall is 21 squares wide and 212 long, and nothing shorter works.</p>
 <h2>Who wanted to know</h2>
-<p>George Jelliss raised the question and guessed <span class="nb">6<i>n</i> + 4,</span> which is right for the first three lords. Donald Knuth proved in 1994 that later lords need more, and found the next two answers. Michael Jünger found another six, with a program made for travelling salesmen. There the list stopped:</p>
+<p>George Jelliss raised the question and guessed <span class="nb">6<i>n</i> + 4,</span> which is right for the first three lords. Donald Knuth proved in 1994 that later lords need more, and found the next two answers. Michael Jünger found another six, with a program that plans round trips for salesmen. There the list stopped:</p>
 <p class="terms">10, 16, 22, 46, 56, 92, 106, 138, 172, 212, 254, <b>302</b> <b>352</b> <b>408</b> <b>466</b> <b>530</b> <b>596</b> … <b>2082</b></p>
 <p class="small">The gold numbers are new: 21 of them, up to <span class="nb"><i>n</i> = 32.</span></p>
 <h2>Why a shorter hall never works</h2>
-<p>Call some columns of the hall hosts and others guests, so that a lord who leaves a host nearly always lands on a guest. Every host square needs two leaps, one in and one out. Their other ends need places to land, and a guest square has room for only two.</p>
-<p>Take legs of 12 and 13 and a hall 300 long. Its 144 host columns need 7200 landings. The guests offer 6600, and at most 576 can be found elsewhere. That is 24 too few, however clever the lord is. Every hall up to <span class="nb">1 + 2 + … + 2<i>n</i></span> fails like this.</p>
+<p>Press “Too short” in the game. Some columns turn gold, others green, so that nearly every leap from gold lands on green. A gold square needs two leaps, one in and one out. Their other ends must land somewhere, and a green square has room for only two.</p>
+<p>With legs of 12 and 13 in a hall 300 long, gold needs 7200 landings. Green offers 6600, the other columns at most 576. That is 24 too few. Every hall up to <span class="nb">1 + 2 + … + 2<i>n</i></span> can be painted like this.</p>
 <h2>A longer hall can be worse</h2>
-<p>With legs of 2 and 3, in a hall 5 wide, a lord gets home if it is 16 long, or any even length from 20 on. But not 18. In 2005 G. L. Chia and S.-H. Ong settled every length except this one, and a paper of July 2026 still sets it aside. The button below tries every way through it.</p>
+<p>With legs of 2 and 3 a lord gets home in a hall 5 wide and 16 long, or any even length from 20 on. But not 18. In 2005 G. L. Chia and S.-H. Ong settled every length except that one, and a paper of July 2026 still sets it aside. The button below tries every way, and none works.</p>
 <h2>How sure is this?</h2>
-<p>The lower limit is proved for every <i>n</i>, but no mathematician has read the proof yet. All 32 tours are stored on this page. That the next even length works for ever is only a guess. It has not failed since <span class="nb"><i>n</i> = 7.</span></p>
+<p>The lower limit is proved for every <i>n</i>, but no mathematician has read the proof yet. All 32 tours are stored on this page. That the next even length also works for all later lords is a guess. It has not failed since <span class="nb"><i>n</i> = 7.</span></p>
 <p class="small">Sources: D. E. Knuth, <a target="_blank" rel="noopener" href="https://arxiv.org/abs/math/9411240">Leaper graphs</a>, 1994; <a target="_blank" rel="noopener" href="https://oeis.org/A152138">A152138</a> in the On-Line Encyclopedia of Integer Sequences; <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.dam.2004.11.008">Chia and Ong</a>, 2005; the <a target="_blank" rel="noopener" href="https://doi.org/10.3390/math14142601">paper of 2026</a>. The new values are not in the encyclopedia as of 25 December 2026, and I found no earlier publication.</p>
 </div>
-<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Replays all 32 tours leap by leap, counts hosts and guests in every hall that is too short, and tries every way through the smallest halls, 5 by 18 among them.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
+<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Replays all 32 tours leap by leap, paints and counts every hall that is too short, and tries every way through the smallest halls, 5 by 18 among them.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
 <nav class="turn" aria-label="Other presents"><a href="#day-9">Before<b>Nine ladies dancing</b></a><a href="#day-11">Next<b>Eleven pipers piping</b></a></nav>
 </article>
 

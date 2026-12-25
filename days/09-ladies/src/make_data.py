@@ -80,7 +80,7 @@ def main(checked_to):
         max_queens="2n-2 (n>=3)",
         formula=dict(odd="3*2^((n-3)/2) - n  for odd n>=5", even="2^((n-8)/2) + 1  for even n>=8"),
         exhaustively_checked_to=checked_to,
-        found_by_two_programs_to=min(27, checked_to),
+        found_by_two_programs_to=min(50, checked_to),
         coordinates="[row, column], both counted from 0, row 0 is the top row",
         counts=counts,
         recipe=dict(
@@ -89,7 +89,9 @@ def main(checked_to):
             top_right=["[0,0]", "[1,m]", "[m,0]", "[m,m-1]", "for a in A:", "[0,a] if a<p else [1,a]", "[a+1,m] if a<q else [a+1,m-1]", "[m-a,0]", "[m,m-1-a]"],
             top_left_needs_p_less_than_q=["[0,1]...[0,p]", "[1,m]", "[m,0]", "[m,m]", "[1,a+1] for a in A, a>=p", "for a in A:", "[a+1,m]", "[m-a,0] if a<q else [m-a,1]", "[m,m-a]"],
             even="n>=8; A = {2, m-3} plus one number of every pair {j, m-j}, 4<=j<=(m-1)/2 (flip 0: j, flip 1: m-j)",
-            even_queens=["[m,0]", "[m,m]", "[0,1]", "[1,0]", "[m-1,0]", "[2,m-1]", "for a in A:", "[0,a]", "[a,m]", "[m,m-a]", "[m-a,0]"]),
+            even_queens=["[m,0]", "[m,m]", "[0,1]", "[1,0]", "[m-1,0]", "[2,m-1]", "for a in A:", "[0,a]", "[a,m]", "[m,m-a]", "[m-a,0]"],
+            even_one_extra_dance=["[0,0]", "[0,1]", "[0,3]", "[1,j] for j=4,6,...,m-3", "[1,m]", "[i,0] for i=2,4,...,m-1", "[i,m] for i=3,5,...,m-2", "[m-2,2]",
+                                  "[m-1,j] for j=5,7,...,m-2", "[m,2]", "[m,m-1]"]),
         nine=[entry(sorted(c), 9, **info) for c, info in labelled_recipe(9)],
         boards={str(n): (small(n) if n in (3, 4, 6) else [entry(sorted(c), n, **info) for c, info in labelled_recipe(n)])
                 for n in (3, 4, 5, 6, 7, 8, 10, 11, 12)},

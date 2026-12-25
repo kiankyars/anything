@@ -3,13 +3,15 @@
 
   1. a complete search written from scratch for small boards (n = 3..9, and 10 if the machine is not too slow):
      reproduces the known numbers and shows that the explicit recipe lists EVERY arrangement;
-  2. the explicit recipe on bigger boards (n = 11..26): every arrangement is legal, all are different (also after
+  2. a second, faster complete search (the "budgets" of proof.md, section 6; no recipe and no coin flips in it) for n = 3..19:
+     n = 18 and 19 are NEW numbers, found here from scratch: 33 and 749;
+  3. the explicit recipe on bigger boards (n = 11..26): every arrangement is legal, all are different (also after
      turning and flipping the board), they always form ONE single ring, and their number is the formula;
-  3. random coin flips on big boards (up to 101 x 101): still legal, still one ring, and the empty and doubled
+  4. random coin flips on big boards (up to 101 x 101): still legal, still one ring, and the empty and doubled
      diagonals are the ones announced in proof.md;
-  4. the dances stored in data.json for the 9 x 9 board are the complete list;
-  5. the "flip lemma" and the "cover count" of proof.md, which the search for the biggest boards (src/flips.cpp) relies on:
-     tested on every dance of the small boards and of the recipe.
+  5. data.json: every stored dance is legal and in ring order, the lists called complete are complete, the table follows the formulas;
+  6. the "flip lemma" and the "cover count" of proof.md, which src/flips.cpp relies on: tested on every dance of the small
+     boards and of the recipe.
 The complete searches for bigger boards are in src/ (C++), they take too long for this file.
 """
 import json, os, random, sys, time
@@ -254,6 +256,113 @@ def exhaustive(n):
     return [[c for c in cells if q & bit[c]] for q in found]
 
 
+# ------------------------------------------------------------------ the same by another road, fast enough for n = 18 and 19
+bits = getattr(int, "bit_count", lambda x: bin(x).count("1"))
+RING = [(0, 1), (1, 1), (1, 0), (1, -1), (0, -1), (-1, -1), (-1, 0), (-1, 1)]          # direction k ^ 4 is opposite to direction k
+CORNERS = [((0, 0, 0, 0), 1), ((1, 0, 0, 0), 4), ((1, 1, 0, 0), 4), ((1, 0, 0, 1), 2), ((1, 1, 1, 0), 4), ((1, 1, 1, 1), 1)]
+
+
+def budget_search(n):
+    """a second complete search, fast enough for n = 18 in plain Python. It uses the four empty lines and the "budget" of proof.md, section 6,
+    but no recipe and no coin flips. The occupied corners show one of 6 patterns up to turning and mirroring; the result is a list of
+    (queens, number of images of the corner pattern)."""
+    m, N, L = n - 1, 2 * n - 2, 6 * n - 2
+    ray, of, lo, hi = [[0] * 8 for _ in range(n * n)], [], [], []
+    lines = [0] * L                                       # masks of the rows, columns, differences, sums
+    inner, outer_d, outer_s = [0] * n, [0] * n, [0] * n   # squares on no outer line for t / on an outer difference / on an outer sum
+    for s in range(n * n):
+        i, j = divmod(s, n)
+        for k, (a, b) in enumerate(RING):
+            x, y = i + a, j + b
+            while 0 <= x < n and 0 <= y < n:
+                ray[s][k] |= 1 << x * n + y
+                x += a
+                y += b
+        of.append((i, n + j, 2 * n + i - j + m, 4 * n - 1 + i + j))
+        for l in of[s]: lines[l] |= 1 << s
+        lo.append(abs(i - j) + 1)
+        hi.append(n - abs(i + j - m))
+        for t in range(1, n):
+            (outer_d if t < lo[s] else inner if t < hi[s] else outer_s)[t] |= 1 << s
+    size = [abs(d) for d in range(-m, m + 1)]             # |d| of a diagonal
+    # an empty line uses up one of the four; the budget of t is spared if the line is outer for t
+    price = [[1] * n] * (2 * n) + [[int(t > d) for t in range(n)] for d in size] + [[int(t < n - d) for t in range(n)] for d in size]
+    rim = [min(i, m - i) for i in range(n)] * 2 + [min(d, m - d) for d in size] * 2
+    order = [(l, lines[l]) for l in sorted(range(L), key=lambda l: rim[l])]
+    found = []
+
+    def put(state, s):
+        Q, F, see, B, empty, wait, D, S = state           # queens, free squares, squares that see a queen in direction k, budgets, ...
+        q, d, a = 1 << s, D >> s & 1, S >> s & 1          # is there already a queen on her difference / on her sum?
+        B = [b - (d if t < lo[s] else 1 if t < hi[s] else a) for t, b in enumerate(B)]
+        return Q | q, F & ~q, [x | ray[s][k ^ 4] for k, x in enumerate(see)], B, empty, wait + [s], D | lines[of[s][2]], S | lines[of[s][3]]
+
+    def settle(state):
+        """apply all rules until nothing changes; None if there is a contradiction"""
+        Q, F, see, B, empty, wait, D, S = state
+        one = two = three = 0
+        for s in see:
+            three |= two & s
+            two |= one & s
+            one |= s
+        if Q & three: return None                         # somebody has three hands
+        F &= ~three
+        for q in wait:
+            if two >> q & 1:                              # two hands: nobody else may stand on her other rays
+                for r in ray[q]:
+                    if not r & Q: F &= ~r
+        wait = [q for q in wait if not two >> q & 1]
+        while True:
+            use = Q | F
+            for l, line in order:
+                if not line & use and l not in empty:
+                    if len(empty) == 4: return None       # a fifth empty line
+                    empty = empty | {l}
+                    B = [b - p for b, p in zip(B, price[l])]
+            if min(B) < 0: return None
+            G = F
+            for t in range(1, n):
+                if not B[t]: G &= ~(inner[t] | outer_d[t] & D | outer_s[t] & S)
+            if G == F: break
+            F = G
+        for q in wait:
+            if sum(1 for r in ray[q] if r & use) < 2: return None
+        return Q, F, see, B, empty, wait, D, S
+
+    def rec(state, w):
+        if state is None: return
+        Q, F, empty, wait = state[0], state[1], state[4], state[5]
+        k, best, fewest = bits(Q), 0, 10 ** 9
+        if k == N:                                        # all queens are on the board
+            if not wait: found.append(([divmod(s, n) for s in range(n * n) if Q >> s & 1], w))
+            return
+        for l, line in order:                             # the line without a queen that has the fewest free squares, near the corners first
+            if not line & Q and l not in empty:
+                c = bits(line & F)
+                if c < fewest:
+                    best, fewest = line, c
+                    if c == 1: break
+        if best:
+            todo = best & F
+            while todo:
+                s = todo & -todo
+                todo ^= s
+                rec(settle(put(state, s.bit_length() - 1)), w)
+                F ^= s                                    # from now on: nobody on this square
+                state = (Q, F) + state[2:]
+            if len(empty) < 4: rec(settle(state), w)
+        elif k == N - 1:                                  # every line is settled and one queen is missing (more is impossible)
+            for s in range(n * n):
+                if F >> s & 1: rec(settle(put(state, s)), w)
+
+    for pattern, w in CORNERS:
+        state = (0, (1 << n * n) - 1, [0] * 8, [9] + [2] * m, frozenset(), [], 0, 0)
+        for on, s in zip(pattern, (0, m, m * n, m * n + m)):
+            state = put(state, s) if on else (state[0], state[1] & ~(1 << s)) + state[2:]
+        rec(settle(state), w)
+    return found
+
+
 def theorem2(cells, n):
     """at most two diagonal handholds, and the distances to the edge add up to at most n-1"""
     nb = neighbours(cells, n)
@@ -306,6 +415,22 @@ def cube_check(m, x):
     return all(len(v) == 2 for v in on.values()) and len({tuple(v) for v in on.values()}) == 12 and len(covers) == 2 and covers[0] ^ covers[1] == 255
 
 
+def stored_dances(data):
+    """every dance in data.json is legal, its squares are listed in ring order, complete lists have the right length; the table is right"""
+    lists = [(9, data["nine"], True)] + [(int(n), e, True) for n, e in data["boards"].items()] + [(int(n), e, False) for n, e in data["big_examples"].items()]
+    for n, entries, complete in lists:
+        forms = set()
+        for e in entries:
+            rings = [[tuple(c) for c in r] for r in e["rings"]]
+            cells = [c for r in rings for c in r]
+            if not is_dance(cells, n): return False
+            nb = neighbours(cells, n)
+            if any(b not in nb[a] for r in rings for a, b in zip(r, r[1:] + r[:1])): return False
+            forms.add(canonical(cells, n)[0])
+        if len(forms) != len(entries) or complete and len(forms) != KNOWN[n]: return False
+    return all(c["different"] == KNOWN.get(c["n"], formula(c["n"])) and (c["n"] < 5 or c["placements"] == 8 * c["different"]) for c in data["counts"])
+
+
 def main():
     for n in range(3, 11):
         if n == 10 and time.time() - T0 > 20:
@@ -326,11 +451,25 @@ def main():
         moves = [f for s in S for side in flips(s, n) for f in side]
         report(all(f in everything for f in moves) and all(cover_count(s, n) for s in S),
                "n=%d: %d flips, each leads to another dance of the list; cover count right" % (n, len(moves)))
+        found = budget_search(n)
+        report(sum(w for s, w in found) == len(S) and {canonical(s, n)[0] for s, w in found} == classes, "n=%d: the search with budgets finds the same list" % n)
         if n == 9:
-            path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data.json")
-            with open(path) as f:
-                stored = [[tuple(c) for ring in e["rings"] for c in ring] for e in json.load(f)["nine"]]
-            report(len(stored) == 15 and {canonical(c, 9)[0] for c in stored} == classes, "data.json: its 15 dances for the 9 x 9 board are the complete list")
+            nine = classes
+    for n in (18, 19, 11, 12, 13, 14, 15, 16, 17):
+        if n != 18 and time.time() - T0 > 25:
+            print("(skipping the rest of the complete searches: slow machine)")
+            break
+        found = budget_search(n)
+        classes = {canonical(s, n)[0] for s, w in found}
+        ok = all(is_dance(s, n) and ring_sizes(s, n) == [2 * n - 2] for s, w in found) and classes == {canonical(s, n)[0] for s in recipe(n)}
+        report(ok and sum(w for s, w in found) == 8 * len(classes) and len(classes) == KNOWN.get(n, formula(n)),
+               "n=%d complete search with budgets: %d placements, %d different ones (%s), exactly the list given by the recipe, always one single ring" % (
+                   n, sum(w for s, w in found), len(classes), "known value %d" % KNOWN[n] if n in KNOWN else "NEW"))
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data.json")) as f:
+        data = json.load(f)
+    report(len(data["nine"]) == 15 and {canonical([tuple(c) for r in e["rings"] for c in r], 9)[0] for e in data["nine"]} == nine,
+           "data.json: its 15 dances for the 9 x 9 board are the complete list")
+    report(stored_dances(data), "data.json: all other stored dances are legal and in ring order, and the table of counts is right")
     report(all(cube_check(m, x) for m in range(4, 40) for x in range(1, (m + 1) // 2)), "the cube: 8 edge squares, 12 lines, exactly 2 ways to put one lady on every line (boards up to n=40)")
     for n in list(range(11, 22)) + [22, 24, 26]:
         if time.time() - T0 > 35:

@@ -202,17 +202,56 @@ report(got == C["counts_for_even_n"] and got["16"] == C["count"] and
        all(is_magic(16, P, Q) and sorted(P) == list(range(9, 25)) for P, Q in C["examples"]),
        "plain search: stars with exactly the middle numbers on the tips, n = 6, 8, ..., 16: %s" % list(got.values()))
 
-# ------------------------------------------------------------------ 3. recompute small pieces of the big runs
+# odd n: an odd ring cannot alternate small, large, small, large, ... so two small or two large numbers are neighbours.  With the
+# tips holding (n+1)/2 .. (3n-1)/2 their line is always too light or too heavy (the other "middle" is the mirror image x -> 2n+1-x).
+report(all(2 * ((n - 1) // 2) - 1 + 2 * ((3 * n - 1) // 2) - 1 < 4 * n + 2 < 2 * ((3 * n + 1) // 2) + 1 + 2 * ((n + 1) // 2) + 1
+           for n in range(5, 1000, 2)), "odd n: the middle numbers can never fill the tips (two like neighbours give a wrong sum)")
+
+# ------------------------------------------------------------------ 3. recompute pieces of the big runs, star by star
+def piece(n, k, b, v, LV, LH):
+    """stars of stage k with P0 = k, far tip b, and v = P1+Q0 on the arc of LV lines, so 4n+2-v on the arc of LH lines.
+    Written separately from arcs(): the last two lines are solved together, the lighter list is stored, the other looked up."""
+    N, M, K = 2 * n, 4 * n + 2, 2 * n + 1 - k
+    rest = ((1 << (N + 1)) - 2) & ~(1 << k) & ~(1 << b)
+    tips = sum(1 << x for x in range(k, K + 1))
+    def walk(lines, start, leaf):
+        def go(left, av, p0, p1, q0, w):                       # av: numbers still free
+            c = M - p0 - q0
+            if left > 2:
+                for q in range(max(1, c - N), min(N, c - 1) + 1):
+                    if av >> q & 1:
+                        p = c - q
+                        if p != q and av & tips & (1 << p):
+                            go(left - 1, av ^ (1 << q) ^ (1 << p), p1, p, q, 2 if q == K else w)
+                return
+            d = M - p1 - b                                     # q + p = c and q + r = d finish the arc at the tip b
+            if c != d:
+                for q in range(max(1, c - N, d - N), min(N, c - 1, d - 1) + 1):
+                    if av >> q & 1:
+                        p, r = c - q, d - q
+                        if p != q and r != q and av & tips & (1 << p) and av & (1 << r):
+                            leaf(av ^ (1 << q) ^ (1 << p) ^ (1 << r), 2 if q == K or r == K else w)
+        for q0 in range(max(1, start - N), min(N, start - 1) + 1):
+            p1 = start - q0
+            if p1 != q0 and rest >> q0 & 1 and rest & tips & (1 << p1):
+                go(lines, rest ^ (1 << q0) ^ (1 << p1), k, p1, q0, 2 if q0 == K else 1)
+    light, total = {}, 0
+    def keep(av, w):
+        light[rest ^ av] = light.get(rest ^ av, 0) + w         # the numbers this arc used
+    def look(av, w):
+        nonlocal total
+        total += w * light.get(av, 0)                          # the numbers this arc left over
+    walk(LV, v, keep)
+    walk(LH, M - v, look)
+    return total
+
 for c in D["cells"]:
     n, k, b = c["n"], c["k"], c["b"]
     LA = (n - 2) // 2
     LB = n - 2 - LA
-    outer_ok = set(range(k, 2 * n + 2 - k))
-    t = 0
-    for v in range(c["v_from"], c["v_to"] + 1):
-        va = 4 * n + 2 - v if c["dir"] else v
-        t += join(n, arcs(n, LA, k, 2 * n + 1 - k, outer_ok, va, b), arcs(n, LB, k, 2 * n + 1 - k, outer_ok, 4 * n + 2 - va, b), k)
-    report(t == c["value"], "piece of the n = %d run (P0 = %d, far point = %d, P1+Q0 = %d..%d) recomputed: %d"
+    LV, LH = (LB, LA) if c["dir"] else (LA, LB)
+    t = sum(piece(n, k, b, v, LV, LH) for v in range(c["v_from"], c["v_to"] + 1))
+    report(t == c["value"], "piece of the n = %d run (P0 = %d, far tip = %d, light pair = %d..%d) recounted: %d"
            % (n, k, b, c["v_from"], c["v_to"], t))
 
 # ------------------------------------------------------------------ 4. the big totals add up, and all ways agree

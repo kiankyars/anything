@@ -40,7 +40,8 @@ Turned and mirrored copies count as one. For seven swans you need 25 squares, an
    rest with land. This is proved for all k, not just computed: `src/proof_second_family.txt` (one page, by hand).
 3. Up to 64 lakes, the smallest island is one of a kind for 1, 5, 11, 21 and 47 lakes and for no other number. Further out comes at least one
    more family: **107, 431, 1,727, ... lakes** (27 x 4^k - 1). The same proof leads each of these back to a smallest island with 26 lakes that
-   misses exactly three separate corners of its box. A computer count finds just one of those. Whether there are more families, I do not know.
+   misses exactly three separate corners of its box. A computer count finds just one of those. (For 107 lakes a direct search of all
+   possible boxes also finds exactly one island, with 251 squares.) Whether there are more families, I do not know.
 4. **Bonus, seven swans on hexagon tiles:** there the smallest island with seven lakes has 24 tiles and is one of a kind, a honeycomb flower that
    looks the same from every side. A full computer search says so, and so does a proof by hand: `src/proof_seven_hexagons.txt`.
 

@@ -4,7 +4,7 @@ This is only a draft. Nothing has been sent to the OEIS. Please check it, replac
 
 **DATA** (new terms at the end):
 
-    0, 80, 72, 112, 3014, 10882, 53528, 396930, 2434692, 15278390, 120425006, 956536024
+    0, 80, 72, 112, 3014, 10882, 53528, 396930, 2434692, 15278390, 120425006, 956536024, 7862579934
 
 **COMMENTS** (new):
 
@@ -13,16 +13,19 @@ This is only a draft. Nothing has been sent to the OEIS. Please check it, replac
     Equivalently, a(n) counts, up to the 2*n rotations and reflections, the labelings of the edges of the circulant graph
     C_n(1,2) with the numbers 1..2*n, each used once, such that the sum of the labels is the same at every vertex.
     For n > 5 not divisible by 3, a(n) is also the number of normal magic stars of type {n/k} with k = floor((n+2)/3)
-    (this follows from a pairing rule for star types found by A. Howroyd, 2005, see link).
+    (this follows from a pairing of star types noticed by J. Wharf, 2003, with a general rule by A. Howroyd, 2005, see links).
 
 **LINKS** (new):
 
     Harvey Heinz, <a href="http://recmath.org/Magic%20Squares/howroyd.htm">Andrew Howroyd</a> (emails from 2005 on counting magic stars).
+    Harvey Heinz, <a href="http://recmath.org/Magic%20Squares/wharf.htm">Jon Wharf</a> (emails from 2003 on counting magic stars).
 
 **EXTENSIONS** (new):
 
-    a(16) from _Your Name_, Dec 25 2026
+    a(16)-a(17) from _Your Name_, Dec 25 2026
 
 **KEYWORD**: nonn,more (unchanged)
 
 How the terms were computed and checked: see README.md in this folder.
+a(16): three separately written programs agree. a(17): one program, run twice in different orders; other programs repeated only
+parts of it. Please mention this if you submit a(17).

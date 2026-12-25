@@ -17,11 +17,13 @@ The most ladies that can do this is 2n-2 (for n >= 3). On a 9 x 9 board that is 
 
 ## What is new
 1. **Two simple formulas** for the number of ways, exact for every board up to 50 x 50
-   (up to 27 x 27 found by at least two different programs, beyond that by one):
+   (every size was counted by at least two programs that share no code):
    - odd n >= 5: `3 * 2^((n-3)/2) - n`
    - even n >= 8: `2^((n-8)/2) + 1`
 
    New terms: n = 18..25 give **33, 749, 65, 1515, 129, 3049, 257, 6119**. For n = 49 the number is already 25,165,775 (with 96 ladies).
+   As plain numbers both lists are old friends: 1, 5, 15, 37, 83, ... is [A050488](https://oeis.org/A050488), and 2, 3, 5, 9, 17, ...
+   (a power of two plus one) is [A000051](https://oeis.org/A000051). Neither page mentions queens.
 2. **A recipe that writes down the dances**, with no searching. It works on every board from 7 x 7 up (proved by hand in `proof.md`),
    and up to n = 50 it misses nothing. Most of the dance is a row of coin flips.
 3. **The ladies form one single ring.** The rules allow several small rings, but on a full floor this never happens (n = 3..50).
@@ -55,22 +57,26 @@ is forced or limited. Counting the possible places of the side-steps gives the "
   **all but four**. That is so tight that a computer can fill the board with little guessing.
 - `src/rings.cpp` uses only this fact and lists all solutions. Looking at the lists gave the recipe; the recipe gave the formulas.
 - Then the coin flips were turned into a tool: `src/flips.cpp` sets every free coin to "heads", so it has to try few cases
-  even when there are millions of dances. That is what reaches n = 50.
+  even when there are millions of dances. That was the first program to reach n = 50.
 
 ## How it was checked
 - All known values n = 3..17 come out right, including the 296 placements for n = 11 quoted in the OEIS.
 - `src/rings.cpp`: plain complete search, n = 3..25. For n = 5 and 7..25 its list was compared with the recipe, dance by dance: identical.
-- `src/cpsat.py`: a general constraint solver (OR-tools) with no special theory, n = 5..18.
+- `src/cpsat.py`: a general constraint solver (OR-tools); the only hint it gets is "all but four lines", n = 5..18.
 - `src/corners.cpp`: a different method (fills the board from the four corners inwards, level by level), n = 3..15.
 - `src/rings2.cpp`: a faster complete search without the coin trick, n = 26 and 27 (4104 and 98088 placements, 513 and 12261 different).
 - `src/flips.cpp`: complete search with the coin trick (proved in `proof.md`), n = 5 and 7..50: every dance it finds is in the recipe.
-- `verify.py` (plain Python, under a minute) repeats the complete search from scratch up to n = 10, checks thousands of recipe
-  dances (legal, all different, one ring, right number), tests the coin trick, and tries boards up to 101 x 101 with 200 ladies.
+- `src/budget.cpp`: a complete count for n = 3..50, worked out by a second pair of eyes before looking at the other programs. It knows
+  neither the recipe nor the coin trick. For n = 5 and 7..50 its total, turned and mirrored copies included, is exactly 8 times the formula.
+- `verify.py` (plain Python, under a minute) repeats the complete search from scratch up to n = 10, and by a faster road for n = 11..19,
+  so the first new numbers, **33 and 749**, come out there too. It also checks thousands of recipe dances (legal, all different, one ring,
+  right number), tests the coin trick, and tries boards up to 101 x 101 with 200 ladies. (On a very busy machine it skips some and says so.)
 
 ## Reproduce
 ```
 python3 verify.py
 g++ -O3 -march=native -o rings src/rings.cpp && ./rings 18          # n=18 ... inequivalent=33
+g++ -O3 -march=native -o budget src/budget.cpp && ./budget 18       # n=18 placements=264 = 8*33 (n=50: half a minute)
 g++ -O3 -march=native -o flips src/flips.cpp && ./flips 30 1 | python3 src/recog.py
 g++ -O3 -march=native -o corners src/corners.cpp && ./corners 5     # n=2..13 at once
 python3 src/make_data.py 50                                           # rebuilds data.json
@@ -79,7 +85,7 @@ python3 src/make_data.py 50                                           # rebuilds
 ## Honest caveats
 - "Exact" is established by complete computer search, for n <= 50. For larger n the recipe still gives legal dances, so the
   formulas are "at least"; that nothing else exists for every n is very likely but **not** proved here.
-- How sure is each number? For n <= 18 a general solver and my own searches agree. For n = 19..27 at least two of my own searches agree; they use
-  different shortcuts but share some code. For n = 28..50 there is one program (`flips.cpp`); it relies on the coin trick, which is proved by hand in
-  `proof.md` and tested in `verify.py`. Every count equals the hand-proved lower bound exactly.
-- New means: not in the OEIS as of 25 Dec 2026, and I found no earlier publication. Gardner's and Hayes's printed texts were not at hand.
+- How sure is each number? For n = 5..18 a general solver and several searches agree. For n = 19..50 at least two programs without common code
+  agree: `budget.cpp` and one or more of `rings.cpp`, `rings2.cpp`, `flips.cpp`. Every count equals the hand-proved lower bound exactly.
+- New means: not in the OEIS as of 25 Dec 2026, and I found no earlier publication. Not read: the printed texts of Gardner and Hayes, and the
+  solution page of Ken Duisenberg's *Doubly Attacking Queens* puzzle (2000), which the OEIS links.
