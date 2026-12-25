@@ -21,6 +21,12 @@ If the draw is not legal, everything goes back into the hat. How often does it w
   On 25 December 2026 it was still there without an answer. (Since 20 December 2026 the page links a table up to 225 couples by Vladeta Jovovic.)
 - The simpler games are classics. In big parties, "not yourself" alone works 1 time in e = 2.72, and "not yourself, not your partner" 1 time in
   e^2 = 7.39 (S. Penrice, [Derangements, Permanents, and Christmas Presents](https://doi.org/10.1080/00029890.1991.11995765), Amer. Math. Monthly 1991).
+  "Not yourself, no swaps" works 1 time in e^(3/2) = 4.48; that follows from A. Steinicke, M. Penz and B. Penz,
+  [On a combinatorial problem in the Secret Santa ritual](https://arxiv.org/abs/2003.06269), 2020.
+- That the draw is only fair if *all* slips go back after a mistake, also for couples, is explained in the blog Possibly Wrong
+  ([2010](https://possiblywrong.wordpress.com/2010/10/24/deranged-secret-santa/),
+  [2024](https://possiblywrong.wordpress.com/2024/12/15/another-secret-santa-puzzle/)). For groups without couples
+  [R. Godino, T. Scoquart and T. Vercueil](https://github.com/thibthibaut/secret-santa-formula) have a formula for how unfair the shortcut is.
 
 ## What is new
 1. **The percentage.** For more and more couples the chance tends to e^(-5/2) = 8.2085 %, one try in 12.18. Asking for linked
@@ -29,16 +35,17 @@ If the draw is not legal, everything goes back into the hat. How often does it w
    couple helps, for ever. Even if single guests may join, no party of couples and singles with at least one legal draw has a
    smaller chance than four couples and nobody else (eight singles need only 4.5 tries). With the mirror rule it is again four couples: 5/168 = 1 in 33.6.
 3. **Exact counts for any size.** A proven formula and a fast step-by-step rule for both sequences. The first new numbers
-   (8 couples) are 1,551,337,330,704 and 844,582,798,080; `src/` has 200 terms of each.
+   (8 couples) are 1,551,337,330,704 and 844,582,798,080; `src/` has 200 terms of each. (For rules 1+2 they also follow from Jovovic's table,
+   through point 5.)
 4. **Only 14 really different ways.** Forget the names and who is who inside a couple. Then the 2,652 legal draws of four couples
    show just 14 patterns (6 with the mirror rule). For 3, 5, 6, 7 couples it is 4, 87, 839, 10,212 patterns (2, 42, 438, 5,419).
    In 2023 OEIS editor Andrey Zabolotskiy wrote that such a count "would be of interest"
    ([discussion of A367537](https://oeis.org/history?seq=A367537)). All 14 are written out in `data.json`.
 5. **A link.** Every draw splits into linked groups of couples, so A367537 and A322750 determine each other (for experts: one exponential
    generating function is exp of the other). Andrew Howroyd noted the same in 2024 for the version with swaps, [A322751](https://oeis.org/A322751).
-6. **A warning.** Do not just put a bad slip back and pull again. With four couples pulling couple by couple, 33 % of such draws get
-   stuck, and among the rest some legal outcomes are 15 times as likely as others. Other pulling orders do not cure it: 26 to 33 % get
-   stuck, and the 15 never falls below 8. Starting over is what makes the draw fair.
+6. **Numbers for an old warning.** Do not put only the bad slip back and pull again. With four couples pulling couple by couple, 33 % of such
+   draws get stuck, and among the rest some legal outcomes are 15 times as likely as others. Other pulling orders do not cure it: 26 to 33 %
+   get stuck, and the 15 never falls below 8. The warning itself is old (see above); the numbers for four couples without swaps are new.
 
 A small coincidence: the 2018 entry thanks the seven other members of the gift group that inspired it. That makes eight
 people, so presumably four couples - the unluckiest number of couples there is, in his version of the rules too (11/168 = 1 in 15.27).
@@ -80,7 +87,8 @@ which is where e^(-5/2) comes from. Full proofs: `src/proofs.txt`.
   tells which pattern you got, and (bonus, rules 1+2 only) handles households of any size.
 
 ## Honest caveats
-- That the limit is e^(-5/2) is a natural guess for anyone who knows Poisson statistics, and a specialist would call its proof routine.
+- That the limit is e^(-5/2) is a natural guess for anyone who knows Poisson statistics, and a specialist would call its proof routine
+  (see for example Greenhill, Janson, Kim and Wormald, [Permutation pseudographs and contiguity](https://www2.math.uu.se/~svantejs/papers/sj140.pdf), 2002).
   New are the written proof, the exact counts and the four-couples theorem. I found none of them in the OEIS on 25 December 2026
   or in web and arXiv searches; I may have missed something.
 - For rules 1+2 the counts up to 225 couples were already hidden in Jovovic's table for A322750 (use the link of point 5).

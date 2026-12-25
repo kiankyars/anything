@@ -1,5 +1,9 @@
 # DRAFT for OEIS A317185 - NOT submitted
 
+> **Please do not paste this into the encyclopedia.** Its [rules](https://oeis.org/wiki/Use_of_AI_for_OEIS_Submissions) (5 December 2026) ask for a
+> human author who has understood and checked every term, formula and comment, and who writes the comments in their own words.
+> This file is only a collection of material for such a person.
+
 A317185: Number of edges in a minimum gossip graph on n nodes.
 Current data (12 terms): 0, 1, 2, 4, 5, 6, 7, 12, 9, 13, 11, 18
 

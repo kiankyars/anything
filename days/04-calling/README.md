@@ -18,6 +18,7 @@ Four calling birds need 2 rounds and 4 lines: a square. Thirteen birds need 5 ro
   An odd flock needs one round more, because somebody always sits out.
 - [Roger Labahn (1993)](https://doi.org/10.1002/net.3230230416) and
   [Guillaume Fertin (2000)](https://doi.org/10.1016/S0012-365X(99)00227-7) found the fewest lines for many small flocks.
+  [Roger Labahn and Christian Pietsch (1991)](https://core.ac.uk/works/16637591) showed how to build all best networks for 16 birds.
 - A [1999 preprint by Fertin and Labahn](https://www.math.uni-rostock.de/math/pub/preprints/preprint/1999/pre99_02.html)
   says the exact number was known for every flock from 1 to 16 birds "(except for n = 13)".
 - The same preprint quotes a recipe of Fertin: give k birds of a fitting even club one shy friend each, and pay only k
@@ -34,7 +35,8 @@ for each bird and each piece of news. In the end 168 boxes are ticked: one bird 
 
 The recipe with 17 lines looks like this. Put 8 birds on the corners of a cube (12 lines) and give 5 of them one shy
 friend each (5 lines). Round 1: the shy birds tell their friends. Rounds 2, 3, 4: the cube calls along its three
-directions. Round 5: the shy birds hear everything. Also new: there are exactly 294 really different networks with 17 lines.
+directions. Round 5: the shy birds hear everything. Also new: there are exactly 294 really different networks with 17 lines
+for 13 birds.
 
 Why fewer lines than for 12 birds? An odd flock gets an extra round, and the extra time saves lines.
 
@@ -83,7 +85,7 @@ With two computer programs that work in quite different ways. Both try *everythi
   the abstracts, but not the full papers of 1993 and 2000.
 - That 16 lines fail rests on computer search. There is no short proof here that you could check by hand.
 - The values for 14, 15 and 16 birds were known before. I only recomputed them.
-- For 17 birds, 20 lines are enough (`verify.py` checks the network). Two programs have searched everything with 19 lines
+- For 17 birds, 20 lines are enough (`verify.py` checks the network; Fertin's recipe gives them too, from 10 + 7 birds). Two programs have searched everything with 19 lines
   and found nothing. They build the networks in different ways, but they test a network in the same way, and nobody else
   has checked them. So: very probably 20, but not as sure as 13, and not a result yet.
 - For every odd flock from 5 to 15 one of the best networks is "a smaller even club plus shy friends" (13 = 8 + 5).

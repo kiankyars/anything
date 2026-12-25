@@ -1,5 +1,9 @@
 # DRAFT for the OEIS - NOT submitted
 
+> **Please do not paste this into the encyclopedia.** Its [rules](https://oeis.org/wiki/Use_of_AI_for_OEIS_Submissions) (5 December 2026) ask for a
+> human author who has understood and checked every term, formula and comment, and who writes the comments in their own words.
+> This file is only a collection of material for such a person.
+
 Prepared on 25 Dec 2026 from the entries A051568 (offset 3) and A051758 (offset 2, the same numbers with an extra first term), both read that day
 (15 and 16 terms, ending ...,177,17,367, keyword "more", no formula). A human contributor should re-check everything and put in their own name.
 

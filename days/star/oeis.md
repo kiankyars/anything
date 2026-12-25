@@ -1,6 +1,10 @@
 # Draft for OEIS A200720 (NOT submitted)
 
-This is only a draft. Nothing has been sent to the OEIS. Please check it, replace the name, and submit it yourself if you like.
+> **Please do not paste this into the encyclopedia.** Its [rules](https://oeis.org/wiki/Use_of_AI_for_OEIS_Submissions) (5 December 2026) ask for a
+> human author who has understood and checked every term, formula and comment, and who writes the comments in their own words.
+> This file is only a collection of material for such a person.
+
+This is only a draft. Nothing has been sent to the OEIS.
 
 **DATA** (new terms at the end):
 

@@ -21,6 +21,7 @@ are 3,432 different ways to choose the eight jugs. Fourteen of them reach 16 pou
 More that seems to be new:
 * **Other amounts of milk, any jugs.** For 1, 2, 3, ... 10 pints the hardest puzzle takes
   1, 3, 5, 7, 9, 11, 14, 17, 20, 24 pours. The fewest jugs that can do this: 2, 4, 5, 6, 5, 6, 6, 8, 8, 9. For 11 pints: 26 pours.
+  (A trap: from 2 to 10 pints the pours are exactly (n+3)²/7, rounded down. For 11 pints that rule says 28.)
 * **Measuring one amount is much easier.** If you only want *some* jug to hold exactly t pints, then 7 pours are always
   enough with 8 pints of milk, whatever the jugs (if it can be done at all). For 1 to 10 pints: 0, 1, 1, 3, 5, 5, 7, 7, 9, 9.
   From 4 pints on that is the largest odd number up to n, the number of pints. I know only up to 10 pints that it is always
@@ -76,7 +77,8 @@ left, park that pint in a big jug. Repeat while b pints remain. This parks n-b+1
 * **A second checker** wrote two more programs. The method of `second_look.cpp` was worked out from the rules alone, before
   reading anything in this folder. It tries every choice of 2, 3, 4, ... jugs until one more jug makes nothing new possible. For
   8 pints it also gets 17 pours and eight jugs. `smallest_sets.cpp` confirms the 10 numbers for any jugs and the 10 for one amount.
-  For 11 pints it says: never more than 26. `data.json` has a puzzle that needs 26.
+  For 11 pints it says: never more than 26, and a longer run of `all_jugs.cpp` agrees (5,944,209 arrangements in both). `data.json` has a
+  puzzle that needs 26.
 * **Tables:** `every_set.cpp`. The second checker got the same numbers. Four jugs with more than 64 pints were computed once.
 
 ## Reproduce

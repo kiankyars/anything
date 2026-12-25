@@ -14,22 +14,23 @@ const noneUpTo = data => data.loops.within_one_round_none.n_max_checked; // nobo
 Toys['12'] = (root, data, kit) => {
   const { C, el, button, stepper, choice, canvas, loop, sound, reduced, rng, fmt } = kit, all = crews(data), random = rng(12);
   const colours = [T().Y, T().R, T().W, C.blue, T().O, T().L, T().P, T().B, T().N, T().I, T().K, T().D], strand = [T().Y, C.red, T().W, C.blue, T().O, T().L, T().P, C.blue, T().O, T().I, C.pink, C.red], thread = colours.map(c => Stitch.sprite(['Y'], 26, { Y: c })), hole = Stitch.sprite(['Y'], 26, { Y: '#0c3b2f' });
-  let crew = all.find(c => c.n === 12) || all[0], which = 0, drummers = [], owner = [], playing = 0, picked = -1, stop = null, pos = -1, next = 0, slow = false, puzzle = null, level = 2, wave = null;
+  let crew = all.find(c => c.n === 12) || all[0], which = 0, drummers = [], owner = [], playing = 0, picked = -1, stop = null, pos = -1, next = 0, slow = false, puzzle = null, level = 2, wave = null, shift = 0;
   const word = k => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'][k] || String(k), cap = s => s[0].toUpperCase() + s.slice(1);
   const say = el('p', { class: 'say', 'aria-live': 'polite', style: 'min-height:clamp(2.9em, (380px - 100vw) * 99, 4.35em)' }), tell = (...t) => say.replaceChildren(...t), b = t => el('b', {}, t);
+  const tint = i => (i + shift) % crew.n % 12; // in a puzzle the drummers you find get the brightest colours
   const map = () => { owner = Array(crew.N).fill(-1); drummers.forEach((v, i) => { if (i < playing) for (const x of beatsOf(crew.N, v)) owner[x] = i; }); };
   const wheel = canvas(1, (g, w) => {
     const N = crew.N, mid = w / 2, s = Math.min(28, w * 2.72 / N), rows = Math.max(1, Math.round(29 / s)), deep = s * rows, R = mid - 7, inner = R - deep - 5, ang = x => x / N * 2 * Math.PI - Math.PI / 2, at = (x, r) => [mid + r * Math.cos(ang(x)), mid + r * Math.sin(ang(x))];
     g.fillStyle = C.deep; g.beginPath(); g.arc(mid, mid, mid - 1, 0, 7); g.fill(); g.fillStyle = C.felt; g.beginPath(); g.arc(mid, mid, inner + 1, 0, 7); g.fill();
     // every drummer's four jumps are threads across the drum; the thread that has been played last shines
     const web = (v, r = inner) => { g.beginPath(); beatsOf(N, v).forEach((x, i) => g[i ? 'lineTo' : 'moveTo'](...at(x, r))); g.stroke(); }, chosen = picked >= 0 ? drummers[picked] : puzzle?.try;
-    g.lineJoin = g.lineCap = 'round'; if (!chosen) for (let i = 0; i < playing; i++) { g.strokeStyle = strand[i % 12]; g.globalAlpha = .8; g.lineWidth = 2; web(drummers[i]); } g.globalAlpha = 1;
-    if (pos >= 0 && !chosen) for (let k = 0; k < 3; k++) { const x = mod(Math.floor(pos) - k, N), o = owner[x]; if (o < 0) continue; const q = beatsOf(N, drummers[o]), i = q.indexOf(x); if (i > 3) continue; g.strokeStyle = strand[o % 12]; g.lineWidth = 5 - k; g.globalAlpha = 1 - k * .25; g.beginPath(); g.moveTo(...at(x, inner)); g.lineTo(...at(q[i + 1], inner)); g.stroke(); } g.globalAlpha = 1;
+    g.lineJoin = g.lineCap = 'round'; if (!chosen) for (let i = 0; i < playing; i++) { g.strokeStyle = strand[tint(i)]; g.globalAlpha = .8; g.lineWidth = 2; web(drummers[i]); } g.globalAlpha = 1;
+    if (pos >= 0 && !chosen) for (let k = 0; k < 3; k++) { const x = mod(Math.floor(pos) - k, N), o = owner[x]; if (o < 0) continue; const q = beatsOf(N, drummers[o]), i = q.indexOf(x); if (i > 3) continue; g.strokeStyle = strand[tint(o)]; g.lineWidth = 5 - k; g.globalAlpha = 1 - k * .25; g.beginPath(); g.moveTo(...at(x, inner)); g.lineTo(...at(q[i + 1], inner)); g.stroke(); } g.globalAlpha = 1;
     if (chosen) { const q = beatsOf(N, chosen); g.strokeStyle = C.gold; g.lineWidth = 3.5; web(chosen); q.forEach((x, i) => { g.fillStyle = C.gold; g.beginPath(); g.arc(...at(x, inner), i ? 4 : 7, 0, 7); g.fill(); });
-      g.fillStyle = C.white; g.font = '600 15px Schibsted Grotesk, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; const near = q.some((x, i) => q.some((y, j) => i !== j && Math.min(mod(x - y, N), mod(y - x, N)) < N / 14)); q.forEach((x, i) => { if (!near || !i || i === 4) g.fillText(x, ...at(x, inner - 21)); }); }
+      g.fillStyle = C.white; g.font = '600 15px Schibsted Grotesk, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; const near = q.some((x, i) => q.some((y, j) => i !== j && Math.min(mod(x - y, N), mod(y - x, N)) < N / 14)); g.strokeStyle = C.felt; g.lineWidth = 6; q.forEach((x, i) => { if (!near || !i || i === 4) for (const f of ['strokeText', 'fillText']) g[f](x, ...at(x, inner - 21)); }); }
     if (pos >= 0) { const x = reduced ? Math.floor(pos) : pos; g.strokeStyle = C.white; g.lineWidth = 2.5; g.beginPath(); g.moveTo(...at(x, inner - w * .1)); g.lineTo(...at(x, inner)); g.stroke(); }
     for (let x = 0; x < N; x++) { const o = owner[x], since = pos < 0 ? 99 : mod(pos - x, N), lift = o < 0 ? 0 : Math.max(0, 1 - since / 2.5) + (wave === null ? 0 : Math.max(0, 1 - Math.abs(wave * (N + 8) - 4 - x) / 4)), z = s * (1 + .4 * Math.min(1, lift));
-      g.save(); g.translate(...at(x, R - deep / 2)); g.rotate(ang(x)); g.globalAlpha = o >= 0 && picked >= 0 && o !== picked && lift < .4 ? .35 : 1; for (let k = 0; k < rows; k++) g.drawImage(o < 0 ? hole : thread[o % 12], (k - rows / 2) * z, -z / 2, z, z); g.restore();
+      g.save(); g.translate(...at(x, R - deep / 2)); g.rotate(ang(x)); g.globalAlpha = o >= 0 && picked >= 0 && o !== picked && lift < .4 ? .35 : 1; for (let k = 0; k < rows; k++) g.drawImage(o < 0 ? hole : thread[tint(o)], (k - rows / 2) * z, -z / 2, z, z); g.restore();
     }
     for (const x of puzzle ? [puzzle.first, puzzle.wrong] : []) if (x != null) { g.save(); g.translate(...at(x, R - deep / 2)); g.rotate(ang(x)); g.strokeStyle = puzzle.first === x ? C.gold : C.white; g.lineWidth = 3; g.strokeRect(-deep / 2 - 1.5, -s / 2 - 1.5, deep + 3, s + 3); g.restore(); } // last, or the next stitch would cover them
   }, 'A drum with the beats of the round on its rim and a thread for every jump'); wheel.el.style.cssText += 'width:min(100%,35rem);justify-self:center';
@@ -50,12 +51,12 @@ Toys['12'] = (root, data, kit) => {
     else if (playing < n) tell(b(`${cap(word(playing))} ${playing === 1 ? 'drummer strikes' : 'drummers strike'} ${5 * playing} of the ${N} beats. `), 'Add the others.');
     else tell(b(`${cap(word(n))} drummers, ${N} beats. `), drummers.every(v => 4 * v[0] < N) ? `All finish within one round. A crew of 2 to ${noneUpTo(data)} cannot.`
       : `${crew.loops.length === crew.ways ? `Way ${which % crew.ways + 1} of ${crew.ways}` : `One of ${fmt(crew.ways)} ways`}. Tap a beat to see its drummer.`); wheel.redraw(); };
-  const setUp = () => { drummers = crew.loops[which % crew.loops.length]; playing = crew.n; picked = -1; puzzle = null; count.replaceWith(count = makeCount()); map(); layout(); about(); };
+  const setUp = () => { drummers = crew.loops[which % crew.loops.length]; playing = crew.n; picked = -1; puzzle = null; shift = 0; count.replaceWith(count = makeCount()); map(); layout(); about(); };
   const makeCount = () => { const e = stepper('Drummers', Array.from({ length: crew.n }, (_, i) => i + 1), crew.n - 1, v => { playing = v; picked = -1; map(); about(); }); e.append(pace); return e; };
 
   // the puzzle: some drummers are gone; two taps on empty beats fix the start and the jump, the other three strokes follow
   const begin = () => { const keep = crew.loops[Math.floor(random() * crew.loops.length)], order = keep.map((v, i) => [random(), i]).sort((x, y) => x[0] - y[0]).map(x => x[1]), k = Math.min(level, crew.n - 1), gone = order.slice(0, k);
-    drummers = [...keep.filter((v, i) => !gone.includes(i))]; puzzle = { missing: k, answers: gone.map(i => keep[i]), base: drummers.length, first: null }; playing = drummers.length; picked = -1; map(); layout(); about(); };
+    drummers = [...keep.filter((v, i) => !gone.includes(i))]; puzzle = { missing: k, answers: gone.map(i => keep[i]), base: drummers.length, first: null }; shift = k; playing = drummers.length; picked = -1; map(); layout(); about(); };
   const finish = () => { const k = puzzle.asked; puzzle = null; picked = -1; level = Math.min(k + 1, 5); map(); layout(); tell(b('Not a single gap. '), `Next time ${word(level)} drummers will be missing.`);
     roll(sound()); };
   const waves = [], roll = s => { waves.splice(0).forEach(f => f()); let x = 0, part = 0; // one wave round the drum; sound beat by beat, so that leaving the door ends it at once
@@ -76,8 +77,8 @@ Toys['12'] = (root, data, kit) => {
   const other = button('Another rhythm', () => { which++; setUp(); }), riddle = button('Puzzle', begin);
   const show = button('Show me one', () => { const free = v => !used(v[0]) && beatsOf(crew.N, v).every(x => owner[x] < 0), v = puzzle.answers.find(free); if (v) add(v); else tell('One of your drummers is in the way. Take the last one back.'); }), undo = button('Take back', () => { if (drummers.length > puzzle.base) { drummers.pop(); playing = drummers.length; puzzle.missing++; } puzzle.first = puzzle.try = puzzle.wrong = null; picked = -1; map(); layout(); about(); }), quit = button('Leave the puzzle', () => setUp(), 'alt');
   const row = el('div', { class: 'btns' }), crewRow = choice(all.map(c => `${c.N} beats`), all.indexOf(crew), i => { crew = all[i]; which = 0; level = 2; setUp(); });
-  let count = el('div'); const layout = () => { row.replaceChildren(...(puzzle ? [play, show, undo] : [play, riddle, crew.loops.length > 1 ? other : ''])); if (puzzle) undo.disabled = drummers.length === puzzle.base; count.style.display = puzzle ? 'none' : ''; crewRow.style.display = puzzle || all.length < 2 ? 'none' : ''; quit.style.display = puzzle ? '' : 'none'; };
-  root.append(say, wheel.el, row, count, crewRow, el('div', { class: 'btns' }, quit), el('p', { class: 'dim' }, 'A drummer always jumps ahead by the same number of beats, four times. No two drummers play the same pattern, not even turned.'));
+  let count = el('div'); const layout = () => { row.replaceChildren(...(puzzle ? [play, show, undo, quit] : [play, riddle, crew.loops.length > 1 ? other : ''])); if (puzzle) undo.disabled = drummers.length === puzzle.base; count.style.display = puzzle ? 'none' : ''; crewRow.style.display = puzzle || all.length < 2 ? 'none' : ''; };
+  root.append(say, wheel.el, row, count, crewRow, el('p', { class: 'dim' }, 'A drummer always jumps ahead by the same number of beats, four times. No two drummers play the same pattern, not even turned.'));
   setUp();
   return () => { rest(); waves.forEach(f => f()); eye.disconnect(); wheel.stop(); };
 };

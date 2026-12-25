@@ -2663,7 +2663,7 @@
 ]
 },
 "counts": {
-"note": "index 0 is n=1; n = number of different rows rung; the first 18 terms were known, the later ones are new",
+"note": "index 0 is n=1; n = number of different rows rung; the first 18 terms are in the OEIS, terms 19 to 21 were published by the Artificial Wasteland in August 2026, the later ones are new",
 "known_terms": 18,
 "open": [
 "1",

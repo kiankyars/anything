@@ -1,7 +1,10 @@
 # Draft for the OEIS. NOT submitted.
 
-Nothing here has been sent to anyone. A person who has read README.md and run verify.py may submit it under their own name
-(replace `_Your Name_`). The entries, their drafts and the list of open proposals were read on 25 December 2026.
+> **Please do not paste this into the encyclopedia.** Its [rules](https://oeis.org/wiki/Use_of_AI_for_OEIS_Submissions) (5 December 2026) ask for a
+> human author who has understood and checked every term, formula and comment, and who writes the comments in their own words.
+> This file is only a collection of material for such a person.
+
+Nothing here has been sent to anyone. `_Your Name_` stands for the contributor. The entries, their drafts and the list of open proposals were read on 25 December 2026.
 
 ## 1. A357358 and A357359: somebody was faster
 

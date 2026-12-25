@@ -63,7 +63,7 @@ Toys['01'] = (root, data, kit) => {
       else if (up < 1) { g.fillStyle = Stitch.shade('#fffaf5', .45 + .4 * max(0, lit)); g.fillRect(-.55, -.55, 1.1, 1.1); } } // the back of the cloth is plain linen
     g.setTransform(d, 0, 0, d, 0, 0);
     if (b > .8) { const y1 = L * cx - r * cy * sx, k = D / (D - r), W = w * .3 * ease((b - .8) / .2); knot = [r * sy * k + w / 2 - W / 2, y1 * k + w / 2 - W * .32, W]; g.drawImage(bow, knot[0], knot[1], W, W * .8); }
-    if (up > .2 && up < 1) { const tube = up < .66, q = tube ? (up - .2) / .46 : (up - .66) / .34; g.globalAlpha = clamp(sin(PI * q) * 2.5); g.fillStyle = C.white; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '600 18px "Schibsted Grotesk", sans-serif'; g.fillText(tube ? 'Two edges joined: a tube' : 'All four joined: a wreath', w / 2, 20); g.globalAlpha = 1; }
+    if (up > .2 && up < 1) { const tube = up < .66, q = tube ? (up - .2) / .46 : (up - .66) / .34; g.globalAlpha = clamp(sin(PI * q) * 2.5); g.fillStyle = C.white; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '600 18px "Schibsted Grotesk", sans-serif'; g.fillText(tube ? 'Two edges joined: a tube' : 'All four joined: a wreath', w / 2, 13); g.globalAlpha = 1; }
   };
 
   /* ---------- the puzzle: some patches are out and lie in the tray under the sheet ---------- */
@@ -170,13 +170,13 @@ const sewing = (W, H, left, twin = false) => {
   const weight = left.map((_, k) => left.slice(0, k).reduce((a, b) => a * (b + 1), 1)); let miss = 0, key = 0, a = null; left.forEach((c, k) => { miss += copies * c * k; key += c * weight[k]; });
   // a[g]: at least how many of the patches left fill a stretch of length g? (99: impossible)
   const least = () => { a = known.get(key); if (a) return; known.set(key, a = new Uint8Array(64).fill(99)); a[0] = 0; for (let k = 1; k <= n; k++) for (let i = left[k] * copies; i; i--) for (let g = 63; g >= k; g--) a[g] = min(a[g], a[g - k] + 1); };
-  const cover = (i, w, full, h, p, k, c) => { const m = turn(2 ** k - 1, p, w, full), v = bare[i] | m; bare[i] ^= m; paid[h >> 6] -= price[lost[i]]; paid[h >> 6] += price[lost[i] += c * (n - k)];
+  const cover = (i, w, full, h, p, k, c) => { const m = turn((1 << k) - 1, p, w, full), v = bare[i] | m; bare[i] ^= m; paid[h >> 6] -= price[lost[i]]; paid[h >> 6] += price[lost[i] += c * (n - k)];
     if (v === full) { gaps[h + w] -= c; gaps[h + w - k] += c; } // a stretch falls apart into two (c = 1) or grows together again (c = -1)
     else { const d = down(turn(v, p ? w - p : 0, w, full), w), u = up(turn(v, (2 * w - p - k) % w, w, full)); gaps[h + d + k + u] -= c; gaps[h + d] += c; gaps[h + u] += c; } };
-  const one = (x, y, k, c) => { for (let j = 0; j < k; j++) { cover((y + j) % H, W, fullW, 0, x, k, c); cover(H + (x + j) % W, H, fullH, 64, y, k, c); } };
+  const one = (x, y, k, c) => { for (let j = 0, r = y, u = H + x; j < k; j++) { cover(r, W, fullW, 0, x, k, c); cover(u, H, fullH, 64, y, k, c); if (++r === H) r = 0; if (++u === H + W) u = H; } };
   const put = (x, y, k, c) => { one(x, y, k, c); if (twin) one((x + W / 2) % W, H - 1 - y - k, k, c); left[k] -= c; miss -= copies * c * k; key -= c * weight[k]; least(); };
-  const fits = (x, y, k) => { const m = turn(2 ** k - 1, x, W, fullW); for (let j = 0; j < k; j++) if ((bare[(y + j) % H] & m) !== m) return false;
-    let p = paid[0], q = paid[1]; for (let j = 0; j < k; j++) { const r = lost[(y + j) % H], c = lost[H + (x + j) % W]; p += price[r + n - k] - price[r]; q += price[c + n - k] - price[c]; } return p <= allow[0] && q <= allow[1]; };
+  const fits = (x, y, k) => { const m = turn((1 << k) - 1, x, W, fullW), more = n - k; for (let j = 0, i = y; j < k; j++) { if ((bare[i] & m) !== m) return false; if (++i === H) i = 0; }
+    let p = paid[0], q = paid[1]; for (let j = 0, r = y, c = H + x; j < k; j++) { p += price[lost[r] + more] - price[lost[r]]; q += price[lost[c] + more] - price[lost[c]]; if (++r === H) r = 0; if (++c === H + W) c = H; } return p <= allow[0] && q <= allow[1]; };
   // The counting trick: the patches left cross `miss` lines in each direction, and the bare stretches need at least `sum`. Too few? Then there is no hope.
   const hope = () => { for (let d = 0; d < 2; d++) { let sum = 0; for (let g = d ? H : W; g; g--) if (gaps[64 * d + g]) sum += gaps[64 * d + g] * a[g]; if (sum > miss) return false; } return true; };
   const X = new Int32Array(99), Y = new Int32Array(99), O = new Int32Array(99), todo = new Int32Array(99), at = new Int32Array(99); let depth = -1;
@@ -208,7 +208,7 @@ Checks['01'] = async (data, say, kit) => {
       await say(`${start(tube)} can be opened into a tube, but no further: each of the ${T} cuts along the tube goes through at least ${WORD[c]} patches, or ${WORD[rings]} if you turn its rings against each other first.`, rings > 0 && (n !== 8 || c === (known.slices ?? c) && rings === (known.above ?? rings))); } }
   const turn = d => shown.filter(t => t.wheel === d).length; await say(`In ${shown.length > 1 ? `all ${shown.length} patterns` : 'it'} the four patches around the single stitch form a windmill: ${turn(1)} turn one way, ${turn(-1)} the other. A mirror would swap the two, so none is its own mirror image.`, shown.length > 0 && !turn(0));
   // 2. small cases from scratch: every windmill to begin with, the rest in every possible way
-  let clock = performance.now(); const rest = async () => { if (performance.now() - clock > 50) { await kit.wait(0); clock = performance.now(); } };
+  const door = document.querySelector('[data-key="01"]'); let clock = performance.now(); const rest = async () => { if (performance.now() - clock > 40) { do await kit.wait(door?.hidden ? 300 : 0); while (door?.hidden); clock = performance.now(); } }; // whoever leaves the door finds the search waiting
   const tryAll = async (S, starts) => { for (const p of starts) { if (S.lay(p)) { S.begin(); while (!S.go(500)) await rest(); S.lift(p); } await rest(); } return S.S; }, upTo = n => Array.from({ length: n + 1 }, (_, k) => k);
   const first = r => [1, 2, 3].every(i => [...r.slice(i), ...r.slice(0, i)].join('') <= r.join('')), wreath = (T, left, all) => tryAll(sewing(T, T, left), [...mills(left.length - 1)].filter(r => all || first(r)).map(r => mill(r, 0, T, T))); // quarter turns of a windmill need no second try
   const test = await wreath(16, [0, 1, 0, 3, 2, 3, 2, 1], true); await say(`Now a search from scratch. First a test that it can find something: one patch of size 1, three of 3, two of 4, three of 5, two of 6 and one of 7 do fit on a wreath of ${by(16)}. It finds ${many(test.found, 'way')}, not counting mirror images.`, test.found > 0);

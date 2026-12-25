@@ -1,5 +1,9 @@
 # DRAFT lines for the OEIS - NOT SUBMITTED (contributor name to be filled in as _Your Name_)
 
+> **Please do not paste this into the encyclopedia.** Its [rules](https://oeis.org/wiki/Use_of_AI_for_OEIS_Submissions) (5 December 2026) ask for a
+> human author who has understood and checked every term, formula and comment, and who writes the comments in their own words.
+> This file is only a collection of material for such a person.
+
 Everything below is proved in `src/proofs.txt` and checked by `verify.py`. Offsets are unchanged.
 
 ## A367537 (couples; no self, no partner, no swaps)

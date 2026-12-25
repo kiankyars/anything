@@ -2,7 +2,7 @@
 """Checks for "Five gold rings: ringing five bells".  Python 3 standard library only, no code shared with src/.
 
     python3 verify.py          well under a minute of computing
-    python3 verify.py --deep   several minutes more: recounts the big five-part number in full, and a whole new OEIS term
+    python3 verify.py --deep   several minutes more: recounts the big five-part number in full, and a whole term that is not in the OEIS
 """
 import json, os, random, sys, time
 from array import array
@@ -420,7 +420,7 @@ for k in range(18, len(OPEN)):          # k changes = k+1 rows, cut into a + b
     hits = sum(1 for _ in range(N) if not random_walk(a) & random_walk(b))
     p = OPEN[k] / (OPEN[a] * OPEN[b])
     worst = max(worst, abs(hits / N - p) / (p * (1 - p) / N) ** 0.5)
-check(worst < 4, "NEW open counts for 19..%d rows agree with %d fair random samples each (worst: %.1f sigma; a sanity check, not a proof)" % (len(OPEN), N, worst))
+check(worst < 4, "open counts (not in the OEIS) for 19..%d rows agree with %d fair random samples each (worst: %.1f sigma; a sanity check, not a proof)" % (len(OPEN), N, worst))
 check(all(120 * LOOP[n - 1] % (2 * n) == 0 for n in range(3, len(LOOP) + 1)),
       "a loop of n rows can start anywhere and go either way: 120 a(n)/(2n) is a whole number for n = 3..%d" % len(LOOP))
 print("all checks passed" if not bad else "%d CHECKS FAILED" % bad)

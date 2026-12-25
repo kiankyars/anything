@@ -54,7 +54,8 @@ addEventListener('hashchange', go); history.scrollRestoration = 'manual'; if (lo
 /* ---------- check it here ---------- */
 $$('.check button').forEach(b => b.addEventListener('click', async () => {
   const page = b.closest('.day'), key = page.dataset.key, list = $('ul', b.closest('.check')); b.disabled = true; list.replaceChildren();
-  const say = (text, ok) => { const li = el('li', { class: ok === true ? 'yes' : ok === false ? 'no' : '' }, text); list.append(li); return new Promise(r => setTimeout(r, 16)); };
+  const say = (text, ...result) => { const li = el('li', { class: !result.length ? '' : result[0] ? 'yes' : 'no' }, text); // a result that is given but not true counts as a failure
+    list.append(li); return new Promise(r => setTimeout(r, 16)); };
   try { await load(`data/${key}.js`); await load(`js/toys/${key}.js`); const t = performance.now(); await Checks[key](Data[key], say, Kit); await say(`Done in ${((performance.now() - t) / 1000).toFixed(1)} seconds, on this device.`); }
   catch (e) { console.error(e); await say('The check stopped with an error: ' + e.message, false); }
   b.disabled = false; b.textContent = 'Check it again';

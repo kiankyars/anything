@@ -243,7 +243,7 @@ Checks['07'] = async (data, say, kit) => {
   const search = async (ks, until) => { const found = []; end = until; for (const k of ks) if (!done.has(k)) { if (wrong || !await compare(k)) break; found.push(k); } return found; }, counts = ks => list(ks.map(k => fmt(best[k].different)));
   const early = await search(all.filter(k => k < 13), Infinity);
   await say(wrong || `Complete search for 1 to ${early.length} lakes: nothing is smaller than the table says, and the numbers of smallest islands are ${counts(early)}. The table says the same.`, !wrong && early.length > 7);
-  if (!wrong) { const more = await search(way, begin + 14000), ones = alone.filter(k => done.has(k));
+  if (!wrong) { const more = await search(way, begin + 25000), ones = alone.filter(k => done.has(k));
     await say(wrong || `${more.length ? `The same search for ${list(more)} lakes finds ${counts(more)}. ` : ''}In the whole table, only ${list(alone)} lakes have a single smallest island. ${ones.length === alone.length ? 'All of these are searched now.' : `Searched here: ${list(ones)}.`}`, !wrong && ones.length > 0); }
   if (!wrong) { const more = await search(all.filter(k => best[k].n + 1 - 2 * k < 28), begin + 8000); if (wrong || more.length) await say(wrong || `In the rest of 8 seconds: for ${list(more)} lakes there ${more.length > 1 ? 'are' : 'is'} ${counts(more)}. The table says the same.`, !wrong); }
   // 4. The endless families: double the first island again and again. bound() is the count of sides from step 2, for any number of lakes.
@@ -256,9 +256,9 @@ Checks['07'] = async (data, say, kit) => {
   const tested = []; for (const k of all) { const { n, different, all, pictures } = best[k], good = pictures.filter(r => fine(r, k, n)); tested.push([k, pictures.length, new Set(good.map(name)).size, all && different !== pictures.length]); await rest(); }
   const sum = i => tested.reduce((a, t) => a + t[i], 0), odd = tested.filter(t => t[1] !== t[2] || t[3]).map(t => t[0]);
   await say(odd.length ? `The pictures for ${list(odd)} lakes are not right.` : `All ${fmt(sum(1))} pictures for the table, up to ${Math.max(...tested.filter(t => t[1]).map(t => t[0]))} lakes, are tested: one piece of land, the right numbers of squares and lakes, and no island twice.`, !odd.length && sum(2) > 0);
-  // An island in a box that is not square has 4 copies in it, in a square box 8, and fewer if it is its own mirror image or looks the same when turned (Burnside's rule).
-  const off = all.filter(k => { const b = best[k].boxes, copies = b.reduce((a, [w, l, , c]) => a + (w === l ? c : 2 * c), 0), islands = b.reduce((a, [w, l, , c, lr, tb, half, slant, quarter]) => a + (w === l ? (c + lr + tb + half + 2 * slant + 2 * quarter) / 8 : (c + lr + tb + half) / 4), 0); return copies !== best[k].fixed || islands !== best[k].different; });
-  await say(off.length ? `The sums for ${list(off)} lakes are not right.` : `The table goes on to ${last} lakes. The larger searches took longer programs. Here only their sums are checked, with and without turned and mirrored copies, and they fit.`, !off.length);
+  // Land, lakes and sea add up to the box. An island in a box that is not square has 4 copies in it, in a square box 8, and fewer if it is its own mirror image or looks the same when turned (Burnside's rule).
+  const off = all.filter(k => { const b = best[k].boxes, copies = b.reduce((a, [w, l, , c]) => a + (w === l ? c : 2 * c), 0), islands = b.reduce((a, [w, l, , c, lr, tb, half, slant, quarter]) => a + (w === l ? (c + lr + tb + half + 2 * slant + 2 * quarter) / 8 : (c + lr + tb + half) / 4), 0); return best[k].n < bound(k) || b.some(([w, l, sea]) => w * l !== best[k].n + k + sea) || copies !== best[k].fixed || islands !== best[k].different; });
+  await say(off.length ? `The sums for ${list(off)} lakes are not right.` : `The table goes on to ${last} lakes. The larger searches took longer programs. Here only their sums are checked: land, lakes and sea add up to the box, and the counts with and without turned and mirrored copies fit each other.`, !off.length);
   await say('Not checked here: that the doubled island is the only smallest one every time, for ever. That is a proof on paper.');
 };
 }

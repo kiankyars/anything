@@ -288,7 +288,7 @@ Checks['02'] = async (data, say, kit) => {
 
   // the first numbers beyond the old lists, counted in another way
   for (const n of [6, 7, 8, 9]) { const [a, b] = await byCouples(n, breathe), ok = fair.get(n)?.[0] === BigInt(a) && fair.get(n)[1] === BigInt(b);
-    if (n > 7 || !ok) await say(`${n} couples${n > 7 ? ', a new number' : ''}, counted a second way: ${fmt(a)} fair draws, or ${fmt(b)} with three rules. ${agree(ok)}`, ok); }
+    if (n > 7 || !ok) await say(`${n} couples${n > 7 ? ', not in the encyclopedia' : ''}, counted a second way: ${fmt(a)} fair draws, or ${fmt(b)} with three rules. ${agree(ok)}`, ok); }
 
   // the step-by-step rule, exactly up to the end of the list and in decimals far beyond
   const again = STEPS.map(t => climb(t, top)), steps = all.every(n => [0, 1].every(k => fair.get(n)?.[k] === again[k][n])); await wait(0);

@@ -14,14 +14,15 @@ What was known:
 - Triplets (3 beats each) work for many n: OEIS [A261516](https://oeis.org/A261516).
 - Quadruplets (4 beats each) first work at 60 beats with 15 drummers, found in 2004 by S. B. Ekhad and L. Pudwell
   and by readers of *Pour la Science*: OEIS [A261517](https://oeis.org/A261517).
-- Quintuplets: J.-P. Davalan's web pages (jm.davalan.org/rythm and music.davalan.org/prt) say that his computer
-  searches found none on the line for n = 2 to 27. (Offline on 25 Dec 2026; we only saw them through a search engine.)
+- Quintuplets: J.-P. Davalan's [web pages](https://jeux-et-mathematiques.davalan.fr/rythm/index.html) (2002-2014) say that his
+  computer searches found none on the line for n = 2 to 27.
 - H. Grochowski, J. Grytczuk and J. Przybyło, *Perfect rhythmic tilings*, [arXiv:2612.27446](https://arxiv.org/abs/2612.27446)
   (16 Dec 2026), proved that quintuplet tilings exist once n is large enough, without saying how large. They write
   that no explicit quintuplet tiling seems to be known; their counting heuristic expects the first one near n = 37.
 - Circles are not a new idea. Johnson allowed tilings that wrap around ("open" tilings); his 2004 IRCAM lecture
-  ([copy at the OEIS](https://oeis.org/A261517/a261517_2.pdf)) treats them only for duplets and triplets. Davalan's site had
-  a section "Circular Perfect Rhythmic Tilings" with explanations and tables. It is offline and we could not see it, so
+  ([copy at the OEIS](https://oeis.org/A261517/a261517_2.pdf)) treats them only for duplets and triplets. Davalan went
+  further: a search engine still shows a circle of his with four strokes, twelve drummers on 48 beats, each inside one round.
+  His old site had a section "Circular Perfect Rhythmic Tilings" with tables. That section is offline (25 Dec 2026), so
   **we do not know whether five strokes are in it**. N. Alon, M. Dębski, J. Grytczuk and J. Przybyło
   ([arXiv:2603.02786](https://arxiv.org/abs/2603.02786)) use a circle as a tool: with very many drummers, nearly all fit.
 

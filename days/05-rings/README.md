@@ -28,21 +28,24 @@ one place for more than two rows, he found [101](http://ex-parrot.com/~richard/d
 **A second new thing.** You do not have to ring all 120 rows. How many ways are there to ring *n* different rows, and how
 many of them can go straight home to `12345`? Jonas K. Sønsteby put these counts into the On-Line Encyclopedia of Integer
 Sequences in 2019, and Bert Dobbelaere extended them to n = 18:
-[A324945](https://oeis.org/A324945) and [A324944](https://oeis.org/A324944). We add eleven numbers:
+[A324945](https://oeis.org/A324945) and [A324944](https://oeis.org/A324944). On 15 August 2026 the Artificial Wasteland
+[published](https://doi.org/10.5281/zenodo.21943901) the numbers up to n = 21. We counted them again without knowing that, and all
+six agree. New, as far as we could find out, are the five in bold:
 
 | rows rung | ways to ring them | ways that also come home |
 |---:|---:|---:|
 | 18 (known) | 2,486,705,768,206 | 79,715,421,726 |
-| **19** | **12,500,104,398,912** | **406,436,091,978** |
-| **20** | **62,535,460,933,312** | **2,059,526,455,302** |
-| **21** | **311,327,372,361,512** | **10,379,809,487,334** |
+| 19 (August 2026) | 12,500,104,398,912 | 406,436,091,978 |
+| 20 (August 2026) | 62,535,460,933,312 | 2,059,526,455,302 |
+| 21 (August 2026) | 311,327,372,361,512 | 10,379,809,487,334 |
 | **22** | **1,542,169,742,777,184** | **52,056,880,962,592** |
 | **23** | **7,599,857,886,741,762** | **259,733,552,674,802** |
 | **24** | | **1,288,300,051,888,736** |
 
 **Still open, as far as we could find out.** The number of *all* extents on five bells, with equal parts or without. Even for
 the simpler game with only one swap at a time there is just an
-[estimate](https://artwaste.land/strata/a-sextillion-ways-home/) (about 10^21).
+[estimate](https://artwaste.land/strata/a-sextillion-ways-home/) (about 10^21). For the full game Philip Saddleton
+[guessed](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2004-August/019401.html) something like 10^49 or 10^51 in 2004.
 
 **How it was found.**
 - *Five parts.* After one part the bells have only changed names. So treat rows that differ by such a renaming as one.
@@ -60,17 +63,19 @@ the simpler game with only one swap at a time there is just an
   rows. It was run for all six families, and each gives the same number.
 - The same way of gluing finds Richard Smith's 101 rings, one by one, and his count of 3,799 rings with only one swap at a time.
 - On four bells the same idea gives 216, 88 and 24 extents with 2, 3 and 4 equal parts. Listing all 10,792 one by one agrees.
-- The table programs give all 18 + 18 published numbers, and every new number was computed twice. The ways for 19 to 22 rows
+  (Alexander Holroyd's [table](https://www.math.ubc.ca/~holroyd/minimus.html) of about 2004 gives the same numbers.)
+- The table programs give all 18 + 18 numbers of the OEIS, and every number for 19 rows or more was computed twice. The ways for 19 to 22 rows
   were computed again with the cut at the middle change instead of the middle row. The ways home were computed again for 19
   rows by `verify.py --deep`, for 20 and 21 rows by a plain program that compares all pairs of half walks, and for 22 rows with
   an uneven cut. The largest numbers (23 rows; 23 and 24 rows with the way home) were computed again by the same program, with
   the rows peeled off in another order.
 - A second program for the table was also written separately (`src/second_opinion_walks.cpp`). It agrees with the published
-  numbers for 4 to 18 rows. It gives the same new numbers for 19, 20, 21 and 23 rows, and for 19 to 22 rows with the way home. For
+  numbers for 4 to 18 rows. It gives the same numbers for 19, 20, 21 and 23 rows, and for 19 to 22 rows with the way home. For
   23 and 24 rows with the way home it recounted 3 of the 44 kinds of half-way row each, drawn by lot. All agree.
 
 **Reproduce.** `python3 verify.py` needs about 20 seconds of computing. With `--deep` it also recounts the five-part number for
 one family, and the ways home for 19 rows, in full. That needs about four minutes. All checks pass in both modes.
+The web page of this door also counts the five-part number again, in full, on your phone.
 The C++ programs in `src/` (`g++ -O3 -march=native`, some need AVX-512) say at the top how to run them.
 
 **Honest caveats.** These are exact computer counts, not formulas. "New" means: not in the OEIS on 25 December 2026, and

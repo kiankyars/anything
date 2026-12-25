@@ -1,7 +1,10 @@
 # DRAFT for OEIS A353071 -- NOT submitted
 
-Status: a draft only. Nothing below has been sent to the OEIS. It is ready to paste if someone
-decides to submit it (contributor shown as _Your Name_).
+> **Please do not paste this into the encyclopedia.** Its [rules](https://oeis.org/wiki/Use_of_AI_for_OEIS_Submissions) (5 December 2026) ask for a
+> human author who has understood and checked every term, formula and comment, and who writes the comments in their own words.
+> This file is only a collection of material for such a person.
+
+Status: a draft only. Nothing below has been sent to the OEIS. _Your Name_ stands for the contributor.
 
 ## Proposed change to the data
 

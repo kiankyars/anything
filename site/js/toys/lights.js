@@ -170,7 +170,7 @@ Checks.lights = async (data, say, kit) => {
     : 'The sharper limit: the stored groups and quiet patterns do not fit together, so they prove nothing.', best === D.most);
   // 3. The other boards of the table, the same way
   const settled = [], open = []; let right = true; for (const v of D.others) { const o = D.hardest(v), Q = quiet(v), s = shortest(v, o.press, Q), up = top({ n: v, ...D.layers(v) }); await breathe(); right &&= flips(v, o.press) === o.lamps && s.need === o.need && up === o.most && s.need <= up; (s.need === up ? settled : open).push(`${s.need === up ? up : `${s.need} to ${up}`} on ${v} by ${v}`); }
-  await say(`The larger boards, checked the same way. Settled: ${settled.join(', ')}. Still open: ${open.join(', ')}.`, right);
-  await say(`Not checked here: whether some ${n} by ${n} puzzle needs more than ${min} presses. Nobody knows. The general proof of the formulas is not checked here either. It is in the folder of this door.`);
+  await say(`Nine larger boards, checked the same way. My two limits meet here: ${settled.join(', ')}. They leave a gap here: ${open.join(', ')}.`, right);
+  await say(`Not checked here: whether some ${n} by ${n} puzzle needs more than ${min} presses. Nobody knows. For 29, 49 and 50 the proof by csjune, named above, closes the gap: the lower number is right. That proof is not checked here either.`);
 };
 }

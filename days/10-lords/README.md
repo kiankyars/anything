@@ -9,13 +9,16 @@ squares wide (nothing narrower can ever work). How long must the hall be before 
 n, once n > 3. I found no better bound for all n. Knuth's entry [A152138](https://oeis.org/A152138) in the OEIS, the encyclopedia of number sequences,
 has eleven values: 10, 16, 22, 46, 56, 92, 106, 138, 172, 212, 254, due to E. Bergholt (1918), Jelliss, Knuth, and Michael Juenger, who reached n = 11
 in 2010 with a travelling-salesman program. G. L. Chia and S.-H. Ong [settled halls 5 wide in 2005](https://doi.org/10.1016/j.dam.2004.11.008), all
-except 5 x 18, which a [paper of July 2026](https://doi.org/10.3390/math14142601) still sets aside. Chia and Ong also proved that the length 2n(n+1)
-never works. Jelliss's [Leapers at Large](https://mayhematics.com/t/pl.htm) has pictures of tours in halls 5 x 16, 5 x 20 and 7 x 22.
+except 5 x 18, which a [paper of July 2026](https://doi.org/10.3390/math14142601) by N. N. Mohd Yusof, S. H. Ong and K. B. Wong still sets aside. Ong's
+thesis of 2001 and the paper of 2005 also exclude a whole family of lengths: 2(kn+l) with 1 <= k <= l <= n never works, whatever the width.
+S. Singhun, K. Karudilok and R. Boonklurb [excluded some more](https://thaijmath.com/index.php/thaijmath/article/view/960) in 2020, all below Knuth's
+bound once n > 3. (I read these theorems where later papers quote them, not in the originals.) Jelliss's [Leapers at Large](https://mayhematics.com/t/pl.htm) has pictures of tours in halls 5 x 16, 5 x 20 and 7 x 22.
 
 **What is new.**
 
-1. *A rule for every n (proved).* No closed tour exists if the hall is `n(2n+1) = 1+2+3+...+2n` long or shorter. From n = 6 on this beats every earlier
-   general bound I know.
+1. *A rule for every n (proved).* No closed tour exists if the hall is `n(2n+1) = 1+2+3+...+2n` long or shorter. From n = 5 on this beats every earlier
+   general bound I know. Many single lengths were excluded before, see above. For lord 12, for example, that was 106 of the 138 even lengths up to 300;
+   the rule adds the other 32 and gives one reason for all.
 2. *Twenty-one new values (certain).* For n = 3, 5 and every n from 7 to 32 the answer is exactly **the smallest even number above 1+2+...+2n**. So the
    list goes on: 302, 352, 408, 466, 530, 596, 668, 742, 822, ... up to a(32) = 2082. I conjecture that this continues for all n >= 7. That part is
    **not** proved.

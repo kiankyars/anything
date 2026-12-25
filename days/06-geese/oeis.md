@@ -1,5 +1,9 @@
 # DRAFT for the OEIS. This has NOT been submitted.
 
+> **Please do not paste this into the encyclopedia.** Its [rules](https://oeis.org/wiki/Use_of_AI_for_OEIS_Submissions) (5 December 2026) ask for a
+> human author who has understood and checked every term, formula and comment, and who writes the comments in their own words.
+> This file is only a collection of material for such a person.
+
 `_Your Name_` stands for the contributor. "Not in the OEIS" below means: not found on 25 Dec 2026.
 
 ## A253927: more terms

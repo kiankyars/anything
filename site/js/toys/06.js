@@ -264,7 +264,7 @@ Toys['06'] = (root, data, kit) => {
 // rim these fences run on and meet in pairs. One bit for each fence: 1 if its partner comes later on the rim, 0 if it came before.
 const ones = v => { v -= v >> 1 & 0x55555555; v = (v & 0x33333333) + (v >> 2 & 0x33333333); return Math.imul(v + (v >> 4) & 0x0f0f0f0f, 0x01010101) >> 24; };
 const longer = (a, n) => { if (a.length >= n) return a; const b = new a.constructor(Math.max(n, 2 * a.length)); b.set(a); return b; };
-const cone = async (N, breathe) => {                                               // how many patches of 1 ... N tiles; a flake and its mirror image count as two here
+const cone = async (N, breathe) => {                                               // how many patches of 1 ... N tiles (N up to 30, then a rim fits into 31 bits); a flake and its mirror image count as two here
   const total = Array(N + 1).fill(0), widest = new Int32Array(40), stack = new Int32Array(40); total[0] = total[1] = 1;
   const layer = () => ({ n: 0, cells: new Int32Array(64), ties: new Int32Array(64), low: new Int32Array(64), at: new Int32Array(65), many: new Float64Array(1024) });      // many[at[s]] ... = the patches with rim s and size low[s], low[s] + 1, ...
   let was = layer(), now = layer(), hash = []; was.n = was.cells[0] = was.low[0] = was.many[0] = 1; was.at[1] = N;                       // ring 1: its one tile is there
@@ -337,7 +337,7 @@ Checks['06'] = async (data, say, kit) => {
   await compare(all, perfect, 0, 12, `Visited one by one: ${fmt(all[10])} snowflakes with 61 tiles, ${fmt(all[11])} with 67 and ${fmt(all[12])} with 73. These numbers are new, and the table has the same.`);
   // 3. The fast way, two sizes further each time, as far as this device gets in about ten seconds. (All numbers here stay below 2^53, so they are exact.)
   let N = 20, took = 0;
-  for (; N < 27 && (!took || secs() + took * 3.3 < 10); N += 2) {
+  for (; N < 27 && (!took || secs() + took * (N > 22 ? 3.3 : 2.5) < 10); N += 2) {       // each round takes about three times as long as the one before
     const t = secs(); perfect = await run(census(N, true)); all = half(await cone(N, breathe), perfect); took = secs() - t;
     await compare(all, perfect, 0, N, N === 20 ? `Counted on the paper cone: the same ${N - 7} numbers again, and all the others up to 121 tiles, where there are ${fmt(all[N])} snowflakes. The table has the same.`
       : `${6 * N - 5} and ${6 * N + 1} tiles: ${fmt(all[N - 1])} and ${fmt(all[N])} snowflakes, as in the table.`);

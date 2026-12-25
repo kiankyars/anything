@@ -242,6 +242,15 @@ def dance(n, choices, x="R", y="D"):
         if c == "S": w += x*3+(y+x)*(n-2)
         else: x, y, w = opp[y], opp[x], w+x+opp[y]*2+(opp[x]+opp[y])*(n-2)
     return walk(n, w)
+def all_dances(n):
+    """Every staircase dance once: eight ways to start, two at every crossing. Read from its other end a dance is a dance again; one of
+    the two is kept. (The squares of a snake fix its path up to the direction, and no shift moves a snake onto itself.)"""
+    opp = {"R": "L", "L": "R", "U": "D", "D": "U"}; step = {(0, 1): "R", (0, n-1): "L", (1, 0): "D", (n-1, 0): "U"}; words = set()
+    for x, y in ("RD", "RU", "LD", "LU", "DR", "DL", "UR", "UL"):
+        for ch in itertools.product("ST", repeat=n//3-1):
+            p = dance(n, ch, x, y); w = "".join(step[(c-a) % n, (d-b) % n] for (a, b), (c, d) in zip(p, p[1:]))
+            words.add(min(w, "".join(opp[c] for c in reversed(w))))
+    return [walk(n, w) for w in sorted(words)]
 def second_rule(n):
     """n = 1 (mod 3): cell (i,j) is snake when (j-2i) mod n is 1, 3, or one of the pairs 5,6 / 8,9 / ... / n-2,n-1."""
     R = {1, 3}|{r for r in range(5, n) if (r-5) % 3 < 2}
@@ -317,10 +326,9 @@ if __name__ == "__main__":
     # 5
     dances = {}
     for n in range(6, 19, 3):
-        F = {frozenset(p) for ch in itertools.product("ST", repeat=n//3-1) for y in "DU" for p in [dance(n, ch, "R", y)]
-             if is_snake(n, p, False) and len(p) == n*(2*n-1)//3-1}
-        dances[n] = 2*n*n*len(F); ok = len(F) == 2**(n//3) and dances[n] == table[n]["openCount"]
-        report(ok, "n=%d: all %d staircase dances are snakes of %d cells; moved around the board they give %d snakes = all longest ones%s"
+        F = all_dances(n); dances[n] = n*n*len(F); good = all(is_snake(n, p, False) and len(p) == n*(2*n-1)//3-1 for p in F)
+        ok = good and len(F) == 2**(n//3+1) and dances[n] == table[n]["openCount"]
+        report(ok, "n=%d: all %d staircase dances are snakes of %d cells; shifted around the board they give %d snakes = all longest ones%s"
                % (n, len(F), table[n]["open"], dances[n], " (recounted below)" if n < 15 else " (count stored in data.json, from src/)"))
     ok = all(is_snake(n, dance(n, ch), False) and len(dance(n, ch)) == n*(2*n-1)//3-1 for n in range(21, 64, 3) for ch in ("S"*(n//3-1), "T"*(n//3-1), ("ST"*n)[:n//3-1]))
     report(ok, "staircase dances (all straight / all turns / alternating) also work for n = 21, 24, ..., 63")
