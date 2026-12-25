@@ -41,7 +41,7 @@ def split_frac(e):  # top-level '/'
     raise ValueError(e)
 SKIP={'A124828','A124843','A124851','A124852','A126360','A126362'} # confirmation stated in the entry
 WIKDONE={'A125326','A125327','A125354','A126371','A126404','A126485'}
-OUT='/tmp/claude-0/s/009328173979/scratchpad/out/mass/digit_walks.jsonl'
+OUT='/workdir/out/mass/digit_walks.jsonl'
 info=json.load(open('terms.json')); res=[]; cnt={}
 for a,(b,d,ci,t) in sorted(fam.items()):
     if a in SKIP or a in WIKDONE: continue
@@ -90,7 +90,7 @@ for a,(b,d,ci,t) in sorted(fam.items()):
             r=max(c); assert st>=r
             ok=all(A[n]==sum(v*A[n-k] for k,v in c.items()) for n in range(st,max(st,r)+b+2)); what=f'recurrence of order {r}, checked for n={st}..{max(st,r)+b+1}'
         elif a=='A126364':
-            sq=[l2 for l2 in open('/tmp/claude-0/s/009328173979/scratchpad/oeis/all.jsonl') if l2.startswith('["A025565"')][0]
+            sq=[l2 for l2 in open('/workdir/oeis/all.jsonl') if l2.startswith('["A025565"')][0]
             t2=json.loads(sq)[1]; D=[int(x) for x in ''.join(t2['S']+t2.get('T',[])+t2.get('U',[])).split(',') if x]; o2=int(t2['O'][0].split(',')[0])
             fails=[n for n in range(2,o2+len(D)) if n<=N and A[n]!=3*A[n-1]-D[n-o2]]
             n=fails[0]; print('A126364 first failure n =',n,A[n],3*A[n-1]-D[n-o2],'offset A025565',o2, 'fails',fails[:5])

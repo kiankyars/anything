@@ -4,7 +4,7 @@ import manual
 auto=json.load(open('auto.json'))
 from special_models import EXTRA
 manual.M.update(EXTRA)
-rows=[l.rstrip('\n').split('\t') for l in open('/tmp/claude-0/s/009328173979/scratchpad/pools/plouffe.tsv')]
+rows=[l.rstrip('\n').split('\t') for l in open('/workdir/pools/plouffe.tsv')]
 mine=json.load(open('mine.json')); ids=set(r[0] for r in mine)
 from collections import Counter
 C=Counter(); done=set()

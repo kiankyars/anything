@@ -2,8 +2,8 @@ import json,re
 from alg import *
 from ep import entry
 from prove import rhs
-S='/tmp/claude-0/s/009328173979/scratchpad/'
-mine=json.load(open('mine.json')); ids=set(r[0] for r in mine)
+S='/workdir/'
+mine=json.load(open('mine.json'))+json.load(open('set2/mine.json')); ids=set(r[0] for r in mine)
 rows=[l.rstrip('\n').split('\t') for l in open(S+'pools/plouffe.tsv')]
 out=[json.loads(l) for l in open(S+'out/mass/plouffe_others.jsonl')]
 have=set(o['id'] for o in out)
@@ -16,7 +16,7 @@ for r in rows:
         if k and k.group(1) in ids: cs[r[0]]=k.group(1)
 print('uncovered consts',[(c,s) for c,s in cs.items() if c not in have and c not in SKIP])
 import ast
-NAMED={'A002193':'sqrt(2)','A010767':'2^(1/4)','A014549':'2*Gamma(5/4)/(sqrt(Pi)*Gamma(3/4))','A096427':'Gamma(3/4)^2/sqrt(Pi)','A228497':'2^(-1/4)','A293238':'Gamma(3/4)^4/Pi'}
+NAMED={'A002193':'sqrt(2)','A010767':'2^(1/4)','A014549':'2*Gamma(5/4)/(sqrt(Pi)*Gamma(3/4))','A096427':'Gamma(3/4)^2/sqrt(Pi)','A228497':'2^(-1/4)','A293238':'Gamma(3/4)^4/Pi','A010466':'sqrt(8)','A134972':'4/(1+sqrt(5))','A144981':'cos(Pi/8)','A201488':'cos(Pi/8)^2','A309948':'sqrt((1+sqrt(2))/2)'}
 ctx.prec=1000
 bad=0;okc=0;dig=0;baddig=[]
 E_=arb.pi().neg().exp() if hasattr(arb,'neg') else (-arb.pi()).exp()
@@ -34,7 +34,7 @@ for o in out:
     if o['status']=='FALSE' and 'index shift' not in o['note']: st=0
     s=arb(0)
     for i,x in enumerate(v): s+=x*(-arb.pi()*(i+(off if st==0 else 0))).exp()
-    d=abs(s-R); tail=abs(arb(v[-1]))*20*(-arb.pi()*(len(v)-1+(off if st==0 else 0))).exp()+arb(10)**(-250)
+    d=abs(s-R); tail=arb(max([1]+[abs(z) for z in v[-9:]]))*20*(-arb.pi()*(len(v)-1+(off if st==0 else 0))).exp()+arb(10)**(-250)
     good=bool(d<tail*50)
     if o['status']=='FALSE' and 'index shift' not in o['note']: print('really false:',a,'partial sum',s.str(30,radius=False),'claimed',R.str(30,radius=False)); continue
     if good: okc+=1

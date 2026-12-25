@@ -1,6 +1,6 @@
 from drive2 import *
 ent=json.load(open('ent.json'))
-pool=[l.rstrip('\n').split('\t') for l in open('/tmp/claude-0/s/009328173979/scratchpad/pools/mathar.tsv')]
+pool=[l.rstrip('\n').split('\t') for l in open('/workdir/pools/mathar.tsv')]
 for idx in [int(x) for x in sys.argv[1].split(',')]:
     A,name,txt=pool[idx]; e=ent[A]; T=terms(e); o=offs(e)
     try: Pc,claim,rest,sh=parseP(txt)

@@ -60,6 +60,7 @@ inline Verdict proveRecurrence(const Automaton&A,const vector<string>&c,long N,l
   long double bits; { vector<long double> x(d),y(d),f(d); long ex=0; for(size_t i=0;i<d;i++) f[i]=(long double)A.fin[i]; x=f; long fe=0; auto step=[&](){ long double m=0; for(size_t i=0;i<d;i++){ long double t=0; for(auto&e:A.M[i]) t+=(long double)e.second*x[e.first]; y[i]=t; m=max(m,t);} x.swap(y); if(m>1e1000L){ for(auto&q:x) q=ldexpl(q,-3000); ex+=3000; } };
     long double best=0; auto mx=[&](){ long double m=0; for(auto q:x) m=max(m,q); return m>0?log2l(m)+(long double)ex:0.0L; };
     for(int i=0;i<r;i++){ step(); long double lc=strlog2(c[i]); if(lc>-1e17L){ for(size_t j=0;j<d;j++) if(f[j]!=0) x[j]+=expl(min((long double)11000,(log2l(f[j])+lc-(long double)ex))*logl(2.0L)); } } best=mx(); for(long t=0;t<last;t++){ step(); best=max(best,mx()); } long double ss=0; for(auto s:A.start) ss+=(long double)s; bits=best+log2l(max(1.0L,ss))+8; }
+  if(!(bits<10000)){ V.status="UNDECIDED"; V.how="numbers too large for the bound"; return V; } // the bound above is clipped at 2^11000
   int K=max(2,(int)ceill(bits/60.99L)+1); V.primesUsed=K; const vector<u64> P=primes(K);
   for(int k=1;k<K;k++){ long z2,b2; run(P[k],last,z2,b2,nullptr); if(b2>=0){V.status="FALSE";V.failsAt=b2+r+A.n0;V.how="defect is not 0";return V;} if(z>=0&&(z2<0||z2>last)){ V.status="UNDECIDED"; V.how="vanishing modulo one prime only"; return V; } }
   V.status="PROVED"; V.how=z>=0?("defect vector is 0 after "+to_string(z)+" steps"):("Cayley-Hamilton: "+to_string(d)+" zero defects in a row"); return V; }

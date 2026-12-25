@@ -40,3 +40,10 @@ sum m_v = t (t=n; t=n+1 for A233302, where the columns are sorted by the weighte
 * Extreme rays of K: supports of size 1, 2 (one g_j=0) or 3 (g_1=g_2=0). Extra non-extreme vectors would only enlarge D.
 * a(t) is computed exactly for t<=N by adding the lines v=0..7 in order (state: t, the two cross sum differences, decided pairs, last popcount).
   D consecutive zero defects with all indices t>=1 prove the recurrence in the whole published range.
+
+## Cross-checks and remarks
+* Sections 2 and 3 were done twice: in nondecreasing_2.cpp (mode `ehrhart`) and in quasi.py + ehr.cpp / cone.py; vertices, D and all defects agree.
+* A250628: the formulas by residue class of n are published without a range. They fail at n=1,2,3 (2111, 12332, 56241 instead of 2183, 12360, 56232) and hold for all n>3.
+* A250726-A250728: supp.txt replaces the claims that prep.py read from the two "n mod 2 = r" lines as if they were valid for all n.
+* A278547: the binomial formula of M. Englander is a polynomial of degree <= 11 like the proved one and agrees with a(n) at 28 consecutive n, so it holds for all n.
+* A263794: A058187(n-1)+floor((n+3)/2) is annihilated by (E^2-1)^4, and so is a(n) by the proved recurrence; they agree at 52 consecutive n, so the formula of F. Zaludek holds for all n.

@@ -2,7 +2,7 @@
 import json,re,sys,os,time
 from math import gcd,factorial,ceil,comb
 from fractions import Fraction
-F='/tmp/claude-0/s/009328173979/scratchpad/tm/fam/hardin_polynomials'; sys.path.insert(0,F)
+F='/workdir/tm/fam/hardin_polynomials'; sys.path.insert(0,F)
 from runB import *
 def divs(n): return [d for d in range(1,n+1) if n%d==0]
 def parts(nm):

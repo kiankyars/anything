@@ -1,5 +1,5 @@
 import json,re,sys
-sys.path.insert(0,'/tmp/claude-0/s/009328173979/scratchpad/tm/fam/hardin_polynomials')
+sys.path.insert(0,'/workdir/tm/fam/hardin_polynomials')
 import runA,runB,collections
 un=collections.defaultdict(list)
 for d in runA.R:

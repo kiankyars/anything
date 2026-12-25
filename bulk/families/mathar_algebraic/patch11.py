@@ -1,0 +1,5 @@
+s=open('writeout.py').read()
+s=s.replace("FIXED=json.load","DER=json.load(open('deriv.json'))\nFIXED=json.load",1)
+s=s.replace("        if i['bad']: note.append(","        if i['bad'] and i['kind']=='r': note.append('the quoted recurrence itself fails for the published terms at n = %s; it was used only beyond'%i['bad'])\n        elif i['bad']: note.append(",1)
+s=s.replace("        for rk2,q2 in L[1:]:","        if DER.get(a): note.append('derivation of the g.f.: '+DER[a])\n        if 'recurrence formula a(n+1)' in i['line'] and i['tag']=='N': note.append('equation for the g.f. derived from the NAME, see METHOD.md')\n        for rk2,q2 in L[1:]:",1)
+open('writeout.py','w').write(s)

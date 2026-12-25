@@ -1,7 +1,7 @@
 import json
 from prove import *
 from sympy import bernoulli, divisor_sigma
-mine=json.load(open('mine.json')); allrows=[l.rstrip('\n').split('\t') for l in open('/tmp/claude-0/s/009328173979/scratchpad/pools/plouffe.tsv')]
+mine=json.load(open('mine.json')); allrows=[l.rstrip('\n').split('\t') for l in open('/workdir/pools/plouffe.tsv')]
 res=[]
 def ct(a,key):
     L=[r[2] for r in allrows if r[0]==a and key in r[2]]; assert len(L)==1,(a,key,len(L)); return L[0]

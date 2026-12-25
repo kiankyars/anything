@@ -1,6 +1,6 @@
 import json,re,sys
-R=json.load(open('/tmp/claude-0/s/009328173979/scratchpad/tm/fam/hardin_polynomials/rows.json'))
-sp={l.split('|',1)[0]:l.rstrip('\n').split('|') for l in open('/tmp/claude-0/s/009328173979/scratchpad/tm/specs.txt')}
+R=json.load(open('/workdir/tm/fam/hardin_polynomials/rows.json'))
+sp={l.split('|',1)[0]:l.rstrip('\n').split('|') for l in open('/workdir/tm/specs.txt')}
 rx=re.compile(sys.argv[1])
 for d in R:
     if rx.search(d['name']):

@@ -1,7 +1,7 @@
 import json,re,sys,subprocess,os
 from fractions import Fraction
 from math import comb
-S='/tmp/claude-0/s/009328173979/scratchpad'; F=S+'/tm/fam/hardin_polynomials'
+S='/workdir'; F=S+'/tm/fam/hardin_polynomials'
 sys.path.insert(0,S+'/tm'); from prep import parse_poly,claims_from,parse_rec
 R=json.load(open(F+'/rows.json')); sp={l.split('|',1)[0]:l.rstrip('\n').split('|') for l in open(S+'/tm/specs.txt')}
 W={'three':3,'four':4,'five':5,'six':6,'seven':7,'two':2}

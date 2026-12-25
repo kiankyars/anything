@@ -1,5 +1,5 @@
 import json
-P='/tmp/claude-0/s/009328173979/scratchpad/'
+P='/workdir/'
 ids=[]
 pool={}
 for l in open(P+'pools/mathar.tsv'):

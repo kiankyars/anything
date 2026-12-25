@@ -3,7 +3,7 @@ import ser, core
 from ev import *
 from rec import *
 from cand import *
-P0='/tmp/claude-0/s/009328173979/scratchpad/'
+P0='/workdir/'
 DD=json.load(open(P0+'tm/fam/mathar_algebraic/data.json')); pool,D=DD['pool'],DD['D']
 PROVEDRE=re.compile(r'(Mathar|recurrence|conjecture)[^.]{0,120}(is true|proved|proven|follows|is correct|confirmed|are true|was proved)|(proof|proved|proven|follows|confirmed)[^.]{0,80}(Mathar|conjecture|recurrence)|conjecture(s)? (confirmed|above (is|are) (true|correct))|satisfies the differential equation.*conjecture',re.I)
 class TO(Exception): pass

@@ -1,6 +1,6 @@
 import json,re,sys
 from ep import *
-rows=[l.rstrip('\n').split('\t') for l in open('/tmp/claude-0/s/009328173979/scratchpad/pools/plouffe.tsv')]
+rows=[l.rstrip('\n').split('\t') for l in open('/workdir/pools/plouffe.tsv')]
 mine=json.load(open('mine.json'))
 ids=[];seen=set()
 for r in mine:

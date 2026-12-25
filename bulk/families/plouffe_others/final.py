@@ -1,14 +1,24 @@
 import json,re,os
 from alg import *
 from ep import entry
-S='/tmp/claude-0/s/009328173979/scratchpad/'
+S='/workdir/'
 proved=json.load(open('proved_notes.json'))
 SKIP={'A000521','A000712','A001935','A002448','A004018','A005798','A035363','A045823','A182818','A010767'}
+CORR={
+'A320140':'Corrected and PROVED: the sum is (Pi/Gamma(3/4)^4)*sqrt(2+sqrt(2))/2/((6*sqrt(3)-9)^(1/4)*sqrt(5*sqrt(5)-10)) = 1.0906688539950340...',
+'A389050':'The constant is not the sum over A320140; the sum is (Pi/Gamma(3/4)^4)*sqrt(2+sqrt(2))/2/((6*sqrt(3)-9)^(1/4)*sqrt(5*sqrt(5)-10)) = 1.0906688539950340... (PROVED).',
+'A388479':'Sign: the sum over A092924 equals minus this constant (PROVED, and so stated in A092924).',
+'A132970':'Corrected and PROVED: divide the right side by (sqrt(6)-sqrt(2)).',
+'A388601':'The sum over A132970 is this constant divided by (sqrt(6)-sqrt(2)) (PROVED).',
+'A132972':'Corrected and PROVED: multiply the right side by (sqrt(6)-sqrt(2)); it then equals (2*sqrt(3)-2)^(1/3).',
+'A388602':'The sum over A132972 is this constant times (sqrt(6)-sqrt(2)) (PROVED).',
+'A095813':'Corrected and PROVED: the right side is the value at exp(-2*Pi), i.e. Sum_{n>=1} a(n)/exp(2*Pi*n).',
+'A010466':'The sum over A210067 is sqrt(8)-2 (PROVED), not sqrt(8).'}
 def main():
     L=[]
-    for f in ('run1b.jsonl','consts.jsonl'):
+    for f in ('run1b.jsonl','consts.jsonl','set2/run1b.jsonl','set2/consts.jsonl'):
         for l in open(f): L.append(json.loads(l))
-    L+=json.load(open('special.json'))+json.load(open('special2.json'))
+    L+=json.load(open('special.json'))+json.load(open('special2.json'))+json.load(open('special3.json'))
     if os.path.exists('extra.json'): L+=json.load(open('extra.json'))
     seen=set(); out=[]; cnt={}
     GEN='generating function = Laurent polynomial in eta(k*tau) (classical product formulas), evaluated at the CM point; Gamma part reduced exactly by reflection/multiplication formulas; algebraic parts equal by Liouville height bound'
@@ -17,7 +27,7 @@ def main():
         key=(x['id'],x['claim'])
         if key in seen: continue
         seq=x.get('seq') or ''
-        if x['id'] in SKIP: continue
+        if x['id'] in SKIP or (x['id']=='A139820' and '(n-1)' in x['claim']): continue
         seen.add(key)
         off=x['off']; st=x['st']; note=''
         if st=='PROVED' and x['conv'] in('position','position1'):
@@ -27,7 +37,7 @@ def main():
                 note='FALSE only through an index shift: %s has offset %d, and with its index the sum (over all terms) equals the right side times exp(%d*Pi). PROVED corrected form: Sum_{n>=%d} %s(n)/exp(%s*Pi) = right side, i.e. n must count the listed terms from 0.'%(nm,off,-off,off,nm,'(n-%d)'%off if off>0 else '(n+%d)'%(-off))
             else:
                 note='FALSE only through an index shift: the offset is %d but the claim counts the listed terms from 1. PROVED corrected form: replace a(n) by a(n-1), i.e. the g.f. at the stated point equals the right side.'%off
-        elif st=='FALSE': note='FALSE: certified values '+json.dumps(x['info'])
+        elif st=='FALSE': note='FALSE: certified values '+json.dumps(x['info'])+'. '+CORR.get(x['id'],'')
         if x['id'].startswith('A') and seq and seq in SKIP: note+=' (The entry %s itself already contains a proof of this evaluation; this constant entry still marks it as unproved.)'%seq
         m=x.get('method') or ''
         m2=m if len(m)>12 else GEN+(' '+json.dumps(x['info']) if isinstance(x['info'],dict) and st!='FALSE' or isinstance(x['info'],dict) and x['conv'].startswith('position') else '')

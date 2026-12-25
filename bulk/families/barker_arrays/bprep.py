@@ -2,7 +2,7 @@
 import json,sys,re,ast,collections
 from fractions import Fraction as Fr
 from math import comb
-S='/tmp/claude-0/s/009328173979/scratchpad'; sys.path.insert(0,S+'/tm')
+S='/workdir'; sys.path.insert(0,S+'/tm')
 _a=sys.argv; sys.argv=["x",S]; from prep import parse_rec; sys.argv=_a
 def trim(p):
     while p and p[-1]==0: p=p[:-1]

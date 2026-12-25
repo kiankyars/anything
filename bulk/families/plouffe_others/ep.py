@@ -125,7 +125,7 @@ def series(F,n):
         for i,x in enumerate(s): out[i+df]+=v*x
     return v0,out
 # ---------- entries
-ROOT='/tmp/claude-0/s/009328173979/scratchpad/oeis/seq/'
+ROOT='/workdir/oeis/seq/'
 def entry(a):
     L=open(ROOT+a[:4]+'/'+a+'.seq').read().split('\n')
     D={}

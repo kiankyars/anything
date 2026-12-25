@@ -124,7 +124,7 @@ static bool parseQPoly(string s,vector<array<i128,3>>&t){ string u; for(char c:s
   while(it!=u.cend()){ smatch m; if(!regex_search(it,u.cend(),m,rx,regex_constants::match_continuous)||m.length(0)==0) return false; bool hasC=m[2].matched||m[4].matched,hasN=m[6].matched; if((!hasC&&!hasN)||(!first&&m[1].length()==0)) return false; if((m[5].length()>0)!=(hasC&&hasN)) return false;
     i128 a=m[2].matched?stoll(m[2]):m[4].matched?stoll(m[4]):1,b=m[3].matched?stoll(m[3]):1; if(m[1]=="-") a=-a; t.push_back({a,b,hasN?(m[7].matched?stoll(m[7]):1):0}); it+=m.length(0); first=false; } return !t.empty(); }
 static bool fullReport(const Spec&s,Automaton A,const string&family,ostream&os){
-  ifstream f((getenv("OEIS_SEQ")?string(getenv("OEIS_SEQ")):string("/tmp/claude-0/s/009328173979/scratchpad/oeis/seq"))+"/"+s.id.substr(0,4)+"/"+s.id+".seq"); string l; vector<string> gfs; vector<QForm> qs; bool badLine=false; long headK=-1; string unread;
+  ifstream f((getenv("OEIS_SEQ")?string(getenv("OEIS_SEQ")):string("/workdir/oeis/seq"))+"/"+s.id.substr(0,4)+"/"+s.id+".seq"); string l; vector<string> gfs; vector<QForm> qs; bool badLine=false; long headK=-1; string unread;
   while(getline(f,l)){ if(l.rfind("%F",0)!=0) continue; string t=l.substr(min<size_t>(l.size(),11)); smatch m;
     if(regex_match(t,m,regex("Empirical g\\.f\\.: (.*?)\\.? ?- _[^_]+_.*"))){ gfs.push_back(m[1]); continue; }
     if(regex_match(t,m,regex("(?:Empirical )?for n mod (\\d+) = (\\d+): a\\(n\\) = (.*?)(?: for n ?> ?(\\d+))?[.;]?\\s*"))){ QForm q; q.m=stol(m[1]); q.r=stol(m[2]); q.K=m[4].matched?stol(m[4]):headK>=0?headK:0; q.text=t; if(!parseQPoly(m[3],q.t)) badLine=true,unread=t; else qs.push_back(q); continue; }

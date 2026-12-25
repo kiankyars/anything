@@ -2,7 +2,7 @@
 import json,re,sys,os
 from fractions import Fraction
 from math import gcd
-S='/tmp/claude-0/s/009328173979/scratchpad'; F=S+'/tm/fam/hardin_polynomials'
+S='/workdir'; F=S+'/tm/fam/hardin_polynomials'
 sys.path.insert(0,F); from runA import parse_rec,parse_poly
 from runB import phi,multQ,polyval
 def _load():

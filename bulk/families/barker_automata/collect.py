@@ -1,6 +1,6 @@
 # collect all entries: cellular-automaton names + unproved conjectures by Colin Barker (or marked Empirical)
 import json,re,collections
-S='/tmp/claude-0/s/009328173979/scratchpad'
+S='/workdir'
 out=open(S+'/tm/fam/barker_automata/entries.jsonl','w'); cnt=collections.Counter()
 for l in open(S+'/oeis/all.jsonl'):
     if 'automat' not in l or 'Barker' not in l: continue

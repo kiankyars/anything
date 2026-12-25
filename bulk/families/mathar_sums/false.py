@@ -2,7 +2,7 @@ import drive2
 from drive2 import *
 import gf
 ent=json.load(open('ent.json'))
-pool=[l.rstrip('\n').split('\t') for l in open('/tmp/claude-0/s/009328173979/scratchpad/pools/mathar.tsv')]
+pool=[l.rstrip('\n').split('\t') for l in open('/workdir/pools/mathar.tsv')]
 raw=json.load(open('raw.json'))
 op=drive2.parseP
 out=open('r9_false.jsonl','w')

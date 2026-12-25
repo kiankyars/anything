@@ -1,7 +1,7 @@
 # test the claims of the still open entries on many more terms than published: a failure is a proof that the claim is false
 from verify3 import *
 import subprocess
-OUT='/tmp/claude-0/s/009328173979/scratchpad/out/mass/barker_automata.jsonl'
+OUT='/workdir/out/mass/barker_automata.jsonl'
 ent={}
 for l in open(W+'entries.jsonl'): e=json.loads(l); ent[e['id']]=e
 for l in open(OUT):

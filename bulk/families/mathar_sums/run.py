@@ -1,7 +1,7 @@
 from drive import *
 import os
 ent=json.load(open('ent.json'))
-pool=[l.rstrip('\n').split('\t') for l in open('/tmp/claude-0/s/009328173979/scratchpad/pools/mathar.tsv')]
+pool=[l.rstrip('\n').split('\t') for l in open('/workdir/pools/mathar.tsv')]
 def work(idx,maxJ,tl):
     A,name,txt=pool[idx]; e=ent[A]
     if re.search(r'proof|proved|proven',txt,re.I): return dict(id=A,idx=idx,st='SKIP',why='already proved')

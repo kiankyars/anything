@@ -1,6 +1,6 @@
 import json,re,sys,collections
 from alg import *; from claims import *
-W='/tmp/claude-0/s/009328173979/scratchpad/tm/fam/barker_automata/'; OUT=W+'part1.jsonl'
+W='/workdir/tm/fam/barker_automata/'; OUT=W+'part1.jsonl'
 def load(f):
     d={}
     for l in open(W+f):

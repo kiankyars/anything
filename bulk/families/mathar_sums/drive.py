@@ -115,11 +115,41 @@ def getdef(e,tl=2.0):
             except Exception as ex: signal.setitimer(signal.ITIMER_REAL,0)
 def splitsum(t,cx,acc,fac=None,sign=1):
     pass
+def mergeL(L):
+    """add up similar summands (same range, same factorial slopes and powers) into one polynomial times one term"""
+    out=[]; groups={}
+    for r,h in L:
+        if r is None: out.append((r,h)); continue
+        h=constfix(h)
+        if h is None: continue
+        h=normf(h); h=constfix(h); ml={}
+        for (a,b,c),e in h.f.items(): ml.setdefault((a,b,1 if e>0 else -1),[]).extend([c]*abs(e))
+        key=(r[0],r[1],tuple(sorted((k,len(v)) for k,v in ml.items())),tuple(sorted(h.w.items())))
+        groups.setdefault(key,[]).append((r,h,{k:sorted(v) for k,v in ml.items()}))
+    for key,G in groups.items():
+        if len(G)==1: out.append((G[0][0],G[0][1])); continue
+        base={k:[(min if k[2]>0 else max)(g[2][k][i] for g in G) for i in range(n)] for k,n in key[2]}
+        rd=ONE; cons=()
+        for r,h,ml in G:
+            g=rd.gcd(h.rd); rd=rd*(h.rd//g); cons+=r[2]
+        P=[]
+        for r,h,ml in G:
+            p=bscal(h.p,rd//h.rd)
+            for k,v in base.items():
+                for c0,c in zip(v,ml[k]):
+                    for x in (range(c0+1,c+1) if k[2]>0 else range(c+1,c0+1)): p=bmul(p,bfac(k[0],k[1],x))
+            P=badd(P,p)
+        if not P: continue
+        f={}
+        for k,v in base.items():
+            for c in v: f[(k[0],k[1],c)]=f.get((k[0],k[1],c),0)+k[2]
+        out.append(((G[0][0][0],G[0][0][1],cons),HT(P,rd,{a:b for a,b in f.items() if b},G[0][1].w)))
+    return out
 def build(t,maxJ):
     """AST -> comps, plain; peels end terms of sums that violate the nonnegativity conditions"""
     cx=Ctx(); L=conv2(t,cx)
     comps=[]; plain=[]
-    # merge: group summands with equal range & cons -> try each separately
+    L=mergeL(L)
     for r,h in L:
         if r is None:
             c=plaincomp(h)

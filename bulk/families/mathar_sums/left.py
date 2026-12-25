@@ -1,8 +1,8 @@
 import json,glob
-pool=[l.rstrip('\n').split('\t') for l in open('/tmp/claude-0/s/009328173979/scratchpad/pools/mathar.tsv')]
+pool=[l.rstrip('\n').split('\t') for l in open('/workdir/pools/mathar.tsv')]
 done=set()
 for p in ('mathar_algebraic','mathar_sums'):
-    for l in open('/tmp/claude-0/s/009328173979/scratchpad/out/mass/%s.jsonl'%p):
+    for l in open('/workdir/out/mass/%s.jsonl'%p):
         x=json.loads(l)
         if x['status'] in('PROVED','FALSE'): done.add((x['id'],x['claim'][:70].strip()))
 ent=json.load(open('ent.json'))

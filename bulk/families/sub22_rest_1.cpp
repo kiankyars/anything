@@ -10,6 +10,13 @@
 // "new values 0..m introduced in row major order": every class of arrays under renaming of the values has exactly one such
 // array, so we count partitions of the cells into at most m+1 classes ("containing all values": exactly m+1 classes).
 //
+// USAGE (OUT = /workdir/out/mass/sub22_rest_1.jsonl, SL = ../../slices/sub22_rest_1)
+//   sub22_rest_1 SL.txt SL.names OUT 3 2            first pass, 547 of the 553 sequences a(n); with 15 instead of 3: also A203825 A205213 A206219 A207297
+//   sub22_rest_1 -fast SL.txt SL.names OUT 15 A205023 A205024     same proof, faster modular arithmetic (limit in CPU seconds)
+//   sub22_rest_1 -tables SL.txt OUT                 the five tables T(n,k), uniform proof in METHOD.md
+//   sub22_rest_1 -names < SL.names                  lists the names that are not understood;   -debug SL.names A-number: sizes
+//   gf.py: exact check of the "Empirical g.f." lines against the proved recurrences
+//
 // ENGINES
 //  LOCAL  : each subblock on its own must be allowed.  state = last row.
 //  SAME   : all subblocks have the same value v (the graph of neighbouring subblocks is connected, so "equal to all neighbours" is
@@ -260,6 +267,6 @@ int main(int argc,char**argv){
   auto specs=loadSpecs(argc>1?argv[1]:"/dev/null");
   // the engine's report() needs the scaled terms, so runAll gets a copy of the specs file in which "1/c the number of" is multiplied out
   if(argc>=6){ map<string,string> nm; { ifstream f(argv[2]); string l; while(getline(f,l)){ auto t=l.find('\t'); nm[l.substr(0,t)]=l.substr(t+1); } }
-    static string tmp=string("/tmp/claude-0/s/009328173979/scratchpad/tm/fam/sub22_rest_1/scaled_")+to_string(getpid())+".txt"; { ofstream f(tmp); for(auto&x:specs){ Prob P; if(!nm.count(x.first)||!parseName(nm[x.first],P)) continue; Spec s=scale(x.second,P.factor); f<<s.id<<'|'<<s.offset<<'|'; for(size_t i=0;i<s.terms.size();i++) f<<(i?",":"")<<s.terms[i]; f<<'|'; for(size_t i=0;i<s.claims.size();i++){ auto&c=s.claims[i]; f<<(i?";":"")<<c.N<<':'; for(size_t j=0;j<c.c.size();j++) f<<(j?",":"")<<c.c[j]; if(!c.vals.empty()){ f<<'@'; for(size_t j=0;j<c.vals.size();j++) f<<(j?",":"")<<c.vals[j].first<<'='<<c.vals[j].second; } } f<<"\n"; } }
+    static string tmp=string("/workdir/tm/fam/sub22_rest_1/scaled_")+to_string(getpid())+".txt"; { ofstream f(tmp); for(auto&x:specs){ Prob P; if(!nm.count(x.first)||!parseName(nm[x.first],P)) continue; Spec s=scale(x.second,P.factor); f<<s.id<<'|'<<s.offset<<'|'; for(size_t i=0;i<s.terms.size();i++) f<<(i?",":"")<<s.terms[i]; f<<'|'; for(size_t i=0;i<s.claims.size();i++){ auto&c=s.claims[i]; f<<(i?";":"")<<c.N<<':'; for(size_t j=0;j<c.c.size();j++) f<<(j?",":"")<<c.c[j]; if(!c.vals.empty()){ f<<'@'; for(size_t j=0;j<c.vals.size();j++) f<<(j?",":"")<<c.vals[j].first<<'='<<c.vals[j].second; } } f<<"\n"; } }
     argv[1]=(char*)tmp.c_str(); int rc=runAll(argc,argv,"sub22_rest_1",[](const Spec&,const string&name,Automaton&A)->bool{ Prob P; if(!parseName(name,P)) return false; return modelOf(P,A); }); unlink(tmp.c_str()); return rc; }
   return runAll(argc,argv,"sub22_rest_1",[](const Spec&,const string&,Automaton&){return false;}); }

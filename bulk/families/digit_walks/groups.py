@@ -1,5 +1,5 @@
 import json,re,collections
-P='/tmp/claude-0/s/009328173979/scratchpad/oeis/all.jsonl'
+P='/workdir/oeis/all.jsonl'
 C=collections.Counter(); ex={}; ids=collections.defaultdict(set)
 pat=re.compile(r'mpirical|onjectur|ppears that|ppears to|bservation|eems that')
 for line in open(P):

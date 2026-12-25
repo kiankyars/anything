@@ -7,10 +7,11 @@
 #include "../tm.hpp"
 struct St{ union{ unsigned char b[40]; u64 w[5]; }; St(){ memset(b,0,sizeof b);} bool operator==(const St&o)const{ return !memcmp(b,o.b,sizeof b);} };
 struct StH{ size_t operator()(const St&s)const{ u64 h=1469598103934665603ull; for(int i=0;i<5;i++){ h^=s.w[i]+0x9E3779B97F4A7C15ull+(h<<6); h*=0xBF58476D1CE4E5B9ull; h^=h>>31; } return h; } };
-typedef unordered_map<St,i64,StH> Mp;
+struct Mp{ vector<pair<St,i64>> v; void add(const St&s,i64 w){ if(v.size()<8){ for(auto&e:v) if(e.first==s){ e.second+=w; return; } } v.push_back({s,w}); }
+  void merge(){ if(v.size()<=8) return; sort(v.begin(),v.end(),[](const pair<St,i64>&a,const pair<St,i64>&b){ return memcmp(a.first.w,b.first.w,sizeof a.first.w)<0; }); size_t m=0; for(size_t i=0;i<v.size();i++){ if(m&&v[m-1].first==v[i].first) v[m-1].second+=v[i].second; else v[m++]=v[i]; } v.resize(m); } };
 // layout: b[0..8] cells of the last line (while a line is placed: new cells before pos, old cells from pos on); b[9..17] number stored per pair of positions (j-1,j), 255 = none yet
 // b[18],b[19] old cells at pos-1,pos-2; b[20] number of the left block in the new line; b[21] colours used so far; b[22] flag; b[23] tie bits / row comparison
-enum{C0=0,S0=9,CO1=18,CO2=19,LEFT=20,MU=21,FL=22,TIE=23,CMP=24}; const int NONE=255;
+enum{C0=0,S0=9,CO1=18,CO2=19,LEFT=20,MU=21,FL=22,TIE=23,CMP=24}; const int NONE=255,DEAD=254;
 struct Shape{ int K,q,f; bool T; string rest; };
 static string mulsmall(const string&s,int f){ string r; bool neg=!s.empty()&&s[0]=='-'; int c=0; for(int i=(int)s.size()-1;i>=(neg?1:0);i--){ int v=(s[i]-'0')*f+c; r+=char('0'+v%10); c=v/10; } while(c){ r+=char('0'+c%10); c/=10; } if(neg) r+='-'; reverse(r.begin(),r.end()); return r; }
 static bool parseName(string n,Shape&s){ n=regex_replace(n,regex(" X "),"X"); while(!n.empty()&&(n.back()=='.'||n.back()==' ')) n.pop_back(); smatch m; s.f=1;
@@ -22,14 +23,14 @@ template<class Place,class End> static Automaton lines(int K,int q,bool colour,P
   // colour=true: the rule depends only on equality of cells and only partitions into at most q classes are counted (new values introduced in order, any fixed scanning order gives the
   // same number). Cells are then renamed by first occurrence in the kept cells, b[MU]=number of values used so far; a value that is used but not kept is one of MU-dp interchangeable ones.
   auto canon=[=](St&s){ int mp[16],c=0; fill(mp,mp+16,-1); for(int i=0;i<K;i++){ int&x=mp[s.b[i]]; if(x<0) x=c++; s.b[i]=x; } for(int i:{(int)CO1,(int)CO2}) if(s.b[i]!=NONE){ int&x=mp[s.b[i]]; if(x<0) x=c++; s.b[i]=x; } };
-  auto line=[=](const St&from,bool first,Mp&out){ Mp cur,nx; { St s=from; s.b[CO1]=s.b[CO2]=NONE; s.b[LEFT]=NONE; cur[s]=1; }
-    for(int pos=0;pos<K;pos++){ nx.clear(); for(auto&e:cur){ if(!colour){ for(int v=0;v<q;v++){ St s=e.first; if(place(s,pos,v,first)) nx[s]+=e.second; } }
+  auto line=[=](const St&from,bool first,Mp&out){ Mp cur,nx; { St s=from; s.b[CO1]=s.b[CO2]=NONE; s.b[LEFT]=NONE; cur.add(s,1); }
+    for(int pos=0;pos<K;pos++){ nx.v.clear(); for(auto&e:cur.v){ if(!colour){ for(int v=0;v<q;v++){ St s=e.first; if(place(s,pos,v,first)) nx.add(s,e.second); } }
         else { const St&o=e.first; int seen=0; if(first){ for(int i=0;i<pos;i++) seen=max(seen,o.b[i]+1); } else { for(int i=0;i<K;i++) seen=max(seen,o.b[i]+1); for(int i:{(int)CO1,(int)CO2}) if(o.b[i]!=NONE) seen=max(seen,o.b[i]+1); }
-          for(int v=0;v<=seen;v++){ i64 w=1; int mu=o.b[MU]; if(v==seen){ i64 w1=mu-seen; if(w1>0){ St s=o; if(place(s,pos,v,first)){ if(!first) canon(s); nx[s]+=e.second*w1; } } if(mu>=q) continue; mu++; } St s=o; s.b[MU]=mu; if(place(s,pos,v,first)){ if(!first) canon(s); nx[s]+=e.second*w; } } } }
-      cur.swap(nx); }
-    for(auto&e:cur){ St s=e.first; s.b[CO1]=s.b[CO2]=0; s.b[LEFT]=0; endline(s); if(colour) canon(s); out[s]+=e.second; } };
-  Mp st; St z; for(int j=0;j<9;j++) z.b[S0+j]=NONE; line(z,true,st); vector<pair<St,i64>> starts(st.begin(),st.end());
-  return build<St,StH>(0,starts,[&](const St&k,auto emit){ Mp o; line(k,false,o); for(auto&e:o) emit(e.first,e.second); },fin,maxStates); }
+          for(int v=0;v<=seen;v++){ i64 w=1; int mu=o.b[MU]; if(v==seen){ i64 w1=mu-seen; if(w1>0){ St s=o; if(place(s,pos,v,first)){ if(!first) canon(s); nx.add(s,e.second*w1); } } if(mu>=q) continue; mu++; } St s=o; s.b[MU]=mu; if(place(s,pos,v,first)){ if(!first) canon(s); nx.add(s,e.second*w); } } } }
+      nx.merge(); swap(cur.v,nx.v); }
+    for(auto&e:cur.v){ St s=e.first; s.b[CO1]=s.b[CO2]=0; s.b[LEFT]=0; endline(s); if(colour) canon(s); out.add(s,e.second); } out.merge(); };
+  Mp st; St z; for(int j=0;j<9;j++) z.b[S0+j]=NONE; line(z,true,st); vector<pair<St,i64>> starts=st.v;
+  return build<St,StH>(0,starts,[&](const St&k,auto emit){ Mp o; line(k,false,o); for(auto&e:o.v) emit(e.first,e.second); },fin,maxStates); }
 static bool has(const string&s,const char*t){ return s.find(t)!=string::npos; }
 static int cwOf(int a,int b,int c,int d){ return (b>a)+(d>b)+(c>d)+(a>c); } static int eqOf(int a,int b,int c,int d){ return (a==b)+(b==d)+(d==c)+(c==a); }
 static int distinct4(int w,int x,int y,int z){ set<int> s{w,x,y,z}; return s.size(); }
@@ -92,28 +93,32 @@ static bool model22(const Shape&S,Automaton&A){ Rule R; if(!rule22(S,R)) return 
   return true; }
 // ---------- templates on 2X3 and 3X2 subblocks: numbers of cw, ccw, equal edges on the boundary (6 edges) of every 2X3 and every 3X2 subblock.
 // State: cells of the last line, and for each pair of neighbouring positions the partial count (reduced to what the rule needs) over the far edge and the two side edges of the block
-// that will be completed by the next line. A partial count from which no completion by 3 more edges satisfies the rule is dropped at once.
+// that will be completed by the next line. If no completion by 3 more edges can satisfy the rule, the array can end here but not go on: all such arrays share one final state (b[FL]=2, no successors).
 static bool model23(const Shape&S,Automaton&A){ const string&r=S.rest; smatch m; static const string P="with every 2X3 or 3X2 subblock having "; if(r.compare(0,P.size(),P)) return false; string t=r.substr(P.size()); bool colour=false; int K=S.K,q=S.q; bool T=S.T;
-  function<bool(int,int,int)> ok; function<int(int,int,int)> red; 
+  function<bool(int,int,int)> ok; function<int(int,int,int)> red; int sym=0; // sym&1: reflection of the line together with complement of the values keeps cw and ccw; sym&2: reflection alone exchanges cw and ccw (used when the rule is symmetric)
+
   if(regex_search(t,m,regex(", and new values 0\\.\\.(\\d+) introduced in row major order$"))){ if(stoi(m[1])!=q-1) return false; colour=true; t=m.prefix(); }
-  if(regex_match(t,m,regex("exactly (one|two|three) clockwise edge increases"))){ int k=word(m[1]); ok=[k](int w,int c,int e){ return w==k; }; red=[](int w,int c,int e){ return w; }; }
-  else if(regex_match(t,m,regex("exactly (one|two|three) counterclockwise and (one|two|three) clockwise edge increases"))){ int k=word(m[1]),l=word(m[2]); ok=[k,l](int w,int c,int e){ return w==l&&c==k; }; red=[](int w,int c,int e){ return w*8+c; }; }
+  if(regex_match(t,m,regex("exactly (one|two|three) clockwise edge increases"))){ int k=word(m[1]); sym=1; ok=[k](int w,int c,int e){ return w==k; }; red=[](int w,int c,int e){ return w; }; }
+  else if(regex_match(t,m,regex("exactly (one|two|three) counterclockwise and (one|two|three) clockwise edge increases"))){ int k=word(m[1]),l=word(m[2]); sym=k==l?3:1; ok=[k,l](int w,int c,int e){ return w==l&&c==k; }; red=[](int w,int c,int e){ return w*8+c; }; }
   else if(regex_match(t,m,regex("an (un)?equal number of clockwise and counterclockwise edge increases"))){ bool un=m[1].matched; ok=[un](int w,int c,int e){ return (w==c)!=un; }; red=[](int w,int c,int e){ return w-c+8; }; }
   else if(regex_match(t,m,regex("(exactly|no more than) (one|two|three|four) equal edges"))){ bool ex=m[1]=="exactly"; int k=word(m[2]); ok=[ex,k](int w,int c,int e){ return ex?e==k:e<=k; }; red=[](int w,int c,int e){ return e; }; }
   else return false;
   // tables indexed by (w,c,e) with w+c+e = 3 or 6; rep[] gives for a reduced partial value the list of completions allowed
   static bool full[256][4][4]; memset(full,0,sizeof full); static bool alive[256]; memset(alive,0,sizeof alive); for(int w=0;w<=3;w++)for(int c=0;w+c<=3;c++){ int e=3-w-c; int u=red(w,c,e); for(int w2=0;w2<=3;w2++)for(int c2=0;w2+c2<=3;c2++) if(ok(w+w2,c+c2,e+3-w2-c2)){ full[u][w2][c2]=true; alive[u]=true; } }
   // directions: for the shape (n+1) X K clockwise = far line left to right, right side downwards, new line right to left, left side upwards; for K X (n+1) the picture is reflected: cw and ccw change places.
-  A=lines(K,q,colour,[&](St&s,int pos,int v,bool first)->bool{ if(first){ s.b[pos]=v; return true; } int old=s.b[pos]; if(pos){ int ol=s.b[CO1],nl=s.b[pos-1];
+  A=lines(K,q,colour,[&](St&s,int pos,int v,bool first)->bool{ if(first){ s.b[pos]=v; return true; } if(s.b[FL]==2) return false; int old=s.b[pos]; if(pos){ int ol=s.b[CO1],nl=s.b[pos-1];
       { int u=s.b[S0+pos]; if(u!=NONE){ int w=(v>old)+(nl>v)+(ol>nl),c=(old>v)+(v>nl)+(nl>ol); if(T) swap(w,c); if(!full[u][w][c]) return false; } } // block of 3 lines X 2 positions finished: new sides and new edge
-      { int w=(old>ol)+(v>old)+(ol>nl),c=(ol>old)+(old>v)+(nl>ol); if(T) swap(w,c); int u=red(w,c,3-w-c); if(!alive[u]) return false; s.b[S0+pos]=u; }
+      { int w=(old>ol)+(v>old)+(ol>nl),c=(ol>old)+(old>v)+(nl>ol); if(T) swap(w,c); int u=red(w,c,3-w-c); s.b[S0+pos]=alive[u]?u:DEAD; }
       if(pos>=2){ int o2=s.b[CO2],n2=s.b[pos-2]; int w=(ol>o2)+(old>ol)+(v>old)+(nl>v)+(n2>nl)+(o2>n2),c=(o2>ol)+(ol>old)+(old>v)+(v>nl)+(nl>n2)+(n2>o2); if(T) swap(w,c); if(!ok(w,c,6-w-c)) return false; } }
-    s.b[CO2]=s.b[CO1]; s.b[CO1]=old; s.b[pos]=v; return true; },[](St&){},MAXS);
+    s.b[CO2]=s.b[CO1]; s.b[CO1]=old; s.b[pos]=v; return true; },[K,q,sym](St&s){ bool dead=false; for(int j=1;j<K;j++) dead|=s.b[S0+j]==DEAD; if(dead){ s=St(); s.b[FL]=2; return; }
+    if(sym){ // states that are images of each other under a symmetry of the rule have the same number of continuations: keep the smallest image
+      St best=s; for(int g=1;g<4;g++){ if((g&1)&&!(sym&1)) continue; if((g&2)&&!(sym&2)) continue; St t=s; if(g&1){ St o=t; for(int j=0;j<K;j++) t.b[j]=q-1-o.b[K-1-j]; for(int j=1;j<K;j++) t.b[S0+j]=o.b[S0+K-j]; }
+        if(g&2){ St o=t; for(int j=0;j<K;j++) t.b[j]=o.b[K-1-j]; for(int j=1;j<K;j++){ int u=o.b[S0+K-j]; t.b[S0+j]=u==NONE?NONE:(u%8)*8+u/8; } } if(memcmp(t.b,best.b,sizeof t.b)<0) best=t; } s=best; } },MAXS);
   return true; }
 // ---------- lexicographic templates: F(i,j) = a statistic of the 2X2 subblock (i,j); the rows of F and the columns of F are in lexicographic order.
 // State: cells of the last line, the last line of F, and for neighbouring positions one bit "the two lines of F in growth direction are equal so far".
 static bool modelLex(const Shape&S,Automaton&A){ const string&r=S.rest; smatch m; int K=S.K,q=S.q; bool T=S.T; string t=r; int colDir,rowDir; // +1 nondecreasing, -1 nonincreasing
-  if(regex_match(r,m,regex("with (.*) (?:in )?lexicographically nondecreasing (?:order )?columnwise and nonincreasing rowwise"))){ colDir=1; rowDir=-1; t=m[1]; } else if(regex_match(r,m,regex("with (.*) lexicographically nondecreasing rowwise and nonincreasing columnwise"))){ colDir=-1; rowDir=1; t=m[1]; } else return false;
+  if(regex_match(r,m,regex("with (.*?) (?:in )?lexicographically nondecreasing (?:order )?columnwise and nonincreasing rowwise"))){ colDir=1; rowDir=-1; t=m[1]; } else if(regex_match(r,m,regex("with (.*) lexicographically nondecreasing rowwise and nonincreasing columnwise"))){ colDir=-1; rowDir=1; t=m[1]; } else return false;
   function<int(int,int,int,int)> f; // x sorted
   if(t=="the difference between each 2X2 subblock maximum and minimum") f=[](int a,int b,int c,int d){ return d-a; }; else if(t=="the sum of each 2X2 subblock maximum and minimum") f=[](int a,int b,int c,int d){ return a+d; };
   else if(t=="the sum of each 2X2 subblock two median terms") f=[](int a,int b,int c,int d){ return b+c; }; else if(t=="the sum of each 2X2 subblock two extreme terms minus its two median terms") f=[](int a,int b,int c,int d){ return a+d-b-c+40; };
@@ -127,6 +132,18 @@ static bool modelLex(const Shape&S,Automaton&A){ const string&r=S.rest; smatch m
       s.b[S0+pos]=F; s.b[LEFT]=F; }
     s.b[CO1]=old; s.b[pos]=v; return true; },[](St&s){ s.b[CMP]=0; },MAXS);
   return true; }
-int main(int argc,char**argv){ return runAll(argc,argv,TAG,[](const Spec&s,const string&name,Automaton&A)->bool{ Shape S; if(!parseName(name,S)) return false;
+// ---------- images: n X K binary arrays I with I(i,j)=1 iff the 2X2 subblock (i,j) of some (n+1) X (K+1) binary array Y has strictly increasing rows and columns (lexicographically),
+// where the rows and the columns of Y are in lexicographically nondecreasing order. Different Y can give the same I, so the automaton must be made deterministic:
+// state = the set of all pairs (last row of Y, set of neighbouring columns of Y that are equal so far) that are possible for the rows of I seen so far. a(n) = number of paths; n0=0 (no row of I).
+static bool modelImage(const string&name,const Spec&s,Automaton&A){ smatch m; string n=regex_replace(name,regex(" X "),"X"); if(!regex_search(n,m,regex("^Number of nX(\\d+) binary arrays indicating whether each 2X2 subblock of a larger binary array has lexicographically increasing rows and columns, for some larger \\(n\\+1\\)X(\\d+) binary array with rows and columns of the latter in lexicographically nondecreasing order\\.?$"))) return false;
+  int K=stoi(m[1]),W=K+1; if(stoi(m[2])!=W||K>5) return false; typedef vector<int> V; auto bit=[&](int row,int j){ return row>>(W-1-j)&1; }; // column 0 = most significant bit, so row order = order of numbers
+  auto tie1=[&](int row,int tie,int&out){ out=0; for(int j=0;j<K;j++) if(tie>>j&1){ int a=bit(row,j),b=bit(row,j+1); if(a>b) return false; if(a==b) out|=1<<j; } return true; };
+  V st; for(int r=0;r<1<<W;r++){ int t; if(tie1(r,(1<<K)-1,t)) st.push_back(r<<K|t); } sort(st.begin(),st.end()); vector<pair<V,i64>> starts{{st,1}};
+  A=build<V,VecHash>(0,starts,[&](const V&S,auto emit){ map<int,V> to; for(int x:S){ int r=x>>K,tie=x&((1<<K)-1); for(int r2=r;r2<1<<W;r2++){ int t; if(!tie1(r2,tie,t)) continue; int I=0; for(int j=0;j<K;j++){ int a=bit(r,j),b=bit(r,j+1),c=bit(r2,j),d=bit(r2,j+1); if(2*a+b<2*c+d&&2*a+c<2*b+d) I|=1<<j; } to[I].push_back(r2<<K|t); } }
+    for(auto&e:to){ V&v=e.second; sort(v.begin(),v.end()); v.erase(unique(v.begin(),v.end()),v.end()); emit(v,1); } },[](const V&){ return (i64)1; },400000);
+  // a polynomial of degree 23 is fixed by 24 values, the data of A227087 have 23: the next value is computed here from the automaton (exactly, in 128 bits) and added to this private copy of the terms.
+  for(auto&c:s.claims) for(auto&v:c.vals) if(v.first==s.offset+(long)s.terms.size()&&A.size()){ vector<u128> x(A.size(),1),y(A.size()); for(long k=0;k<v.first;k++){ for(size_t i=0;i<A.size();i++){ y[i]=0; for(auto&e:A.M[i]) y[i]+=(u128)(u64)e.second*x[e.first]; } x.swap(y); } u128 z=0; for(size_t i=0;i<A.size();i++) z+=(u128)(u64)A.start[i]*x[i]; string t; do{ t+=char('0'+(int)(z%10)); z/=10; }while(z); reverse(t.begin(),t.end()); const_cast<Spec&>(s).terms.push_back(t); break; }
+  return true; }
+int main(int argc,char**argv){ return runAll(argc,argv,TAG,[](const Spec&s,const string&name,Automaton&A)->bool{ if(modelImage(name,s,A)) return true; Shape S; if(!parseName(name,S)) return false;
   if(S.f>1){ Spec&w=const_cast<Spec&>(s); for(auto&t:w.terms) t=mulsmall(t,S.f); for(auto&c:w.claims) for(auto&v:c.vals) v.second=mulsmall(v.second,S.f); } // forked child: private copy
   return model22(S,A)||model23(S,A)||modelLex(S,A); }); }

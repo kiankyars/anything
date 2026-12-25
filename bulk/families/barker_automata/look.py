@@ -1,5 +1,5 @@
 import json,collections
-W='/tmp/claude-0/s/009328173979/scratchpad/tm/fam/barker_automata/'
+W='/workdir/tm/fam/barker_automata/'
 def bm(s,p=1000003):
     C=[1];B=[1];L=0;m=1;b=1
     for n in range(len(s)):

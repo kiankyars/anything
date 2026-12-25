@@ -3,10 +3,10 @@ import json,re,sys
 from check import fam,lin,circ,F
 info=json.load(open('terms.json'))
 seq={}
-for l in open('/tmp/claude-0/s/009328173979/scratchpad/oeis/all.jsonl'):
+for l in open('/workdir/oeis/all.jsonl'):
     if l[2:9] in ('A002426','A005191','A025012','A025014'):
         a,t=json.loads(l); seq[a]=([int(x) for x in ''.join(t['S']+t.get('T',[])+t.get('U',[])).split(',') if x],int(t['O'][0].split(',')[0]))
-OUT='/tmp/claude-0/s/009328173979/scratchpad/out/mass/digit_walks.jsonl'
+OUT='/workdir/out/mass/digit_walks.jsonl'
 WIK='The entry links to a 2026 note by R. Wiktorowicz; its propositions concern recurrences in n for a fixed base and it does not prove this recursion in the base.'
 out=[]; st={}
 def norm(s): return re.sub(r'\s+','',s).rstrip('.')

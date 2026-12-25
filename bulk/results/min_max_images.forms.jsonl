@@ -1,0 +1,170 @@
+{"id":"A217268.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A217340.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A217450.x","family":"min_max_images","states_raw":8,"states":8,"terms_checked":30,"terms_matched":30,"claims":[{"claim":0,"order":4,"from":5,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A217451.x","family":"min_max_images","states_raw":34,"states":22,"terms_checked":23,"terms_matched":23,"claims":[{"claim":0,"order":9,"from":10,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A217958.x","family":"min_max_images","states_raw":8,"states":8,"terms_checked":22,"terms_matched":22,"claims":[{"claim":0,"order":4,"from":5,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A217959.x","family":"min_max_images","states_raw":20,"states":16,"terms_checked":18,"terms_matched":18,"claims":[{"claim":0,"order":5,"from":6,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A217978.x","family":"min_max_images","states_raw":23,"states":14,"terms_checked":25,"terms_matched":25,"claims":[{"claim":0,"order":7,"from":8,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A217995.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A218051.x","family":"min_max_images","states_raw":11,"states":11,"terms_checked":28,"terms_matched":28,"claims":[{"claim":0,"order":5,"from":6,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A218059.x","family":"min_max_images","states_raw":8,"states":7,"terms_checked":22,"terms_matched":22,"claims":[{"claim":0,"order":3,"from":4,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A218060.x","family":"min_max_images","states_raw":24,"states":19,"terms_checked":20,"terms_matched":20,"claims":[{"claim":0,"order":6,"from":8,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A218065.x","family":"min_max_images","states_raw":14,"states":14,"terms_checked":28,"terms_matched":28,"claims":[{"claim":0,"order":5,"from":6,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A218078.x","family":"min_max_images","states_raw":7,"states":7,"terms_checked":30,"terms_matched":30,"claims":[{"claim":0,"order":3,"from":4,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A218079.x","family":"min_max_images","states_raw":16,"states":13,"terms_checked":26,"terms_matched":26,"claims":[{"claim":0,"order":5,"from":7,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A218189.x","family":"min_max_images","states_raw":10,"states":7,"terms_checked":32,"terms_matched":32,"claims":[{"claim":0,"order":7,"from":8,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A218199.x","family":"min_max_images","states_raw":7,"states":5,"terms_checked":35,"terms_matched":35,"claims":[{"claim":0,"order":5,"from":6,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A218200.x","family":"min_max_images","states_raw":19,"states":9,"terms_checked":23,"terms_matched":23,"claims":[{"claim":0,"order":9,"from":10,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A218227.x","family":"min_max_images","states_raw":12,"states":9,"terms_checked":23,"terms_matched":23,"claims":[{"claim":0,"order":9,"from":10,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A218236.x","family":"min_max_images","states_raw":10,"states":7,"terms_checked":23,"terms_matched":23,"claims":[{"claim":0,"order":7,"from":8,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A218237.x","family":"min_max_images","states_raw":77,"states":7,"terms_checked":19,"terms_matched":19,"claims":[{"claim":0,"order":7,"from":8,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A218238.x","family":"min_max_images","status":"TIMEOUT"}
+{"id":"A218281.x","family":"min_max_images","states_raw":13,"states":9,"terms_checked":32,"terms_matched":32,"claims":[{"claim":0,"order":9,"from":10,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A218313.x","family":"min_max_images","states_raw":7,"states":5,"terms_checked":23,"terms_matched":23,"claims":[{"claim":0,"order":5,"from":6,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A218314.x","family":"min_max_images","states_raw":49,"states":5,"terms_checked":19,"terms_matched":19,"claims":[{"claim":0,"order":5,"from":6,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A218516.x","family":"min_max_images","states_raw":11,"states":11,"terms_checked":20,"terms_matched":20,"claims":[{"claim":0,"order":5,"from":6,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A218517.x","family":"min_max_images","states_raw":39,"states":28,"terms_checked":16,"terms_matched":16,"claims":[{"claim":0,"order":7,"from":8,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A218587.x","family":"min_max_images","states_raw":13,"states":6,"terms_checked":19,"terms_matched":19,"claims":[{"claim":0,"order":5,"from":6,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A218645.x","family":"min_max_images","states_raw":23,"states":17,"terms_checked":22,"terms_matched":22,"claims":[{"claim":0,"order":8,"from":9,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A218759.x","family":"min_max_images","states_raw":8,"states":8,"terms_checked":26,"terms_matched":26,"claims":[{"claim":0,"order":7,"from":8,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A218804.x","family":"min_max_images","states_raw":10,"states":7,"terms_checked":23,"terms_matched":23,"claims":[{"claim":0,"order":7,"from":8,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A218805.x","family":"min_max_images","states_raw":18,"states":8,"terms_checked":19,"terms_matched":19,"claims":[{"claim":0,"order":7,"from":8,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A218806.x","family":"min_max_images","states_raw":61,"states":9,"terms_checked":16,"terms_matched":16,"claims":[{"claim":0,"order":7,"from":8,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A218837.x","family":"min_max_images","states_raw":4,"states":4,"terms_checked":22,"terms_matched":22,"claims":[{"claim":0,"order":3,"from":4,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A218838.x","family":"min_max_images","states_raw":19,"states":12,"terms_checked":19,"terms_matched":19,"claims":[{"claim":0,"order":5,"from":7,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A218843.x","family":"min_max_images","states_raw":12,"states":12,"terms_checked":26,"terms_matched":26,"claims":[{"claim":0,"order":7,"from":10,"status":"PROVED","how":"defect vector is 0 after 2 steps","primes":2}],"status":"PROVED"}
+{"id":"A218892.x","family":"min_max_images","states_raw":13,"states":12,"terms_checked":23,"terms_matched":23,"claims":[{"claim":0,"order":5,"from":6,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A218898.x","family":"min_max_images","states_raw":7,"states":7,"terms_checked":29,"terms_matched":29,"claims":[{"claim":0,"order":5,"from":6,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A218997.x","family":"min_max_images","states_raw":8,"states":6,"terms_checked":20,"terms_matched":20,"claims":[{"claim":0,"order":5,"from":6,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A219003.x","family":"min_max_images","states_raw":5,"states":3,"terms_checked":24,"terms_matched":24,"claims":[{"claim":0,"order":3,"from":4,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A219004.x","family":"min_max_images","states_raw":61,"states":7,"terms_checked":20,"terms_matched":20,"claims":[{"claim":0,"order":6,"from":7,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A219100.x","family":"min_max_images","states_raw":6,"states":5,"terms_checked":24,"terms_matched":24,"claims":[{"claim":0,"order":5,"from":6,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A219129.x","family":"min_max_images","states_raw":17,"states":15,"terms_checked":24,"terms_matched":24,"claims":[{"claim":0,"order":8,"from":9,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A219136.x","family":"min_max_images","states_raw":6,"states":6,"terms_checked":26,"terms_matched":26,"claims":[{"claim":0,"order":6,"from":7,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A219137.x","family":"min_max_images","states_raw":9,"states":8,"terms_checked":22,"terms_matched":22,"claims":[{"claim":0,"order":8,"from":9,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A219143.x","family":"min_max_images","states_raw":5,"states":5,"terms_checked":29,"terms_matched":29,"claims":[{"claim":0,"order":4,"from":6,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A219150.x","family":"min_max_images","states_raw":6,"states":6,"terms_checked":30,"terms_matched":30,"claims":[{"claim":0,"order":5,"from":6,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A219151.x","family":"min_max_images","states_raw":19,"states":14,"terms_checked":24,"terms_matched":24,"claims":[{"claim":0,"order":10,"from":11,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A219398.x","family":"min_max_images","states_raw":12,"states":8,"terms_checked":26,"terms_matched":26,"claims":[{"claim":0,"order":7,"from":9,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A219405.x","family":"min_max_images","states_raw":5,"states":5,"terms_checked":20,"terms_matched":20,"claims":[{"claim":0,"order":3,"from":4,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A219406.x","family":"min_max_images","states_raw":12,"states":8,"terms_checked":17,"terms_matched":17,"claims":[{"claim":0,"order":6,"from":7,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A219411.x","family":"min_max_images","states_raw":8,"states":5,"terms_checked":24,"terms_matched":24,"claims":[{"claim":0,"order":5,"from":6,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A219422.x","family":"min_max_images","states_raw":9,"states":9,"terms_checked":26,"terms_matched":26,"claims":[{"claim":0,"order":6,"from":9,"status":"PROVED","how":"defect vector is 0 after 2 steps","primes":2}],"status":"PROVED"}
+{"id":"A220172.x","family":"min_max_images","states_raw":7,"states":7,"terms_checked":32,"terms_matched":32,"claims":[{"claim":0,"order":7,"from":8,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED","correction":"The generating function is right only after multiplying the printed fraction by x (the sequence starts at n = 1): Sum_{n>=1} a(n) x^(n-1) equals the printed expression."}
+{"id":"A220191.x","family":"min_max_images","states_raw":11,"states":10,"terms_checked":25,"terms_matched":25,"claims":[{"claim":0,"order":7,"from":11,"status":"PROVED","how":"defect vector is 0 after 3 steps","primes":2}],"status":"PROVED"}
+{"id":"A220213.x","family":"min_max_images","states_raw":11,"states":9,"terms_checked":25,"terms_matched":25,"claims":[{"claim":0,"order":9,"from":10,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A220227.x","family":"min_max_images","states_raw":11,"states":8,"terms_checked":26,"terms_matched":26,"claims":[{"claim":0,"order":8,"from":9,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A220255.x","family":"min_max_images","states_raw":23,"states":13,"terms_checked":24,"terms_matched":24,"claims":[{"claim":0,"order":9,"from":13,"status":"PROVED","how":"defect vector is 0 after 3 steps","primes":2}],"status":"PROVED"}
+{"id":"A220304.x","family":"min_max_images","states_raw":22,"states":16,"terms_checked":25,"terms_matched":25,"claims":[{"claim":0,"order":10,"from":11,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A220309.x","family":"min_max_images","states_raw":18,"states":11,"terms_checked":24,"terms_matched":24,"claims":[{"claim":0,"order":9,"from":11,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A220324.x","family":"min_max_images","states_raw":9,"states":5,"terms_checked":21,"terms_matched":21,"claims":[{"claim":0,"order":4,"from":5,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A220381.x","family":"min_max_images","states_raw":9,"states":6,"terms_checked":20,"terms_matched":20,"claims":[{"claim":0,"order":5,"from":6,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A220407.x","family":"min_max_images","states_raw":20,"states":17,"terms_checked":30,"terms_matched":30,"claims":[{"claim":0,"order":11,"from":12,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A220538.x","family":"min_max_images","states_raw":15,"states":15,"terms_checked":27,"terms_matched":27,"claims":[{"claim":0,"order":9,"from":13,"status":"PROVED","how":"defect vector is 0 after 3 steps","primes":2}],"status":"PROVED"}
+{"id":"A220542.x","family":"min_max_images","states_raw":26,"states":10,"terms_checked":23,"terms_matched":23,"claims":[{"claim":0,"order":5,"from":11,"status":"PROVED","how":"defect vector is 0 after 5 steps","primes":2}],"status":"PROVED"}
+{"id":"A220574.x","family":"min_max_images","states_raw":13,"states":6,"terms_checked":23,"terms_matched":23,"claims":[{"claim":0,"order":5,"from":7,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A220806.x","family":"min_max_images","states_raw":23,"states":7,"terms_checked":23,"terms_matched":23,"claims":[{"claim":0,"order":4,"from":5,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A220939.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A220971.x","family":"min_max_images","states_raw":10,"states":10,"terms_checked":28,"terms_matched":28,"claims":[{"claim":0,"order":7,"from":11,"status":"PROVED","how":"defect vector is 0 after 3 steps","primes":2}],"status":"PROVED"}
+{"id":"A220997.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221023.x","family":"min_max_images","status":"TIMEOUT"}
+{"id":"A221030.x","family":"min_max_images","states_raw":9,"states":7,"terms_checked":20,"terms_matched":20,"claims":[{"claim":0,"order":5,"from":6,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A221059.x","family":"min_max_images","states_raw":12,"states":6,"terms_checked":19,"terms_matched":19,"claims":[{"claim":0,"order":6,"from":7,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A221066.x","family":"min_max_images","states_raw":7,"states":5,"terms_checked":26,"terms_matched":26,"claims":[{"claim":0,"order":5,"from":6,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A221083.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221088.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221089.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221110.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221122.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221126.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221162.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221189.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221196.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221201.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221223.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221224.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221226.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221236.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221241.x","family":"min_max_images","status":"NO_MODEL","correction":"The generating function is right only after multiplying the printed fraction by x (the sequence starts at n = 1): Sum_{n>=1} a(n) x^(n-1) equals the printed expression."}
+{"id":"A221246.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221256.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221266.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221270.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221276.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221297.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221304.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221323.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221329.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221352.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221357.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221394.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221397.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221401.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221415.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221420.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221425.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221478.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221484.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221587.x","family":"min_max_images","states_raw":14,"states":8,"terms_checked":23,"terms_matched":23,"claims":[{"claim":0,"order":5,"from":9,"status":"PROVED","how":"defect vector is 0 after 3 steps","primes":2}],"status":"PROVED"}
+{"id":"A221604.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221610.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221633.x","family":"min_max_images","states_raw":21,"states":12,"terms_checked":23,"terms_matched":23,"claims":[{"claim":0,"order":9,"from":11,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A221652.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221667.x","family":"min_max_images","states_raw":7,"states":7,"terms_checked":23,"terms_matched":23,"claims":[{"claim":0,"order":7,"from":8,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A221673.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221687.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221689.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221694.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221732.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221737.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221756.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221757.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221769.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221777.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221795.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221796.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221801.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221821.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221853.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221883.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221891.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221894.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221899.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221933.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221938.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221992.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A221993.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A222015.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A222021.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A222022.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A222036.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A222090.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A222094.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A222121.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A222122.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A222123.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A222124.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A222125.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A222126.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A222160.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A222329.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A222330.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A222331.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A222332.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A222333.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A222341.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A222342.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A222381.x","family":"min_max_images","states_raw":7,"states":7,"terms_checked":26,"terms_matched":26,"claims":[{"claim":0,"order":7,"from":8,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A222382.x","family":"min_max_images","states_raw":11,"states":5,"terms_checked":19,"terms_matched":19,"claims":[{"claim":0,"order":5,"from":6,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A222431.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A222549.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A222550.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A228741.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A228742.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A228743.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A228980.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A229006.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A229314.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A229386.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A229432.x","family":"min_max_images","status":"NO_MODEL"}
+{"id":"A229514.x","family":"min_max_images","status":"NO_MODEL"}

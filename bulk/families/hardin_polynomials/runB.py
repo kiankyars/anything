@@ -1,7 +1,7 @@
 import json,re,sys,subprocess,os,time
 from fractions import Fraction
 from math import comb,ceil
-S='/tmp/claude-0/s/009328173979/scratchpad'; F=S+'/tm/fam/hardin_polynomials'
+S='/workdir'; F=S+'/tm/fam/hardin_polynomials'
 sys.path.insert(0,F); from runA import R,sp,W,polyval,parseclaims
 LT,EQ,GT=1,2,4; NE=5; LE=3; GE=6
 class P:

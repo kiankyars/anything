@@ -1,0 +1,366 @@
+A218349	Number of n X 3 binary arrays with every 0 a horizontal or vertical neighbor to some 1.
+A218350	Number of n X 4 binary arrays with every 0 a horizontal or vertical neighbor to some 1.
+A218420	Number of n X 2 binary arrays with every 0 a horizontal, vertical or antidiagonal neighbor to some 1.
+A218421	Number of n X 3 binary arrays with every 0 a horizontal, vertical or antidiagonal neighbor to some 1.
+A218422	Number of n X 4 binary arrays with every 0 a horizontal, vertical or antidiagonal neighbor to some 1.
+A219073	Number of n X 3 binary arrays with every 0 a horizontal, diagonal or antidiagonal neighbor to some 1.
+A219074	Number of n X 4 binary arrays with every 0 a horizontal, diagonal or antidiagonal neighbor to some 1.
+A219075	Number of n X 5 binary arrays with every 0 a horizontal, diagonal or antidiagonal neighbor to some 1.
+A219079	Number of 2 X n binary arrays with every 0 a horizontal, diagonal or antidiagonal neighbor to some 1.
+A219080	Number of 3 X n binary arrays with every 0 a horizontal, diagonal or antidiagonal neighbor to some 1.
+A219081	Number of 4 X n binary arrays with every 0 a horizontal, diagonal or antidiagonal neighbor to some 1.
+A219082	Number of 5 X n binary arrays with every 0 a horizontal, diagonal or antidiagonal neighbor to some 1.
+A220783	Agreement numbers: number of n X 2 arrays of the count of horizontal and vertical neighbors equal to the corresponding element in a random 0..3 n X 2 array.
+A221440	Number of n X 2 binary arrays with every 0 a horizontal or antidiagonal neighbor to some 1.
+A221441	Number of n X 3 binary arrays with every 0 a horizontal or antidiagonal neighbor to some 1.
+A221442	Number of n X 4 binary arrays with every 0 a horizontal or antidiagonal neighbor to some 1.
+A221443	Number of n X 5 binary arrays with every 0 a horizontal or antidiagonal neighbor to some 1.
+A221444	Number of n X 6 binary arrays with every 0 a horizontal or antidiagonal neighbor to some 1.
+A221447	Number of 2 X n binary arrays with every 0 a horizontal or antidiagonal neighbor to some 1.
+A221448	Number of 3 X n binary arrays with every 0 a horizontal or antidiagonal neighbor to some 1.
+A221449	Number of 4 X n binary arrays with every 0 a horizontal or antidiagonal neighbor to some 1.
+A223181	Rolling icosahedron footprints: number of n X 3 0..11 arrays starting with 0 where 0..11 label vertices of an icosahedron and every array movement to a horizontal, vertical or antidiagonal neighbor moves along an icosahedral edge.
+A223182	Rolling icosahedron footprints: number of n X 4 0..11 arrays starting with 0 where 0..11 label vertices of an icosahedron and every array movement to a horizontal, vertical or antidiagonal neighbor moves along an icosahedral edge.
+A223183	Rolling icosahedron footprints: number of nX5 0..11 arrays starting with 0 where 0..11 label vertices of an icosahedron and every array movement to a horizontal, vertical or antidiagonal neighbor moves along an icosahedral edge.
+A223184	Rolling icosahedron footprints: number of nX6 0..11 arrays starting with 0 where 0..11 label vertices of an icosahedron and every array movement to a horizontal, vertical or antidiagonal neighbor moves along an icosahedral edge.
+A223185	Rolling icosahedron footprints: number of nX7 0..11 arrays starting with 0 where 0..11 label vertices of an icosahedron and every array movement to a horizontal, vertical or antidiagonal neighbor moves along an icosahedral edge.
+A223197	Rolling cube footprints: number of n X 3 0..5 arrays starting with 0 where 0..5 label faces of a cube and every array movement to a horizontal or vertical neighbor moves across a corresponding cube edge.
+A223198	Rolling cube footprints: number of n X 4 0..5 arrays starting with 0 where 0..5 label faces of a cube and every array movement to a horizontal or vertical neighbor moves across a corresponding cube edge.
+A223199	Rolling cube footprints: number of n X 5 0..5 arrays starting with 0 where 0..5 label faces of a cube and every array movement to a horizontal or vertical neighbor moves across a corresponding cube edge.
+A223200	Rolling cube footprints: number of nX6 0..5 arrays starting with 0 where 0..5 label faces of a cube and every array movement to a horizontal or vertical neighbor moves across a corresponding cube edge.
+A223201	Rolling cube footprints: number of nX7 0..5 arrays starting with 0 where 0..5 label faces of a cube and every array movement to a horizontal or vertical neighbor moves across a corresponding cube edge.
+A223204	Rolling icosahedron face footprints: number of n X 3 0..19 arrays starting with 0 where 0..19 label faces of an icosahedron and every array movement to a horizontal or vertical neighbor moves across an icosahedral edge.
+A223205	Rolling icosahedron face footprints: number of n X 4 0..19 arrays starting with 0 where 0..19 label faces of an icosahedron and every array movement to a horizontal or vertical neighbor moves across an icosahedral edge.
+A223206	Rolling icosahedron face footprints: number of nX5 0..19 arrays starting with 0 where 0..19 label faces of an icosahedron and every array movement to a horizontal or vertical neighbor moves across an icosahedral edge.
+A223207	Rolling icosahedron face footprints: number of nX6 0..19 arrays starting with 0 where 0..19 label faces of an icosahedron and every array movement to a horizontal or vertical neighbor moves across an icosahedral edge.
+A223208	Rolling icosahedron face footprints: number of nX7 0..19 arrays starting with 0 where 0..19 label faces of an icosahedron and every array movement to a horizontal or vertical neighbor moves across an icosahedral edge.
+A223228	Rolling icosahedron footprints: number of n X 3 0..11 arrays starting with 0 where 0..11 label vertices of an icosahedron and every array movement to a horizontal, diagonal or antidiagonal neighbor moves along an icosahedral edge.
+A223229	Rolling icosahedron footprints: number of n X 4 0..11 arrays starting with 0 where 0..11 label vertices of an icosahedron and every array movement to a horizontal, diagonal or antidiagonal neighbor moves along an icosahedral edge.
+A223230	Rolling icosahedron footprints: number of n X 5 0..11 arrays starting with 0 where 0..11 label vertices of an icosahedron and every array movement to a horizontal, diagonal or antidiagonal neighbor moves along an icosahedral edge.
+A223231	Rolling icosahedron footprints: number of nX6 0..11 arrays starting with 0 where 0..11 label vertices of an icosahedron and every array movement to a horizontal, diagonal or antidiagonal neighbor moves along an icosahedral edge.
+A223234	Rolling icosahedron footprints: number of 2 X n 0..11 arrays starting with 0 where 0..11 label vertices of an icosahedron and every array movement to a horizontal, diagonal or antidiagonal neighbor moves along an icosahedral edge.
+A223235	Rolling icosahedron footprints: number of 3 X n 0..11 arrays starting with 0 where 0..11 label vertices of an icosahedron and every array movement to a horizontal, diagonal or antidiagonal neighbor moves along an icosahedral edge.
+A223236	Rolling icosahedron footprints: number of 4Xn 0..11 arrays starting with 0 where 0..11 label vertices of an icosahedron and every array movement to a horizontal, diagonal or antidiagonal neighbor moves along an icosahedral edge.
+A223258	Rolling icosahedron footprints: number of n X 3 0..11 arrays starting with 0 where 0..11 label vertices of an icosahedron and every array movement to a horizontal or vertical neighbor moves along an icosahedral edge.
+A223259	Rolling icosahedron footprints: number of nX4 0..11 arrays starting with 0 where 0..11 label vertices of an icosahedron and every array movement to a horizontal or vertical neighbor moves along an icosahedral edge.
+A223260	Rolling icosahedron footprints: number of nX5 0..11 arrays starting with 0 where 0..11 label vertices of an icosahedron and every array movement to a horizontal or vertical neighbor moves along an icosahedral edge.
+A223265	Rolling cube footprints: number of n X 4 0..5 arrays starting with 0 where 0..5 label faces of a cube and every array movement to a horizontal, diagonal or antidiagonal neighbor moves across a corresponding cube edge.
+A223266	Rolling cube footprints: number of n X 5 0..5 arrays starting with 0 where 0..5 label faces of a cube and every array movement to a horizontal, diagonal or antidiagonal neighbor moves across a corresponding cube edge.
+A223267	Rolling cube footprints: number of nX6 0..5 arrays starting with 0 where 0..5 label faces of a cube and every array movement to a horizontal, diagonal or antidiagonal neighbor moves across a corresponding cube edge.
+A223268	Rolling cube footprints: number of nX7 0..5 arrays starting with 0 where 0..5 label faces of a cube and every array movement to a horizontal, diagonal or antidiagonal neighbor moves across a corresponding cube edge.
+A223270	Rolling cube footprints: number of 2 X n 0..5 arrays starting with 0 where 0..5 label faces of a cube and every array movement to a horizontal, diagonal or antidiagonal neighbor moves across a corresponding cube edge.
+A223271	Rolling cube footprints: number of 3 X n 0..5 arrays starting with 0 where 0..5 label faces of a cube and every array movement to a horizontal, diagonal or antidiagonal neighbor moves across a corresponding cube edge.
+A223272	Rolling cube footprints: number of 4Xn 0..5 arrays starting with 0 where 0..5 label faces of a cube and every array movement to a horizontal, diagonal or antidiagonal neighbor moves across a corresponding cube edge.
+A223273	Rolling cube footprints: number of 5Xn 0..5 arrays starting with 0 where 0..5 label faces of a cube and every array movement to a horizontal, diagonal or antidiagonal neighbor moves across a corresponding cube edge.
+A223274	Rolling cube footprints: number of 6Xn 0..5 arrays starting with 0 where 0..5 label faces of a cube and every array movement to a horizontal, diagonal or antidiagonal neighbor moves across a corresponding cube edge.
+A223277	Rolling icosahedron face footprints: number of n X 3 0..19 arrays starting with 0 where 0..19 label faces of an icosahedron and every array movement to a horizontal, diagonal or antidiagonal neighbor moves across an icosahedral edge.
+A223278	Rolling icosahedron face footprints: number of n X 4 0..19 arrays starting with 0 where 0..19 label faces of an icosahedron and every array movement to a horizontal, diagonal or antidiagonal neighbor moves across an icosahedral edge.
+A223279	Rolling icosahedron face footprints: number of n X 5 0..19 arrays starting with 0 where 0..19 label faces of an icosahedron and every array movement to a horizontal, diagonal or antidiagonal neighbor moves across an icosahedral edge.
+A223280	Rolling icosahedron face footprints: number of nX6 0..19 arrays starting with 0 where 0..19 label faces of an icosahedron and every array movement to a horizontal, diagonal or antidiagonal neighbor moves across an icosahedral edge.
+A223281	Rolling icosahedron face footprints: number of nX7 0..19 arrays starting with 0 where 0..19 label faces of an icosahedron and every array movement to a horizontal, diagonal or antidiagonal neighbor moves across an icosahedral edge.
+A223283	Rolling icosahedron face footprints: number of 2 X n 0..19 arrays starting with 0 where 0..19 label faces of an icosahedron and every array movement to a horizontal, diagonal or antidiagonal neighbor moves across an icosahedral edge.
+A223284	Rolling icosahedron face footprints: number of 3 X n 0..19 arrays starting with 0 where 0..19 label faces of an icosahedron and every array movement to a horizontal, diagonal or antidiagonal neighbor moves across an icosahedral edge.
+A223285	Rolling icosahedron face footprints: number of 4 X n 0..19 arrays starting with 0 where 0..19 label faces of an icosahedron and every array movement to a horizontal, diagonal or antidiagonal neighbor moves across an icosahedral edge.
+A223286	Rolling icosahedron face footprints: number of 5Xn 0..19 arrays starting with 0 where 0..19 label faces of an icosahedron and every array movement to a horizontal, diagonal or antidiagonal neighbor moves across an icosahedral edge.
+A223287	Rolling icosahedron face footprints: number of 6 X n 0..19 arrays starting with 0 where 0..19 label faces of an icosahedron and every array movement to a horizontal, diagonal or antidiagonal neighbor moves across an icosahedral edge.
+A223318	Rolling icosahedron footprints: number of n X 5 0..11 arrays starting with 0 where 0..11 label vertices of an icosahedron and every array movement to a horizontal or antidiagonal neighbor moves along an icosahedral edge.
+A223319	Rolling icosahedron footprints: number of n X 6 0..11 arrays starting with 0 where 0..11 label vertices of an icosahedron and every array movement to a horizontal or antidiagonal neighbor moves along an icosahedral edge.
+A223320	Rolling icosahedron footprints: number of nX7 0..11 arrays starting with 0 where 0..11 label vertices of an icosahedron and every array movement to a horizontal or antidiagonal neighbor moves along an icosahedral edge.
+A223322	Rolling icosahedron footprints: number of 2 X n 0..11 arrays starting with 0 where 0..11 label vertices of an icosahedron and every array movement to a horizontal or antidiagonal neighbor moves along an icosahedral edge.
+A223323	Rolling icosahedron footprints: number of 3 X n 0..11 arrays starting with 0 where 0..11 label vertices of an icosahedron and every array movement to a horizontal or antidiagonal neighbor moves along an icosahedral edge.
+A223324	Rolling icosahedron footprints: number of 4Xn 0..11 arrays starting with 0 where 0..11 label vertices of an icosahedron and every array movement to a horizontal or antidiagonal neighbor moves along an icosahedral edge.
+A223325	Rolling icosahedron footprints: number of 5Xn 0..11 arrays starting with 0 where 0..11 label vertices of an icosahedron and every array movement to a horizontal or antidiagonal neighbor moves along an icosahedral edge.
+A223328	Rolling cube footprints: number of n X 5 0..7 arrays starting with 0 where 0..7 label vertices of a cube and every array movement to a horizontal or antidiagonal neighbor moves along a corresponding cube edge.
+A223329	Rolling cube footprints: number of n X 6 0..7 arrays starting with 0 where 0..7 label vertices of a cube and every array movement to a horizontal or antidiagonal neighbor moves along a corresponding cube edge.
+A223330	Rolling cube footprints: number of nX7 0..7 arrays starting with 0 where 0..7 label vertices of a cube and every array movement to a horizontal or antidiagonal neighbor moves along a corresponding cube edge.
+A223332	Rolling cube footprints: number of 3 X n 0..7 arrays starting with 0 where 0..7 label vertices of a cube and every array movement to a horizontal or antidiagonal neighbor moves along a corresponding cube edge.
+A223333	Rolling cube footprints: number of 4 X n 0..7 arrays starting with 0 where 0..7 label vertices of a cube and every array movement to a horizontal or antidiagonal neighbor moves along a corresponding cube edge.
+A223334	Rolling cube footprints: number of 5Xn 0..7 arrays starting with 0 where 0..7 label vertices of a cube and every array movement to a horizontal or antidiagonal neighbor moves along a corresponding cube edge.
+A223335	Rolling cube footprints: number of 6 X n 0..7 arrays starting with 0 where 0..7 label vertices of a cube and every array movement to a horizontal or antidiagonal neighbor moves along a corresponding cube edge.
+A223336	Rolling cube footprints: number of 7Xn 0..7 arrays starting with 0 where 0..7 label vertices of a cube and every array movement to a horizontal or antidiagonal neighbor moves along a corresponding cube edge.
+A223354	Rolling cube footprints: number of n X 5 0..5 arrays starting with 0 where 0..5 label faces of a cube and every array movement to a horizontal or antidiagonal neighbor moves across a corresponding cube edge.
+A223355	Rolling cube footprints: number of n X 6 0..5 arrays starting with 0 where 0..5 label faces of a cube and every array movement to a horizontal or antidiagonal neighbor moves across a corresponding cube edge.
+A223356	Rolling cube footprints: number of nX7 0..5 arrays starting with 0 where 0..5 label faces of a cube and every array movement to a horizontal or antidiagonal neighbor moves across a corresponding cube edge.
+A223358	Rolling cube footprints: number of 3 X n 0..5 arrays starting with 0 where 0..5 label faces of a cube and every array movement to a horizontal or antidiagonal neighbor moves across a corresponding cube edge.
+A223359	Rolling cube footprints: number of 4 X n 0..5 arrays starting with 0 where 0..5 label faces of a cube and every array movement to a horizontal or antidiagonal neighbor moves across a corresponding cube edge.
+A223360	Rolling cube footprints: number of 5Xn 0..5 arrays starting with 0 where 0..5 label faces of a cube and every array movement to a horizontal or antidiagonal neighbor moves across a corresponding cube edge.
+A223361	Rolling cube footprints: number of 6Xn 0..5 arrays starting with 0 where 0..5 label faces of a cube and every array movement to a horizontal or antidiagonal neighbor moves across a corresponding cube edge.
+A223362	Rolling cube footprints: number of 7Xn 0..5 arrays starting with 0 where 0..5 label faces of a cube and every array movement to a horizontal or antidiagonal neighbor moves across a corresponding cube edge.
+A223477	Rolling icosahedron face footprints: number of n X 5 0..19 arrays starting with 0 where 0..19 label faces of an icosahedron and every array movement to a horizontal or antidiagonal neighbor moves across an icosahedral edge.
+A223478	Rolling icosahedron face footprints: number of n X 6 0..19 arrays starting with 0 where 0..19 label faces of an icosahedron and every array movement to a horizontal or antidiagonal neighbor moves across an icosahedral edge.
+A223479	Rolling icosahedron face footprints: number of nX7 0..19 arrays starting with 0 where 0..19 label faces of an icosahedron and every array movement to a horizontal or antidiagonal neighbor moves across an icosahedral edge.
+A223481	Rolling icosahedron face footprints: number of 3 X n 0..19 arrays starting with 0 where 0..19 label faces of an icosahedron and every array movement to a horizontal or antidiagonal neighbor moves across an icosahedral edge.
+A223482	Rolling icosahedron face footprints: number of 4 X n 0..19 arrays starting with 0 where 0..19 label faces of an icosahedron and every array movement to a horizontal or antidiagonal neighbor moves across an icosahedral edge.
+A223483	Rolling icosahedron face footprints: number of 5Xn 0..19 arrays starting with 0 where 0..19 label faces of an icosahedron and every array movement to a horizontal or antidiagonal neighbor moves across an icosahedral edge.
+A223484	Rolling icosahedron face footprints: number of 6 X n 0..19 arrays starting with 0 where 0..19 label faces of an icosahedron and every array movement to a horizontal or antidiagonal neighbor moves across an icosahedral edge.
+A223615	Number of n X 3 0..1 arrays with rows and columns unimodal.
+A223616	Number of n X 4 0..1 arrays with rows and columns unimodal.
+A223617	Number of n X 5 0..1 arrays with rows and columns unimodal.
+A223618	Number of nX6 0..1 arrays with rows and columns unimodal.
+A223619	Number of nX7 0..1 arrays with rows and columns unimodal.
+A223632	Number of n X 3 0..1 arrays with rows, antidiagonals and columns unimodal.
+A223633	Number of n X 4 0..1 arrays with rows, antidiagonals and columns unimodal.
+A223635	Number of nX6 0..1 arrays with rows, antidiagonals and columns unimodal.
+A223636	Number of nX7 0..1 arrays with rows, antidiagonals and columns unimodal.
+A223639	Number of n X 3 0..1 arrays with rows, columns, diagonals and antidiagonals unimodal.
+A223640	Number of n X 4 0..1 arrays with rows, columns, diagonals and antidiagonals unimodal.
+A223641	Number of nX5 0..1 arrays with rows, columns, diagonals and antidiagonals unimodal.
+A223642	Number of nX6 0..1 arrays with rows, columns, diagonals and antidiagonals unimodal.
+A223643	Number of nX7 0..1 arrays with rows, columns, diagonals and antidiagonals unimodal.
+A223660	Number of nX2 0..3 arrays with row sums unimodal and column sums inverted unimodal.
+A223665	Number of nX4 0..1 arrays with rows, diagonals and antidiagonals unimodal.
+A223666	Number of nX5 0..1 arrays with rows, diagonals and antidiagonals unimodal.
+A223670	Number of 3 X n 0..1 arrays with rows, diagonals and antidiagonals unimodal.
+A223671	Number of 4Xn 0..1 arrays with rows, diagonals and antidiagonals unimodal.
+A223672	Number of 5 X n 0..1 arrays with rows, diagonals and antidiagonals unimodal.
+A223673	Number of 6Xn 0..1 arrays with rows, diagonals and antidiagonals unimodal.
+A223676	Number of nX4 0..1 arrays with rows and antidiagonals unimodal.
+A223677	Number of nX5 0..1 arrays with rows and antidiagonals unimodal.
+A223678	Number of nX6 0..1 arrays with rows and antidiagonals unimodal.
+A223679	Number of nX7 0..1 arrays with rows and antidiagonals unimodal.
+A223681	Number of 3 X n 0..1 arrays with rows and antidiagonals unimodal.
+A223682	Number of 4 X n 0..1 arrays with rows and antidiagonals unimodal.
+A223683	Number of 5Xn 0..1 arrays with rows and antidiagonals unimodal.
+A223684	Number of 6Xn 0..1 arrays with rows and antidiagonals unimodal.
+A223685	Number of 7Xn 0..1 arrays with rows and antidiagonals unimodal.
+A223711	Number of n X 2 0..1 arrays with row sums and column sums unimodal.
+A223719	Number of n X 2 0..2 arrays with rows, antidiagonals and columns unimodal.
+A223720	Number of n X 3 0..2 arrays with rows, antidiagonals and columns unimodal.
+A223721	Number of nX4 0..2 arrays with rows, antidiagonals and columns unimodal.
+A223722	Number of nX5 0..2 arrays with rows, antidiagonals and columns unimodal.
+A223723	Number of nX6 0..2 arrays with rows, antidiagonals and columns unimodal.
+A223737	Number of nX3 0..2 arrays with rows, columns, diagonals and antidiagonals unimodal.
+A223738	Number of n X 4 0..2 arrays with rows, columns, diagonals and antidiagonals unimodal.
+A223739	Number of nX5 0..2 arrays with rows, columns, diagonals and antidiagonals unimodal.
+A223740	Number of nX6 0..2 arrays with rows, columns, diagonals and antidiagonals unimodal.
+A223756	Number of n X 2 0..3 arrays with rows, antidiagonals and columns unimodal.
+A223757	Number of nX3 0..3 arrays with rows, antidiagonals and columns unimodal.
+A223758	Number of nX4 0..3 arrays with rows, antidiagonals and columns unimodal.
+A223759	Number of nX5 0..3 arrays with rows, antidiagonals and columns unimodal.
+A223784	Number of n X 3 0..2 arrays with rows, diagonals and antidiagonals unimodal.
+A223785	Number of nX4 0..2 arrays with rows, diagonals and antidiagonals unimodal.
+A223790	Number of 3 X n 0..2 arrays with rows, diagonals and antidiagonals unimodal.
+A223791	Number of 4Xn 0..2 arrays with rows, diagonals and antidiagonals unimodal.
+A223792	Number of 5Xn 0..2 arrays with rows, diagonals and antidiagonals unimodal.
+A223796	Number of nX3 0..3 arrays with rows and antidiagonals unimodal.
+A223797	Number of nX4 0..3 arrays with rows and antidiagonals unimodal.
+A223802	Number of 3Xn 0..3 arrays with rows and antidiagonals unimodal.
+A223803	Number of 4Xn 0..3 arrays with rows and antidiagonals unimodal.
+A223804	Number of 5Xn 0..3 arrays with rows and antidiagonals unimodal.
+A223805	Number of 6Xn 0..3 arrays with rows and antidiagonals unimodal.
+A223807	Number of nX3 0..3 arrays with rows, columns, diagonals and antidiagonals unimodal.
+A223808	Number of nX4 0..3 arrays with rows, columns, diagonals and antidiagonals unimodal.
+A223809	Number of nX5 0..3 arrays with rows, columns, diagonals and antidiagonals unimodal.
+A223826	Number of nX3 0..2 arrays with rows and columns unimodal.
+A223827	Number of n X 4 0..2 arrays with rows and columns unimodal.
+A223828	Number of nX5 0..2 arrays with rows and columns unimodal.
+A223829	Number of nX6 0..2 arrays with rows and columns unimodal.
+A223830	Number of nX7 0..2 arrays with rows and columns unimodal.
+A223845	Number of nX3 0..3 arrays with rows and columns unimodal.
+A223846	Number of nX4 0..3 arrays with rows and columns unimodal.
+A223847	Number of nX5 0..3 arrays with rows and columns unimodal.
+A223871	Number of n X 3 0..3 arrays with rows, diagonals and antidiagonals unimodal.
+A223877	Number of 3Xn 0..3 arrays with rows, diagonals and antidiagonals unimodal.
+A223882	Number of n X 2 0..2 arrays with row sums unimodal and column sums inverted unimodal.
+A223970	Number of n X 3 0..2 arrays with rows and antidiagonals unimodal.
+A223971	Number of nX4 0..2 arrays with rows and antidiagonals unimodal.
+A223976	Number of 3Xn 0..2 arrays with rows and antidiagonals unimodal.
+A223977	Number of 4Xn 0..2 arrays with rows and antidiagonals unimodal.
+A223978	Number of 5Xn 0..2 arrays with rows and antidiagonals unimodal.
+A228385	Number of n X 3 binary arrays with top left value 1 and no two ones adjacent horizontally or vertically.
+A228386	Number of n X 4 binary arrays with top left value 1 and no two ones adjacent horizontally or vertically.
+A228387	Number of nX5 binary arrays with top left value 1 and no two ones adjacent horizontally or vertically.
+A228388	Number of nX6 binary arrays with top left value 1 and no two ones adjacent horizontally or vertically.
+A228389	Number of n X 7 binary arrays with top left value 1 and no two 1's adjacent horizontally or vertically.
+A228479	Number of n X 5 binary arrays with top left value 1 and no two ones adjacent horizontally, vertically or antidiagonally.
+A228501	Number of n X 3 binary arrays with top left value 1 and no two ones adjacent horizontally, vertically, diagonally or antidiagonally.
+A228502	Number of n X 4 binary arrays with top left value 1 and no two ones adjacent horizontally, vertically, diagonally or antidiagonally.
+A228503	Number of nX5 binary arrays with top left value 1 and no two ones adjacent horizontally, vertically, diagonally or antidiagonally.
+A228504	Number of n X 6 binary arrays with top left value 1 and no two ones adjacent horizontally, vertically, diagonally or antidiagonally.
+A228505	Number of nX7 binary arrays with top left value 1 and no two ones adjacent horizontally, vertically, diagonally or antidiagonally.
+A228655	Number of nX3 binary arrays with top left value 1 and no two ones adjacent horizontally, diagonally or antidiagonally.
+A228656	Number of nX4 binary arrays with top left value 1 and no two ones adjacent horizontally, diagonally or antidiagonally.
+A228657	Number of n X 5 binary arrays with top left value 1 and no two ones adjacent horizontally, diagonally or antidiagonally.
+A228658	Number of n X 6 binary arrays with top left value 1 and no two ones adjacent horizontally, diagonally or antidiagonally.
+A228659	Number of nX7 binary arrays with top left value 1 and no two ones adjacent horizontally, diagonally or antidiagonally.
+A228662	Number of 3 X n binary arrays with top left value 1 and no two ones adjacent horizontally, diagonally or antidiagonally.
+A228663	Number of 4 X n binary arrays with top left value 1 and no two ones adjacent horizontally, diagonally or antidiagonally.
+A228664	Number of 5 X n binary arrays with top left value 1 and no two ones adjacent horizontally, diagonally or antidiagonally.
+A228665	Number of 6 X n binary arrays with top left value 1 and no two ones adjacent horizontally, diagonally or antidiagonally.
+A228666	Number of 7 X n binary arrays with top left value 1 and no two ones adjacent horizontally, diagonally or antidiagonally.
+A228678	Number of nX3 binary arrays with no two ones adjacent horizontally, diagonally or antidiagonally.
+A228679	Number of nX4 binary arrays with no two ones adjacent horizontally, diagonally or antidiagonally.
+A228680	Number of n X 5 binary arrays with no two ones adjacent horizontally, diagonally or antidiagonally.
+A228681	Number of n X 6 binary arrays with no two ones adjacent horizontally, diagonally or antidiagonally.
+A228682	Number of nX7 binary arrays with no two ones adjacent horizontally, diagonally or antidiagonally.
+A228684	Number of 3 X n binary arrays with no two ones adjacent horizontally, diagonally or antidiagonally.
+A228685	Number of 4 X n binary arrays with no two ones adjacent horizontally, diagonally or antidiagonally.
+A228686	Number of 5 X n binary arrays with no two ones adjacent horizontally, diagonally or antidiagonally.
+A228687	Number of 6Xn binary arrays with no two ones adjacent horizontally, diagonally or antidiagonally.
+A228688	Number of 7Xn binary arrays with no two ones adjacent horizontally, diagonally or antidiagonally.
+A228750	Number of n X 4 binary arrays with top left element equal to 1 and no two ones adjacent horizontally or antidiagonally.
+A228751	Number of n X 5 binary arrays with top left element equal to 1 and no two ones adjacent horizontally or antidiagonally.
+A228752	Number of n X 6 binary arrays with top left element equal to 1 and no two ones adjacent horizontally or antidiagonally.
+A228753	Number of nX7 binary arrays with top left element equal to 1 and no two ones adjacent horizontally or antidiagonally.
+A228755	Number of 3 X n binary arrays with top left element equal to 1 and no two ones adjacent horizontally or antidiagonally.
+A228756	Number of 4 X n binary arrays with top left element equal to 1 and no two ones adjacent horizontally or antidiagonally.
+A228757	Number of 5Xn binary arrays with top left element equal to 1 and no two ones adjacent horizontally or antidiagonally.
+A228758	Number of 6Xn binary arrays with top left element equal to 1 and no two ones adjacent horizontally or antidiagonally.
+A228759	Number of 7Xn binary arrays with top left element equal to 1 and no two ones adjacent horizontally or antidiagonally.
+A228791	Number of n X 3 binary arrays with top left element equal to 1 and no two ones adjacent horizontally or nw-se.
+A228792	Number of n X 4 binary arrays with top left element equal to 1 and no two ones adjacent horizontally or nw-se.
+A228793	Number of n X 5 binary arrays with top left element equal to 1 and no two ones adjacent horizontally or nw-se.
+A228794	Number of n X 6 binary arrays with top left element equal to 1 and no two ones adjacent horizontally or nw-se.
+A228795	Number of nX7 binary arrays with top left element equal to 1 and no two ones adjacent horizontally or nw-se.
+A228797	Number of 2 X n binary arrays with top left element equal to 1 and no two ones adjacent horizontally or nw-se.
+A228798	Number of 3 X n binary arrays with top left element equal to 1 and no two ones adjacent horizontally or nw-se.
+A228799	Number of 4 X n binary arrays with top left element equal to 1 and no two ones adjacent horizontally or nw-se.
+A228800	Number of 5Xn binary arrays with top left element equal to 1 and no two ones adjacent horizontally or nw-se.
+A228801	Number of 6Xn binary arrays with top left element equal to 1 and no two ones adjacent horizontally or nw-se.
+A228802	Number of 7Xn binary arrays with top left element equal to 1 and no two ones adjacent horizontally or nw-se.
+A229397	Number of n X 3 0..2 arrays with top left element 0, horizontal differences mod 3 never 1, vertical differences mod 3 never -1, and antidiagonal differences never 0.
+A229398	Number of n X 4 0..2 arrays with top left element 0, horizontal differences mod 3 never 1, vertical differences mod 3 never -1, and antidiagonal differences never 0.
+A229399	Number of n X 5 0..2 arrays with top left element 0, horizontal differences mod 3 never 1, vertical differences mod 3 never -1, and antidiagonal differences never 0.
+A229400	Number of n X 6 0..2 arrays with top left element 0, horizontal differences mod 3 never 1, vertical differences mod 3 never -1, and antidiagonal differences never 0.
+A234753	Number of (n+1) X (1+1) 0..3 arrays with 2 X 2 edge jumps all no more than +1 in one of the clockwise or counterclockwise directions or both.
+A234754	Number of (n+1)X(2+1) 0..3 arrays with 2X2 edge jumps all no more than +1 in one of the clockwise or counterclockwise directions or both.
+A234762	Number of (n+1) X (1+1) 0..3 arrays with 2 X 2 edge jumps all no more than +1 in one of the clockwise or counterclockwise directions but not both.
+A234763	Number of (n+1)X(2+1) 0..3 arrays with 2X2 edge jumps all no more than +1 in one of the clockwise or counterclockwise directions but not both.
+A234764	Number of (n+1)X(3+1) 0..3 arrays with 2X2 edge jumps all no more than +1 in one of the clockwise or counterclockwise directions but not both.
+A234770	Number of (n+1) X (1+1) 0..4 arrays with 2 X 2 edge jumps all no more than +1 in one of the clockwise or counterclockwise directions but not both.
+A234771	Number of (n+1)X(2+1) 0..4 arrays with 2X2 edge jumps all no more than +1 in one of the clockwise or counterclockwise directions but not both.
+A235216	Number of (n+1) X (1+1) 0..2 arrays with 2 X 2 edge jumps all no more than +1 in one of the clockwise or counterclockwise directions or both.
+A235217	Number of (n+1)X(2+1) 0..2 arrays with 2X2 edge jumps all no more than +1 in one of the clockwise or counterclockwise directions or both.
+A235218	Number of (n+1)X(3+1) 0..2 arrays with 2X2 edge jumps all no more than +1 in one of the clockwise or counterclockwise directions or both.
+A238991	Number of n X 2 0..3 arrays with no element equal to two plus the sum of elements to its left or two plus the sum of the sum of elements above it, modulo 4.
+A238992	Number of nX3 0..3 arrays with no element equal to two plus the sum of elements to its left or two plus the sum of the sum of elements above it, modulo 4.
+A242525	Number of cyclic arrangements of S={1,2,...,n} such that the difference between any two neighbors is at most 3.
+A242526	Number of cyclic arrangements of S={1,2,...,n} such that the difference between any two neighbors is at most 4.
+A259709	a(n) = A259708(n,n-1).
+A262236	Number of (n+3) X (1+3) 0..1 arrays with each row and column divisible by 11, read as a binary number with top and left being the most significant bits.
+A262237	Number of (n+3)X(2+3) 0..1 arrays with each row and column divisible by 11, read as a binary number with top and left being the most significant bits.
+A262267	Number of (n+2) X (1+2) 0..1 arrays with each row and column divisible by 5, read as a binary number with top and left being the most significant bits.
+A262268	Number of (n+2) X (2+2) 0..1 arrays with each row and column divisible by 5, read as a binary number with top and left being the most significant bits.
+A262269	Number of (n+2)X(3+2) 0..1 arrays with each row and column divisible by 5, read as a binary number with top and left being the most significant bits.
+A262314	Number of (n+2)X(2+2) 0..1 arrays with each row and column divisible by 7, read as a binary number with top and left being the most significant bits.
+A262315	Number of (n+2)X(3+2) 0..1 arrays with each row and column divisible by 7, read as a binary number with top and left being the most significant bits.
+A262316	Number of (n+2)X(4+2) 0..1 arrays with each row and column divisible by 7, read as a binary number with top and left being the most significant bits.
+A262326	Number of (n+1) X (2+1) 0..1 arrays with each row and column divisible by 3, read as a binary number with top and left being the most significant bits.
+A262327	Number of (n+1) X (3+1) 0..1 arrays with each row and column divisible by 3, read as a binary number with top and left being the most significant bits.
+A262328	Number of (n+1) X (4+1) 0..1 arrays with each row and column divisible by 3, read as a binary number with top and left being the most significant bits.
+A262329	Number of (n+1) X (5+1) 0..1 arrays with each row and column divisible by 3, read as a binary number with top and left being the most significant bits.
+A262330	Number of (n+1) X (6+1) 0..1 arrays with each row and column divisible by 3, read as a binary number with top and left being the most significant bits.
+A262331	Number of (n+1)X(7+1) 0..1 arrays with each row and column divisible by 3, read as a binary number with top and left being the most significant bits.
+A262333	Number of (n+3) X (1+3) 0..1 arrays with each row and column divisible by 9, read as a binary number with top and left being the most significant bits.
+A262334	Number of (n+3)X(2+3) 0..1 arrays with each row and column divisible by 9, read as a binary number with top and left being the most significant bits.
+A262335	Number of (n+3)X(3+3) 0..1 arrays with each row and column divisible by 9, read as a binary number with top and left being the most significant bits.
+A262414	Number of (n+1) X (2+1) 0..1 arrays with each row divisible by 3 and column not divisible by 3, read as a binary number with top and left being the most significant bits.
+A262415	Number of (n+1) X (3+1) 0..1 arrays with each row divisible by 3 and column not divisible by 3, read as a binary number with top and left being the most significant bits.
+A262416	Number of (n+1) X (4+1) 0..1 arrays with each row divisible by 3 and column not divisible by 3, read as a binary number with top and left being the most significant bits.
+A262417	Number of (n+1)X(5+1) 0..1 arrays with each row divisible by 3 and column not divisible by 3, read as a binary number with top and left being the most significant bits.
+A262418	Number of (n+1)X(6+1) 0..1 arrays with each row divisible by 3 and column not divisible by 3, read as a binary number with top and left being the most significant bits.
+A262419	Number of (n+1)X(7+1) 0..1 arrays with each row divisible by 3 and column not divisible by 3, read as a binary number with top and left being the most significant bits.
+A262421	Number of (2+1) X (n+1) 0..1 arrays with each row divisible by 3 and column not divisible by 3, read as a binary number with top and left being the most significant bits.
+A262422	Number of (3+1) X (n+1) 0..1 arrays with each row divisible by 3 and column not divisible by 3, read as a binary number with top and left being the most significant bits.
+A262423	Number of (4+1)X(n+1) 0..1 arrays with each row divisible by 3 and column not divisible by 3, read as a binary number with top and left being the most significant bits.
+A262424	Number of (5+1)X(n+1) 0..1 arrays with each row divisible by 3 and column not divisible by 3, read as a binary number with top and left being the most significant bits.
+A262425	Number of (6+1)X(n+1) 0..1 arrays with each row divisible by 3 and column not divisible by 3, read as a binary number with top and left being the most significant bits.
+A262426	Number of (7+1)X(n+1) 0..1 arrays with each row divisible by 3 and column not divisible by 3, read as a binary number with top and left being the most significant bits.
+A262450	Number of (n+3) X (1+3) 0..1 arrays with each row and column divisible by 15, read as a binary number with top and left being the most significant bits.
+A262451	Number of (n+3)X(2+3) 0..1 arrays with each row and column divisible by 15, read as a binary number with top and left being the most significant bits.
+A262466	Number of (n+1) X (2+1) 0..1 arrays with each row divisible by 3 and each column divisible by 5, read as a binary number with top and left being the most significant bits.
+A262467	Number of (n+1)X(3+1) 0..1 arrays with each row divisible by 3 and each column divisible by 5, read as a binary number with top and left being the most significant bits.
+A262473	Number of (3+1) X (n+1) 0..1 arrays with each row divisible by 3 and each column divisible by 5, read as a binary number with top and left being the most significant bits.
+A262474	Number of (4+1)X(n+1) 0..1 arrays with each row divisible by 3 and each column divisible by 5, read as a binary number with top and left being the most significant bits.
+A262475	Number of (5+1)X(n+1) 0..1 arrays with each row divisible by 3 and each column divisible by 5, read as a binary number with top and left being the most significant bits.
+A262482	Number of (n+3) X (1+3) 0..1 arrays with each row and column divisible by 13, read as a binary number with top and left being the most significant bits.
+A262483	Number of (n+3)X(2+3) 0..1 arrays with each row and column divisible by 13, read as a binary number with top and left being the most significant bits.
+A262753	Number of (n+2) X (2+2) 0..1 arrays with each row divisible by 5 and each column divisible by 7, read as a binary number with top and left being the most significant bits.
+A262760	Number of (3+2)X(n+2) 0..1 arrays with each row divisible by 5 and each column divisible by 7, read as a binary number with top and left being the most significant bits.
+A262761	Number of (4+2)X(n+2) 0..1 arrays with each row divisible by 5 and each column divisible by 7, read as a binary number with top and left being the most significant bits.
+A262789	Number of (n+2) X (2+2) 0..1 arrays with each row divisible by 5 and column not divisible by 5, read as a binary number with top and left being the most significant bits.
+A262790	Number of (n+2)X(3+2) 0..1 arrays with each row divisible by 5 and column not divisible by 5, read as a binary number with top and left being the most significant bits.
+A262796	Number of (1+2)X(n+2) 0..1 arrays with each row divisible by 5 and column not divisible by 5, read as a binary number with top and left being the most significant bits.
+A262797	Number of (2+2)X(n+2) 0..1 arrays with each row divisible by 5 and column not divisible by 5, read as a binary number with top and left being the most significant bits.
+A262817	Number of (n+3)X(3+3) 0..1 arrays with each row divisible by 9 and column not divisible by 9, read as a binary number with top and left being the most significant bits.
+A262844	Number of (n+2) X (2+2) 0..1 arrays with each row divisible by 7 and column not divisible by 7, read as a binary number with top and left being the most significant bits.
+A262845	Number of (n+2)X(3+2) 0..1 arrays with each row divisible by 7 and column not divisible by 7, read as a binary number with top and left being the most significant bits.
+A262846	Number of (n+2)X(4+2) 0..1 arrays with each row divisible by 7 and column not divisible by 7, read as a binary number with top and left being the most significant bits.
+A262850	Number of (1+2)X(n+2) 0..1 arrays with each row divisible by 7 and column not divisible by 7, read as a binary number with top and left being the most significant bits.
+A262912	Number of (n+1) X (3+1) 0..1 arrays with each row divisible by 3 and each column divisible by 7, read as a binary number with top and left being the most significant bits.
+A262918	Number of (4+1) X (n+1) 0..1 arrays with each row divisible by 3 and each column divisible by 7, read as a binary number with top and left being the most significant bits.
+A262919	Number of (5+1)X(n+1) 0..1 arrays with each row divisible by 3 and each column divisible by 7, read as a binary number with top and left being the most significant bits.
+A263033	Number of (n+2)X(1+2) 0..1 arrays with each row and column not divisible by 5, read as a binary number with top and left being the most significant bits.
+A263034	Number of (n+2)X(2+2) 0..1 arrays with each row and column not divisible by 5, read as a binary number with top and left being the most significant bits.
+A263054	Number of (n+1) X (2+1) 0..1 arrays with each row and column not divisible by 3, read as a binary number with top and left being the most significant bits.
+A263055	Number of (n+1)X(3+1) 0..1 arrays with each row and column not divisible by 3, read as a binary number with top and left being the most significant bits.
+A263056	Number of (n+1)X(4+1) 0..1 arrays with each row and column not divisible by 3, read as a binary number with top and left being the most significant bits.
+A263057	Number of (n+1)X(5+1) 0..1 arrays with each row and column not divisible by 3, read as a binary number with top and left being the most significant bits.
+A263058	Number of (n+1)X(6+1) 0..1 arrays with each row and column not divisible by 3, read as a binary number with top and left being the most significant bits.
+A263059	Number of (n+1)X(7+1) 0..1 arrays with each row and column not divisible by 3, read as a binary number with top and left being the most significant bits.
+A263113	Number of (n+2)X(1+2) 0..1 arrays with each row and column not divisible by 7, read as a binary number with top and left being the most significant bits.
+A263120	Number of (n+3)X(2+3) 0..1 arrays with each row divisible by 15 and column not divisible by 15, read as a binary number with top and left being the most significant bits.
+A263285	Number of (n+3)X(2+3) 0..1 arrays with each row divisible by 11 and column not divisible by 11, read as a binary number with top and left being the most significant bits.
+A263300	Number of (n+3)X(2+3) 0..1 arrays with each row divisible by 13 and column not divisible by 13, read as a binary number with top and left being the most significant bits.
+A263907	Number of (2n+2) X (2+2) 0..1 arrays with each row and column modulo 3 equal to 1, read as a binary number with top and left being the most significant bits.
+A263908	Number of (2n+1) X (3+2) 0..1 arrays with each row and column modulo 3 equal to 1, read as a binary number with top and left being the most significant bits.
+A263909	Number of (2n+2)X(4+2) 0..1 arrays with each row and column modulo 3 equal to 1, read as a binary number with top and left being the most significant bits.
+A263910	Number of (2n+1) X (5+2) 0..1 arrays with each row and column modulo 3 equal to 1, read as a binary number with top and left being the most significant bits.
+A263911	Number of (2n+2)X(6+2) 0..1 arrays with each row and column modulo 3 equal to 1, read as a binary number with top and left being the most significant bits.
+A263912	Number of (2n+1)X(7+2) 0..1 arrays with each row and column modulo 3 equal to 1, read as a binary number with top and left being the most significant bits.
+A265922	Number of nX2 0..4 arrays with the absolute differences of each element with its with horizontal and antidiagonal neighbors unique.
+A265923	Number of n X 3 0..4 arrays with the absolute differences of each element with its with horizontal and antidiagonal neighbors unique.
+A265924	Number of nX4 0..4 arrays with the absolute differences of each element with its with horizontal and antidiagonal neighbors unique.
+A265925	Number of nX5 0..4 arrays with the absolute differences of each element with its with horizontal and antidiagonal neighbors unique.
+A265926	Number of nX6 0..4 arrays with the absolute differences of each element with its with horizontal and antidiagonal neighbors unique.
+A265929	Number of 1 X n 0..4 arrays with the absolute differences of each element with its with horizontal and antidiagonal neighbors unique.
+A265967	Number of nX2 0..4 arrays with the absolute differences of each element with its with horizontal and vertical neighbors unique.
+A266516	Decimal representation of the n-th iteration of the "Rule 29" elementary cellular automaton starting with a single ON (black) cell.
+A268735	Number of n X 3 binary arrays with some 1 horizontally or vertically adjacent to some other 1 exactly once.
+A268736	Number of nX4 binary arrays with some 1 horizontally or vertically adjacent to some other 1 exactly once.
+A268737	Number of nX5 binary arrays with some 1 horizontally or vertically adjacent to some other 1 exactly once.
+A268738	Number of nX6 binary arrays with some 1 horizontally or vertically adjacent to some other 1 exactly once.
+A268739	Number of nX7 binary arrays with some 1 horizontally or vertically adjacent to some other 1 exactly once.
+A272952	Number of n X 2 0..1 arrays with exactly n+2-2 having value 1 and no three 1s forming an isosceles right triangle.
+A272953	Number of nX3 0..1 arrays with exactly n+3-2 having value 1 and no three 1s forming an isosceles right triangle.
+A272960	Number of nX3 0..1 arrays with exactly n+3-1 having value 1 and no three 1s forming an isosceles right triangle.
+A272967	Number of nX2 0..1 arrays with exactly n+2-2 having value 1 and no three 1s forming an isosceles triangle.
+A277939	Number of n X 2 0..2 arrays with every element plus 1 mod 3 equal to some element at offset (-1,0) (-1,1) (0,-1) (0,1) or (1,0), with upper left element zero.
+A277940	Number of nX3 0..2 arrays with every element plus 1 mod 3 equal to some element at offset (-1,0) (-1,1) (0,-1) (0,1) or (1,0), with upper left element zero.
+A278000	Number of n X 2 0..2 arrays with every element plus 1 mod 3 equal to some element at offset (-1,-1) (-1,0) (-1,1) (0,-1) (0,1) (1,-1) or (1,0), with upper left element zero.
+A278001	Number of nX3 0..2 arrays with every element plus 1 mod 3 equal to some element at offset (-1,-1) (-1,0) (-1,1) (0,-1) (0,1) (1,-1) or (1,0), with upper left element zero.
+A278002	Number of nX4 0..2 arrays with every element plus 1 mod 3 equal to some element at offset (-1,-1) (-1,0) (-1,1) (0,-1) (0,1) (1,-1) or (1,0), with upper left element zero.
+A278008	Number of n X 2 0..2 arrays with every element plus 1 mod 3 equal to some element at offset (-1,-1) (-1,0) (-1,1) (0,-1) (0,1) or (1,0), with upper left element zero.
+A278009	Number of nX3 0..2 arrays with every element plus 1 mod 3 equal to some element at offset (-1,-1) (-1,0) (-1,1) (0,-1) (0,1) or (1,0), with upper left element zero.
+A278010	Number of nX4 0..2 arrays with every element plus 1 mod 3 equal to some element at offset (-1,-1) (-1,0) (-1,1) (0,-1) (0,1) or (1,0), with upper left element zero.
+A278015	Number of 2 X n 0..2 arrays with every element plus 1 mod 3 equal to some element at offset (-1,-1) (-1,0) (-1,1) (0,-1) (0,1) or (1,0), with upper left element zero.
+A278016	Number of 3Xn 0..2 arrays with every element plus 1 mod 3 equal to some element at offset (-1,-1) (-1,0) (-1,1) (0,-1) (0,1) or (1,0), with upper left element zero.
+A278088	Number of n X 2 0..1 arrays with every element both equal and not equal to some elements at offset (-1,0) (-1,1) (0,-1) (0,1) or (1,0), with upper left element zero.
+A278089	Number of n X 3 0..1 arrays with every element both equal and not equal to some elements at offset (-1,0) (-1,1) (0,-1) (0,1) or (1,0), with upper left element zero.
+A278090	Number of nX4 0..1 arrays with every element both equal and not equal to some elements at offset (-1,0) (-1,1) (0,-1) (0,1) or (1,0), with upper left element zero.
+A278095	Number of n X 2 0..3 arrays with every element plus 1 mod 4 equal to some element at offset (-1,0) (-1,1) (0,-1) (0,1) or (1,0), with upper left element zero.
+A278096	Number of n X 3 0..3 arrays with every element plus 1 mod 4 equal to some element at offset (-1,0) (-1,1) (0,-1) (0,1) or (1,0), with upper left element zero.
+A278151	Number of n X 2 0..1 arrays with every element both equal and not equal to some elements at offset (-1,-1) (-1,0) (-1,1) (0,-1) (0,1) (1,-1) or (1,0), with upper left element zero.
+A278152	Number of nX3 0..1 arrays with every element both equal and not equal to some elements at offset (-1,-1) (-1,0) (-1,1) (0,-1) (0,1) (1,-1) or (1,0), with upper left element zero.
+A278153	Number of nX4 0..1 arrays with every element both equal and not equal to some elements at offset (-1,-1) (-1,0) (-1,1) (0,-1) (0,1) (1,-1) or (1,0), with upper left element zero.
+A278171	Number of n X 2 0..1 arrays with every element both equal and not equal to some elements at offset (-1,0) (-1,1) (0,-1) (0,1) (1,-1) or (1,0), with upper left element zero.
+A278172	Number of nX3 0..1 arrays with every element both equal and not equal to some elements at offset (-1,0) (-1,1) (0,-1) (0,1) (1,-1) or (1,0), with upper left element zero.
+A278173	Number of nX4 0..1 arrays with every element both equal and not equal to some elements at offset (-1,0) (-1,1) (0,-1) (0,1) (1,-1) or (1,0), with upper left element zero.
+A278183	Number of n X 2 0..3 arrays with every element plus 1 mod 4 equal to some element at offset (-1,-1) (-1,0) (-1,1) (0,-1) (0,1) or (1,0), with upper left element zero.
+A278184	Number of nX3 0..3 arrays with every element plus 1 mod 4 equal to some element at offset (-1,-1) (-1,0) (-1,1) (0,-1) (0,1) or (1,0), with upper left element zero.
+A278189	Number of 2 X n 0..3 arrays with every element plus 1 mod 4 equal to some element at offset (-1,-1) (-1,0) (-1,1) (0,-1) (0,1) or (1,0), with upper left element zero.
+A278190	Number of 3Xn 0..3 arrays with every element plus 1 mod 4 equal to some element at offset (-1,-1) (-1,0) (-1,1) (0,-1) (0,1) or (1,0), with upper left element zero.
+A278203	Number of n X 3 0..1 arrays with every element both equal and not equal to some elements at offset (-1,-1) (-1,0) (-1,1) (0,-1) (0,1) (1,-1) (1,0) or (1,1), with upper left element zero.
+A278204	Number of nX4 0..1 arrays with every element both equal and not equal to some elements at offset (-1,-1) (-1,0) (-1,1) (0,-1) (0,1) (1,-1) (1,0) or (1,1), with upper left element zero.
+A278205	Number of nX5 0..1 arrays with every element both equal and not equal to some elements at offset (-1,-1) (-1,0) (-1,1) (0,-1) (0,1) (1,-1) (1,0) or (1,1), with upper left element zero.
+A278267	Number of n X 2 0..3 arrays with every element plus 1 mod 4 equal to some element at offset (-1,-1) (-1,0) (-1,1) (0,-1) (0,1) (1,-1) or (1,0), with upper left element zero.
+A278268	Number of nX3 0..3 arrays with every element plus 1 mod 4 equal to some element at offset (-1,-1) (-1,0) (-1,1) (0,-1) (0,1) (1,-1) or (1,0), with upper left element zero.
+A278274	Number of n X 2 0..1 arrays with every element both equal and not equal to some elements at offset (-1,-1) (-1,0) (-1,1) (0,-1) (0,1) or (1,0), with upper left element zero.
+A278275	Number of n X 3 0..1 arrays with every element both equal and not equal to some elements at offset (-1,-1) (-1,0) (-1,1) (0,-1) (0,1) or (1,0), with upper left element zero.
+A278276	Number of nX4 0..1 arrays with every element both equal and not equal to some elements at offset (-1,-1) (-1,0) (-1,1) (0,-1) (0,1) or (1,0), with upper left element zero.
+A278277	Number of nX5 0..1 arrays with every element both equal and not equal to some elements at offset (-1,-1) (-1,0) (-1,1) (0,-1) (0,1) or (1,0), with upper left element zero.
+A278281	Number of 2 X n 0..1 arrays with every element both equal and not equal to some elements at offset (-1,-1) (-1,0) (-1,1) (0,-1) (0,1) or (1,0), with upper left element zero.
+A278282	Number of 3Xn 0..1 arrays with every element both equal and not equal to some elements at offset (-1,-1) (-1,0) (-1,1) (0,-1) (0,1) or (1,0), with upper left element zero.
+A278283	Number of 4Xn 0..1 arrays with every element both equal and not equal to some elements at offset (-1,-1) (-1,0) (-1,1) (0,-1) (0,1) or (1,0), with upper left element zero.
+A290337	Number of minimal dominating sets in the n-Moebius ladder.
+A290509	Number of irredundant sets in the n-Moebius ladder.

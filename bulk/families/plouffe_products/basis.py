@@ -1,8 +1,8 @@
 import sys,json,re,collections
 sys.path.insert(0,'.')
 from qp import *
-POOL='/tmp/claude-0/s/009328173979/scratchpad/pools/plouffe.tsv'
-ALL='/tmp/claude-0/s/009328173979/scratchpad/oeis/all.jsonl'
+POOL='/workdir/pools/plouffe.tsv'
+ALL='/workdir/oeis/all.jsonl'
 def load():
     pool=collections.OrderedDict()
     for l in open(POOL):

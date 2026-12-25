@@ -212,22 +212,31 @@ def vhyper(a,b,z):
         return V(s,vpow(V(ser.const(1)-z.s,tr(eone())-z.k),-a[0]).k)
     e=z.k.K(); m=max(len(a),len(b)+1)
     import math as _m
+    one_=False
     NB=3
     a0=sorted(t-(_m.ceil(t)-1)-(NA if t.denominator>1 else 0) for t in a); b0=sorted(t-(_m.ceil(t)-1)+NB for t in b)
     if any(t<=0 for t in b) or any(t<q for t,q in zip(sorted(a),a0)) or any(t>NB+1 for t in b): a0,b0=sorted(a),sorted(b); base=False
     else: base=True
     key=('pFq',tuple(a0),tuple(b0),elkey(e))
+    # a parameter 1 cancels n!: prod(theta+b_j-1) F = z prod_{i}(theta+a_i) F + prod(b_j-1)  (one a_i=1 left out)
+    if Fr(1) in a0 and max(len(a)-1,len(b))>=1:
+        one_=True; m=max(len(a)-1,len(b)); key=key+('one',)
     if key not in GKEY:
-        B=[Fr(0),Fr(1)]
+        B=[Fr(1)] if one_ else [Fr(0),Fr(1)]
         for q in b0: B=[ (B[i-1] if i else 0)+(B[i]*(q-1) if i<len(B) else 0) for i in range(len(B)+1)]
-        A=[Fr(1)]
-        for q in a0: A=[ (A[i-1] if i else 0)+(A[i]*q if i<len(A) else 0) for i in range(len(A)+1)]
+        A=[Fr(1)]; a1=list(a0)
+        if one_: a1.remove(Fr(1))
+        for q in a1: A=[ (A[i-1] if i else 0)+(A[i]*q if i<len(A) else 0) for i in range(len(A)+1)]
         co_=[ec(B[i] if i<len(B) else 0)-e*ec(A[i] if i<len(A) else 0) for i in range(m+1)]
         g=[newgen('prim',dg=None) for _ in range(m)]
         w=e.der()*e.inv(); li=co_[m].inv()
         G=[Tr({((j,1),):eone()}) for j in g]
         for i in range(m-1): GEN[g[i]]['dg']=G[i+1]*tr(w)
         tpt=Tr({})
+        if one_:
+            c1=Fr(1)
+            for q in b0: c1*=q-1
+            tpt=tr(ec(c1)*li)
         for i in range(m): tpt=tpt-G[i]*tr(co_[i]*li)
         GEN[g[m-1]]['dg']=tpt*tr(w)
         GKEY[key]=(G,w.inv())

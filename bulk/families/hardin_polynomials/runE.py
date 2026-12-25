@@ -1,5 +1,5 @@
 import sys,json,os,time,re
-F='/tmp/claude-0/s/009328173979/scratchpad/tm/fam/hardin_polynomials'; sys.path.insert(0,F)
+F='/workdir/tm/fam/hardin_polynomials'; sys.path.insert(0,F)
 import runB; from runB import *; import runC; from runC import parts,modcount,divs
 from claims import claims,decide,record
 from math import gcd,ceil
@@ -11,7 +11,7 @@ def problem(nm):
     if p: return [(p.mult,p)]
     return parts(nm)
 def run(d,ps,limR,limC):
-    s=sp[d['id']]; off=int(s[1]); terms=list(map(int,s[2].split(','))); cl=claims(d['id'],off); D={}; nu=0; sh=ps[0][1].strict
+    s=sp[d['id']]; off=int(s[1]); terms=list(map(int,s[2].split(','))); cl=claims(d['id'],off); D={}; nu=0; sh=ps[0][1].strict; print(d['id'],'start',time.strftime('%X'),flush=True)
     if not cl: return 'NOCLAIM'
     for w,p in ps:
         if p.D: E=dict(p.D)

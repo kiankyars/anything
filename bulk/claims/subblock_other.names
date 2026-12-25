@@ -1,0 +1,42 @@
+A186581	Number of (n+3) X 4 0..2 arrays with every 4 X 4 subblock commuting with each horizontal and vertical neighbor 4 X 4 subblock.
+A186582	Number of (n+3) X 5 0..2 arrays with every 4 X 4 subblock commuting with each horizontal and vertical neighbor 4 X 4 subblock.
+A186583	Number of (n+3) X 6 0..2 arrays with every 4 X 4 subblock commuting with each horizontal and vertical neighbor 4 X 4 subblock.
+A186584	Number of (n+3)X7 0..2 arrays with every 4X4 subblock commuting with each horizontal and vertical neighbor 4X4 subblock.
+A186585	Number of (n+3)X8 0..2 arrays with every 4X4 subblock commuting with each horizontal and vertical neighbor 4X4 subblock.
+A186586	Number of (n+3)X9 0..2 arrays with every 4X4 subblock commuting with each horizontal and vertical neighbor 4X4 subblock.
+A186587	Number of (n+3)X10 0..2 arrays with every 4X4 subblock commuting with each horizontal and vertical neighbor 4X4 subblock.
+A186588	Number of (n+3)X11 0..2 arrays with every 4X4 subblock commuting with each horizontal and vertical neighbor 4X4 subblock.
+A186591	Number of (n+3)X4 0..3 arrays with every 4X4 subblock commuting with each horizontal and vertical neighbor 4X4 subblock.
+A186592	Number of (n+3)X5 0..3 arrays with every 4X4 subblock commuting with each horizontal and vertical neighbor 4X4 subblock.
+A186593	Number of (n+3)X6 0..3 arrays with every 4X4 subblock commuting with each horizontal and vertical neighbor 4X4 subblock.
+A186594	Number of (n+3)X7 0..3 arrays with every 4X4 subblock commuting with each horizontal and vertical neighbor 4X4 subblock.
+A186595	Number of (n+3) X 8 0..3 arrays with every 4 X 4 subblock commuting with each horizontal and vertical neighbor 4 X 4 subblock.
+A186596	Number of (n+3)X9 0..3 arrays with every 4X4 subblock commuting with each horizontal and vertical neighbor 4X4 subblock.
+A186597	Number of (n+3) X 10 0..3 arrays with every 4 X 4 subblock commuting with each horizontal and vertical neighbor 4 X 4 subblock.
+A186598	Number of (n+3) X 11 0..3 arrays with every 4 X 4 subblock commuting with each horizontal and vertical neighbor 4 X 4 subblock.
+A186601	Number of (n+4)X5 binary arrays with every 5X5 subblock commuting with each horizontal and vertical neighbor 5X5 subblock.
+A186602	Number of (n+4) X 6 binary arrays with every 5 X 5 subblock commuting with each horizontal and vertical neighbor 5 X 5 subblock.
+A186603	Number of (n+4)X7 binary arrays with every 5X5 subblock commuting with each horizontal and vertical neighbor 5X5 subblock.
+A186604	Number of (n+4)X8 binary arrays with every 5X5 subblock commuting with each horizontal and vertical neighbor 5X5 subblock.
+A186605	Number of (n+4)X9 binary arrays with every 5X5 subblock commuting with each horizontal and vertical neighbor 5X5 subblock.
+A186606	Number of (n+4)X10 binary arrays with every 5X5 subblock commuting with each horizontal and vertical neighbor 5X5 subblock.
+A186607	Number of (n+4)X11 binary arrays with every 5X5 subblock commuting with each horizontal and vertical neighbor 5X5 subblock.
+A186608	Number of (n+4)X12 binary arrays with every 5X5 subblock commuting with each horizontal and vertical neighbor 5X5 subblock.
+A186611	Number of (n+5)X6 binary arrays with every 6X6 subblock commuting with each horizontal and vertical neighbor 6X6 subblock.
+A186612	Number of (n+5) X 7 binary arrays with every 6 X 6 subblock commuting with each horizontal and vertical neighbor 6 X 6 subblock.
+A186613	Number of (n+5) X 8 binary arrays with every 6 X 6 subblock commuting with each horizontal and vertical neighbor 6 X 6 subblock.
+A186614	Number of (n+5)X9 binary arrays with every 6X6 subblock commuting with each horizontal and vertical neighbor 6X6 subblock.
+A186615	Number of (n+5)X10 binary arrays with every 6X6 subblock commuting with each horizontal and vertical neighbor 6X6 subblock.
+A186616	Number of (n+5)X11 binary arrays with every 6X6 subblock commuting with each horizontal and vertical neighbor 6X6 subblock.
+A186617	Number of (n+5)X12 binary arrays with every 6X6 subblock commuting with each horizontal and vertical neighbor 6X6 subblock.
+A186618	Number of (n+5)X13 binary arrays with every 6X6 subblock commuting with each horizontal and vertical neighbor 6X6 subblock.
+A188097	Number of (n+3) X 4 binary arrays with every 4 X 4 subblock commuting with each horizontal and vertical neighbor 4 X 4 subblock.
+A188098	Number of (n+3) X 5 binary arrays with every 4 X 4 subblock commuting with each horizontal and vertical neighbor 4 X 4 subblock.
+A188099	Number of (n+3) X 6 binary arrays with every 4 X 4 subblock commuting with each horizontal and vertical neighbor 4 X 4 subblock.
+A188100	Number of (n+3) X 7 binary arrays with every 4 X 4 subblock commuting with each horizontal and vertical neighbor 4 X 4 subblock.
+A188101	Number of (n+3) X 8 binary arrays with every 4 X 4 subblock commuting with each horizontal and vertical neighbor 4 X 4 subblock.
+A188102	Number of (n+3) X 9 binary arrays with every 4 X 4 subblock commuting with each horizontal and vertical neighbor 4 X 4 subblock.
+A188103	Number of (n+3)X10 binary arrays with every 4X4 subblock commuting with each horizontal and vertical neighbor 4X4 subblock.
+A188104	Number of (n+3)X11 binary arrays with every 4X4 subblock commuting with each horizontal and vertical neighbor 4X4 subblock.
+A258685	Number of (n+3) X (1+3) 0..1 arrays with no 4 X 4 subblock diagonal sum less than the antidiagonal sum.
+A258950	Number of (n+3)X(1+3) 0..1 arrays with no 4x4 subblock diagonal sum not equal the antidiagonal sum.

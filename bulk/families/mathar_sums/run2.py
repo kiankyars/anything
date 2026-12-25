@@ -1,7 +1,13 @@
 from drive2 import *
 import os,glob
 ent=json.load(open('ent.json'))
-pool=[l.rstrip('\n').split('\t') for l in open('/tmp/claude-0/s/009328173979/scratchpad/pools/mathar.tsv')]
+pool=[l.rstrip('\n').split('\t') for l in open('/workdir/pools/mathar.tsv')]
+# FULL: the pool cuts long lines; take the complete line from the entry
+for r_ in pool:
+    if not r_[2].rstrip().endswith(('_','2010]','2011]','.',')')) or len(r_[2])>=590:
+        for t_ in ent[r_[0]].values():
+            for x_ in t_:
+                if x_.startswith(r_[2][:80]) and len(x_)>len(r_[2]): r_[2]=x_
 part,np,maxJ,tl,out=int(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]),float(sys.argv[4]),sys.argv[5]
 only=set(sys.argv[6].split(',')) if len(sys.argv)>6 and sys.argv[6]!='-' else None
 start=int(sys.argv[7]) if len(sys.argv)>7 else 0

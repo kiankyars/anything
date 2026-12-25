@@ -1,5 +1,5 @@
 import json,re,sys,collections
-P='/tmp/claude-0/s/009328173979/scratchpad/oeis/all.jsonl'
+P='/workdir/oeis/all.jsonl'
 out=open('family_raw.jsonl','w')
 n=0
 for line in open(P):

@@ -1,6 +1,6 @@
 from extra import *
-out=open('raw_extra3.jsonl','w')
-for l in open('extras3.txt'):
+out=open('raw_extra5.jsonl','w')
+for l in open('extras5.txt'):
     a,frag,x=l.rstrip('\n').split('\t')
     if a not in D: print('no',a); continue
     r=D[a]; L=[(t,y) for t in('N','F','C') for y in r.get(t,[]) if frag in y]

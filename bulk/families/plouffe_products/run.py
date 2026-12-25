@@ -3,7 +3,7 @@ sys.path.insert(0,'.')
 from fractions import Fraction as F
 import prove as P
 from basis import load
-OUT='/tmp/claude-0/s/009328173979/scratchpad/out/mass/plouffe_products.jsonl'
+OUT='/workdir/out/mass/plouffe_products.jsonl'
 pool,seqs=load(); ents=json.load(open('entries.json')); B=json.load(open('basis.json'))
 PROVEDTXT=re.compile(r'(conjecture|empirical|observation)[^.]{0,60}\b(is|are) (true|correct)|may be verified|\bproved\b|\bproof\b',re.I)
 def already(e):

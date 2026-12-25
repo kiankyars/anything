@@ -4,7 +4,7 @@ F=th3(1)*th3(2)*th3(3)*th3(5)
 c='Pi/Gamma(3/4)^4*sqrt(2+sqrt(2))/2/((6*sqrt(3)-9)^(1/4)*sqrt(5*sqrt(5)-10))'
 print('A320140 corrected:',prove(F,1,parse_claim(c),0),parse_claim(c).num().str(20))
 print('A092924 at s=1:',prove(manual.M['A092924'][0],1,parse_claim('-15*Pi^2/Gamma(3/4)^8'),0))
-rows=[l.rstrip('\n').split('\t') for l in open('/tmp/claude-0/s/009328173979/scratchpad/pools/plouffe.tsv')]
+rows=[l.rstrip('\n').split('\t') for l in open('/workdir/pools/plouffe.tsv')]
 res=[]
 def row(c,s): return [r for r in rows if r[0]==c and s in r[2]][0]
 # A388442 <-> A052241

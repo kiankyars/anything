@@ -1,5 +1,5 @@
 import json,re,collections
-S='/tmp/claude-0/s/009328173979/scratchpad'
+S='/workdir'
 rows=[]
 for l in open(S+'/tm/index.jsonl'):
     d=json.loads(l)

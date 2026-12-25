@@ -1,6 +1,6 @@
 # marks entries whose own text already reports a proof or verification of the guessed formula (so they are not counted as new)
 import json,re,sys
-S='/tmp/claude-0/s/009328173979/scratchpad'
+S='/workdir'
 rx=re.compile(r"(verif|\bprov(ed|en|es|ing|ide[sd]? a proof)|\bproof|confirm|(are|is) (indeed )?correct|Maple-assisted|transfer.?matri|Cayley|Wiktorowicz|conjecture[sd]? (is|are|was|were) true|Zeilberger|Dougherty-Bliss|Kauers|\bLean\b|follows from|theorem)",re.I)
 ids=None; out={}
 for l in open(S+'/oeis/all.jsonl',encoding='utf-8'):

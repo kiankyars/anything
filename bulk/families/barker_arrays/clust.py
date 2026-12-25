@@ -1,5 +1,5 @@
 import re,collections
-S='/tmp/claude-0/s/009328173979/scratchpad'
+S='/workdir'
 c=collections.Counter(); ex={}
 for l in open(S+'/pools/barker.tsv'):
     a,n,t=l.rstrip('\n').split('\t',2)

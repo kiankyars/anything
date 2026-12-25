@@ -1,7 +1,7 @@
 import json,re,itertools
 from fractions import Fraction as Fr
 from math import comb,factorial
-OUT='/tmp/claude-0/s/009328173979/scratchpad/out/mass/digit_walks.jsonl'
+OUT='/workdir/out/mass/digit_walks.jsonl'
 rows=[json.loads(l) for l in open('extra_raw.jsonl')]
 # also neighbours with the same name pattern
 def terms(t): return [int(x) for x in ''.join(t.get('S',[])+t.get('T',[])+t.get('U',[])).split(',') if x.strip()]

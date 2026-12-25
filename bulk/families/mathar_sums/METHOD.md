@@ -38,6 +38,13 @@ finitely many remaining n; the note says where the recurrence fails for small n,
 functions span a Q(x)-module closed under d/dx (I0' = I1, I1' = I0 - I1/x, inner factor c). P a = 0 is the coefficient form of D y = 0, D = sum_i p_i(t) (t-i)(t-i-1)...(t-N+1) x^i with t = x d/dx.
 D y is computed exactly in the module; if all coordinates vanish except a polynomial of degree d, then (P a)(n) = 0 for all n >= max(N,d+1), and again small n are checked directly.
 
+**Transcriptions.** For a few entries (man.py, cls.py) the definition was transcribed by hand; the record gives the exact formula used. Walk counts (A025180, A026070, A026083, A026328, ...): the number of
+walks from 0 to c with r steps from {-1,1} followed by n-r steps from {-1,0,1} is the coefficient of x^c in (x+1/x)^r (x+1+1/x)^(n-r), i.e. a fixed combination of trinomial coefficients
+sum_k binomial(m,2k+j) binomial(2k+j,k); for walks that must stay >= 0 the reflection principle (reflection at -1) subtracts one more trinomial coefficient. Triangle diagonals (A049608, A055837, ...) use the
+explicit formula or the generating function of the triangle's own entry.
+
+**Entries whose text already reports a proof** are not in the result file; they are listed with the quoted text in already_proved_in_entry.jsonl.
+
 **False claims.** P is applied to the published terms themselves; one n with a nonzero value refutes the formula as printed. If the formula becomes true after replacing a(n) by a(n+d) (the offset was changed
 or a different offset was meant), the note says so.
 

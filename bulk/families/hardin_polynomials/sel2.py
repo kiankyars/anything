@@ -1,5 +1,5 @@
 import json,re,collections
-S='/tmp/claude-0/s/009328173979/scratchpad'
+S='/workdir'
 sp={l.split('|',1)[0]:l.rstrip('\n') for l in open(S+'/tm/specs.txt')}
 rows=[]
 for l in open(S+'/tm/index.jsonl'):

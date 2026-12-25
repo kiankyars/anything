@@ -1,0 +1,367 @@
+A060522	Number of 4 X n grids of black and white cells, no 3 of same color vertically or horizontally contiguous.
+A164749	Number of n X 3 1..4 arrays with all 1s connected, all 2s connected, all 3s connected, all 4s connected, 1 in the upper left corner, 2 in the upper right corner, 3 in the lower left corner, and 4 in the lower right corner.
+A165372	Number of slanted n X 3 (i=1..n) X (j=i..3+i-1) 1..4 arrays with all 1s connected, all 2s connected, all 3s connected, all 4s connected, 1 in the upper left corner, 2 in the upper right corner, 3 in the lower left corner, and 4 in the lower right corner.
+A165373	Number of slanted n X 4 (i=1..n) X (j=i..4+i-1) 1..4 arrays with all 1s connected, all 2s connected, all 3s connected, all 4s connected, 1 in the upper left corner, 2 in the upper right corner, 3 in the lower left corner, and 4 in the lower right corner.
+A165374	Number of slanted n X 5 (i=1..n) X (j=i..5+i-1) 1..4 arrays with all 1s connected, all 2s connected, all 3s connected, all 4s connected, 1 in the upper left corner, 2 in the upper right corner, 3 in the lower left corner, and 4 in the lower right corner.
+A165386	Number of slanted 3 X n (i=1..3) X (j=i..n+i-1) 1..4 arrays with all 1s connected, all 2s connected, all 3s connected, all 4s connected, 1 in the upper left corner, 2 in the upper right corner, 3 in the lower left corner, and 4 in the lower right corner.
+A166756	Number of nX2 1..3 arrays containing at least one of each value, and all equal values connected.
+A166761	Number of n X 3 1..2 arrays containing at least one of each value, and all equal values connected.
+A166762	Number of nX3 1..3 arrays containing at least one of each value, and all equal values connected.
+A167238	Number of ways to partition a 2*n X 2 grid into 4 connected equal-area regions.
+A174700	The number of permutations p of {1,...,n} such that |p(i)-p(i+1)| is in {1,2,3} for all i from 1 to n-1.
+A174703	The number of permutations p of {1,...,n} such that |p(i)-p(i+1)| is in {2,3} for all i from 1 to n-1.
+A183314	Number of n X 2 binary arrays with an element zero only if there are an even number of ones to its left and an even number of ones above it.
+A183315	Number of n X 3 binary arrays with an element zero only if there are an even number of ones to its left and an even number of ones above it.
+A183316	Number of nX4 binary arrays with an element zero only if there are an even number of ones to its left and an even number of ones above it.
+A183317	Number of nX5 binary arrays with an element zero only if there are an even number of ones to its left and an even number of ones above it.
+A183318	Number of nX6 binary arrays with an element zero only if there are an even number of ones to its left and an even number of ones above it.
+A183355	One quarter the number of nX3 1..4 arrays with no two neighbors of any element equal to each other.
+A183356	One quarter the number of n X 4 1..4 arrays with no two neighbors of any element equal to each other.
+A183357	One quarter the number of n X 5 1..4 arrays with no two neighbors of any element equal to each other.
+A183358	One quarter the number of nX6 1..4 arrays with no two neighbors of any element equal to each other.
+A183359	One quarter the number of nX7 1..4 arrays with no two neighbors of any element equal to each other.
+A183425	Half the number of n X 2 0..2 arrays with no element equal its row sum plus its column sum mod 3.
+A183426	Half the number of n X 3 0..2 arrays with no element equal its row sum plus its column sum mod 3.
+A183430	One third the number of n X 2 0..3 arrays with no element equal to its row sum plus its column sum mod 4.
+A184688	1/3 the number of n X 3 0..2 arrays with no element equal both to the element above and to the element to its left.
+A184689	1/3 the number of n X 4 0..2 arrays with no element equal both to the element above and to the element to its left.
+A184690	1/3 the number of nX5 0..2 arrays with no element equal both to the element above and to the element to its left.
+A184691	1/3 the number of nX6 0..2 arrays with no element equal both to the element above and to the element to its left.
+A184692	1/3 the number of nX7 0..2 arrays with no element equal both to the element above and to the element to its left.
+A185561	1/4 the number of n X 3 0..3 arrays with no element equal both to the element above and to the element to its left.
+A185562	1/4 the number of n X 4 0..3 arrays with no element equal both to the element above and to the element to its left.
+A185563	1/4 the number of n X 5 0..3 arrays with no element equal both to the element above and to the element to its left.
+A185564	1/4 the number of nX6 0..3 arrays with no element equal both to the element above and to the element to its left.
+A188501	Number of n X 2 binary arrays without the pattern 0 1 0 diagonally, vertically or horizontally.
+A188502	Number of nX3 binary arrays without the pattern 0 1 0 diagonally, vertically or horizontally.
+A188503	Number of nX4 binary arrays without the pattern 0 1 0 diagonally, vertically or horizontally.
+A188516	Number of nX2 binary arrays without the pattern 1 1 0 diagonally, vertically or horizontally.
+A188517	Number of nX3 binary arrays without the pattern 1 1 0 diagonally, vertically or horizontally.
+A188518	Number of nX4 binary arrays without the pattern 1 1 0 diagonally, vertically or horizontally.
+A188519	Number of nX5 binary arrays without the pattern 1 1 0 diagonally, vertically or horizontally.
+A188555	Number of 4 X n binary arrays without the pattern 0 1 diagonally, vertically, antidiagonally or horizontally.
+A188556	Number of 5 X n binary arrays without the pattern 0 1 diagonally, vertically, antidiagonally or horizontally.
+A188557	Number of 6 X n binary arrays without the pattern 0 1 diagonally, vertically, antidiagonally or horizontally.
+A188558	Number of 7 X n binary arrays without the pattern 0 1 diagonally, vertically, antidiagonally or horizontally.
+A188559	Number of 8 X n binary arrays without the pattern 0 1 diagonally, vertically, antidiagonally or horizontally.
+A188561	Number of nX3 binary arrays without the pattern 1 1 1 diagonally, vertically or horizontally.
+A188562	Number of nX4 binary arrays without the pattern 1 1 1 diagonally, vertically or horizontally.
+A188563	Number of nX5 binary arrays without the pattern 1 1 1 diagonally, vertically or horizontally.
+A188573	a(n) = coefficient of the sqrt(6) term in (1 + sqrt(2) + sqrt(3))^n.
+A188601	Number of nX3 binary arrays without the pattern 1 1 0 diagonally, vertically, antidiagonally or horizontally.
+A188602	Number of nX4 binary arrays without the pattern 1 1 0 diagonally, vertically, antidiagonally or horizontally.
+A188603	Number of nX5 binary arrays without the pattern 1 1 0 diagonally, vertically, antidiagonally or horizontally.
+A188608	Number of 3Xn binary arrays without the pattern 1 1 0 diagonally, vertically, antidiagonally or horizontally.
+A188609	Number of 4 X n binary arrays without the pattern 1 1 0 diagonally, vertically, antidiagonally or horizontally.
+A188689	Number of nX3 binary arrays without the pattern 0 1 0 diagonally, vertically, antidiagonally or horizontally.
+A188690	Number of nX4 binary arrays without the pattern 0 1 0 diagonally, vertically, antidiagonally or horizontally.
+A188691	Number of nX5 binary arrays without the pattern 0 1 0 diagonally, vertically, antidiagonally or horizontally.
+A188700	Number of n X 3 binary arrays without the pattern 0 0 diagonally or vertically.
+A188701	Number of n X 4 binary arrays without the pattern 0 0 diagonally or vertically.
+A188702	Number of nX5 binary arrays without the pattern 0 0 diagonally or vertically.
+A188703	Number of nX6 binary arrays without the pattern 0 0 diagonally or vertically.
+A188704	Number of nX7 binary arrays without the pattern 0 0 diagonally or vertically.
+A188705	Number of nX8 binary arrays without the pattern 0 0 diagonally or vertically.
+A188708	Number of 4 X n binary arrays without the pattern 0 0 diagonally or vertically.
+A188709	Number of 5 X n binary arrays without the pattern 0 0 diagonally or vertically.
+A188710	Number of 6 X n binary arrays without the pattern 0 0 diagonally or vertically.
+A188711	Number of 7Xn binary arrays without the pattern 0 0 diagonally or vertically.
+A188712	Number of 8Xn binary arrays without the pattern 0 0 diagonally or vertically.
+A188741	Number of nX3 binary arrays without the pattern 1 1 1 diagonally, vertically or antidiagonally.
+A188742	Number of nX4 binary arrays without the pattern 1 1 1 diagonally, vertically or antidiagonally.
+A188748	Number of 3 X n binary arrays without the pattern 1 1 1 diagonally, vertically or antidiagonally.
+A188749	Number of 4 X n binary arrays without the pattern 1 1 1 diagonally, vertically or antidiagonally.
+A188750	Number of 5Xn binary arrays without the pattern 1 1 1 diagonally, vertically or antidiagonally.
+A188751	Number of 6Xn binary arrays without the pattern 1 1 1 diagonally, vertically or antidiagonally.
+A188757	Number of nX3 binary arrays without the pattern 0 0 1 vertically or horizontally.
+A188758	Number of nX4 binary arrays without the pattern 0 0 1 vertically or horizontally.
+A188759	Number of nX5 binary arrays without the pattern 0 0 1 vertically or horizontally.
+A188768	Number of nX3 binary arrays without the pattern 0 1 0 vertically or horizontally.
+A188769	Number of nX4 binary arrays without the pattern 0 1 0 vertically or horizontally.
+A188770	Number of nX5 binary arrays without the pattern 0 1 0 vertically or horizontally.
+A188819	Number of n X 3 binary arrays without the pattern 0 1 diagonally or antidiagonally.
+A188820	Number of n X 5 binary arrays without the pattern 0 1 diagonally or antidiagonally.
+A188821	Number of n X 6 binary arrays without the pattern 0 1 diagonally or antidiagonally.
+A188822	Number of n X 7 binary arrays without the pattern 0 1 diagonally or antidiagonally.
+A188823	Number of n X 8 binary arrays without the pattern 0 1 diagonally or antidiagonally.
+A188825	Number of 3Xn binary arrays without the pattern 0 1 diagonally or antidiagonally.
+A188826	Number of 4 X n binary arrays without the pattern 0 1 diagonally or antidiagonally.
+A188827	Number of 5 X n binary arrays without the pattern 0 1 diagonally or antidiagonally.
+A188828	Number of 6 X n binary arrays without the pattern 0 1 diagonally or antidiagonally.
+A188829	Number of 7 X n binary arrays without the pattern 0 1 diagonally or antidiagonally.
+A188830	Number of 8Xn binary arrays without the pattern 0 1 diagonally or antidiagonally.
+A188838	Number of n X 4 binary arrays without the pattern 0 1 diagonally or vertically.
+A188839	Number of n X 5 binary arrays without the pattern 0 1 diagonally or vertically.
+A188840	Number of n X 6 binary arrays without the pattern 0 1 diagonally or vertically.
+A188841	Number of n X 7 binary arrays without the pattern 0 1 diagonally or vertically.
+A188842	Number of nX8 binary arrays without the pattern 0 1 diagonally or vertically.
+A188845	Number of nX3 binary arrays without the pattern 0 0 1 vertically, antidiagonally or horizontally.
+A188846	Number of nX4 binary arrays without the pattern 0 0 1 vertically, antidiagonally or horizontally.
+A188847	Number of nX5 binary arrays without the pattern 0 0 1 vertically, antidiagonally or horizontally.
+A188848	Number of nX6 binary arrays without the pattern 0 0 1 vertically, antidiagonally or horizontally.
+A188852	Number of 3Xn binary arrays without the pattern 0 0 1 vertically, antidiagonally or horizontally.
+A188853	Number of 4Xn binary arrays without the pattern 0 0 1 vertically, antidiagonally or horizontally.
+A188854	Number of 5Xn binary arrays without the pattern 0 0 1 vertically, antidiagonally or horizontally.
+A188861	Number of n X 4 binary arrays without the pattern 0 1 diagonally, vertically or antidiagonally.
+A188862	Number of n X 5 binary arrays without the pattern 0 1 diagonally, vertically or antidiagonally.
+A188863	Number of n X 6 binary arrays without the pattern 0 1 diagonally, vertically or antidiagonally.
+A188864	Number of n X 7 binary arrays without the pattern 0 1 diagonally, vertically or antidiagonally.
+A188865	Number of n X 8 binary arrays without the pattern 0 1 diagonally, vertically or antidiagonally.
+A188868	Number of nX3 binary arrays without the pattern 0 0 0 antidiagonally or horizontally.
+A188869	Number of n X 4 binary arrays without the pattern 0 0 0 antidiagonally or horizontally.
+A188870	Number of n X 5 binary arrays without the pattern 0 0 0 antidiagonally or horizontally.
+A188871	Number of nX6 binary arrays without the pattern 0 0 0 antidiagonally or horizontally.
+A188872	Number of nX7 binary arrays without the pattern 0 0 0 antidiagonally or horizontally.
+A188873	Number of nX8 binary arrays without the pattern 0 0 0 antidiagonally or horizontally.
+A188875	Number of 3Xn binary arrays without the pattern 0 0 0 antidiagonally or horizontally.
+A188876	Number of 4Xn binary arrays without the pattern 0 0 0 antidiagonally or horizontally.
+A188905	Number of nX4 binary arrays without the pattern 0 1 0 diagonally or antidiagonally.
+A188906	Number of nX5 binary arrays without the pattern 0 1 0 diagonally or antidiagonally.
+A188986	Number of n X 3 binary arrays without the pattern 0 0 1 antidiagonally or horizontally.
+A188987	Number of n X 4 binary arrays without the pattern 0 0 1 antidiagonally or horizontally.
+A188988	Number of n X 5 binary arrays without the pattern 0 0 1 antidiagonally or horizontally.
+A188989	Number of nX6 binary arrays without the pattern 0 0 1 antidiagonally or horizontally.
+A188990	Number of nX7 binary arrays without the pattern 0 0 1 antidiagonally or horizontally.
+A188991	Number of nX8 binary arrays without the pattern 0 0 1 antidiagonally or horizontally.
+A188993	Number of 3Xn binary arrays without the pattern 0 0 1 antidiagonally or horizontally.
+A188994	Number of 4 X n binary arrays without the pattern 0 0 1 antidiagonally or horizontally.
+A188995	Number of 5Xn binary arrays without the pattern 0 0 1 antidiagonally or horizontally.
+A189059	Number of n X 4 binary arrays without the pattern 0 1 0 antidiagonally or horizontally.
+A189060	Number of nX5 binary arrays without the pattern 0 1 0 antidiagonally or horizontally.
+A189061	Number of nX6 binary arrays without the pattern 0 1 0 antidiagonally or horizontally.
+A189062	Number of nX7 binary arrays without the pattern 0 1 0 antidiagonally or horizontally.
+A189063	Number of nX8 binary arrays without the pattern 0 1 0 antidiagonally or horizontally.
+A189065	Number of 3 X n binary arrays without the pattern 0 1 0 antidiagonally or horizontally.
+A189066	Number of 4Xn binary arrays without the pattern 0 1 0 antidiagonally or horizontally.
+A189105	Number of n X 3 binary arrays without the pattern 1 1 0 diagonally or antidiagonally.
+A189106	Number of nX4 binary arrays without the pattern 1 1 0 diagonally or antidiagonally.
+A189107	Number of nX5 binary arrays without the pattern 1 1 0 diagonally or antidiagonally.
+A189108	Number of nX6 binary arrays without the pattern 1 1 0 diagonally or antidiagonally.
+A189112	Number of 4Xn binary arrays without the pattern 1 1 0 diagonally or antidiagonally.
+A189113	Number of 5Xn binary arrays without the pattern 1 1 0 diagonally or antidiagonally.
+A189154	Number of n X 2 binary arrays without the pattern 0 0 1 1 diagonally, vertically or horizontally.
+A189155	Number of nX3 binary arrays without the pattern 0 0 1 1 diagonally, vertically or horizontally.
+A189190	Number of nX3 binary arrays without the pattern 0 0 1 vertically or antidiagonally.
+A189191	Number of nX4 binary arrays without the pattern 0 0 1 vertically or antidiagonally.
+A189192	Number of nX5 binary arrays without the pattern 0 0 1 vertically or antidiagonally.
+A189197	Number of 4 X n binary arrays without the pattern 0 0 1 vertically or antidiagonally.
+A189198	Number of 5Xn binary arrays without the pattern 0 0 1 vertically or antidiagonally.
+A189199	Number of 6Xn binary arrays without the pattern 0 0 1 vertically or antidiagonally.
+A189200	Number of 7Xn binary arrays without the pattern 0 0 1 vertically or antidiagonally.
+A189201	Number of 8Xn binary arrays without the pattern 0 0 1 vertically or antidiagonally.
+A189258	Number of n X 3 binary arrays without the pattern 0 0 1 diagonally, antidiagonally or horizontally.
+A189259	Number of nX4 binary arrays without the pattern 0 0 1 diagonally, antidiagonally or horizontally.
+A189260	Number of nX5 binary arrays without the pattern 0 0 1 diagonally, antidiagonally or horizontally.
+A189261	Number of nX6 binary arrays without the pattern 0 0 1 diagonally, antidiagonally or horizontally.
+A189265	Number of 3Xn binary arrays without the pattern 0 0 1 diagonally, antidiagonally or horizontally.
+A189266	Number of 4Xn binary arrays without the pattern 0 0 1 diagonally, antidiagonally or horizontally.
+A189336	Number of nX2 binary arrays without the pattern 1 0 0 1 diagonally, vertically, antidiagonally or horizontally.
+A189337	Number of nX3 binary arrays without the pattern 1 0 0 1 diagonally, vertically, antidiagonally or horizontally.
+A189612	Number of n X 4 binary arrays without the pattern 0 1 0 diagonally, antidiagonally or horizontally.
+A189613	Number of nX5 binary arrays without the pattern 0 1 0 diagonally, antidiagonally or horizontally.
+A189614	Number of nX6 binary arrays without the pattern 0 1 0 diagonally, antidiagonally or horizontally.
+A189618	Number of 3Xn binary arrays without the pattern 0 1 0 diagonally, antidiagonally or horizontally.
+A189619	Number of 4 X n binary arrays without the pattern 0 1 0 diagonally, antidiagonally or horizontally.
+A189690	Number of nX3 binary arrays without the pattern 0 0 1 diagonally, vertically or antidiagonally.
+A189691	Number of nX4 binary arrays without the pattern 0 0 1 diagonally, vertically or antidiagonally.
+A189692	Number of nX5 binary arrays without the pattern 0 0 1 diagonally, vertically or antidiagonally.
+A189697	Number of 4Xn binary arrays without the pattern 0 0 1 diagonally, vertically or antidiagonally.
+A189698	Number of 5Xn binary arrays without the pattern 0 0 1 diagonally, vertically or antidiagonally.
+A189807	Number of right triangles on an (n+1) X 3 grid.
+A189808	Number of right triangles on a (n+1) X 4 grid.
+A189809	Number of right triangles on an (n+1) X 5 grid.
+A189810	Number of right triangles on a (n+1)X6 grid.
+A189811	Number of right triangles on a (n+1)X7 grid.
+A189812	Number of right triangles on a (n+1)X8 grid.
+A189813	Number of right triangles on a (n+1)X9 grid.
+A189884	Number of 1:4:sqrt(17) proportioned triangles on a (n+1) X (n+1) grid.
+A189894	Number of isosceles right triangles on a 2n X (n+1) grid.
+A190091	Number of rhombuses on a (n+1) X 3 grid.
+A190092	Number of rhombuses on a (n+1) X 4 grid.
+A190093	Number of rhombuses on an (n+1) X 5 grid.
+A190094	Number of rhombuses on a (n+1) X 6 grid.
+A190095	Number of rhombuses on a (n+1)X7 grid.
+A190096	Number of rhombuses on a (n+1)X8 grid.
+A190097	Number of rhombuses on a (n+1)X9 grid.
+A190099	Number of 1:2:sqrt(5) proportioned triangles on an (n+1) X (n+1) grid.
+A190102	Number of 1:3:sqrt(10) proportioned triangles on a (n+1) X (n+1) grid.
+A190112	Number of 2:3:sqrt(13) proportioned triangles on a (n+1)X(n+1) grid.
+A191651	Ratio A191650(n+1)/A191650(n).
+A200572	Number of n X 1 0..2 arrays with no average of any element and its horizontal and vertical neighbors equal to one.
+A200573	Number of n X 2 0..2 arrays with no average of any element and its horizontal and vertical neighbors equal to one.
+A200803	Number of n X 2 0..2 arrays with no average of any element and its diagonal, antidiagonal, horizontal and vertical neighbors equal to one.
+A202414	Number of (n+2) X 3 binary arrays with no more than one of any consecutive three bits set in any row or column.
+A202415	Number of (n+2)X4 binary arrays with no more than one of any consecutive three bits set in any row or column.
+A202416	Number of (n+2)X5 binary arrays with no more than one of any consecutive three bits set in any row or column.
+A202417	Number of (n+2)X6 binary arrays with no more than one of any consecutive three bits set in any row or column.
+A202464	Number of (n+2) X 3 binary arrays with no more than two of any consecutive three bits set in any row or column.
+A202465	Number of (n+2)X4 binary arrays with no more than two of any consecutive three bits set in any row or column.
+A202466	Number of (n+2)X5 binary arrays with no more than two of any consecutive three bits set in any row or column.
+A202545	Number of n X 4 nonnegative integer arrays each row and column an ascent sequence (interior element no greater than one plus up-steps preceding it).
+A202546	Number of nX5 nonnegative integer arrays each row and column an ascent sequence (interior element no greater than one plus up-steps preceding it).
+A202567	Number of (n+3)X4 binary arrays with no more than two of any consecutive four bits set in any row or column.
+A202719	Number of (n+3)X4 binary arrays with no more than three of any consecutive four bits set in any row or column.
+A202730	Number of n X 3 nonnegative integer arrays each row and column an ascent sequence (interior element no greater than one plus up-steps preceding it) and the lower right element equal to min(n,3)-1.
+A202731	Number of n X 4 nonnegative integer arrays each row and column an ascent sequence (interior element no greater than one plus up-steps preceding it) and the lower right element equal to min(n,4)-1.
+A202732	Number of nX5 nonnegative integer arrays each row and column an ascent sequence (interior element no greater than one plus up-steps preceding it) and the lower right element equal to min(n,5)-1.
+A202789	Number of n X 2 binary arrays with every one adjacent to another one horizontally, diagonally, antidiagonally or vertically.
+A202790	Number of n X 3 binary arrays with every one adjacent to another one horizontally, diagonally, antidiagonally or vertically.
+A202791	Number of nX4 binary arrays with every one adjacent to another one horizontally, diagonally, antidiagonally or vertically.
+A202792	Number of n X 5 binary arrays with every one adjacent to another one horizontally, diagonally, antidiagonally or vertically.
+A202793	Number of n X 6 binary arrays with every one adjacent to another one horizontally, diagonally, antidiagonally or vertically.
+A202794	Number of nX7 binary arrays with every one adjacent to another one horizontally, diagonally, antidiagonally or vertically.
+A202796	Number of n X 2 binary arrays with every one adjacent to another one horizontally or vertically.
+A202797	Number of n X 3 binary arrays with every one adjacent to another one horizontally or vertically.
+A202798	Number of nX4 binary arrays with every one adjacent to another one horizontally or vertically.
+A202799	Number of nX5 binary arrays with every one adjacent to another one horizontally or vertically.
+A202800	Number of nX6 binary arrays with every one adjacent to another one horizontally or vertically.
+A202801	Number of nX7 binary arrays with every one adjacent to another one horizontally or vertically.
+A202882	Number of n X 1 0..2 arrays with every nonzero element less than or equal to some horizontal or vertical neighbor.
+A202883	Number of n X 2 0..2 arrays with every nonzero element less than or equal to some horizontal or vertical neighbor.
+A202884	Number of nX3 0..2 arrays with every nonzero element less than or equal to some horizontal or vertical neighbor.
+A202885	Number of nX4 0..2 arrays with every nonzero element less than or equal to some horizontal or vertical neighbor.
+A202901	Number of n X 3 0..1 arrays with every one equal to some NW, E or S neighbor.
+A202902	Number of n X 4 0..1 arrays with every one equal to some NW, E or S neighbor.
+A202903	Number of nX5 0..1 arrays with every one equal to some NW, E or S neighbor.
+A202904	Number of n X 6 0..1 arrays with every one equal to some NW, E or S neighbor.
+A202905	Number of n X 7 0..1 arrays with every one equal to some NW, E or S neighbor.
+A202909	Number of nX1 0..7 arrays with every nonzero element less than or equal to some horizontal or vertical neighbor.
+A202910	Number of nX2 0..7 arrays with every nonzero element less than or equal to some horizontal or vertical neighbor.
+A202973	Number of n X 2 0..1 arrays with every nonzero element less than or equal to at least two horizontal and vertical neighbors.
+A202974	Number of n X 3 0..1 arrays with every nonzero element less than or equal to at least two horizontal and vertical neighbors.
+A202975	Number of nX4 0..1 arrays with every nonzero element less than or equal to at least two horizontal and vertical neighbors.
+A202976	Number of nX5 0..1 arrays with every nonzero element less than or equal to at least two horizontal and vertical neighbors.
+A202982	Number of n X 2 0..2 arrays with every nonzero element less than or equal to some NW, E or S neighbor.
+A202983	Number of nX3 0..2 arrays with every nonzero element less than or equal to some NW, E or S neighbor.
+A202984	Number of nX4 0..2 arrays with every nonzero element less than or equal to some NW, E or S neighbor.
+A202985	Number of nX5 0..2 arrays with every nonzero element less than or equal to some NW, E or S neighbor.
+A203041	Number of (n+3) X 4 binary arrays with no more than one of any consecutive four bits set in any row or column.
+A203042	Number of (n+3)X5 binary arrays with no more than one of any consecutive four bits set in any row or column.
+A203050	Number of nX1 0..5 arrays with every nonzero element less than or equal to some horizontal or vertical neighbor.
+A203051	Number of nX2 0..5 arrays with every nonzero element less than or equal to some horizontal or vertical neighbor.
+A203059	Number of nX1 0..6 arrays with every nonzero element less than or equal to some horizontal or vertical neighbor.
+A203060	Number of nX2 0..6 arrays with every nonzero element less than or equal to some horizontal or vertical neighbor.
+A203094	Number of nX1 0..3 arrays with every nonzero element less than or equal to some horizontal or vertical neighbor.
+A203095	Number of n X 2 0..3 arrays with every nonzero element less than or equal to some horizontal or vertical neighbor.
+A203096	Number of nX3 0..3 arrays with every nonzero element less than or equal to some horizontal or vertical neighbor.
+A203097	Number of n X 4 0..3 arrays with every nonzero element less than or equal to some horizontal or vertical neighbor.
+A203184	Number of n X 1 0..4 arrays with every nonzero element less than or equal to some horizontal or vertical neighbor.
+A203185	Number of n X 2 0..4 arrays with every nonzero element less than or equal to some horizontal or vertical neighbor.
+A203186	Number of n X 3 0..4 arrays with every nonzero element less than or equal to some horizontal or vertical neighbor.
+A203256	Number of nX2 0..7 arrays with every nonzero element less than or equal to some NW, E or S neighbor.
+A203257	Number of nX3 0..7 arrays with every nonzero element less than or equal to some NW, E or S neighbor.
+A203271	Number of nX2 0..5 arrays with every nonzero element less than or equal to some NW, E or S neighbor.
+A203272	Number of nX3 0..5 arrays with every nonzero element less than or equal to some NW, E or S neighbor.
+A203332	Number of nX2 0..5 arrays with every nonzero element less than or equal to at least two horizontal and vertical neighbors.
+A203340	Number of nX2 0..4 arrays with every nonzero element less than or equal to at least two horizontal and vertical neighbors.
+A203383	Number of nX2 0..6 arrays with every nonzero element less than or equal to at least two horizontal and vertical neighbors.
+A203391	Number of nX2 0..3 arrays with every nonzero element less than or equal to some NW, E or S neighbor.
+A203392	Number of nX3 0..3 arrays with every nonzero element less than or equal to some NW, E or S neighbor.
+A203393	Number of nX4 0..3 arrays with every nonzero element less than or equal to some NW, E or S neighbor.
+A203437	Number of nX2 0..7 arrays with every nonzero element less than or equal to at least two horizontal and vertical neighbors.
+A203454	Number of n X 2 0..2 arrays with every nonzero element less than or equal to at least two horizontal and vertical neighbors.
+A203455	Number of nX3 0..2 arrays with every nonzero element less than or equal to at least two horizontal and vertical neighbors.
+A203500	Number of nX2 0..6 arrays with every nonzero element less than or equal to some NW, E or S neighbor.
+A203501	Number of nX3 0..6 arrays with every nonzero element less than or equal to some NW, E or S neighbor.
+A203544	Number of nX2 0..4 arrays with every nonzero element less than or equal to some NW, E or S neighbor.
+A203545	Number of nX3 0..4 arrays with every nonzero element less than or equal to some NW, E or S neighbor.
+A203840	Number of n X 2 0..3 arrays with every nonzero element less than or equal to at least two horizontal and vertical neighbors.
+A203841	Number of nX3 0..3 arrays with every nonzero element less than or equal to at least two horizontal and vertical neighbors.
+A204102	Number of (n+1) X 5 0..2 arrays with column and row pair sums b(i,j)=a(i,j)+a(i,j-1) and c(i,j)=a(i,j)+a(i-1,j) such that b(i,j)*b(i-1,j)-c(i,j)*c(i,j-1) is nonzero.
+A204103	Number of (n+1) X 6 0..2 arrays with column and row pair sums b(i,j)=a(i,j)+a(i,j-1) and c(i,j)=a(i,j)+a(i-1,j) such that b(i,j)*b(i-1,j)-c(i,j)*c(i,j-1) is nonzero.
+A204104	Number of (n+1)X7 0..2 arrays with column and row pair sums b(i,j)=a(i,j)+a(i,j-1) and c(i,j)=a(i,j)+a(i-1,j) such that b(i,j)*b(i-1,j)-c(i,j)*c(i,j-1) is nonzero.
+A204105	Number of (n+1)X8 0..2 arrays with column and row pair sums b(i,j)=a(i,j)+a(i,j-1) and c(i,j)=a(i,j)+a(i-1,j) such that b(i,j)*b(i-1,j)-c(i,j)*c(i,j-1) is nonzero.
+A208536	Number of 5-bead necklaces of n colors not allowing reversal, with no adjacent beads having the same color.
+A208537	Number of 7-bead necklaces of n colors not allowing reversal, with no adjacent beads having the same color.
+A208545	Number of 7-bead necklaces of n colors allowing reversal, with no adjacent beads having the same color.
+A209173	Number of nX1 0..3 arrays with every element value z a city block distance of exactly z from another element value z.
+A209360	Number of nX1 1..3 arrays with every element value z a city block distance of exactly z from another element value z.
+A209367	Number of n X 1 1..3 arrays with no element with value z exactly a city block distance of z from another element with value z.
+A209368	Number of n X 2 1..3 arrays with no element with value z exactly a city block distance of z from another element with value z.
+A209369	Number of n X 3 1..3 arrays with no element with value z exactly a city block distance of z from another element with value z.
+A209370	Number of nX4 1..3 arrays with no element with value z exactly a city block distance of z from another element with value z.
+A209371	Number of nX5 1..3 arrays with no element with value z exactly a city block distance of z from another element with value z.
+A209372	Number of n X 6 1..3 arrays with no element with value z exactly a city block distance of z from another element with value z.
+A209469	Number of n X 1 0..2 arrays with every element value z a city block distance of exactly z from another element value z.
+A209470	Number of nX2 0..2 arrays with every element value z a city block distance of exactly z from another element value z.
+A209603	Number of n X 1 1..2 arrays with every element value z a city block distance of exactly z from another element value z.
+A209604	Number of nX2 1..2 arrays with every element value z a city block distance of exactly z from another element value z.
+A209605	Number of nX3 1..2 arrays with every element value z a city block distance of exactly z from another element value z.
+A210781	Number of n X 1 1..4 arrays with no element with value z exactly a city block distance of z from another element with value z.
+A211459	Number of -2..2 arrays x(i) of n+1 elements i=1..n+1 with x(i)+x(j), x(i+1)+x(j+1), -(x(i)+x(j+1)), and -(x(i+1)+x(j)) having three distinct values for every i<=n and j<=n.
+A211460	Number of -2..2 arrays x(i) of n+1 elements i=1..n+1 with x(i)+x(j), x(i+1)+x(j+1), -(x(i)+x(j+1)), and -(x(i+1)+x(j)) having one or three distinct values for every i<=n and j<=n.
+A211461	Number of -2..2 arrays x(i) of n+1 elements i=1..n+1 with x(i)+x(j), x(i+1)+x(j+1), -(x(i)+x(j+1)), and -(x(i+1)+x(j)) having two or three distinct values for every i<=n and j<=n.
+A211462	Number of -2..2 arrays x(i) of n+1 elements i=1..n+1 with x(i)+x(j), x(i+1)+x(j+1), -(x(i)+x(j+1)), and -(x(i+1)+x(j)) having one, two or three distinct values for every i<=n and j<=n.
+A211463	Number of -2..2 arrays x(i) of n+1 elements i=1..n+1 with x(i)+x(j), x(i+1)+x(j+1), -(x(i)+x(j+1)), and -(x(i+1)+x(j)) having three or four distinct values for every i<=n and j<=n.
+A211464	Number of -2..2 arrays x(i) of n+1 elements i=1..n+1 with x(i)+x(j), x(i+1)+x(j+1), -(x(i)+x(j+1)), and -(x(i+1)+x(j)) having one, three or four distinct values for every i<=n and j<=n.
+A211465	Number of -2..2 arrays x(i) of n+1 elements i=1..n+1 with x(i)+x(j), x(i+1)+x(j+1), -(x(i)+x(j+1)), and -(x(i+1)+x(j)) having two, three or four distinct values for every i<=n and j<=n.
+A211476	Number of -1..1 arrays x(i) of n+1 elements i=1..n+1 with x(i)+x(j), x(i+1)+x(j+1), -(x(i)+x(j+1)), and -(x(i+1)+x(j)) having one or three distinct values for every i<=n and j<=n.
+A211477	Number of -1..1 arrays x(i) of n+1 elements i=1..n+1 with x(i)+x(j), x(i+1)+x(j+1), -(x(i)+x(j+1)), and -(x(i+1)+x(j)) having two or three distinct values for every i<=n and j<=n.
+A211478	Number of -1..1 arrays x(i) of n+1 elements i=1..n+1 with x(i)+x(j), x(i+1)+x(j+1), -(x(i)+x(j+1)), and -(x(i+1)+x(j)) having one, two or three distinct values for every i<=n and j<=n.
+A211479	Number of -1..1 arrays x(i) of n+1 elements i=1..n+1 with x(i)+x(j), x(i+1)+x(j+1), -(x(i)+x(j+1)), and -(x(i+1)+x(j)) having two, three or four distinct values for every i<=n and j<=n.
+A211498	Number of -3..3 arrays x(i) of n+1 elements i=1..n+1 with x(i)+x(j), x(i+1)+x(j+1), -(x(i)+x(j+1)), and -(x(i+1)+x(j)) having three distinct values for every i<=n and j<=n.
+A211499	Number of -3..3 arrays x(i) of n+1 elements i=1..n+1 with x(i)+x(j), x(i+1)+x(j+1), -(x(i)+x(j+1)), and -(x(i+1)+x(j)) having one or three distinct values for every i<=n and j<=n.
+A211500	Number of -3..3 arrays x(i) of n+1 elements i=1..n+1 with x(i)+x(j), x(i+1)+x(j+1), -(x(i)+x(j+1)), and -(x(i+1)+x(j)) having two or three distinct values for every i<=n and j<=n.
+A211501	Number of -3..3 arrays x(i) of n+1 elements i=1..n+1 with x(i)+x(j), x(i+1)+x(j+1), -(x(i)+x(j+1)), and -(x(i+1)+x(j)) having one, two or three distinct values for every i<=n and j<=n.
+A211502	Number of -3..3 arrays x(i) of n+1 elements i=1..n+1 with x(i)+x(j), x(i+1)+x(j+1), -(x(i)+x(j+1)), and -(x(i+1)+x(j)) having three or four distinct values for every i<=n and j<=n.
+A211503	Number of -3..3 arrays x(i) of n+1 elements i=1..n+1 with x(i)+x(j), x(i+1)+x(j+1), -(x(i)+x(j+1)), and -(x(i+1)+x(j)) having one, three or four distinct values for every i<=n and j<=n.
+A211504	Number of -3..3 arrays x(i) of n+1 elements i=1..n+1 with x(i)+x(j), x(i+1)+x(j+1), -(x(i)+x(j+1)), and -(x(i+1)+x(j)) having two, three or four distinct values for every i<=n and j<=n.
+A211525	Number of -1..1 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having two or four distinct values for every i,j,k<=n.
+A211526	Number of -1..1 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having two, four or five distinct values for every i,j,k<=n.
+A211527	Number of -1..1 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having two, three, four or five distinct values for every i,j,k<=n.
+A211528	Number of -1..1 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having two, four or six distinct values for every i,j,k<=n.
+A211529	Number of -1..1 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having two, four, five or six distinct values for every i,j,k<=n.
+A211530	Number of -1..1 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having two, three, four, five or six distinct values for every i,j,k<=n.
+A211531	Number of -1..1 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having one, two, three, four, five or six distinct values for every i,j,k<=n.
+A211532	Number of -1..1 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having two, four, five, six or seven distinct values for every i,j,k<=n.
+A211567	Number of -2..2 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having two or four distinct values for every i,j,k<=n.
+A211568	Number of -2..2 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having two, three or four distinct values for every i,j,k<=n.
+A211569	Number of -2..2 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having two, four or five distinct values for every i,j,k<=n.
+A211570	Number of -2..2 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having three, four or five distinct values for every i,j,k<=n.
+A211571	Number of -2..2 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having two, three, four or five distinct values for every i,j,k<=n.
+A211572	Number of -2..2 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having one, two, three, four or five distinct values for every i,j,k<=n.
+A211573	Number of -2..2 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having four or six distinct values for every i,j,k<=n.
+A211574	Number of -2..2 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having two, four or six distinct values for every i,j,k<=n.
+A211575	Number of -2..2 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having two, three, four or six distinct values for every i,j,k<=n.
+A211576	Number of -2..2 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having four, five or six distinct values for every i,j,k<=n.
+A211578	Number of -2..2 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having three, four, five or six distinct values for every i,j,k<=n.
+A211579	Number of -2..2 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having one, three, four, five or six distinct values for every i,j,k<=n.
+A211582	Number of -2..2 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having three, four, six or seven distinct values for every i,j,k<=n.
+A211583	Number of -2..2 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having two, three, four, six or seven distinct values for every i,j,k<=n.
+A211584	Number of -2..2 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having four, five, six or seven distinct values for every i,j,k<=n.
+A211588	Number of -2..2 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having two, four, six or eight distinct values for every i,j,k<=n.
+A211589	Number of -2..2 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having two, three, four, six or eight distinct values for every i,j,k<=n.
+A211590	Number of -2..2 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having four, five, six or eight distinct values for every i,j,k<=n.
+A211592	Number of -2..2 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having three, four, five, six or eight distinct values for every i,j,k<=n.
+A211593	Number of -2..2 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having one, three, four, five, six or eight distinct values for every i,j,k<=n.
+A211596	Number of -2..2 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having two, four, six, seven or eight distinct values for every i,j,k<=n.
+A211598	Number of -2..2 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having four, five, six, seven or eight distinct values for every i,j,k<=n.
+A211687	Number of -4..4 arrays x(i) of n+1 elements i=1..n+1 with x(i)+x(j), x(i+1)+x(j+1), -(x(i)+x(j+1)), and -(x(i+1)+x(j)) having three distinct values for every i<=n and j<=n.
+A211688	Number of -4..4 arrays x(i) of n+1 elements i=1..n+1 with x(i)+x(j), x(i+1)+x(j+1), -(x(i)+x(j+1)), and -(x(i+1)+x(j)) having one or three distinct values for every i<=n and j<=n.
+A211689	Number of -4..4 arrays x(i) of n+1 elements i=1..n+1 with x(i)+x(j), x(i+1)+x(j+1), -(x(i)+x(j+1)), and -(x(i+1)+x(j)) having two or three distinct values for every i<=n and j<=n.
+A211690	Number of -4..4 arrays x(i) of n+1 elements i=1..n+1 with x(i)+x(j), x(i+1)+x(j+1), -(x(i)+x(j+1)), and -(x(i+1)+x(j)) having one, two or three distinct values for every i<=n and j<=n.
+A211693	Number of -4..4 arrays x(i) of n+1 elements i=1..n+1 with x(i)+x(j), x(i+1)+x(j+1), -(x(i)+x(j+1)), and -(x(i+1)+x(j)) having two, three or four distinct values for every i<=n and j<=n.
+A211720	Number of -3..3 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having four distinct values for every i,j,k<=n.
+A211721	Number of -3..3 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having two or four distinct values for every i,j,k<=n.
+A211722	Number of -3..3 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having two, three or four distinct values for every i,j,k<=n.
+A211723	Number of -3..3 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having two, four or five distinct values for every i,j,k<=n.
+A211724	Number of -3..3 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having three, four or five distinct values for every i,j,k<=n.
+A211725	Number of -3..3 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having one, three, four or five distinct values for every i,j,k<=n.
+A211726	Number of -3..3 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having two, three, four or five distinct values for every i,j,k<=n.
+A211727	Number of -3..3 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having one, two, three, four or five distinct values for every i,j,k<=n.
+A211728	Number of -3..3 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having four or six distinct values for every i,j,k<=n.
+A211737	Number of -3..3 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having four, six or seven distinct values for every i,j,k<=n.
+A211739	Number of -3..3 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having three, four, six or seven distinct values for every i,j,k<=n.
+A211748	Number of -3..3 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having four, six or eight distinct values for every i,j,k<=n.
+A211766	Number of -3..3 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having two, three, four, five, six, seven or eight distinct values for every i,j,k<=n.
+A212802	Row 5 of array in A212801.
+A212925	Number of n X 3 0..2 arrays with no column j greater than column j-1 in all rows.
+A212926	Number of n X 4 0..3 arrays with no column j greater than column j-1 in all rows.
+A212927	Number of n X 5 0..4 arrays with no column j greater than column j-1 in all rows.
+A212928	Number of nX6 0..5 arrays with no column j greater than column j-1 in all rows.
+A212929	Number of n X 7 0..6 arrays with no column j greater than column j-1 in all rows.
+A212938	Number of n X 3 0..2 arrays with no column j greater than or equal to than column j-1 in all rows.
+A212939	Number of nX4 0..3 arrays with no column j greater than or equal to than column j-1 in all rows.
+A212940	Number of nX5 0..4 arrays with no column j greater than or equal to than column j-1 in all rows.
+A212941	Number of n X 6 0..5 arrays with no column j greater than or equal to than column j-1 in all rows.
+A212942	Number of nX7 0..6 arrays with no column j greater than or equal to than column j-1 in all rows.
