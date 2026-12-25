@@ -11,7 +11,7 @@ Everything below is proved in `src/proofs.txt` and checked by `verify.py`. Offse
     %H _Your Name_, Table of n, a(n) for n = 1..200  [src/b367537.txt]
     %F a(n) = Sum_{j=0..n} (-2)^j*binomial(n,j)*W(2*n-2*j,j) with W(p,q) = Sum_{i=0..floor(p/2)} (-1)^i*p!/(2^i*i!*(p-2*i)!)*A000166(p+q-2*i).
     %F E.g.f. (with a(0) = 1): sqrt(1+2*x)/(1+6*x+4*x^2)*exp(2*x+x/(1+2*x))*Sum_{k>=0} (2*k)!/k!*(x*(1+2*x)/(1+6*x+4*x^2)^2)^k.
-    %F E.g.f. (with a(0) = 1): exp(B(x)), where B(x) is the e.g.f. of A322750.
+    %F E.g.f. (with a(0) = 1): exp(B(x)), where B(x) is the e.g.f. of A322750 (compare the formula of A. Howroyd in A322751).
     %F E.g.f. A(x) (with a(0) = 1) satisfies 4*x^2*A'(x) = (1-2*x-12*x^2-16*x^3)*(A(x)-E(x)) with E(x) = (1+2*x)^(-3/2)*exp(2*x+x/(1+2*x)).
     %F a(n) = 2*n*(2*n-1)*a(n-1) + 12*n*(n-1)*a(n-2) + 16*n*(n-1)*(n-2)*a(n-3) + e(n) - 2*n*e(n-1) - 12*n*(n-1)*e(n-2) - 16*n*(n-1)*(n-2)*e(n-3), where a(0) = 1, Sum e(n)*x^n/n! = E(x), and e(n+1) = -4*n*e(n) - 2*n*(2*n-3)*e(n-1) + 8*n*(n-1)*e(n-2), e(0) = 1, e(1) = 0, e(2) = 2 (terms with negative index are 0).
     %F D-finite with recurrence (4*n^3+38*n^2+123*n+141)*a(n+6) = 2*(n+5)*(8*n^4+120*n^3+668*n^2+1657*n+1603)*a(n+5) + 2*(n+5)*(32*n^5+624*n^4+4844*n^3+18710*n^2+36007*n+27709)*a(n+4) + 4*(n+4)*(n+5)*(16*n^5+328*n^4+2648*n^3+10514*n^2+20601*n+15977)*a(n+3) + 8*(n+3)*(n+4)*(n+5)*(40*n^4+536*n^3+2596*n^2+5393*n+3919)*a(n+2) + 32*(n+2)*(n+3)*(n+4)*(n+5)*(8*n^4+92*n^3+334*n^2+312*n-313)*a(n+1) - 128*(n+1)*(n+2)*(n+3)*(n+4)*(n+5)*(4*n^3+50*n^2+211*n+306)*a(n), with a(0) = 1.

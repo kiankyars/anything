@@ -1,7 +1,10 @@
 // strict.cpp -- extents in p equal parts that also obey the ringers' old wish that no bell stays in one place for more than two rows
 // running (so two changes in a row never leave the same place unmoved, also across the join of two parts).
 // A plain search: every one of them is listed.  Output is JSON, with every block as a string of digits 0..6 (order of NM below).
-// usage: strict p       (p = 4, 5 or 6 equal parts: seconds)      g++ -O3 -o strict strict.cpp
+// "classes": how many are left if starting point, direction and mirror image are ignored.  For p = 5 that must be 101, the number
+// found by Richard Smith in 2006.  With the word "single" the rule is dropped, but only one swap at a time is allowed: 3799 classes for
+// p = 5, also published by him (http://ex-parrot.com/~richard/doubles/extents/).
+// usage: strict p [single]      (p = 4, 5 or 6 equal parts: seconds)      g++ -O3 -o strict strict.cpp
 #include <bits/stdc++.h>
 using namespace std;
 typedef uint64_t u64;
@@ -16,15 +19,27 @@ static int n, p;
 static u64 cnt, nodes;
 static int path[64];
 static vector<string> ex;
+static bool single_only;
+static string smallest(string w) {  // the same for every starting point, direction and mirror image
+  string best = w;
+  for (int f = 0; f < 4; f++) {
+    string x = w;
+    if (f & 1) reverse(x.begin(), x.end());
+    if (f & 2)
+      for (auto& c : x) c = "1026543"[c - '0'];
+    for (size_t i = 0; i < x.size(); i++) best = min(best, x.substr(i) + x.substr(0, i));
+  }
+  return best;
+}
 // d changes rung, now in class v, classes in fr still to visit, renaming g^a collected so far, last change rung
 static void dfs(int d, int v, u64 fr, int a, int last) {
   nodes++;
   for (int c = 0; c < 7; c++) {
-    if (last >= 0 && !okp[last][c]) continue;
+    if (single_only ? c < 3 : last >= 0 && !okp[last][c]) continue;
     auto e = E[v][c];
     if (e.v == v) continue;
     if (d == n - 1) {
-      if (e.v == 0 && okp[c][path[0]] && __gcd((a + e.k) % p, p) == 1) {
+      if (e.v == 0 && (single_only || okp[c][path[0]]) && __gcd((a + e.k) % p, p) == 1) {
         cnt++;
         path[d] = c;
         if (ex.size() < 2000000) {
@@ -41,6 +56,7 @@ static void dfs(int d, int v, u64 fr, int a, int last) {
 }
 int main(int argc, char** argv) {
   p = atoi(argv[1]);
+  single_only = argc > 2;
   for (int a = 0; a < 7; a++)
     for (int b = 0; b < 7; b++) {
       okp[a][b] = true;
@@ -94,7 +110,9 @@ int main(int argc, char** argv) {
     first = false;
     fflush(stdout);
   }
-  printf("],\"total\":%llu,\"nodes\":%llu,\"examples\":[", (unsigned long long)T, (unsigned long long)nodes);
+  set<string> classes;
+  for (auto& w : ex) classes.insert(smallest(w));
+  printf("],\"total\":%llu,\"classes\":%zu,\"examples\":[", (unsigned long long)T, classes.size());
   for (size_t i = 0; i < ex.size(); i++) printf("%s\"%s\"", i ? "," : "", ex[i].c_str());
   printf("]}\n");
 }

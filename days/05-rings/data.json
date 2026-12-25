@@ -125,6 +125,7 @@
 "25134",
 "25413"
 ],
+"rings_ignoring_start": "1496953726",
 "rule": "no bell in the same place for more than two rows running",
 "rule_abiding": 9360,
 "rule_abiding_patterns": [
@@ -327,6 +328,626 @@
 "242424252424252525242525",
 "242425252525242525252525"
 ],
+"rule_note": "patterns = starting point and direction ignored; up to mirror images they are the 101 rings Richard Smith found in 2006",
+"rule_abiding_names": {
+"242424252424252525242525": [
+"Avon Double Cyclic"
+],
+"010101060101060601060606": [
+"Celery City",
+"White's \"No Call\""
+],
+"012131212131021242121242": [
+"Chester Green",
+"Great Burstead"
+],
+"012131024242013131024212": [
+"Cold Aston",
+"Trafalgar Day"
+],
+"024242521242125252420252": [
+"Ducklington"
+],
+"012131212131021242021242": [
+"Mapperley"
+],
+"021242021242120252120252": [
+"Parity"
+],
+"012421013101310124210606": [
+"Reverse Sedgefield"
+],
+"012060212060210252020252": [
+"Reverse Smithfield"
+],
+"012060202060210252020252": [
+"Reverse Undershaft"
+],
+"010101310101313101313131": [
+"Reverse White's \"No Call\""
+],
+"010252013131025201060106": [
+"Sedgefield"
+],
+"012131212131021312121312": [
+"Simon Percy's Rolling Pin"
+],
+"012421212421021312021312": [
+"Smithfield"
+],
+"012421212421021312121312": [
+"Undershaft"
+],
+"242424242425242424242525": [
+"Western Michigan University"
+]
+},
+"named_rings": {
+"library": "Central Council of Church Bell Ringers, methods.cccbr.org.uk",
+"date": "2026-12-22",
+"rings": [
+{
+"name": "Abthorpe",
+"block": "513431213431524342124342",
+"first_rung": ""
+},
+{
+"name": "Alvaston",
+"block": "043131243131034242134242",
+"first_rung": "1964-04-01"
+},
+{
+"name": "Astcote",
+"block": "542424242424524642124642",
+"first_rung": ""
+},
+{
+"name": "Aveley",
+"block": "013424213424024313124313",
+"first_rung": ""
+},
+{
+"name": "Avon Double Cyclic",
+"block": "242425252524252524242425",
+"first_rung": ""
+},
+{
+"name": "Beazley End",
+"block": "061323132316062414241426",
+"first_rung": "2008-01-26"
+},
+{
+"name": "Blackmore End",
+"block": "061232123216062141214126",
+"first_rung": "2008-01-26"
+},
+{
+"name": "Borrowash",
+"block": "043131243131034242034242",
+"first_rung": "2008-01-26"
+},
+{
+"name": "Botstone",
+"block": "014126162141023216261232",
+"first_rung": "2008-01-26"
+},
+{
+"name": "Buckland",
+"block": "061626163646062616264636",
+"first_rung": "2008-01-26"
+},
+{
+"name": "Cathy's OHWO (One Hundred Weight Ockwell)",
+"block": "361606261626162606163616",
+"first_rung": "2014-05-13"
+},
+{
+"name": "Celery City",
+"block": "060601010601010106060601",
+"first_rung": "2011-11-28"
+},
+{
+"name": "Charwelton",
+"block": "012421212421031613131613",
+"first_rung": "2011-03-02"
+},
+{
+"name": "Chester Green",
+"block": "012131212131021242121242",
+"first_rung": "2008-01-26"
+},
+{
+"name": "Chipping",
+"block": "061626462646062616361636",
+"first_rung": "2008-01-26"
+},
+{
+"name": "Cold Aston",
+"block": "420131210212420131310242",
+"first_rung": "2007-09-02"
+},
+{
+"name": "Cornish Hall End",
+"block": "064323132346063414241436",
+"first_rung": "2008-01-26"
+},
+{
+"name": "Crambo",
+"block": "354636536353634635363536",
+"first_rung": "1904-11-19"
+},
+{
+"name": "Dalscote",
+"block": "512421212421531613131613",
+"first_rung": ""
+},
+{
+"name": "Dane End",
+"block": "061636162646062646261636",
+"first_rung": "2008-01-26"
+},
+{
+"name": "Draycott",
+"block": "042431242431031342031342",
+"first_rung": "2008-01-26"
+},
+{
+"name": "Ducklington",
+"block": "202425252124212524242025",
+"first_rung": "1996-12-08"
+},
+{
+"name": "Duncote",
+"block": "542424242424531613131613",
+"first_rung": ""
+},
+{
+"name": "Eastcote",
+"block": "542424242424521612121612",
+"first_rung": ""
+},
+{
+"name": "Eastwick",
+"block": "064626162646063616261636",
+"first_rung": "2008-01-26"
+},
+{
+"name": "Elkstone",
+"block": "014136163141023246264232",
+"first_rung": "2008-01-26"
+},
+{
+"name": "Elvaston",
+"block": "042431242431031342131342",
+"first_rung": "2008-01-26"
+},
+{
+"name": "Eydon",
+"block": "013431213431024342124342",
+"first_rung": "1976-02-21"
+},
+{
+"name": "Fairlands Valley",
+"block": "061626463616062616364626",
+"first_rung": "2008-01-26"
+},
+{
+"name": "Gayton",
+"block": "012421212421021612121612",
+"first_rung": ""
+},
+{
+"name": "Gosmore",
+"block": "064626462616063616361626",
+"first_rung": "2008-01-26"
+},
+{
+"name": "Great Burstead",
+"block": "013121213121024212124212",
+"first_rung": ""
+},
+{
+"name": "Guilsborough",
+"block": "512621212621521612121612",
+"first_rung": "2015-04-11"
+},
+{
+"name": "Handsacre",
+"block": "014124142141023213231232",
+"first_rung": ""
+},
+{
+"name": "Haultwick",
+"block": "064626163616063616264626",
+"first_rung": "2008-01-26"
+},
+{
+"name": "Hawksyard",
+"block": "041434143414032343234323",
+"first_rung": "2008-01-26"
+},
+{
+"name": "Helmdon",
+"block": "042424242424031313131313",
+"first_rung": "2008-01-26"
+},
+{
+"name": "Horndon-on-the-Hill",
+"block": "013134213134024243124243",
+"first_rung": ""
+},
+{
+"name": "Hunter",
+"block": "361606261626162606163606",
+"first_rung": "2005-04-03"
+},
+{
+"name": "Ibycus",
+"block": "241404241424142404142414",
+"first_rung": "2024-01-01"
+},
+{
+"name": "Ickleford",
+"block": "061636462616062646361626",
+"first_rung": "2008-01-26"
+},
+{
+"name": "Kelshall",
+"block": "064636162616063646261626",
+"first_rung": "2008-01-26"
+},
+{
+"name": "Laindon",
+"block": "042121242121031212131212",
+"first_rung": ""
+},
+{
+"name": "Litchborough",
+"block": "542624242624531613131613",
+"first_rung": "1976-02-21"
+},
+{
+"name": "Little Eaton",
+"block": "012124212124021213121213",
+"first_rung": "2008-01-26"
+},
+{
+"name": "Luffenhall",
+"block": "061636463646062646364636",
+"first_rung": "2008-01-26"
+},
+{
+"name": "Maidford",
+"block": "042624242624031613131613",
+"first_rung": "2011-03-02"
+},
+{
+"name": "Mapperley",
+"block": "012131212131021242021242",
+"first_rung": "2008-01-26"
+},
+{
+"name": "Meesden",
+"block": "064626463646063616364636",
+"first_rung": "2008-01-26"
+},
+{
+"name": "Mermaid",
+"block": "121210121215202021202024",
+"first_rung": "2012-01-14"
+},
+{
+"name": "Norton",
+"block": "042424242424021612121612",
+"first_rung": "1976-02-21"
+},
+{
+"name": "Nuthampstead",
+"block": "064636163646063646264636",
+"first_rung": "2008-01-26"
+},
+{
+"name": "Oakwood",
+"block": "042424242424031313031313",
+"first_rung": "2008-01-26"
+},
+{
+"name": "Odsey",
+"block": "064636462646063646361636",
+"first_rung": "2008-01-26"
+},
+{
+"name": "Only one \"f\" in OfSTED",
+"block": "361606264626462606163616",
+"first_rung": "2008-08-08"
+},
+{
+"name": "Orpheus",
+"block": "261606261626162606162616",
+"first_rung": "1971-06-20"
+},
+{
+"name": "Panshanger",
+"block": "064636463616063646364626",
+"first_rung": "2008-01-26"
+},
+{
+"name": "Parity",
+"block": "212025202124202124212025",
+"first_rung": ""
+},
+{
+"name": "Ravensthorpe",
+"block": "512421212421521312121312",
+"first_rung": "1976-02-21"
+},
+{
+"name": "Reverse Abthorpe",
+"block": "406560206560425652025652",
+"first_rung": ""
+},
+{
+"name": "Reverse Astcote",
+"block": "452525252525425352025352",
+"first_rung": ""
+},
+{
+"name": "Reverse Charwelton",
+"block": "102520202520160306060306",
+"first_rung": ""
+},
+{
+"name": "Reverse Dalscote",
+"block": "402520202520460306060306",
+"first_rung": ""
+},
+{
+"name": "Reverse Duncote",
+"block": "452525252525460306060306",
+"first_rung": ""
+},
+{
+"name": "Reverse Eastcote",
+"block": "452525252525420302020302",
+"first_rung": ""
+},
+{
+"name": "Reverse Eydon",
+"block": "106560206560125652025652",
+"first_rung": ""
+},
+{
+"name": "Reverse Gayton",
+"block": "102520202520120302020302",
+"first_rung": ""
+},
+{
+"name": "Reverse Guilsborough",
+"block": "402320202320420302020302",
+"first_rung": ""
+},
+{
+"name": "Reverse Helmdon",
+"block": "152525252525160606060606",
+"first_rung": ""
+},
+{
+"name": "Reverse Litchborough",
+"block": "452325252325460306060306",
+"first_rung": ""
+},
+{
+"name": "Reverse Maidford",
+"block": "152325252325160306060306",
+"first_rung": ""
+},
+{
+"name": "Reverse Norton",
+"block": "152525252525120302020302",
+"first_rung": ""
+},
+{
+"name": "Reverse Orpheus",
+"block": "230313230323032313032303",
+"first_rung": "1974-09-08"
+},
+{
+"name": "Reverse Ravensthorpe",
+"block": "402520202520420602020602",
+"first_rung": ""
+},
+{
+"name": "Reverse Rothersthorpe",
+"block": "452525252525460606060606",
+"first_rung": ""
+},
+{
+"name": "Reverse Sedgefield",
+"block": "601242101310131012421060",
+"first_rung": ""
+},
+{
+"name": "Reverse Smithfield",
+"block": "206021025202025201206021",
+"first_rung": ""
+},
+{
+"name": "Reverse Staverton",
+"block": "152525252525125352025352",
+"first_rung": ""
+},
+{
+"name": "Reverse Sudborough",
+"block": "406360206360425352025352",
+"first_rung": ""
+},
+{
+"name": "Reverse Thenford",
+"block": "106360206360125352025352",
+"first_rung": ""
+},
+{
+"name": "Reverse Undershaft",
+"block": "206021025202025201206020",
+"first_rung": "1979-12-10"
+},
+{
+"name": "Reverse Welton",
+"block": "152525252525160306060306",
+"first_rung": ""
+},
+{
+"name": "Reverse White's \"No Call\"",
+"block": "310101013101013131013131",
+"first_rung": ""
+},
+{
+"name": "Reverse Woodford",
+"block": "102320202320120302020302",
+"first_rung": ""
+},
+{
+"name": "Rothersthorpe",
+"block": "542424242424531313131313",
+"first_rung": "1976-02-21"
+},
+{
+"name": "Rotten End",
+"block": "064232123246063141214136",
+"first_rung": "2008-01-26"
+},
+{
+"name": "Sedgefield",
+"block": "310252010601060102520131",
+"first_rung": "1967-07-20"
+},
+{
+"name": "Seedcroft",
+"block": "014134143141023243234232",
+"first_rung": "2008-01-26"
+},
+{
+"name": "Shincliffe Shuffle",
+"block": "261606264626462606162616",
+"first_rung": ""
+},
+{
+"name": "Simon Percy's Rolling Pin",
+"block": "312121310213121213120121",
+"first_rung": "2010-06-18"
+},
+{
+"name": "Smithfield",
+"block": "213120124212124210213120",
+"first_rung": "1960-10-07"
+},
+{
+"name": "Stagger Back Home",
+"block": "323130363132313630313231",
+"first_rung": "2013-09-01"
+},
+{
+"name": "Stanley",
+"block": "012124212124021213021213",
+"first_rung": "2008-01-26"
+},
+{
+"name": "Stanley Common",
+"block": "013431213431024342024342",
+"first_rung": "2008-01-26"
+},
+{
+"name": "Staverton",
+"block": "042424242424024642124642",
+"first_rung": ""
+},
+{
+"name": "Steve's Assymetric",
+"block": "361606261626162606462606",
+"first_rung": "2005-12-04"
+},
+{
+"name": "Success",
+"block": "202021020205212120121216",
+"first_rung": "2016-02-10"
+},
+{
+"name": "Sudborough",
+"block": "513631213631524642124642",
+"first_rung": "1976-02-21"
+},
+{
+"name": "Sussex Churchwardens Pleasure",
+"block": "210213021021201203120121",
+"first_rung": "2016-06-08"
+},
+{
+"name": "Swarkstone Bridge",
+"block": "041436163414032346264323",
+"first_rung": "2008-01-26"
+},
+{
+"name": "Thenford",
+"block": "013631213631024642124642",
+"first_rung": "1976-02-21"
+},
+{
+"name": "To the Pub",
+"block": "323130323132313230313231",
+"first_rung": "2004-07-25"
+},
+{
+"name": "Trafalgar Day",
+"block": "310242420131310242120121",
+"first_rung": ""
+},
+{
+"name": "Tuppenhurst",
+"block": "041424142414032313231323",
+"first_rung": "2008-01-26"
+},
+{
+"name": "Undershaft",
+"block": "213120124212124210213121",
+"first_rung": "1958-04-24"
+},
+{
+"name": "Universities of Leicester",
+"block": "212120212124020201020205",
+"first_rung": ""
+},
+{
+"name": "Unscientific",
+"block": "210606010101501010101060",
+"first_rung": "2019-04-10"
+},
+{
+"name": "Weag's Bridge",
+"block": "041426162414032316261323",
+"first_rung": "2008-01-26"
+},
+{
+"name": "Welton",
+"block": "042424242424031613131613",
+"first_rung": "1976-02-21"
+},
+{
+"name": "Western Michigan University",
+"block": "242425252424242424252424",
+"first_rung": ""
+},
+{
+"name": "White's \"No Call\"",
+"block": "060606010101060101060601",
+"first_rung": ""
+},
+{
+"name": "Woodford",
+"block": "012621212621021612121612",
+"first_rung": ""
+}
+]
+},
 "begin4": {
 "0101": "20079482",
 "0102": "16602352",

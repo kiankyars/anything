@@ -157,9 +157,12 @@ def smallest(w):
     return min(x[i:] + x[:i] for x in (w, w[::-1]) for i in range(24))
 
 
+MIRROR = str.maketrans("0123456", "1026543")     # the same ringing with the row read from the other end
 patterns = sorted({smallest(w) for w in strict})
+mirrored = {min(w, smallest(w.translate(MIRROR))) for w in patterns}
 check(len(strict) == len(set(strict)) == FIVE["rule_abiding"] and patterns == sorted(FIVE["rule_abiding_patterns"]),
       "five parts, no bell still for three rows: all %d listed, %d different patterns, same list as data.json" % (len(strict), len(patterns)))
+check(len(mirrored) == 101, "of these, %d are left if mirror images count as one (the number Richard Smith found in 2006)" % len(mirrored))
 
 # the big number: exact recounts by a table over sets of classes (counts for the p powers are packed into one integer)
 B = 48
@@ -254,6 +257,10 @@ def whole(block):
 
 check(all(whole(w) for w in FIVE["rule_abiding_patterns"] + FIVE["random_examples"]),
       "all %d + %d printed blocks of 24, rung five times, give all 120 rows and come back to rounds" % (len(FIVE["rule_abiding_patterns"]), len(FIVE["random_examples"])))
+named = FIVE["named_rings"]["rings"]
+check(all(whole(r["block"]) for r in named) and len({min(r["block"][i:] + r["block"][:i] for i in range(24)) for r in named}) == len(named)
+      and int(FIVE["rings_ignoring_start"]) * 24 == int(FIVE["total"]),
+      "all %d rings with a name do the same, and no two of them are the same ring; %s rings in all if the start is ignored" % (len(named), FIVE["rings_ignoring_start"]))
 ok, NUM = True, {n: i for i, n in enumerate(NAME)}
 for t in DATA["touches"]:
     row, rung = "12345", []

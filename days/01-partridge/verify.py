@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Checks for Day 1 (partridge squares on a tube, a twisted ribbon and a wreath). Standard library only.
 
-    python3 verify.py          about 20 to 40 seconds
-    python3 verify.py --full   also repeats the half-turn search for n = 8 (a few minutes)
+    python3 verify.py          about 20 to 40 seconds on a free processor core
 
 What it does NOT do: repeat the big n = 7 searches. Those need the C++ programs in src/ (minutes of computer time).
 """
@@ -69,6 +68,11 @@ tube = D['tube8']
 report(is_partridge(tube, 8, 'tube'), 'the tube picture: 36 squares fill a 36 x 36 sheet whose left and right edges are glued')
 sliced = [sum(any((x+i) % 36 == c for i in range(1, k)) for x, y, k in tube) for c in range(36)]
 report(min(sliced) >= 1 and min(sliced) == D['tube8_min_sliced'], f'every straight cut along the tube slices at least {min(sliced)} squares, so it cannot be unrolled into a flat solution')
+
+
+flat = D['flat8']
+report(is_partridge(flat, 8, 'flat') and is_partridge(flat, 8, 'tube') and is_partridge(flat, 8, 'ribbon') and is_partridge(flat, 8, 'wreath'),
+       'a flat solution with 8 sizes stays a solution on the tube, the ribbon and the wreath, so 8 sizes are enough everywhere')
 
 
 # ---------- 2. small cases again, by a deliberately simple method ----------
@@ -183,6 +187,17 @@ def half_turn_wreath(n):
             if cor & ~s1: return 0                                            # a corner that nothing fits
             for rank, z in enumerate((s1 & ~s2, s2 & ~s3, s3)):
                 if z and (best is None or rank < best[0]): best = (rank, i, z & -z)
+        room, small = free.bit_count(), 0
+        for k in range(1, n+1):                                               # cells out of reach for k-squares must be filled by smaller ones
+            if not c[k]: continue
+            o, have = fits[k], 1
+            while have < k:
+                t = min(have, k-have); o |= shift(o, t, 0); have += t
+            have = 1
+            while have < k:
+                t = min(have, k-have); o |= shift(o, 0, t); have += t
+            if room-o.bit_count() > small: return 0
+            small += 2*c[k]*k*k
         total = 0
         if best:
             _, i, b = best
@@ -211,13 +226,10 @@ def half_turn_wreath(n):
     return total, nodes
 
 
-t0 = time.time()
-r, nodes = half_turn_wreath(7)
-report(r == 0, f'wreath: no solution for n = 7 looks the same after a half turn ({nodes} positions, {time.time()-t0:.0f} s)')
-if '--full' in sys.argv:
-    t0 = time.time()
-    r, nodes = half_turn_wreath(8)
-    report(r == 0, f'wreath: no solution for n = 8 looks the same after a half turn ({nodes} positions, {time.time()-t0:.0f} s)')
+for n in (7, 8):
+    t0 = time.process_time()
+    r, nodes = half_turn_wreath(n)
+    report(r == 0, f'wreath: no solution for n = {n} looks the same after a half turn ({nodes} positions, {time.process_time()-t0:.0f} s)')
 
 print('all checks passed' if not bad else f'{bad} check(s) FAILED')
 sys.exit(1 if bad else 0)

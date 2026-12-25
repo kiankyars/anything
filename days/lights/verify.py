@@ -97,7 +97,7 @@ def peel_bound(types, flag):
 
 
 # ---------------------------------------------------------------- 1. every board in data.json
-results = {}
+results, nul = {}, {}
 for key, B in sorted(D["boards"].items(), key=lambda kv: int(kv[0])):
     n = B["n"]; N = n * n
     ker = [int(h, 16) for h in B["kernel"]]
@@ -156,6 +156,7 @@ for key, B in sorted(D["boards"].items(), key=lambda kv: int(kv[0])):
     if k and all(c % 2 == 0 for c in cnt.values()):
         report(lo == avg, f"n={n}: every column type occurs an even number of times, so the averaging bound {avg} is attained")
     results[n] = (lo, hi)
+    nul[n] = k
 
 # ---------------------------------------------------------------- 2. the table
 for row in D["table"]:
@@ -165,13 +166,8 @@ for row in D["table"]:
         ok = nullity(n) == 0 and lo == hi == n * n
         report(ok, f"table n={n}: nullity 0, so a({n}) = {n*n}")
         continue
-    if n in results:
-        ok = results[n] == (lo, hi)
-    else:
-        ok = nullity(n) == k and lo is None   # only an upper bound is claimed; recompute it below
-        if ok and hi is not None:
-            # recompute the averaging bound and check the claimed peeling bound is not below what we can certify
-            pass
+    # every claimed bound must be exactly what the certificates checked in part 1 give
+    ok = n in results and results[n] == (lo, hi) and nul[n] == k
     report(ok, f"table n={n}: nullity {k}, claimed {lo if lo is not None else '?'} <= a({n}) <= {hi}" +
            (f"   [OEIS: {row['oeis']}]" if "oeis" in row else ""))
     if "oeis" in row and lo is not None and hi is not None:

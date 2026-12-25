@@ -73,3 +73,11 @@ E. n = 1 (mod 3), n >= 7
    With only two passes, the end of each pass must be joined outside the corner to the beginning of the other one, whatever n is.  So the
    pieces fit together in the same way for all n, and it is enough to look at n = 16, where the result is one ring.  It has
    2n(n-1)/3 - 4 squares.  (verify.py also checks n = 22, 28, ..., 58.)
+
+F. HOW TO READ THE SEARCHES
+   "snake_dp n W ring" and "search2 n W ring" go through all snakes with at most W wasted pairs.  A snake with more squares has less waste:
+   W = 2n^2 - 3k for a ring and W = 2n^2 - 1 - 3k for an open snake with k squares.  So a run proves a maximum in one go: it finds the best
+   snake and nothing better.  Runs used: open n = 10..18 with W = 22, 13, 14, 28, 16, 17, 34, 19, 20; rings n = 11..15 and 17 with
+   W = 11, 24, 26, 14, 30, 17.  For two rings a smaller run was enough: n = 16 with W = 38 and n = 18 with W = 30 find nothing, so 158 and
+   206 squares are impossible.  For even n the board can be coloured like a chessboard, so a ring always has an even number of squares,
+   and 157 and 205 are impossible too.  Section D gives a ring of 204 for n = 18 and section E one of 156 for n = 16.

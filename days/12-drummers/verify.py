@@ -243,6 +243,14 @@ ok = all(is_loop(12, [tuple(v) for v in t]) for t in lp["loops12"])
 inside = [sum(4 * d < 60 for d, a in t) for t in lp["loops12"]]
 report(ok, "%d stored loops of 12 drummers on 60 beats are valid; drummers finishing inside one round: %s" % (len(lp["loops12"]), inside))
 
+l21 = [tuple(v) for v in data["loop21"]]
+steps21 = sorted(d for d, a in l21)
+mult = sorted((a % 5, d) for d, a in l21 if d % 5 == 0)
+report(is_loop(21, l21, one_round=True) and all(4 * d < 105 for d in steps21)
+       and steps21 == [d for d in range(1, 27) if d not in (2, 7, 14, 18, 21)] and [r for r, d in mult] == [0, 1, 2, 3, 4],
+       "21 drummers on 105 beats, every one inside one round: valid loop; steps 1..26 without 2,7,14,18,21; "
+       "the steps 5,10,15,20,25 sit one in each class mod 5 (u=1)")
+
 t0 = time.time()
 none_round = all(len(all_loops(n, True)) == 0 for n in range(2, 10))
 report(none_round, "no loop 'within one round' (all 4d < 5n) for n=2..9  [%.1fs]" % (time.time() - t0))

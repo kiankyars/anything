@@ -309,6 +309,25 @@ def hexagon_islands():
     return good and alone == (1, 24, 1)  # one island, 24 tiles, and all 12 turns and mirrors leave it unchanged
 
 
+def hexagon_clumps():
+    """all clumps of 1..7 hexagons: the smallest perimeters, and how many clumps of 7 reach theirs (used in proof_seven_hexagons.txt)"""
+    six = ((1, 0), (-1, 0), (0, 1), (0, -1), (1, -1), (-1, 1))
+
+    def corner(clump):
+        q0, r0 = min(q for q, _ in clump), min(r for _, r in clump)
+        return frozenset((q - q0, r - r0) for q, r in clump)
+
+    def perimeter(clump):
+        return sum((q + a, r + b) not in clump for q, r in clump for a, b in six)
+
+    clumps, best, number = {frozenset([(0, 0)])}, [6], [1]
+    for _ in range(6):
+        clumps = {corner(c | {(q + a, r + b)}) for c in clumps for q, r in c for a, b in six if (q + a, r + b) not in c}
+        best.append(min(map(perimeter, clumps)))
+        number.append(len(clumps))
+    return best, number, sum(perimeter(c) == best[-1] for c in clumps)
+
+
 def main():
     sys.setrecursionlimit(5000)
     published = [1, 4, 3, 8, 1, 64, 4, 37]  # Oliveira e Silva 2015; Table 1 of Malen & Roldan 2020
@@ -378,6 +397,9 @@ def main():
     report(good, "the pictures of both one-of-a-kind families are each the double of the one before")
     report(hexagon_islands(), f"hexagon tiles, 1..{len(DATA['hexagons']['table'])} lakes: pictured islands are right and all different; "
            "the one with 7 lakes has 24 tiles and full symmetry (that no others exist is not checked here)")
+
+    report(hexagon_clumps() == ([6, 10, 12, 14, 16, 18, 18], [1, 3, 11, 44, 186, 814, 3652], 1),
+           "hexagon clumps: smallest perimeters for 1..7 are 6 10 12 14 16 18 18, and only the flower of 7 has 18 (step 4 of the hexagon proof)")
 
     rows, sizes, good = DATA["family"]["seed"].split("/"), [], True
     for k in range(1, 5):  # 11, 47, 191, 767 lakes

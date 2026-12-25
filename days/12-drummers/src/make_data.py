@@ -34,10 +34,12 @@ xc_u0 = {2: 4, 3: 7, 4: 10, 5: 15, 6: 18, 7: 20, 8: 34, 9: 42, 10: 35, 11: 68, 1
 lr_u0 = {2: 0, 3: 1, 4: 4, 5: 12, 6: 12, 7: 23, 8: 51, 9: 59, 10: 56, 11: 185, 12: 836, 13: 684, 14: 304, 15: 1882,
          16: 9461, 17: 15239, 18: 5944, 19: 26205, 20: 199215, 21: 334313, 22: 371862, 23: 1125866}
 xc_u1 = {21: 5789456}
+b_u1 = {21: 21707361}   # second researcher's lcount3c (leftmost-beat bitset backtracking), reported in the team notes
 runs = []
 for n, v in xc_u0.items(): runs.append({"n": n, "u": 0, "program": "xc.cpp (dancing links, tempos as must-use columns)", "nodes": v, "tilings": 0})
 for n, v in lr_u0.items(): runs.append({"n": n, "u": 0, "program": "lr.cpp (left/right backtracking)", "nodes": v, "tilings": 0})
 for n, v in xc_u1.items(): runs.append({"n": n, "u": 1, "program": "xc.cpp (dancing links, one 5|d voice per class)", "nodes": v, "tilings": 0})
+for n, v in b_u1.items(): runs.append({"n": n, "u": 1, "program": "lcount3c (second researcher, not in src/)", "nodes": v, "tilings": 0})
 
 lemma = []
 for n in range(2, 61):
@@ -46,12 +48,16 @@ for n in range(2, 61):
 est = [{"n": n, "log10_crude": round(crude(5, n), 2), "log10_refined": round(refined(5, n), 2)} for n in range(10, 61)]
 
 # ---- loops on a circle of 5n beats (definition in the README); T(n) = number of loops, counted with their turnings
-loop_counts = {1: 1, 2: 0, 3: 0, 4: 0, 5: 0, 6: 240, 7: 560, 8: 1280, 9: 22680}   # xcyc.cpp; n<=9 also the coordinator's loop.cpp
-loop_nodes = {1: 2, 2: 12, 3: 42, 4: 292, 5: 2503, 6: 6840, 7: 53048, 8: 206700, 9: 3240178}
+loop_counts = {1: 1, 2: 0, 3: 0, 4: 0, 5: 0, 6: 240, 7: 560, 8: 1280, 9: 22680, 10: 32000}   # xcyc.cpp; n<=9 also the coordinator's loop.cpp
+loop_nodes = {1: 2, 2: 12, 3: 42, 4: 292, 5: 2503, 6: 6840, 7: 53048, 8: 206700, 9: 3240178}   # xcyc.cpp; n=10 counted by two team programs (loopb, bloopn)
 # xcyc.cpp mode 2: within one round with the forced step set (u=0, exhaustive for n<=20), step-1 drummer turned to start at 0; nodes
 round_forced = {2: 2, 3: 3, 4: 2, 5: 9, 6: 4, 7: 7, 8: 11, 9: 62, 10: 869, 11: 685, 12: 2310, 13: 10810, 14: 23941, 15: 1316371, 16: 676968}
 round_none = {2: 7, 3: 18, 4: 34, 5: 160, 6: 283, 7: 794, 8: 2933, 9: 16256, 10: 69086, 11: 291847, 12: 885463}  # xcyc.cpp mode 1, nodes
 loop6 = [[1, 0], [2, 14], [4, 11], [8, 5], [11, 25], [14, 12]]
+# 21 drummers on 105 beats, every drummer inside one round (4d < 105); found by the team program beats.cpp (coordinator, 16:22 UTC),
+# checked by three separate checkers (coordinator, researcher B, verify.py here). Steps 1..26 without 2, 7, 14, 18, 21; u = 1.
+loop21 = [[1, 1], [3, 46], [4, 81], [5, 21], [6, 11], [8, 6], [9, 50], [10, 74], [11, 43], [12, 27], [13, 44], [15, 73], [16, 0],
+          [17, 61], [19, 82], [20, 20], [22, 25], [23, 10], [24, 99], [25, 67], [26, 72]]
 loops12 = [
     [[1, 0], [2, 45], [3, 25], [4, 40], [6, 11], [7, 58], [8, 6], [11, 10], [13, 7], [14, 13], [21, 15], [26, 24]],
     [[1, 0], [2, 11], [3, 27], [4, 8], [6, 29], [7, 38], [8, 26], [11, 21], [13, 18], [14, 55], [21, 25], [26, 56]],
@@ -66,23 +72,29 @@ loops12 = [
     # smallest total of steps found (112)
     [[1, 0], [2, 5], [3, 43], [4, 16], [6, 17], [7, 19], [8, 42], [9, 21], [13, 59], [17, 36], [19, 18], [23, 22]],
     [[1, 0], [2, 50], [3, 8], [4, 31], [6, 22], [7, 16], [8, 49], [9, 6], [13, 59], [17, 19], [19, 29], [23, 9]],
+    # nine drummers inside one round together with the evenly spaced drummer d=12, smallest step total among those
+    [[1, 0], [2, 22], [4, 42], [6, 17], [7, 11], [8, 43], [9, 38], [12, 9], [14, 52], [17, 19], [18, 37], [28, 16]],
 ]
 data = {
     "title": "Twelve drummers drumming: perfect quintuplet rhythms",
     "loops": {"rule": "beats 0..5n-1 on a circle; drummer (d,a) hits a, a+d, a+2d, a+3d, a+4d (mod 5n); every beat hit once; all steps different; "
                        "1<=d<=5n/2 (d and -d sound the same), the five hits distinct, and of the two steps n and 2n (same rhythm) only n is allowed",
-              "counts_T": loop_counts, "T12_one_program": {"T": 579840, "up_to_turning": 9664, "note": "computed once (team program loop.cpp), not yet double-checked"}, "nodes": loop_nodes, "counts_up_to_turning": {n: (c // (5 * n) if n > 1 else 1) for n, c in loop_counts.items()},
+              "counts_T": loop_counts,
+              "counts_checked": "n<=9: xcyc.cpp here + two team programs (loop.cpp, bloop); n=10: two team programs (loopb, bloopn)",
+              "counts_T_one_program": {"11": 282040, "12": 579840, "program": "team program loopb; not yet confirmed by a second program"}, "nodes": loop_nodes, "counts_up_to_turning": {n: (c // (5 * n) if n > 1 else 1) for n, c in loop_counts.items()},
               "smallest": {"n": 6, "beats": 30, "loop": loop6, "loop_other_class": [[1, 0], [2, 12], [4, 11], [8, 5], [11, 25], [14, 26]],
                            "step_sets": {"1,2,4,8,11,14": 120, "2,4,7,8,13,14": 120},
                            "note": "the 240 loops for n=6 fall into exactly two classes of 120 under turning, mirroring and multiplying by a unit mod 30; "
                                    "every one of them has a hidden symmetry x -> u*x+s of order 2 (for the two loops here: x -> 19x+9 and x -> 11x+25)"},
               "loops12": loops12,
-              "within_one_round_none": {"rule": "same loops, but every drummer must finish inside one round: 4d < 5n",
+              "within_one_round_found": {"n": 21, "beats": 105, "loop": loop21, "steps_left_out": [2, 7, 14, 18, 21],
+                                         "note": "found by the team program beats.cpp; every drummer plays five strokes evenly spaced in time within one round"},
+              "within_one_round_none": {"none_for_n": "2..19 (2..18 by two team programs, ring.cpp and rdlxc2; 19 by beats.cpp, one program so far); n=20 open","rule": "same loops, but every drummer must finish inside one round: 4d < 5n",
                                         "n_max_checked_here": max(round_forced), "nodes_all_steps": round_none, "nodes_forced_steps": round_forced,
                                         "checked_by_second_team_program_up_to": 18}},
     "rule": "split the beats 1..5n among n drummers; each plays 5 evenly spaced beats a, a+d, ..., a+4d; all tempos d different; every beat played exactly once",
-    "status": "no explicit quintuplet tiling of the line is known; exhaustive search finds none for n<=20 (four programs agree) and none for n=21 (one program so far)",
-    "smallest_possible_n_at_least": 22, "smallest_possible_n_note": "22 rests on the single-program result for n=21; with two programs: 21",
+    "status": "no explicit quintuplet tiling of the line is known; exhaustive search finds none for n<=21 (n<=20: four programs agree; n=21: two programs)",
+    "smallest_possible_n_at_least": 22,
     "lemma": {"statement": "the largest usable tempo L=floor((5n-1)/4) is exactly the n-th number that is not a multiple of 5",
               "consequence": "a tiling uses all n non-multiples of 5 up to L except 5u of them, plus 5u multiples of 5, u in each class mod 5",
               "table": lemma},
@@ -101,9 +113,13 @@ data = {
 # flat keys for the toy
 data["counts"] = {str(n): c for n, c in loop_counts.items()}
 data["loop6"] = loop6
+data["loop21"] = loop21
+data["counts_up_to_turning"] = {"6": 8, "7": 16, "8": 32, "9": 504, "10": 640, "11": 5128, "12": 9664,
+                                "note": "T(n)/(5n); n<=10 by at least two programs, 11 and 12 by one (loop.cpp)"}
+data["counts_more"] = {"11": 282040, "12": 579840, "note": "one program so far"}
 data["loops12"] = loops12
 data["line_none_up_to"] = max(set(xc_u1) | {20})
-data["line_none_up_to_note"] = "n<=20: four programs; n=21: one program (xc.cpp, 5,789,456 nodes)"
+data["line_none_up_to_note"] = "n<=20: four programs; n=21: two programs (u=1: xc.cpp 5,789,456 nodes and the second researcher's lcount3c 21,707,361 nodes)"
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data.json")
 json.dump(data, open(out, "w"), indent=1)
 print("wrote", out, os.path.getsize(out), "bytes")

@@ -59,8 +59,8 @@ star would add up to an odd number, although `(n/2)(4n+2)` is even.)
 * `src/brute.cpp` (plain search, no tricks) gives the known values up to n = 12.
   `src/mitm.cpp` gives all known values from n = 6 to 15, and `src/quad.cpp` those from n = 10 to 15.
 * The count for n = 16 was done twice, with two different programs that match the halves in different ways and look for the
-  "most extreme tip" in a different order (1, 2, 3, 4, ... against 2, 1, 4, 3, ...). The partial counts differ, as they
-  should; the totals agree to the last digit.
+  "most extreme tip" in a different order (1, 2, 3, 4, ... against 2, 1, 4, 3, ...). The single steps give different
+  numbers, as they should. After every second step the two counts must agree, and they do, to the last digit.
 * `src/mc.cpp`, a third and very simple program, estimates the counts from random samples: 956 &plusmn; 5 million for n = 16.
 * `verify.py` recounts n = 5 to 11 and the 608 special stars from scratch in plain Python, recomputes small pieces of the big
   runs, adds up all the partial counts, checks the twin, the examples and the puzzles, and makes its own random estimate.
@@ -84,3 +84,5 @@ is `P[i], P[i+2], Q[i], Q[i+1]` (indices go around).
   publication. Somebody may have counted them privately.
 * Only stars of type {n/2} (and the twin above) are counted here, not {16/3}, {16/4}, {16/5} or {16/7}.
 * The two big programs have the same author, but they share neither the search order nor the matching method.
+* For 17 points a first full count (`quad.cpp`, order 1, 2, 3, ...) gives 7,862,579,934. The second count was not finished
+  when this was written, so that number is not claimed here.

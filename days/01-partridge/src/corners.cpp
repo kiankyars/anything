@@ -1,4 +1,8 @@
-// Vectorised bitmap engine (AVX-512) with a transposition table.
+// Main search for the glued sheets: vectorised bitmap engine (AVX-512).
+// Starts from the pinwheel around the 1x1, then always fills the inner corner with the fewest surviving choices (one step of
+// look-ahead), and gives up when some area can only be reached by squares that are too small or too few.
+//   ribbon n=7: g++ -O3 -march=native -DN=7 -DMODE=2 -DSTRONG=14 -o ribbon7 corners.cpp && ./ribbon7 0 1
+//   wreath n=7: g++ -O3 -march=native -DN=7 -DMODE=3 -DSTRONG=14 -DROWB=6 -o wreath7 corners.cpp && ./wreath7 0 1
 // -DN=n -DMODE=m   m: 0 flat, 1 tube, 2 ribbon (Moebius), 3 wreath (torus), 4 Klein bottle
 #include <cstdio>
 #include <cstdlib>

@@ -333,7 +333,7 @@ def main():
             report(len(stored) == 15 and {canonical(c, 9)[0] for c in stored} == classes, "data.json: its 15 dances for the 9 x 9 board are the complete list")
     report(all(cube_check(m, x) for m in range(4, 40) for x in range(1, (m + 1) // 2)), "the cube: 8 edge squares, 12 lines, exactly 2 ways to put one lady on every line (boards up to n=40)")
     for n in list(range(11, 22)) + [22, 24, 26]:
-        if time.time() - T0 > 40:
+        if time.time() - T0 > 35:
             print("(skipping the rest of these: slow machine)")
             break
         L = list(recipe(n))
@@ -352,7 +352,7 @@ def main():
             report(ok and normal == (((n - 3) // 2) ** 2 if n % 2 else 2), "n=%d recipe: flips never leave it; %d normal dances" % (n, normal))
     rnd = random.Random(9)
     for n in (30, 41, 64, 75, 100, 101):
-        if time.time() - T0 > 50:
+        if time.time() - T0 > 45:
             print("(skipping the rest of these: slow machine)")
             break
         report(big_board_check(n, 12, rnd), "n=%d: 12 random recipe dances of %d ladies are legal, one ring, diagonals as in proof.md" % (n, 2 * n - 2))

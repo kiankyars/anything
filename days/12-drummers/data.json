@@ -11,12 +11,14 @@
    "6": 240,
    "7": 560,
    "8": 1280,
-   "9": 22680
+   "9": 22680,
+   "10": 32000
   },
-  "T12_one_program": {
-   "T": 579840,
-   "up_to_turning": 9664,
-   "note": "computed once (team program loop.cpp), not yet double-checked"
+  "counts_checked": "n<=9: xcyc.cpp here + two team programs (loop.cpp, bloop); n=10: two team programs (loopb, bloopn)",
+  "counts_T_one_program": {
+   "11": 282040,
+   "12": 579840,
+   "program": "team program loopb; not yet confirmed by a second program"
   },
   "nodes": {
    "1": 2,
@@ -38,7 +40,8 @@
    "6": 8,
    "7": 16,
    "8": 32,
-   "9": 504
+   "9": 504,
+   "10": 640
   },
   "smallest": {
    "n": 6,
@@ -651,9 +654,158 @@
      23,
      9
     ]
+   ],
+   [
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     22
+    ],
+    [
+     4,
+     42
+    ],
+    [
+     6,
+     17
+    ],
+    [
+     7,
+     11
+    ],
+    [
+     8,
+     43
+    ],
+    [
+     9,
+     38
+    ],
+    [
+     12,
+     9
+    ],
+    [
+     14,
+     52
+    ],
+    [
+     17,
+     19
+    ],
+    [
+     18,
+     37
+    ],
+    [
+     28,
+     16
+    ]
    ]
   ],
+  "within_one_round_found": {
+   "n": 21,
+   "beats": 105,
+   "loop": [
+    [
+     1,
+     1
+    ],
+    [
+     3,
+     46
+    ],
+    [
+     4,
+     81
+    ],
+    [
+     5,
+     21
+    ],
+    [
+     6,
+     11
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     9,
+     50
+    ],
+    [
+     10,
+     74
+    ],
+    [
+     11,
+     43
+    ],
+    [
+     12,
+     27
+    ],
+    [
+     13,
+     44
+    ],
+    [
+     15,
+     73
+    ],
+    [
+     16,
+     0
+    ],
+    [
+     17,
+     61
+    ],
+    [
+     19,
+     82
+    ],
+    [
+     20,
+     20
+    ],
+    [
+     22,
+     25
+    ],
+    [
+     23,
+     10
+    ],
+    [
+     24,
+     99
+    ],
+    [
+     25,
+     67
+    ],
+    [
+     26,
+     72
+    ]
+   ],
+   "steps_left_out": [
+    2,
+    7,
+    14,
+    18,
+    21
+   ],
+   "note": "found by the team program beats.cpp; every drummer plays five strokes evenly spaced in time within one round"
+  },
   "within_one_round_none": {
+   "none_for_n": "2..19 (2..18 by two team programs, ring.cpp and rdlxc2; 19 by beats.cpp, one program so far); n=20 open",
    "rule": "same loops, but every drummer must finish inside one round: 4d < 5n",
    "n_max_checked_here": 16,
    "nodes_all_steps": {
@@ -690,9 +842,8 @@
   }
  },
  "rule": "split the beats 1..5n among n drummers; each plays 5 evenly spaced beats a, a+d, ..., a+4d; all tempos d different; every beat played exactly once",
- "status": "no explicit quintuplet tiling of the line is known; exhaustive search finds none for n<=20 (four programs agree) and none for n=21 (one program so far)",
+ "status": "no explicit quintuplet tiling of the line is known; exhaustive search finds none for n<=21 (n<=20: four programs agree; n=21: two programs)",
  "smallest_possible_n_at_least": 22,
- "smallest_possible_n_note": "22 rests on the single-program result for n=21; with two programs: 21",
  "lemma": {
   "statement": "the largest usable tempo L=floor((5n-1)/4) is exactly the n-th number that is not a multiple of 5",
   "consequence": "a tiling uses all n non-multiples of 5 up to L except 5u of them, plus 5u multiples of 5, u in each class mod 5",
@@ -1507,6 +1658,13 @@
    "program": "xc.cpp (dancing links, one 5|d voice per class)",
    "nodes": 5789456,
    "tilings": 0
+  },
+  {
+   "n": 21,
+   "u": 1,
+   "program": "lcount3c (second researcher, not in src/)",
+   "nodes": 21707361,
+   "tilings": 0
   }
  ],
  "estimates": [
@@ -1965,7 +2123,8 @@
   "6": 240,
   "7": 560,
   "8": 1280,
-  "9": 22680
+  "9": 22680,
+  "10": 32000
  },
  "loop6": [
   [
@@ -1993,6 +2152,107 @@
    12
   ]
  ],
+ "loop21": [
+  [
+   1,
+   1
+  ],
+  [
+   3,
+   46
+  ],
+  [
+   4,
+   81
+  ],
+  [
+   5,
+   21
+  ],
+  [
+   6,
+   11
+  ],
+  [
+   8,
+   6
+  ],
+  [
+   9,
+   50
+  ],
+  [
+   10,
+   74
+  ],
+  [
+   11,
+   43
+  ],
+  [
+   12,
+   27
+  ],
+  [
+   13,
+   44
+  ],
+  [
+   15,
+   73
+  ],
+  [
+   16,
+   0
+  ],
+  [
+   17,
+   61
+  ],
+  [
+   19,
+   82
+  ],
+  [
+   20,
+   20
+  ],
+  [
+   22,
+   25
+  ],
+  [
+   23,
+   10
+  ],
+  [
+   24,
+   99
+  ],
+  [
+   25,
+   67
+  ],
+  [
+   26,
+   72
+  ]
+ ],
+ "counts_up_to_turning": {
+  "6": 8,
+  "7": 16,
+  "8": 32,
+  "9": 504,
+  "10": 640,
+  "11": 5128,
+  "12": 9664,
+  "note": "T(n)/(5n); n<=10 by at least two programs, 11 and 12 by one (loop.cpp)"
+ },
+ "counts_more": {
+  "11": 282040,
+  "12": 579840,
+  "note": "one program so far"
+ },
  "loops12": [
   [
    [
@@ -2543,8 +2803,58 @@
     23,
     9
    ]
+  ],
+  [
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    22
+   ],
+   [
+    4,
+    42
+   ],
+   [
+    6,
+    17
+   ],
+   [
+    7,
+    11
+   ],
+   [
+    8,
+    43
+   ],
+   [
+    9,
+    38
+   ],
+   [
+    12,
+    9
+   ],
+   [
+    14,
+    52
+   ],
+   [
+    17,
+    19
+   ],
+   [
+    18,
+    37
+   ],
+   [
+    28,
+    16
+   ]
   ]
  ],
  "line_none_up_to": 21,
- "line_none_up_to_note": "n<=20: four programs; n=21: one program (xc.cpp, 5,789,456 nodes)"
+ "line_none_up_to_note": "n<=20: four programs; n=21: two programs (u=1: xc.cpp 5,789,456 nodes and the second researcher's lcount3c 21,707,361 nodes)"
 }

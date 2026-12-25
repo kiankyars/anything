@@ -73,10 +73,12 @@ EXTENSIONS
     Number of longest induced cycles in the n X n torus grid graph, n >= 3:
     6, 168, 20, 468, 28, 32, 1728, 10000, 44, 9432, 104, 56, 64260
 
+    Cf. A360916 and A360914 (the same counts for the ordinary grid, without glued edges).
+
 ## How sure is each number?
 
 * n == 2 (mod 3): proved by hand for every size (README.md, src/proofs.txt), and confirmed by complete searches up to n = 17.
 * All inequalities "a(n) >= ..." are proved by explicit constructions (src/proofs.txt).
 * The other terms come from complete searches:
-* Both search programs agree on every entry for n = 3 to 12, 14, 15 and 17, and on the rings for n = 13 and 18.
-* One search program so far: the open snakes for n = 13, 16, 18 and the ring for n = 16.
+* Both search programs agree on all rings for n = 3 to 18, and on the open snakes for n = 3 to 15 and 17.
+* One search program so far: the open snakes for n = 16 and 18.

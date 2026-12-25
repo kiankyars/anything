@@ -46,4 +46,7 @@ A324945
 Method note for the editors: every walk is cut in the middle; the two halves are self-avoiding walks from the same row, and
 pairs of halves with no other row in common are counted by inclusion-exclusion over the rows, one row at a time, merging halves
 that have become equal. (The cut in the middle is in the spirit of the length-doubling method of Schram, Barkema and Bisseling,
-arXiv:1104.2184.) The program reproduces a(1)-a(18) of both entries, and different cuts give the same values.
+arXiv:1104.2184.) The program reproduces a(1)-a(18) of both entries.
+Second computations that agree: A324945 a(19)-a(22) with a cut at the middle change instead of the middle row, a(23) with the rows in
+another order; A324944 a(19)-a(21) by comparing all pairs of halves directly, a(20) and a(22) with an uneven cut.
+THE TERMS A324944 a(23) AND a(24) COME FROM ONE COMPUTATION ONLY. Please recompute them before submitting.

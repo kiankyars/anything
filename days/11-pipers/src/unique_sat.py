@@ -1,3 +1,4 @@
+# Needs the package python-sat (pip install python-sat).
 # Is the longest ring on the n x n torus (n = 2 mod 3) unique up to shifts, turns, mirror images?  Forbid the rule pattern and all
 # its images, then ask SAT for ANY other set with all degrees 2 and >= n(2n-1)/3 cells (even several loops together).
 import sys,time,itertools

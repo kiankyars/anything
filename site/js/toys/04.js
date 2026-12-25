@@ -161,13 +161,9 @@ const ways = async (n, k, wait, slice = 40) => { const full = 2 ** n - 1, hopele
       if (performance.now() - t > slice) { await wait(0); t = performance.now(); } }
     now = next; }
   return [finished, tried]; };
-// Every network of m lines between n birds in which nobody is cut off, with the birds numbered so that those with more lines come first.
-const networks = (n, m) => { const all = [], out = [], deg = Array(n).fill(0); for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) all.push([a, b]);
-  const go = (i, list) => { if (list.length < m) { if (all.length - i < m - list.length) return; const [a, b] = all[i]; deg[a]++; deg[b]++; go(i + 1, [...list, all[i]]); deg[a]--; deg[b]--; go(i + 1, list); return; }
-    if (deg.some((d, k) => k && d > deg[k - 1])) return; let seen = 1; for (let r = 0; r < n; r++) for (const [a, b] of list) if (seen >> a & 1 || seen >> b & 1) seen |= 1 << a | 1 << b; if (seen === 2 ** n - 1) out.push(list); }; go(0, []); return out; };
 // Every network with one line less than birds in which nobody is cut off. It has no ring, so it grows bird by bird; of each shape one is kept.
 const shape = (n, list) => { const near = Array.from({ length: n }, () => []); for (const [a, b] of list) { near[a].push(b); near[b].push(a); } const name = (v, from) => `(${near[v].filter(x => x !== from).map(x => name(x, v)).sort().join('')})`; return near.map((_, v) => name(v)).sort()[0]; };
-const trees = async (n, wait) => { let now = [[]]; for (let k = 1; k < n; k++) { const next = new Map(); for (const [i, t] of now.entries()) { for (let v = 0; v < k; v++) { const list = [...t, [v, k]]; next.set(shape(k + 1, list), list); } if (i % 8 === 7) await wait(0); } now = [...next.values()]; } return now; };
+const trees = async (n, breathe) => { let now = [[]]; for (let k = 1; k < n; k++) { const next = new Map(); for (const t of now) { for (let v = 0; v < k; v++) { const list = [...t, [v, k]]; next.set(shape(k + 1, list), list); } await breathe(); } now = [...next.values()]; } return now; };
 // A portrait of a network: mark one bird, then again and again describe every bird by its friends; do this for every bird. Different portraits prove different shapes.
 const portrait = (n, list, words) => { const near = Array.from({ length: n }, () => []), word = x => { if (!words.has(x)) words.set(x, words.size); return words.get(x); }; for (const [a, b] of list) { near[a].push(b); near[b].push(a); }
   return near.map((_, mark) => { let c = near.map((_, v) => v === mark ? 1 : 0); for (let r = 0; r < 3; r++) c = near.map((x, v) => word(c[v] + ':' + x.map(u => c[u]).sort((a, b) => a - b))); return c.sort((a, b) => a - b).join(); }).sort().join('|'); };
@@ -182,16 +178,17 @@ const need = n => { let d = 0, reach = 1; while (reach < n) reach += 2 ** (round
 
 Checks['04'] = async (data, say, { fmt, wait }) => {
   const known = read(data), sizes = Object.keys(known.lines).map(Number), top = Math.max(...sizes), done = (n, calls) => play(n, calls).know.every(k => k === 2 ** n - 1);
+  let last = performance.now(); const breathe = async () => { if (performance.now() - last > 20) { await wait(0); last = performance.now(); } }; // a short pause after every 20 ms of work
   // a plan is fine if nobody is in two calls at once, it needs no more rounds than necessary and everyone knows everything; test returns the number of lines, or 0 if it is not fine
   const test = (n, plan) => plan.every(c => new Set(c.flat()).size === 2 * c.length && c.flat().every(b => b >= 0 && b < n)) && plan.length === rounds(n) && done(n, plan.flat()) ? lines(plan.flat()).length : 0;
   const used = Object.fromEntries(sizes.map(n => [n, test(n, known.plans[n] || net(n))]));
   await say(`Networks for 4 to ${top} birds, played round by round: nobody is in two calls at once, and at the end everyone knows everything.${known.fresh.length ? ` The new one${known.fresh.length > 1 ? 's' : ''}: ${and(known.fresh.map(n => `${used[n]} lines and ${rounds(n)} rounds for ${n} birds`))}.` : ''}`, sizes.every(n => used[n] === known.lines[n] && test(n, net(n)) === used[n] && used[n] === (LINES[n] || used[n])));
-  let ok; for (const [n, plans] of Object.entries(known.every)) { const shapes = new Set(), words = new Map(); ok = plans.length === known.kinds[n]; for (const [i, plan] of plans.entries()) { ok &&= test(+n, plan) === known.lines[n]; shapes.add(portrait(+n, lines(plan.flat()), words)); if (i % 16 === 15) await wait(0); }
+  let ok; for (const [n, plans] of Object.entries(known.every)) { const shapes = new Set(), words = new Map(); ok = plans.length === known.kinds[n]; for (const plan of plans) { ok &&= test(+n, plan) === known.lines[n]; shapes.add(portrait(+n, lines(plan.flat()), words)); await breathe(); }
     await say(`All ${fmt(plans.length)} best networks for ${n} birds were played as well. Each works on ${known.lines[n]} lines, and no two have the same shape.`, ok && shapes.size === plans.length); }
   await say(`Fewer rounds cannot work. In a round the number of birds who know a piece of news can at most double, and in an odd flock one bird has to sit out the first round.`, sizes.every(n => 2 ** (rounds(n) - 1 - n % 2) < n));
   let tested = 0; ok = true; const tried = [4, 5, 6, 7, 9, 11], sums = [8, 14, 16].filter(n => known.lines[n]);
-  for (const n of tried) for (const list of n > 7 ? await trees(n, wait) : networks(n, known.lines[n] - 1)) { tested++; ok &&= list.length === known.lines[n] - 1 && !passes(n, list, rounds(n)); if (tested % 8 === 0) await wait(0); }
-  await say(`For ${and(tried)} birds one line less is never enough. All such networks were tried here: ${fmt(tested)}, with a few shapes more than once.`, ok);
+  for (const n of tried) for (const list of await trees(n, breathe)) { tested++; ok &&= list.length === known.lines[n] - 1 && !passes(n, list, rounds(n)); await breathe(); }
+  await say(`For ${and(tried)} birds one line less is never enough. All ${fmt(tested)} such networks were tried here.`, ok);
   await say(`For ${and(sums)} birds counting is enough. In ${rounds(8)} rounds a bird with ${need(8) - 1} lines can reach at most ${2 ** rounds(8) - 2} others, so each of 8 birds needs ${need(8)} lines. As every line serves two birds, that makes ${8 * need(8) / 2}.`, sums.every(n => known.lines[n] === n * need(n) / 2));
   let steps = 0; const few = [4, 5, 6, 7, 8, 9]; ok = true; for (const n of few) { const [w, t] = await ways(n, 2 * n - 5, wait); ok &&= w === 0; steps += t; }
   await say(`Fewest calls: for 4 to 9 birds every order of calls was tried here, in ${fmt(steps)} steps. After ${and(few.map(n => 2 * n - 5))} calls somebody always misses some news.`, ok);
@@ -199,6 +196,6 @@ Checks['04'] = async (data, say, { fmt, wait }) => {
   const counted = []; ok = true; for (const n of [4, 5, 6, 7]) { const [w] = await ways(n, 2 * n - 4, wait); counted.push(`${fmt(w)} for ${n} birds`); if (known.ways[n]) ok &&= known.ways[n] === w; }
   await say(`Best ways, counted here: ${and(counted)}.`, ok);
   const old = sizes.filter(n => ![...tried, ...sums, ...known.fresh, ...known.open].includes(n)), left = [...known.fresh.map(n => `that ${n} birds need all ${known.lines[n]} lines (this is new)`), ...Object.entries(known.every).map(([n, e]) => `that no network is missing among the ${fmt(e.length)} for ${n} birds`), `the older numbers for ${and(old)} birds`];
-  await say(`Not checked here, because it took a much longer search on a bigger computer: ${and(left)}.${known.open.map(n => ` For ${n} birds ${known.lines[n]} lines are enough; whether fewer could do is not settled yet.`).join('')}`);
+  await say(`Not checked here, because it needs a longer computer search: ${and(left)}.${known.open.map(n => ` For ${n} birds ${known.lines[n]} lines are enough; whether fewer could do is not settled yet.`).join('')}`);
 };
 }

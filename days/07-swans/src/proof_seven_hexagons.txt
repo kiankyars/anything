@@ -1,0 +1,45 @@
+THEOREM. With hexagon tiles, an island with seven lakes needs at least 24 tiles, and there is exactly one island with 24 tiles and seven
+lakes: the honeycomb flower (one lake in the middle, six around it), which looks the same after every turn and mirror.
+
+1. THE PICTURE. Put a dot in the middle of every land tile and join the dots of touching tiles by lines of length 1. All dots lie on a grid of
+   small triangles, so lines do not cross. Say there are n dots, b lines, h lakes, and t small triangles (three tiles that all touch).
+   The closed-in regions of this picture are the t small triangles and one region around each lake. (A closed-in region that is not a small
+   triangle holds a dot of water; neighbouring small triangles inside it share such a dot, so all its water is one lake.)
+   Measure areas in small triangles. A lake of one tile has a region with border 6 and area 6 (a hexagon with side 1). A lake of
+   two or more tiles has a region of area at least 10.
+   Euler's formula: n - b + t + h = 1. Counting the sides of all lines: 3t + (all lake borders) + L = 2b, where L is the length of the walk
+   once around the outside (a line with the outside on both sides counts twice). Together:
+        2n = t + (all lake borders) + L - 2h + 2.                                                                             (*)
+
+2. AREA RULE. A closed walk of length L on the triangle grid closes in an area of at most L^2/6. Proof: use grid coordinates x, y, z with
+   x+y+z = 0. One step changes two of them by 1. If the walk spans w1, w2, w3 in x, y, z then 2L >= 2(w1+w2+w3). What it closes in
+   lies in a w1 x w2 parallelogram (area 2 w1 w2) without two opposite corners, triangles with sides c and d, c+d = w1+w2-w3 (both are
+   at most w1 and w2, because the walk touches all four sides of the parallelogram). So
+        area <= 2 w1 w2 - c^2 - d^2 <= 2 w1 w2 - (w1+w2-w3)^2/2 = (w1+w2+w3)^2/2 - (w1^2+w2^2+w3^2) <= (w1+w2+w3)^2/6 <= L^2/6.
+   Also 3 x area = 2 x (grid lines inside) + (lines with the outside on one side), so L and the area are both even or both odd.
+   The rule holds for the border of a lake region too: area >= 10 needs border >= 8.
+
+3. FEW CASES. Let h = 7 and n <= 24. By (*), t + L + (all lake borders - 42) = 2n - 30 <= 18.
+   If some lake has two or more tiles, then t + L <= 16, but the closed-in area is at least 6x6 + 10 = 46 > 16^2/6. Impossible.
+   So all lakes are single tiles, the closed-in area is 42 + t, and t + L <= 18. The area rule gives L >= 16, and t and L are both even or
+   both odd. What is left: (L,t) = (16,0), (16,2), (17,1), (18,0). Here (16,2) has area 44 > 16^2/6. Impossible.
+
+4. CLUMPS. Put lake hexagons that share a side into the same clump. The perimeter of a clump is the number of its sides that belong to only one of
+   its hexagons. The smallest perimeters for clumps of 1, 2, ..., 7 hexagons are 6, 10, 12, 14, 16, 18, 18 (Harary and Harborth 1976:
+   2 x ceiling of sqrt(12k-3)), and of the 7-hexagon clumps only the flower has 18. (verify.py tries all of them.) So with
+   seven hexagons the perimeters add up to at least 18, and to at least 6 + 18 = 24 if there are two or more clumps.
+
+5. NO TRIANGLE (t = 0). Every side of a lake hexagon is shared with another one or faces the outside, so the perimeters add up to at most L <= 18.
+   So there is one clump, it is the flower, and L = 18, n = 24. No other land is possible, as an extra line would make L longer.
+
+6. ONE TRIANGLE (t = 1, L = 17) IS IMPOSSIBLE. Call it T. Around a dot that is not on the outside walk the corners of the regions fill 360
+   degrees: 120 for each hexagon, 60 for a triangle. With a single triangle this cannot add up, so all three corners of T are on the
+   outside walk. Say j sides of T face the outside. The other 3-j are shared with hexagons, all different (the corners of a
+   hexagon are 120 degrees, so one hexagon cannot hold two sides of T). The perimeters add up to at most (17 - j) + (3 - j) = 20 - 2j.
+   - j >= 2: at most 16, but at least 18 is needed.
+   - j <= 1: two sides of T, meeting in the corner v, are shared with hexagons H1 and H2. Suppose H1 and H2 are in the same clump. Then there is a
+     closed loop from T across one side into H1, on through shared sides to H2, and across the other side back into T. It never meets the
+     outside, so the outside lies on one side of it. But it crosses the side of T from v to another corner u just once, so u and v lie on
+     different sides of it, and both are on the outside walk. Contradiction. So there are two clumps, which need at least 24 > 20.
+
+So n < 24 is impossible and n = 24 leaves only the flower.                                                                       QED

@@ -1,6 +1,8 @@
-// Fast version of near2: partridge tilings symmetric in the diagonal except for one square patch (side P) on the diagonal.
-// AVX-512 skylines of up to 127 columns, closing bound, and a table of positions already known to be hopeless.
-// Usage: near3 n P mode seconds seed nodelimit log2table want k:m ...   mode 0 random restarts, 1 exhaustive (counts all half-tilings)
+// Finds one ordinary partridge tiling for a big n. It made the 78 x 78 picture (n = 12) in data.json.
+// Beam search: build upwards square by square, keep only the smoothest-looking partial tilings for each covered area,
+// then finish promising ones with a small complete search. It finds solutions; it proves nothing about how many there are.
+//   g++ -O3 -march=native -DUNIT=1 -o hero hero.cpp
+//   LO=0.74 HI=0.90 LIMIT=30000 SECS=12 WANT=3 ./hero 12 40 11 1 0.1 1 5
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>

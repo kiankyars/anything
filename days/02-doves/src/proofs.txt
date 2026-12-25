@@ -61,8 +61,9 @@ Compare coefficients of x^n/n!, divide by (2n)!, write O_k = (2n-1)(2n-3)...(2n-
      P(n) = P(n-1) + 3P(n-2)/O_2 + 2P(n-3)/O_3 - h(n)/(2n)!                                                         (R1)
      Q(n) = Q(n-1) + 8Q(n-2)/O_2 - (4n-20)Q(n-3)/O_3 - 3Q(n-4)/O_4 + (2n-12)Q(n-5)/O_5 + 7Q(n-6)/O_6 + 3Q(n-7)/O_7
             - 3Q(n-8)/O_8 + k(n)/(2n)!                                                                              (R2)
-(terms with negative index are 0).  h and k are coefficients of explicit functions; replacing every coefficient by its
-absolute value and putting x = 1/4 gives |h(n)| <= 2^1.5*2.5*e*4^n n! < 20*4^n n!  and
+(terms with negative index are 0).  h(n) and k(n) are n! times the coefficient of x^n in -(1-2x-12x^2-16x^3)E1 and in
+(1-6x-12x^2+16x^3-96x^5)E2.  Replacing every coefficient by its absolute value and putting x = 1/4 gives
+|h(n)| <= 2^1.5*2.5*e*4^n n! < 20*4^n n!  and
 |k(n)| <= 2^0.5*3.59375*e^1.6875*4^n n! < 28*4^n n!.  Against (2n)! these are super-exponentially small.
 
 5. COUPLES ONLY: FOUR IS THE UNLUCKIEST, AND THEN IT ONLY GETS BETTER
@@ -88,7 +89,9 @@ all others follow by induction on size.  With singles only (n=0) the same step w
 Smaller parties have chance 0 or > m.  So: among all parties of couples and singles that have a legal draw at all, four couples
 has the smallest chance, 221/3360 (rules i-ii) and 5/168 (rules i-iii), and it is the only one with that chance.
 (For rules i-ii the three families can be counted exactly:
- a(n,s+1) = (n+s)a(n,s) + s(s-1)a(n,s-2) + 4ns a(n-1,s) + 4n(n-1)a(n-2,s+2) + n a(n-1,s+2).)
+ a(n,s+1) = (n+s)a(n,s) + s(s-1)a(n,s-2) + 4ns a(n-1,s) + 4n(n-1)a(n-2,s+2) + n a(n-1,s+2).
+ Family 3: cut z out again, x->z->x' becomes x->x', the only illegal arrow.  Calling x and x' two singles instead of a couple adds
+ exactly the draws that use x->x' or x'->x (never both), so over all n couples family 3 has n( a(n-1,s+2) - a(n,s) ) draws.)
 
 7. THE LIMIT
 Theorem. If the party grows so that the share 2n/N of guests coming as couples tends to c, then
@@ -102,7 +105,7 @@ fall(n,m)^2 2^m/m! usable sets (each couple gives at most one mirror and receive
 Since 2(n-i)^2 <= (2n-2i)(2n-2i-1), the m-th term divided by N! is at most 1/m!.  For fixed m, all but a fraction O(1/n) of the sets
 use 2m different couples; for those, glue the 2m arrows: 2m glued pairs, n-2m couples and s singles remain, with exactly the rules
 of section 1, so step (2) applies and the share of legal ones among (N-2m)! tends to e^(-3/2-c).  Hence the m-th term tends to
-(-c^2/2)^m/m! * e^(-3/2-c), and Q -> e^(-3/2-c) e^(-c^2/2).  QED
+(-c^2/2)^m/m! * e^(-3/2-c), and Q -> e^(-3/2-c) e^(-c^2/2).  (If n stays bounded, c = 0 and the terms m >= 1 tend to 0 by the bound.)  QED
 Speed: (R1),(R2) give P(n) = e^(-5/2)(1 - 3/(4n) - 7/(32n^2) + ...) and Q(n) = e^(-3)(1 - 3/(2n) - 1/(4n^2) + ...).
 
 8. THE QUESTION IN OEIS A322750 (AND A322751)
@@ -110,7 +113,8 @@ A322750 counts the draws obeying (i),(ii) in which the couples are "all linked":
 itself.  A draw that is not all linked has such a group, so these are at most sum_k C(n,k)(2k)!(2n-2k)! draws; divided by (2n)! that is
 sum_{k=1..n-1} C(n,k)/C(2n,2k) <= sum_{k=1..n-1} 1/C(n,k) -> 0, because C(2n,2k) >= C(n,k)^2.  So the fraction asked for in A322750 has
 the same limit as P(n): e^(-5/2) = 0.0820849986...  With swaps allowed (A322751) the same argument and Penrice's 1991 theorem
-give e^(-2) = 0.1353352832...  Splitting a draw into its linked groups also gives A(x) = exp( sum A322750(n) x^n/n! ).
+give e^(-2) = 0.1353352832...  Splitting a draw into its linked groups also gives A(x) = exp( sum A322750(n) x^n/n! )
+(A. Howroyd noted the same relation for A322751 and A000316 in the OEIS in 2024).
 Four couples is the unluckiest size for A322750 too: the chance is 11/168 = 1 in 15.27 for n=4, 1/12 for n=2, 1/15 for n=3.
 For n>=5 a draw that is not all linked has a closed group of k <= n/2 couples, so the all-linked chance is at least
 P(n) - sum_{2<=k<=n/2} P(k)P(n-k) C(n,k)/C(2n,2k) >= P(5) - (1/12)^2 * (n-2)/2 * 1/C(n,2) >= P(5) - 1/960 > 0.068 > 11/168

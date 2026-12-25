@@ -75,15 +75,17 @@ int main(int ac,char**av){
       if(!D) break; D=(D-1)&allow; } }
   int answer=999; vector<unsigned __int128> number(n+1,0); size_t live=0,biggest=0; auto key3=[&](u32 O,u32 D,int e){return ((u64)O<<32)|((u64)D<<2)|e;};
   for(size_t si=part;si<starts.size();si+=parts){ u32 O0=starts[si].O,D0=starts[si].D; if(tsize>4000000){table_.clear();tsize=0;}
-    vector<unordered_map<u64,int>> lay(n+1),back(n+1); lay[0][key3(O0,D0,0)]=0; bool dead=false;      // first pass: forget which strands belong together
-    for(int i=1;i<=n&&!dead;i++){ int lim=i*B/n; for(auto&q:lay[i-1]){ u32 O=q.first>>32,D=(u32)q.first>>2; int e=q.first&3,f=q.second;
+    vector<vector<pair<u64,int>>> lay(n+1); vector<unordered_map<u64,int>> back(n+1); lay[0]={{key3(O0,D0,0),0}}; bool dead=false;   // first pass: forget which strands belong together
+    for(int i=1;i<=n&&!dead;i++){ int lim=i*B/n; unordered_map<u64,int> now; for(auto&q:lay[i-1]){ u32 O=q.first>>32,D=(u32)q.first>>2; int e=q.first&3,f=q.second;
         for(auto&v:nxt(O,D)){ if(f+v.c>lim) break; if(i==n&&v.O2!=O0) continue; if(i==n-1&&((v.O2&O0)&~(v.must|v.may))) continue;
-          downs(v.must,v.may,e,[&](u32 D2,int e2){ if(i==n&&(D2!=D0||e2!=maxe)) return; if(i==n-1&&D2!=(v.O2&O0)) return; auto r=lay[i].emplace(key3(v.O2,D2,e2),f+v.c); if(!r.second&&r.first->second>f+v.c) r.first->second=f+v.c; }); } }
-      dead=lay[i].empty(); }
+          downs(v.must,v.may,e,[&](u32 D2,int e2){ if(i==n&&(D2!=D0||e2!=maxe)) return; if(i==n-1&&D2!=(v.O2&O0)) return; auto r=now.emplace(key3(v.O2,D2,e2),f+v.c); if(!r.second&&r.first->second>f+v.c) r.first->second=f+v.c; }); }
+        if(tsize>4000000){table_.clear();tsize=0;} }
+      dead=now.empty(); lay[i].assign(now.begin(),now.end()); }
     if(dead) continue; back[n][key3(O0,D0,maxe)]=0;
-    for(int i=n-1;i>=0;i--) for(auto&q:lay[i]){ u32 O=q.first>>32,D=(u32)q.first>>2; int e=q.first&3,f=q.second,r=999;
+    for(int i=n-1;i>=0;i--){ for(auto&q:lay[i]){ u32 O=q.first>>32,D=(u32)q.first>>2; int e=q.first&3,f=q.second,r=999;
         for(auto&v:nxt(O,D)){ if(f+v.c>B) break; downs(v.must,v.may,e,[&](u32 D2,int e2){ auto it=back[i+1].find(key3(v.O2,D2,e2)); if(it!=back[i+1].end()) r=min(r,it->second+v.c); }); }
-        if(f+r<=B) back[i][q.first]=r; }
+        if(f+r<=B) back[i][q.first]=r; if(tsize>4000000){table_.clear();tsize=0;} }
+      vector<pair<u64,int>>().swap(lay[i]); }
     if(back[0].empty()) continue; live++;
     unordered_map<string,St> cur; { St s; s.O=O0;s.D=D0;s.e=s.x=s.t=0;s.w=1; for(int c=0;c<n;c++) if(D0>>c&1) s.s.L[c]=T_+c; cur.emplace(pack(O0,D0,0,0,0,s.s),s); }   // second pass: follow the strands
     for(int i=1;i<=n&&!cur.empty();i++){ unordered_map<string,St> nw; int lim=i*B/n;

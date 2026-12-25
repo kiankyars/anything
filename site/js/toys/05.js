@@ -128,7 +128,7 @@ Toys['05'] = (root, data, kit) => {
     if (peal?.all) return end < 3 ? '“Look to! Treble’s going. She’s gone!” The treble is bell 1, the smallest.' : equal && end >= 24 ? `Part **${Math.min(5, 1 + (end / 24 | 0))}** of 5: the same 24 changes, but the bells have swapped roles.` : 'Watch the gold tile below: it shows how the bells cross next.';
     if (end < n) return `Stopped at row **${end}** of ${n}. Ring again, or ${end ? 'find your own way home' : 'tap a tile to go your own way'}.`;
     if (closed() && peal) return 'Here comes **12345** again …';
-    if (closed() && own) return `${best && n > best ? 'New record!' : 'That’s all!'} ${n > last ? off : `One of ${n < 4 ? 'only ' : ''}${count} pieces with ${n} rows. Can you reach ${n < 10 ? 10 : n < 20 ? 20 : 30}?`}`;
+    if (closed() && own) return `${best && n > best ? 'New record!' : 'That’s all!'} ${n > last ? off : `One of ${n < 4 ? 'only ' : ''}${count} pieces with ${n} rows.${n > 22 ? '' : ` Can you reach ${n < 10 ? 10 : n < 20 ? 20 : 30}?`}`}`;
     if (closed() && heard && equal) return `That’s all **120**! One of **${fmt(five.total)}** ways to do it in five equal parts.`;
     if (closed() && heard) return `That’s all! ${n > last ? off : n > known ? `One of ${count} that long, counted for this present.` : `One of ${count} pieces with ${n} rows. Make your own, or try **all 120**!`}`;
     if (equal) return '**All 120 rows** from one ring of 24 changes, rung five times. Press **Ring**.';
@@ -233,7 +233,7 @@ Checks['05'] = async (data, say, kit) => {
       if (worth) worth *= map[v].filter(([t, k]) => t === 0 && gcd((turn + k) % p, p) === 1).length;
       sum += worth; squares += worth * worth; if (!(i & 1023)) await rest(); }
     const mean = sum / tries; return [mean, Math.sqrt((squares / tries - mean * mean) / tries)]; };
-  const big = x => x < 1e12 ? `${(x / 1e9).toFixed(x < 1e11 ? 1 : 0)} billion` : `${(x / 1e12).toFixed(x < 1e13 ? 2 : 1)} trillion`, fits = (m, e, x) => Math.abs(m - x) < 5 * e;
+  const big = x => x < 1e12 ? `${(x / 1e9).toFixed(x < 1e11 ? 1 : 0)} billion` : `${(x / 1e12).toFixed(x < 1e13 ? 2 : x < 1e14 ? 1 : 0)} trillion`, fits = (m, e, x) => Math.abs(m - x) < 5 * e;
   const [m5, e5] = (await hope(maps[0], 5, 200000)).map(x => x * maps.length), by24 = BigInt(five.total) % 24n === 0n;  // the 6 groups of names count the same: they differ only in the names
   await say(`The whole number ${fmt(five.total)}: 200,000 random tries point to ${big(m5)}, give or take ${Math.ceil(500 * e5 / m5)}%${fits(m5, e5, +five.total) ? '' : ': that does not fit'}. A ring can start at any of its 24 changes, so the number must divide by 24, and it does${by24 ? '' : ' not'}.`, fits(m5, e5, +five.total) && by24);
   if (early(5)) { const sixth = await tours(glue([1, 0, 3, 4, 2]), 6) * 10;  // there are 10 such groups of names

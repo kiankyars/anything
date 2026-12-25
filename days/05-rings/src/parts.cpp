@@ -8,7 +8,7 @@
 //   A  subset table: ways to walk n/2 changes through a given set of classes, then fit two halves together
 //   B  Karp's inclusion-exclusion: closed walks of n changes that may repeat classes but stay inside a set T, with signs
 // usage: parts A|B row_g [piece pieces]      row_g like 23451 (order 5) or 23154 (order 6); method B can be split into pieces
-// g++ -O3 -march=native -o parts parts.cpp   (AVX-512; A needs 1.5 GB for five parts and seconds, B about ten minutes)
+// g++ -O3 -march=native -o parts parts.cpp   (AVX-512; for five parts A needs 1.3 GB, both about 20 seconds)
 #include <bits/stdc++.h>
 #include <immintrin.h>
 using namespace std;

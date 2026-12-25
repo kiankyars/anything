@@ -1,3 +1,4 @@
+# Needs the package python-sat (pip install python-sat).
 # snake_sat.py : second, unrelated method.  Is there a snake with >= K cells on the n x n torus?   (SAT + loop cutting)
 # usage: snake_sat.py n K closed(0/1)
 # x[c] = cell c is snake, e[c] = c is an end.  Degree rules are clauses; "at least K cells" is a plain cardinality

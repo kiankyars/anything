@@ -80,6 +80,7 @@ def main(checked_to):
         max_queens="2n-2 (n>=3)",
         formula=dict(odd="3*2^((n-3)/2) - n  for odd n>=5", even="2^((n-8)/2) + 1  for even n>=8"),
         exhaustively_checked_to=checked_to,
+        found_by_two_programs_to=min(27, checked_to),
         coordinates="[row, column], both counted from 0, row 0 is the top row",
         counts=counts,
         recipe=dict(

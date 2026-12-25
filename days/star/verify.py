@@ -216,10 +216,19 @@ for c in D["cells"]:
            % (n, k, b, c["v_from"], c["v_to"], t))
 
 # ------------------------------------------------------------------ 4. the big totals add up, and all ways agree
+def twice_count(st):
+    return sum(2 * r["S"] + r["H"] for r in st)              # twice the number of stars counted in these stages
+
 for run in D["runs"]:
-    tot = sum(2 * r["S"] + r["H"] for r in run["stages"])
-    report(tot % 2 == 0 and tot // 2 == known[run["n"]] and len(run["stages"]) == run["n"] // 2 + 1,
-           "n = %d, %s: the %d stages add up to %d" % (run["n"], run["name"], len(run["stages"]), tot // 2))
+    st = run["stages"]
+    pieces = all(r["S"] == sum(x[0] for x in r["by_b"].values()) and r["H"] == sum(x[1] for x in r["by_b"].values()) for r in st)
+    report(pieces and twice_count(st) == 2 * known[run["n"]] and len(st) == run["n"] // 2 + 1,
+           "n = %d, %s: %d pieces in %d stages add up to %d" % (run["n"], run["name"], sum(len(r["by_b"]) for r in st), len(st),
+                                                               twice_count(st) // 2))
+for n in sorted({run["n"] for run in D["runs"]}):            # after every second stage both orders have dealt with the same numbers
+    a, b = [run["stages"] for run in D["runs"] if run["n"] == n]
+    parts = [(twice_count(a[i:i + 2]) // 2, twice_count(b[i:i + 2]) // 2) for i in range(0, len(a), 2)]
+    report(all(x == y for x, y in parts), "n = %d, the two orders agree on every pair of stages: %s" % (n, [x for x, y in parts]))
 
 # ------------------------------------------------------------------ 5. the twin star types {n/m} have the same count
 def lines_of(n, m):

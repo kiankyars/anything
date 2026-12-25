@@ -11,7 +11,8 @@ as they like, of any whole-pint sizes. They name a final arrangement that can be
 ## The answer (new)
 **Exactly 17. And they need exactly eight jugs to do it.**
 The jugs: one with the 8 pints, five more that hold 8 (or more), one for 3 and one for 2. The goal: the first jug empty,
-one pint in each of the five big jugs, 2 pints in the 3-jug, 1 pint in the 2-jug. No other eight jug sizes reach 17.
+one pint in each of the five big jugs, 2 pints in the 3-jug, 1 pint in the 2-jug. Sizes above 8 work just like 8, so there
+are 3,432 different ways to choose the eight jugs. Fourteen of them reach 16 pours. Only this one reaches 17.
 
 | number of jugs, 8 pints of milk | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 or more |
 |---|---|---|---|---|---|---|---|---|
@@ -72,7 +73,7 @@ pint in a big jug. Repeat while b pints remain. This parks n-b+1 single pints. H
 
 ## Reproduce
 ```
-python3 verify.py                                  # about 35 s of computing, prints PASS lines
+python3 verify.py                                  # about 40 s of computing, prints PASS lines
 g++ -O3 -march=native -std=c++17 -o all_jugs src/all_jugs.cpp       && ./all_jugs 8 1 20 20
 g++ -O3 -march=native -std=c++17 -o needed_jugs src/needed_jugs.cpp && ./needed_jugs 8
 g++ -O3 -march=native -std=c++17 -o every_set src/every_set.cpp     && ./every_set 8 8 8

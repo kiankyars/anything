@@ -1,5 +1,7 @@
 // Second engine: bitmap search on any surface obtained by gluing edges of a T x T sheet.
 // Compile with -DN=n -DMODE=0..4 : 0 flat, 1 tube (cylinder), 2 ribbon (Moebius), 3 wreath (torus), 4 Klein bottle.
+// -DMODE=5: only wreath tilings that look the same after a half turn. This is the program for n = 8:
+//   g++ -O3 -march=native -DN=8 -DMODE=5 -o half8 bits.cpp && ./half8
 // Always branches on the corner cell with the fewest possible squares; prunes with an area bound.
 #include <cstdio>
 #include <cstdlib>

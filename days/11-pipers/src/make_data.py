@@ -4,6 +4,9 @@ import json, os, re, sys
 OUT=sys.argv[1] if len(sys.argv)>1 else "data.json"
 PUB={0:{3:5,4:8,5:14,6:21,7:28,8:39,9:50},                                       # OEIS A357359 on 25 Dec 2026
      1:dict(zip(range(3,15),[6,8,15,20,28,40,48,58,73,88,104,126]))}             # OEIS A357358 on 25 Dec 2026
+# who confirmed which maximum ("search 1" = snake_dp.cpp, "search 2" = search2.cpp and the search in verify.py, "SAT" = snake_sat.py / count_sat.py)
+CONFIRMED={"open":{"brute force":range(3,7),"search 1":range(3,19),"search 2":[*range(3,16),17],"SAT":[4,5,6,7,8,9,11,12,14]},
+           "closed":{"brute force":range(3,7),"search 1":range(3,19),"search 2":range(3,19),"SAT":[8,9,11]}}
 def nb(n,c): i,j=c; return [((i+1)%n,j),((i-1)%n,j),(i,(j+1)%n),(i,(j-1)%n)]
 def order(n,S):
     "cells in snake order: from an end if there is one, otherwise once around"
@@ -70,14 +73,15 @@ for n in range(3,24):
         assert 3*L==2*n*n-(0 if ring else 1)-W
         if n%3==2 and n>=5: status="proved for every such n"; assert L==n*(2*n-1)//3-(1-ring)
         else: status="complete search" if settled else "at least"
-        row.update({name:L,name+"Status":status,name+"Published":PUB[ring].get(n),name+"Waste":W,name+"Count":cnt,name+"Searched":settled})
+        row.update({name:L,name+"Status":status,name+"Published":PUB[ring].get(n),name+"Waste":W,name+"Count":cnt,name+"ConfirmedBy":(["proof"] if n%3==2 and n>=5 else [])+[k for k,v in CONFIRMED[name].items() if n in v]})
+        assert bool(row[name+"ConfirmedBy"])==(status!="at least") and (settled or not cnt)
         if not ring: row["openCountUpToShifts"]=cnt//(n*n) if cnt else None; assert not cnt or cnt%(n*n)==0
         snakes[name][str(n)]=[list(c) for c in p]
     table.append(row)
 T={r["n"]:r for r in table}
 d={"slug":"11-pipers",
  "board":"n x n board with opposite edges glued (torus, doughnut, wreath). Cells are [row,column], 0-based. Row 0 is next to row n-1, column 0 next to column n-1. Lists are in snake order.",
- "words":{"open":"longest snake with a head and a tail (induced path)","closed":"longest ring: snake biting its own tail (induced cycle)","Waste":"touching pairs of empty cells","Count":"number of longest snakes on the board; shifts, turns and mirror images counted separately","openCountUpToShifts":"openCount / n^2","Status":"'proved for every such n' and 'complete search' mean exactly the maximum; 'at least' means only that this long snake exists"},
+ "words":{"open":"longest snake with a head and a tail (induced path)","closed":"longest ring: snake biting its own tail (induced cycle)","Waste":"touching pairs of empty cells","Count":"number of longest snakes on the board; shifts, turns and mirror images counted separately","openCountUpToShifts":"openCount / n^2","Status":"'proved for every such n' and 'complete search' mean exactly the maximum; 'at least' means only that this long snake exists","ConfirmedBy":"which independent checks agree that nothing longer exists"},
  "headline":{"n":11,"ring":77,"ringPublishedBefore":73,"open":76},
  "rule":{"empty":"row i, column j is empty when (j - 2*i) mod n is a multiple of 3; all other cells are snake","plain":"every row is the row above moved two squares to the right","works":"n = 5, 8, 11, 14, ... gives the longest ring, n(2n-1)/3 cells, unique up to shifts, turns and mirror images"},
  "dial":{"idea":"fill row 0 with .XX.XX. ... .XX.X (empty at 0,3,6,...) and move every row a squares further right than the row above; the number of snake squares is always the same","read":"dial[n][a] = [squares that do not have exactly 2 snake neighbours, number of separate pieces]; [0,1] is a perfect ring",**{str(n):{str(a):dial(n,a) for a in range(n)} for n in (5,8,11,14)}},

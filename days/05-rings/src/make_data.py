@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Collects the output of the C++ programs into ../data.json and adds a few touches the web page can ring.
 usage: make_data.py DIR      DIR holds fp0..fp3.json (fiveparts 0 1 .. 3 4), s4all/s5all/s6all.json (strict p), six.txt (parts A for the ten
-groups of order 6) and any number of *.log, *.txt files with lines "PART j a+b=..." (engine path) or "X x size TOTAL ... a+b=..." (engine loops)"""
+groups of order 6), named.json (named.py) and any number of *.log, *.txt files with lines "PART j a+b=..." (engine path) or "X x size TOTAL ... a+b=..." (engine loops)"""
 import collections, glob, json, os, random, re, sys
 from itertools import permutations
 
@@ -38,6 +38,10 @@ rule = {p: json.load(open(f"{DIR}/s{p}all.json")) for p in (4, 5, 6)}
 pats = {p: sorted({smallest(w) for w in rule[p]["examples"]}) for p in rule}
 six = [int(m) for m in re.findall(r"good (\d+)", open(f"{DIR}/six.txt").read())]; assert len(six) == 10 and len(set(six)) == 1
 random.Random(5).shuffle(examples)
+named = json.load(open(f"{DIR}/named.json"))
+names = collections.defaultdict(list)
+for r in named["rings"]:
+    if smallest(r["block"]) in pats[5]: names[smallest(r["block"])].append(r["name"])
 
 # ---------------------------------------------------------------- the two OEIS tables
 opened, closed, halfway = {}, {}, collections.defaultdict(dict)
@@ -116,7 +120,10 @@ out = {"title": "Five gold rings: ringing five bells",
        "changes": [{"digit": str(i), "name": NAME[i], "swaps": [[j, j + 1] for j in SWAPS[i]], "stays": [int(z) for z in NAME[i]]} for i in range(7)],
        "five_parts": {"note": "a block is 24 digits (see changes); ring it five times and all 120 rows appear once",
                       "total": str(total), "per_group": str(total // 6), "groups": sorted(byg),
+                      "rings_ignoring_start": str(total // 24),
                       "rule": "no bell in the same place for more than two rows running", "rule_abiding": rule[5]["total"], "rule_abiding_patterns": pats[5],
+                      "rule_note": "patterns = starting point and direction ignored; up to mirror images they are the 101 rings Richard Smith found in 2006",
+                      "rule_abiding_names": names, "named_rings": named,
                       "begin4": {k: str(v) for k, v in sorted(begin.items())}, "probe": {"begin": probe, "by_group": {g: str(t.get(probe, 0)) for g, t in sorted(byg.items())}},
                       "random_examples": examples},
        "six_parts": {"total": str(sum(six)), "per_group": str(six[0]), "rule_abiding": rule[6]["total"], "rule_abiding_patterns": pats[6]},

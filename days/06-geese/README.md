@@ -19,8 +19,8 @@ The published counts we could find stop at 55 tiles: 1, 1, 2, 4, 11, 37, 136, 54
 
 ## What is new
 
-The confirmed count now runs up to **193 tiles**. For that size there are exactly
-**31,155,460,401,652,963,717** snowflakes. We also count the perfect ones, which have mirror symmetry as well.
+The confirmed count now runs up to **229 tiles**. For that size there are exactly
+**448,333,109,525,439,035,395,787** snowflakes. We also count the perfect ones, which have mirror symmetry as well.
 
 | n | tiles | different snowflakes | of these, perfect |
 |--:|--:|--:|--:|
@@ -30,16 +30,17 @@ The confirmed count now runs up to **193 tiles**. For that size there are exactl
 | 11 | 67 | 183,463 | 104 |
 | 20 | 121 | 183,994,625,711 | 25,123 |
 | 30 | 181 | 1,295,778,573,140,065,071 | 20,823,152 |
-| 32 | 193 | 31,155,460,401,652,963,717 | 83,601,615 |
+| 38 | 229 | 448,333,109,525,439,035,395,787 | 5,776,536,052 |
 | 39 | 235 | 2,220,526,929,750,558,359,586,361\* | 11,814,578,224 |
 | 40 | 241 | 11,009,462,519,090,087,731,434,260\* | 24,150,739,899 |
 
-\* One program so far, see the caveats. All sizes are in `data.json`. Everything from 61 tiles on is new. Some things we like:
+\* One program so far, see the caveats. All sizes are in `data.json`. As far as we know, everything from 61 tiles on is new.
+Some things we like:
 
 * With 235 tiles there are more than 10^24 different snowflakes. By one physicist's rough guess, about 10^24 snow
   crystals fall on Earth in a year. Every one of them could have its own design.
 * From 19 tiles on, the perfect ones go 2, 3, 5, 8, 13. Fibonacci numbers! The next one is 20, not 21. Patterns can fool you.
-* With 25 tiles, 3 of the 11 snowflakes are perfect. With 193 tiles it is about one in 373 billion.
+* With 25 tiles, 3 of the 11 snowflakes are perfect. With 229 tiles it is about one in 78 trillion.
 
 ## How it was found
 
@@ -55,7 +56,7 @@ The confirmed count now runs up to **193 tiles**. For that size there are exactl
 ## How it was checked
 
 * All ten published values come out right, and a direct listing, one snowflake at a time, agrees up to 85 tiles.
-* Two quite different fast programs agree digit for digit up to 193 tiles. One remembers how the outline hangs together, the
+* Two quite different fast programs agree digit for digit up to 229 tiles. One remembers how the outline hangs together, the
   other gives every connected piece a name. The first one was also run in another order, up to 199 tiles.
 * On known ground the method works too. With holes allowed it gives [John Mason's numbers](https://oeis.org/A000228/a000228_2.pdf)
   up to 31 tiles. On the flat plane instead of the cone it gives the known counts of hexagon shapes ([A001207](https://oeis.org/A001207)).
@@ -86,5 +87,5 @@ The random snowflakes in `data.json` are fair draws: every pattern of that size 
   old chemistry papers. A search summary says the 1989 one already draws all perfect snowflakes up to 55 tiles.
 * The 10^24 is a very rough guess by the cloud physicist Jon Nelson: "If another scientist says that I'm off by one or
   two zeros, then I won't quibble" ([source](https://www.nbcnews.com/id/wbna16759121)).
-* The counts with a star come from one program so far. It is right at every smaller size, and the starred numbers fit the
-  trend of the earlier ones to about nine digits. That is good evidence, not a second computation.
+* The counts with a star come from one program so far. It agrees with the second program at every smaller size, and the
+  starred numbers fit the trend of the earlier ones to about nine digits. That is good evidence, not a second count.

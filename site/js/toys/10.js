@@ -182,8 +182,8 @@ Checks['10'] = async (data, say, kit) => {
   let ways = 0; for (const t of tours(1, 10)) { if (t) ways++; await breathe(); }
   await say(bad ? `There is a tour on the shorter hall ${bad[0]} by ${bad[1]}.` : `Tried everything on ${list(none)}: no tour. On 3 by 10 there are ${ways}.`, !bad && ways > 0);
   await say(wrong || broken.length || bad ? 'Something above went wrong, so these halls are not proved to be the shortest.' : `An odd length never works: every leap goes from a light square to a dark one or back, so the number of squares must be even. Together this proves the shortest halls for n = ${list(proved.map(h => h.n))}: ${list(proved.map(h => h.cols))}.`, !wrong && !broken.length && !bad);
-  const rest = halls.filter(h => !h.word), late = rest.find(h => h.cols % 2 || h.cols - 2 > h.short), span = rest.length ? `n = ${rest[0].n} to ${rest.at(-1).n}` : '';
-  if (rest.length) await say(late ? `For n = ${late.n} the count leaves a hall shorter than ${late.cols} open.` : `For ${span} the lengths go from ${fmt(rest[0].cols)} to ${fmt(rest.at(-1).cols)}, and the count rules out everything shorter.`, !late && !wrong);
+  const rest = halls.filter(h => !h.word), odd = rest.find(h => h.cols !== 2 * Math.floor(h.short / 2) + 2), span = rest.length ? `n = ${rest[0].n} to ${rest.at(-1).n}` : '';
+  if (rest.length) await say(odd ? `For n = ${odd.n} the listed length ${odd.cols} is not the first even number after 1 + 2 + … + 2n.` : `For ${span} the listed lengths, ${fmt(rest[0].cols)} to ${fmt(rest.at(-1).cols)}, are the first even numbers after 1 + 2 + … + 2n, and the count rules out everything shorter.`, !odd && !wrong);
   await say(`Not checked here: ${rest.length ? `the tours for ${span}, which are in the folder of this door; ` : ''}${open.length ? `for n = ${unsure} the lengths ${list(open)}, which the old list already rules out; ` : ''}and that it goes on like this for ever, which is a guess.`);
 };
 }

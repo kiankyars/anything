@@ -40,12 +40,11 @@ Turned and mirrored copies count as one. For seven swans you need 25 squares, an
    proved for all k, not just computed: `src/proof_second_family.txt` (one page, by hand).
 3. Up to 64 lakes, the smallest island is one of a kind for 1, 5, 11, 21 and 47 lakes and for no other number. Whether the two families are
    the only cases for ever, I do not know.
+4. **Bonus, seven swans on hexagon tiles:** there the smallest island with seven lakes has 24 tiles and is one of a kind, a honeycomb flower that
+   looks the same from every side. A full computer search says so, and so does a proof by hand: `src/proof_seven_hexagons.txt`.
 
 The sequence 1, 4, 3, 8, 1, 64, 4, 37, 3, 37, 1, 38, ... is not in the OEIS as of 25 December 2026, and I found no earlier publication
 of the terms after the eighth, except the 1 for 21 lakes (I searched the OEIS, arXiv and the web).
-
-**Seven swans on hexagon tiles:** there the smallest island with seven lakes has 24 tiles and is one of a kind, a honeycomb flower that
-looks the same from every side. For 1 to 9 lakes the counts are 1, 1, 1, 1, 1, 3, 1, 1, 4.
 
 ## How it was found
 Count edges. An island of s squares with n lakes in a W x L box always has s >= W + L - 1 + 2n. The gap between the two sides counts
@@ -71,10 +70,12 @@ Everything else: `bash src/reproduce.sh /some/empty/folder 24` (needs g++ and th
 width + length = 24, which gives 39 lakes; 30 gives all 64).
 
 ## Honest caveats
-- The counts are exact computer counts, not hand proofs. All programs and the proof of the second family were written by one author in
-  one day. The programs use different ideas on purpose, but no human expert has checked them or the proof yet.
+- The counts are exact computer counts, not hand proofs. All programs and both proofs were written by one author in one day.
+  The programs use different ideas on purpose, but no human expert has checked them or the proofs yet.
 - The rule "two lakes may touch at a corner" matters. If lakes must not touch, it is a different puzzle (OEIS A319879).
 - The doubling step is Malen and Roldán's own "expansion". New here is the second family it unlocks, with a full proof.
-- The hexagon result is weaker: it comes from one program, run once. Separate code re-checked every island it found, and brute force
-  over all sets of up to 13 tiles agrees for 1 to 3 lakes, but that no other island with seven lakes exists rests on that program.
-  Its sizes match OEIS A121149 and its counts match the start of A284373, so I do not call those numbers new.
+- Hexagon tiles: that seven lakes need 24 tiles was already noted, without proof, by Luca Petrone in OEIS A121149 (2017). I have not
+  seen "exactly one" written down, but it is close to known facts about honeycombs. For other numbers of lakes, one program gives
+  1, 1, 1, 1, 1, 3, 1, 1, 4 different smallest islands for 1 to 9 lakes.
+  Brute force over all sets of up to 13 tiles agrees for 1 to 3 lakes. These counts match the start of OEIS A284373
+  (honeycomb patches with the fewest corners), so I do not call them new.

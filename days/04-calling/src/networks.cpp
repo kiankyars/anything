@@ -56,7 +56,8 @@ static void tree_bound(){
     for(int s=0;s<=d;s++){ int b=0; for(int M=0;M<1<<d;M++) if(s==d||!(M>>s&1)) b=max(b,best[M]); F[k][w][s]=1+b; } }
 }
 static bool cover(u32 must,u32 freeb,const u32*a){ // disjoint calls along a[] that reach every bird in "must"?
-  if(!must) return true; int v=ctz(must);
+  if(!must) return true;
+  int v=ctz(must);
   for(u32 x=must;x;x&=x-1) if(pc(a[ctz(x)]&freeb)<pc(a[v]&freeb)) v=ctz(x);
   for(u32 x=a[v]&freeb;x;x&=x-1){ int w=ctz(x); u32 z=~(1u<<v)&~(1u<<w); if(cover(must&z,freeb&z,a)) return true; }
   return false;

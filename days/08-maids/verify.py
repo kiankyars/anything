@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""verify.py -- independent check of "Eight maids a-milking" (Python standard library only, about 35 s of computing).
+"""verify.py -- independent check of "Eight maids a-milking" (Python standard library only, about 40 s of computing).
 
 1. every puzzle in data.json: the listed pours are legal, reach the goal, and no shorter way exists;
-2. eight pints with 3, 4 and 5 jugs: every choice of jug sizes, one plain search each;
+2. eight pints with 2 to 6 jugs: every choice of jug sizes, one plain search each;
 3. eight pints with ANY number of jugs of ANY sizes: one search over all jug collections at once -> 17, and 8 jugs are needed;
    the same for 1 to 7 pints, and for "measure out exactly t pints";
 4. the table by number of jugs: each listed champion really needs the listed number of pours;
@@ -27,19 +27,27 @@ def tidy(state, caps):
     return (state[0],) + tuple(groups[c].pop() for c in caps[1:])
 
 def distances(caps, plain=False):
-    """fewest pours from "jug 0 is full, the rest are empty" to every arrangement that can be reached"""
-    start = (caps[0],) + (0,) * (len(caps) - 1); dist = {start: 0}; layer = [start]; k = range(len(caps))
+    """fewest pours from "jug 0 is full, the rest are empty" to every arrangement that can be reached.
+    plain=True: every jug has its own place. Otherwise equal jugs (listed side by side) are treated as interchangeable."""
+    K = range(len(caps)); block = [None] * len(caps)
+    if not plain:
+        assert list(caps[1:]) == sorted(caps[1:], reverse=True)
+        for i in K[1:]:
+            same = [j for j in K[1:] if caps[j] == caps[i]]; block[i] = (same[0], same[-1] + 1) if len(same) > 1 else None
+    start = (caps[0],) + (0,) * (len(caps) - 1); dist = {start: 0}; layer = [start]
     while layer:
         nxt = []
         for s in layer:
-            for i in k:
-                if s[i]:
-                    for j in k:
-                        m = min(s[i], caps[j] - s[j])
-                        if m and i != j:
-                            t = list(s); t[i] -= m; t[j] += m
-                            t = tuple(t) if plain else tidy(t, caps)
-                            if t not in dist: dist[t] = dist[s] + 1; nxt.append(t)
+            for i in K:
+                if not s[i] or (block[i] and i > block[i][0] and s[i] == s[i-1]): continue               # empty, or same as jug i-1
+                for j in K:
+                    m = min(s[i], caps[j] - s[j])
+                    if i == j or not m or (block[j] and j > block[j][0] and s[j] == s[j-1] and j - 1 != i): continue
+                    t = list(s); t[i] -= m; t[j] += m
+                    for z in (block[i], block[j]):
+                        if z: t[z[0]:z[1]] = sorted(t[z[0]:z[1]], reverse=True)
+                    t = tuple(t)
+                    if t not in dist: dist[t] = dist[s] + 1; nxt.append(t)
         layer = nxt
     return dist
 
@@ -52,7 +60,7 @@ def all_collections(n):
     Returns (hardest arrangement, {number of jugs: hardest}, [hardest per amount])."""
     G = sum(16 << (5 * i) for i in range(n))                       # guard bits: w <= v in every field  <=>  ((v|G)-w)&G == G
     index = {(): 0}; states = [()]; kept = [[0]]; seen = [{0}]; moves = [None]
-    amount = [[] for _ in range(n + 1)]; hardest_amount = [0] * (n + 1)
+    amount = [[] for _ in range(n + 1)]; tested = [set() for _ in range(n + 1)]; hardest_amount = [0] * (n + 1)
     def number(jugs):
         t = tuple(sorted(jugs)); j = index.get(t)
         if j is None:
@@ -78,13 +86,14 @@ def all_collections(n):
         return groups
     layer = {0: {0}}; d = 0; by_jugs = {}
     while layer:
+        for u in set().union(*layer.values()):
+            k = 1
+            while u: k += u & 15; u >>= 5
+            by_jugs[k] = d                                                                               # d only grows
         for s, us in layer.items():
-            contents = {x for c, x in states[s]} | {n - sum(x for c, x in states[s])}
-            for u in us:
-                k = 1; z = u
-                while z: k += z & 15; z >>= 5
-                by_jugs[k] = d                                                                           # d only grows
-                for t in contents:
+            for t in {x for c, x in states[s]} | {n - sum(x for c, x in states[s])}:                     # amounts now in some jug
+                for u in us - tested[t]:
+                    tested[t].add(u)
                     if not any(((u | G) - w) & G == G for w in amount[t]): amount[t].append(u); hardest_amount[t] = d
         d += 1; nxt = {}
         for s, us in layer.items():
@@ -131,7 +140,7 @@ def main():
     # 2. eight pints, every choice of 3, 4, 5 jugs, no symmetry tricks
     row = {r["jugs"]: r["hardest"] for r in DATA["eight_pints_by_number_of_jugs"]}
     def choices(k, top=8): return [()] if k == 0 else [(c,) + r for c in range(1, top + 1) for r in choices(k - 1, c)]
-    for k in (2, 3, 4, 5):
+    for k in (2, 3, 4, 5, 6):
         sets = choices(k - 1); hard = [max(distances((8,) + c, plain=True).values()) for c in sets]; best = max(hard)
         ok = best == row[k] and [hard.count(d) for d in range(18)] == DATA["eight_pints_histogram"][str(k)]
         check(ok, "8 pints, %d jugs: all %d choices of sizes tried, hardest puzzle %d pours (and the histogram agrees)" % (k, len(sets), best))

@@ -1,8 +1,8 @@
 // Eleven pipers piping: charm the longest snake on a board whose opposite edges are joined, flat or rolled up into a wreath.
 {
-// The only place that knows the layout of data.json -> { n: { snake: {path, best, sure, old}, ring: the same } }. sure = proved or searched completely; old = the number in the encyclopedia.
-const read = data => Object.fromEntries(data.table.map(t => { const n = t.n, side = k => ({ path: (data.snakes[k][n] || []).map(([r, c]) => r * n + c), best: t[k], old: t[k + 'Published'], sure: t[k + 'Status'] ? t[k + 'Status'] !== 'at least' : !!(t[k + 'Theorem'] || t[k + 'Searched']) });
-  return [n, { snake: side('open'), ring: side('closed') }]; }));
+// The only place that knows the layout of data.json -> { n: { snake: {path, best, sure, old}, ring: the same } }. sure: 2 proved, 1 by complete search, 0 only the longest found so far; old: the number in the encyclopedia.
+const read = data => Object.fromEntries(data.table.map(t => { const n = t.n, side = k => { const how = t[k + 'Status'] || (t[k + 'Theorem'] ? 'proved' : t[k + 'Searched'] ? 'complete search' : 'at least');
+  return { path: (data.snakes[k][n] || []).map(([r, c]) => r * n + c), best: t[k], old: t[k + 'Published'], sure: /^proved/.test(how) ? 2 : /search/.test(how) ? 1 : 0 }; }; return [n, { snake: side('open'), ring: side('closed') }]; }));
 const mod = (a, n) => ((a % n) + n) % n, mix = (a, b, t) => a + (b - a) * t, clamp = t => Math.max(0, Math.min(1, t)), ease = t => t * t * (3 - 2 * t), TAU = Math.PI * 2;
 const STEP = [[0, 1], [1, 0], [0, -1], [-1, 0]]; // right, down, left, up as [row, column]
 const near = (n, q) => { const r = q / n | 0, c = q % n; return [r * n + (c + 1) % n, ((r + 1) % n) * n + c, r * n + (c + n - 1) % n, ((r + n - 1) % n) * n + c]; };
@@ -11,10 +11,10 @@ const TUNE = [7, 8, 7, 5, 3, 2, 3, 5, 3, 2, 0, -1, 0, 2, 3, 2, 0, -1, 0, null, n
 Toys['11'] = (root, data, kit) => {
   const { C, el, button, btns, stepper, choice, canvas, loop, sound, reduced } = kit, { THREAD, shade } = Stitch, B = read(data), sizes = Object.keys(B).map(Number).sort((a, b) => a - b);
   let n = sizes.includes(11) ? 11 : sizes[0], path = [], ring = false, example = 'snake', past = [];       // the snake: squares from tail to head
-  let shown = 0, speed = 0, m = 1, goal = 1, spin = .4, roll = 0, flow = 0, clock = 0, win = 9, bump = null, tongue = 0, music = false, note = 0, noteAt = 0, dirty = true, seen = true, met = false, lag = .016;
-  const say = el('p', { class: 'say', 'aria-live': 'polite', style: 'min-height:2.9em' }), help = el('p', { class: 'dim', style: 'min-height:2.9em' });
+  let shown = 0, speed = 0, m = 1, goal = 1, spin = .4, roll = 0, flow = 0, clock = 0, win = 9, bump = null, tongue = 0, music = false, note = 0, noteAt = 0, dirty = true, seen = true, met = false, lag = .016, swayed = 0;
+  const say = el('p', { class: 'say', 'aria-live': 'polite', style: 'min-height:2.9em;text-wrap:balance' }), help = el('p', { class: 'dim', style: 'min-height:2.9em;text-wrap:balance' }), record = {}; // record: the person's best on every board
   const tones = (hex, lo, hi, k = 12) => Array.from({ length: k }, (_, i) => shade(hex, lo + (hi - lo) * i / (k - 1)));
-  const FIR = tones(C.light, .42, 1.12), NEEDLE = tones('#2f9a74', .42, 1.16), INSIDE = tones(C.deep, .7, 1.3), RED = tones(THREAD.R, .55, 1.25, 6), CREAM = tones(C.white, .62, 1, 6), GOLD = tones(C.gold, .6, 1.12, 6), EDGE = '#4a0716';
+  const FIR = tones(C.light, .42, 1.12), NEEDLE = tones('#2f9a74', .42, 1.16) /* the fir tree of the front page */, INSIDE = tones(C.deep, .7, 1.3), RED = tones(THREAD.R, .55, 1.25, 6), CREAM = tones(C.white, .62, 1, 6), GOLD = tones(C.gold, .6, 1.12, 6), EDGE = shade(THREAD.D, .58), LINE = shade(C.deep, .74), DARK = shade(C.light, .66);
 
   // ---- the snake as a curve: place s = 0 is the middle of its first square, s = i the middle of square i. X, Y never jump: they run on beyond the edges.
   let X = [], Y = [], turnsX = 0, turnsY = 0;
@@ -24,7 +24,7 @@ Toys['11'] = (root, data, kit) => {
   const curve = (A, turn, s) => { const i = Math.round(s), t = s - i + .5, c = mid(A, turn, i), p = (mid(A, turn, i - 1) + c) / 2, q = (mid(A, turn, i + 1) + c) / 2; return (1 - t) * (1 - t) * p + 2 * t * (1 - t) * c + t * t * q; };
   const at = s => [curve(X, turnsX, s), curve(Y, turnsY, s)], length = () => ring ? path.length : Math.max(0, path.length - 1);
   // cut the body into short pieces; f(three points in a row, colour band, thickness, distance from the tail)
-  const pieces = f => { const end = Math.min(shown, length()), closed = ring && shown >= length(), base = closed ? flow : 0, d = n > 14 ? .5 : .25; if (end <= 0) return;
+  const pieces = f => { const end = Math.min(shown, length()), closed = ring && shown >= length(), base = closed ? flow : 0, d = n > 14 ? .5 : n > 7 ? .25 : .125; if (end <= 0) return;
     let p = at(base); for (let s = 0, e; s < end - 1e-6; s = e) { e = Math.min(end, s + (s < 1.5 ? .125 : d)); const q = at(base + e); f([p, at(base + (s + e) / 2), q], Math.floor(s * 2 + .01) & 1, Math.min(1, .36 + s * .43), s); p = q; } };
   const golden = s => { const b = B[n][ring ? 'ring' : 'snake']; return path.length >= b.best && !example && s > length() - win * path.length / .9; };
   const headAt = () => { const e = ring && shown >= length() ? flow : Math.min(shown, length()), [x, y] = at(e), [u, v] = path.length > 1 ? at(e - .2) : [x - 1, y]; return [x, y, x - u, y - v]; };
@@ -35,37 +35,40 @@ Toys['11'] = (root, data, kit) => {
     for (const side of [-1, 1]) { g.fillStyle = C.white; g.beginPath(); g.arc(s * .42, side * s * .36, s * .25, 0, TAU); g.fill(); g.fillStyle = C.ink; g.beginPath(); g.arc(s * .5, side * s * .36, s * .13, 0, TAU); g.fill(); } g.restore(); };
 
   // ---- the flat board, with a strip of the neighbouring squares beyond every edge
-  const RIM = .72, free = q => !path.includes(q), touching = q => near(n, q).filter(p => !free(p));
+  const RIM = .74, free = q => !path.includes(q), touching = q => near(n, q).filter(p => !free(p));
   const kind = q => { const t = touching(q), head = path[path.length - 1], tail = path[0]; if (!t.length) return 0; if (t.length === 1 && (t[0] === head || t[0] === tail)) return 1; return t.length === 2 && path.length > 2 && t.includes(head) && t.includes(tail) ? 2 : 3; }; // 0 far away, 1 next step, 2 closes the ring, 3 would touch
+  const star = Stitch.sprite(['...Y...', '...Y...', 'YYYYYYY', '.YYYYY.', '..YYY..', '.YY.YY.', '.Y...Y.'], 6);
   const flat = (g, w) => { const u = w / (n + 2 * RIM), o = RIM * u, own = !example && !ring && path.length; g.fillStyle = C.deep; g.fillRect(0, 0, w, w); g.save(); g.beginPath(); g.rect(0, 0, w, w); g.clip(); g.lineCap = g.lineJoin = 'round';
-    for (let r = -1; r <= n; r++) for (let c = -1; c <= n; c++) { const out = r < 0 || c < 0 || r === n || c === n, q = mod(r, n) * n + mod(c, n), k = own && free(q) ? kind(q) : 0, x = o + c * u, y = o + r * u;
-      g.fillStyle = out ? '#0d3f31' : k === 3 ? '#124a3a' : C.light; g.fillRect(x + .5, y + .5, u - 1, u - 1);
-      if (k === 3) { const a = u * .13; g.strokeStyle = out ? 'rgba(255,250,245,.2)' : 'rgba(255,250,245,.42)'; g.lineWidth = Math.max(1.2, u * .05); g.beginPath(); g.moveTo(x + u / 2 - a, y + u / 2 - a); g.lineTo(x + u / 2 + a, y + u / 2 + a); g.moveTo(x + u / 2 + a, y + u / 2 - a); g.lineTo(x + u / 2 - a, y + u / 2 + a); g.stroke(); }
-      if (k === 1 || k === 2) { g.fillStyle = k === 2 ? C.gold : C.white; g.globalAlpha = out ? .55 : 1; g.beginPath(); g.arc(x + u / 2, y + u / 2, u * (k === 2 ? .2 : .13), 0, TAU); g.fill(); g.globalAlpha = 1; } }
+    for (let r = -1; r <= n; r++) for (let c = -1; c <= n; c++) { const q = mod(r, n) * n + mod(c, n), k = own && free(q) ? kind(q) : 0, x = o + c * u, y = o + r * u;
+      g.fillStyle = k === 3 ? DARK : C.light; g.fillRect(x + .5, y + .5, u - 1, u - 1);
+      if (k === 3) { const a = u * .13; g.strokeStyle = 'rgba(255,250,245,.42)'; g.lineWidth = Math.max(1.2, u * .05); g.beginPath(); g.moveTo(x + u / 2 - a, y + u / 2 - a); g.lineTo(x + u / 2 + a, y + u / 2 + a); g.moveTo(x + u / 2 + a, y + u / 2 - a); g.lineTo(x + u / 2 - a, y + u / 2 + a); g.stroke(); }
+      if (k === 1 || k === 2) { g.fillStyle = k === 2 ? C.gold : C.white; g.beginPath(); g.arc(x + u / 2, y + u / 2, u * (k === 2 ? .2 : .13), 0, TAU); g.fill(); } }
     if (bump) for (const q of bump.touch) { g.strokeStyle = C.gold; g.lineWidth = Math.max(2, u * .09); g.strokeRect(o + (q % n) * u + 2, o + (q / n | 0) * u + 2, u - 4, u - 4); }
     const all = []; pieces((P, band, thick, s) => { const bx = Math.floor(P[1][0] / n) * n, by = Math.floor(P[1][1] / n) * n; for (const dx of [0, -n, n]) for (const dy of [0, -n, n]) { const x = P[1][0] - bx + dx, y = P[1][1] - by + dy;
-      if (x > -RIM - .3 && x < n + RIM + .3 && y > -RIM - .3 && y < n + RIM + .3) all.push({ P: P.map(([X, Y]) => [o + (X - bx + dx) * u, o + (Y - by + dy) * u]), band, thick, s, ghost: dx || dy }); } });
+      if (x > -RIM - .3 && x < n + RIM + .3 && y > -RIM - .3 && y < n + RIM + .3) all.push({ P: P.map(([X, Y]) => [o + (X - bx + dx) * u, o + (Y - by + dy) * u]), band, thick, s }); } });
     const line = ([p, q, r], c, t, cap = 'round', e = 0, d = 0) => { const k = e / (Math.hypot(r[0] - p[0], r[1] - p[1]) || 1), ex = (r[0] - p[0]) * k, ey = (r[1] - p[1]) * k; g.strokeStyle = c; g.lineWidth = t; g.lineCap = cap; g.beginPath(); g.moveTo(p[0] - ex - d, p[1] - ey - d); g.lineTo(q[0] - d, q[1] - d); g.lineTo(r[0] + ex - d, r[1] + ey - d); g.stroke(); };
     for (const p of all) line(p.P, EDGE, u * .66 * p.thick);
-    for (const p of all) line(p.P, (golden(p.s) ? GOLD : RED)[p.ghost ? 1 : 4], u * .52 * p.thick);
-    for (const p of all) if (p.band) line(p.P, CREAM[p.ghost ? 1 : 5], u * .52 * p.thick, 'butt', .4);
-    if (n < 15) for (const p of all) if (!p.ghost) line(p.P, 'rgba(255,255,255,.3)', u * .09 * p.thick, 'butt', 0, u * .1);
-    if (path.length) { const [x, y, dx, dy] = headAt(), hx = mod(x, n), hy = mod(y, n); for (const ax of [0, -n, n]) for (const ay of [0, -n, n]) if (hx + ax > -1.2 && hx + ax < n + 1.2 && hy + ay > -1.2 && hy + ay < n + 1.2) { g.globalAlpha = ax || ay ? .5 : 1; drawHead(g, o + (hx + ax) * u, o + (hy + ay) * u, Math.atan2(dy, dx), u * .46, golden(length()), ring); } g.globalAlpha = 1; }
-    g.restore(); g.strokeStyle = 'rgba(255,250,245,.55)'; g.lineWidth = 1.5; g.setLineDash([5, 5]); g.strokeRect(o, o, n * u, n * u); g.setLineDash([]); };
+    for (const p of all) line(p.P, (golden(p.s) ? GOLD : RED)[4], u * .52 * p.thick);
+    for (const p of all) if (p.band) line(p.P, CREAM[5], u * .52 * p.thick, 'butt', .4);
+    if (n < 15) for (const p of all) line(p.P, 'rgba(255,255,255,.3)', u * .09 * p.thick, 'butt', 0, u * .1);
+    if (path.length) { const [x, y, dx, dy] = headAt(), hx = mod(x, n), hy = mod(y, n); for (const ax of [0, -n, n]) for (const ay of [0, -n, n]) if (hx + ax > -1.2 && hx + ax < n + 1.2 && hy + ay > -1.2 && hy + ay < n + 1.2) drawHead(g, o + (hx + ax) * u, o + (hy + ay) * u, Math.atan2(dy, dx), u * .46, golden(length()), ring); }
+    if (win < 1.7) for (let q = 0; q < n * n; q++) if (free(q)) { const k = Math.sin(Math.PI * clamp((win - (q * 7 % 11) * .09) / .75)) * u * .8; if (k > 1) g.drawImage(star, o + (q % n + .5) * u - k / 2, o + ((q / n | 0) + .5) * u - k / 2, k, k); }
+    g.fillStyle = 'rgba(9,44,34,.6)'; g.beginPath(); g.rect(0, 0, w, w); g.rect(o, o, n * u, n * u); g.fill('evenodd'); // the strip outside is only a view of the other side
+    g.restore(); g.strokeStyle = 'rgba(255,250,245,.6)'; g.lineWidth = 1.5; g.setLineDash([5, 5]); g.strokeRect(o, o, n * u, n * u); g.setLineDash([]); };
 
   // fir needles: where each one starts in its little patch, where it points, how high, how light
   const dice = kit.rng(11), NEEDLES = Array.from({ length: 97 }, () => [.12 + .76 * dice(), .12 + .76 * dice(), dice() - .5, dice() * 1.5 - .75, .5 + dice(), Math.floor(dice() * 5) - 1]), SLICES = 64, TONES = [...FIR, ...INSIDE];
 
   // ---- the same board in space: rolled up into a tube, then bent into a ring. Everything is sorted into slices from far to near and painted in that order, many patches with one stroke of the brush.
   let V = new Float32Array(0), quads = new Int32Array(SLICES * 24), nextQuad = V, fir = new Int32Array(SLICES * 12), nextFir = V, needles = 2;
-  const wreath = (g, w, h) => { const a = Math.max(.001, ease(clamp(m / .58))), b = Math.max(.001, ease(clamp((m - .36) / .64))), lean = ease(m), side = w * n / (n + 2 * RIM), D = 2.7 * w, zoom = 1 - .25 * Math.sin(Math.PI * b), midY = h * (.5 - .012 * lean);
+  const wreath = (g, w, h) => { const a = Math.max(.001, ease(clamp(m / .58))), b = Math.max(.001, ease(clamp((m - .36) / .64))), lean = ease(m), side = w * n / (n + 2 * RIM), D = 2.7 * w, zoom = 1 - .24 * Math.sin(Math.PI * b ** .6), midY = h * (.5 - .012 * lean);
     const rho = mix(side, TAU * w * .145, a) / TAU / a, R = mix(side, TAU * w * .294, b) / TAU / b, ma = Math.sin(Math.PI * a) / (Math.PI * a), mb = Math.sin(Math.PI * b) / (Math.PI * b), tilt = lean * (.62 + (reduced ? 0 : .12 * Math.sin(clock * .5))), yaw = lean * (reduced ? .15 : .2 * Math.sin(clock * .37));
     const q0 = rho * ma * Math.sin(roll), z0 = rho * ma * Math.cos(roll), x0 = R * mb * Math.sin(spin), y0 = R * mb * Math.cos(spin), ct = Math.cos(tilt), st = Math.sin(tilt), cy = Math.cos(yaw), sy = Math.sin(yaw);
     // around the tube by the angle with sine sa, around the ring by the angle with sine sf, lifted by up -> o: across, down, towards us, light, which way the surface faces (3 numbers), size
     const put = (sa, ca, sf, cf, up, V, o) => { const q = (rho + up) * sa - q0, z = (rho + up) * ca - z0, px = (R + q) * sf - x0, py = (R + q) * cf - y0, v = py * st + z * ct, Z = v * cy - px * sy, k = zoom * D / (D - Z), nx = sa * sf, ny = sa * cf, nv = ny * st + ca * ct, nz = nv * cy - nx * sy, nX = nx * cy + nv * sy, nY = ny * ct - ca * st;
       V[o] = w / 2 + (px * cy + v * sy) * k; V[o + 1] = midY + (py * ct - z * st) * k; V[o + 2] = Z; V[o + 3] = Math.max(0, .66 * nz - .42 * nX - .62 * nY); V[o + 4] = nX; V[o + 5] = nY; V[o + 6] = nz; V[o + 7] = k; };
     const spot = (x, y, up) => { const A = TAU * a * (y / n - .5) + roll, F = TAU * b * (x / n - .5) + spin, o = []; put(Math.sin(A), Math.cos(A), Math.sin(F), Math.cos(F), up, o, 0); return o; };
-    const cut = Math.max(1, Math.ceil(30 / n)), N = n * cut, M = N + 1, slice = z => Math.max(0, Math.min(SLICES - 1, (z / w / 1.1 + .5) * SLICES | 0)); if (V.length !== M * M * 8) { V = new Float32Array(M * M * 8); nextQuad = new Int32Array(N * N); nextFir = new Int32Array(N * N * 2); }
+    const cut = Math.max(1, Math.round(29 / n)), N = n * cut, M = N + 1, slice = z => Math.max(0, Math.min(SLICES - 1, (z / w / 1.1 + .5) * SLICES | 0)); if (V.length !== M * M * 8) { V = new Float32Array(M * M * 8); nextQuad = new Int32Array(N * N); nextFir = new Int32Array(N * N * 2); }
     const sinF = [], cosF = []; for (let i = 0; i < M; i++) { const F = TAU * b * (i / N - .5) + spin; sinF.push(Math.sin(F)); cosF.push(Math.cos(F)); }
     for (let j = 0; j < M; j++) { const A = TAU * a * (j / N - .5) + roll, sa = Math.sin(A), ca = Math.cos(A); for (let i = 0; i < M; i++) put(sa, ca, sinF[i], cosF[i], 0, V, (j * M + i) * 8); }
     quads.fill(-1); fir.fill(-1); const hair = lean > .5 ? needles : 0;
@@ -81,24 +84,24 @@ Toys['11'] = (root, data, kit) => {
     for (let at = 0; at < SLICES; at++) {
       for (let t = 0; t < 24; t++) { let e = quads[at * 24 + t]; if (e < 0) continue; g.fillStyle = TONES[t]; g.beginPath(); for (; e >= 0; e = nextQuad[e]) { const p = ((e / N | 0) * M + e % N) * 8, q = p + 8, s = p + M * 8, r = s + 8, cx = (V[p] + V[r]) / 2, cy = (V[p + 1] + V[r + 1]) / 2; // half a pixel larger, so that no seams show
         g.moveTo(V[p] + (V[p] > cx ? .5 : -.5), V[p + 1] + (V[p + 1] > cy ? .5 : -.5)); g.lineTo(V[q] + (V[q] > cx ? .5 : -.5), V[q + 1] + (V[q + 1] > cy ? .5 : -.5)); g.lineTo(V[r] + (V[r] > cx ? .5 : -.5), V[r + 1] + (V[r + 1] > cy ? .5 : -.5)); g.lineTo(V[s] + (V[s] > cx ? .5 : -.5), V[s + 1] + (V[s + 1] > cy ? .5 : -.5)); } g.fill(); }
-      g.strokeStyle = '#072a20'; g.lineWidth = mix(1, 1.7, lean); g.lineCap = 'butt'; g.beginPath(); for (let t = 0; t < 12; t++) for (let e = quads[at * 24 + t]; e >= 0; e = nextQuad[e]) { const i = e % N, j = e / N | 0, p = (j * M + i) * 8; if (i % cut === 0) { g.moveTo(V[p], V[p + 1]); g.lineTo(V[p + M * 8], V[p + M * 8 + 1]); } if (j % cut === 0) { g.moveTo(V[p], V[p + 1]); g.lineTo(V[p + 8], V[p + 9]); } } g.stroke();
-      if (hair) { g.lineWidth = w * .0052; g.lineCap = 'round'; const tall = w * .036 * (lean - .5) * 2; for (let t = 0; t < 12; t++) { let f = fir[at * 12 + t]; if (f < 0) continue; g.strokeStyle = NEEDLE[t]; g.beginPath(); for (; f >= 0; f = nextFir[f]) { const e = f >> 1, i = e % N, j = e / N | 0, p = (j * M + i) * 8, s = p + M * 8, [ax, ay, bx, by, up] = NEEDLES[(j * 31 + i * 7 + (f & 1) * 53) % 97], ux = V[p + 8] - V[p], uy = V[p + 9] - V[p + 1], vx = V[s] - V[p], vy = V[s + 1] - V[p + 1], x = V[p] + ux * ax + vx * ay, y = V[p + 1] + uy * ax + vy * ay;
+      g.strokeStyle = LINE; g.lineWidth = mix(1, 1.7, lean); g.lineCap = 'butt'; g.beginPath(); for (let t = 0; t < 12; t++) for (let e = quads[at * 24 + t]; e >= 0; e = nextQuad[e]) { const i = e % N, j = e / N | 0, p = (j * M + i) * 8; if (i % cut === 0) { g.moveTo(V[p], V[p + 1]); g.lineTo(V[p + M * 8], V[p + M * 8 + 1]); } if (j % cut === 0) { g.moveTo(V[p], V[p + 1]); g.lineTo(V[p + 8], V[p + 9]); } } g.stroke();
+      if (hair) { g.lineWidth = w * .0052; g.lineCap = 'round'; const tall = w * .03 * (lean - .5) * 2; for (let t = 0; t < 12; t++) { let f = fir[at * 12 + t]; if (f < 0) continue; g.strokeStyle = NEEDLE[t]; g.beginPath(); for (; f >= 0; f = nextFir[f]) { const e = f >> 1, i = e % N, j = e / N | 0, p = (j * M + i) * 8, s = p + M * 8, [ax, ay, bx, by, up] = NEEDLES[(j * 31 + i * 7 + (f & 1) * 53) % 97], ux = V[p + 8] - V[p], uy = V[p + 9] - V[p + 1], vx = V[s] - V[p], vy = V[s + 1] - V[p + 1], x = V[p] + ux * ax + vx * ay, y = V[p + 1] + uy * ax + vy * ay;
         g.moveTo(x, y); g.lineTo(x + ux * bx + vx * by + V[p + 4] * up * tall, y + uy * bx + vy * by + V[p + 5] * up * tall); } g.stroke(); } }
       for (const end = at === SLICES - 1 ? 1e9 : ((at + 1) / SLICES - .5) * 1.1 * w; next < body.length && body[next][0] < end; next++) { const [, c, wide, cap, p, o, q, d] = body[next]; if (!c) { drawHead(g, p[0], p[1], Math.atan2(o[1] - p[1], o[0] - p[0]), wide, golden(length()), ring); g.lineJoin = 'round'; continue; }
         g.strokeStyle = c; g.lineWidth = wide; g.lineCap = cap; g.beginPath(); g.moveTo(p[0] - d, p[1] - d); g.lineTo(o[0] - d, o[1] - d); g.lineTo(q[0] - d, q[1] - d); g.stroke(); } } };
   const picture = canvas(1, (g, w, h) => m > 0 ? wreath(g, w, h) : flat(g, w), 'The board with the snake');
 
   // ---- words
-  const update = () => { const b = B[n], done = shown >= length(), s = b[ring ? 'ring' : 'snake'], long = path.length, best = el('b', {}, `${long} ${long === 1 ? 'square' : 'squares'}`), stuck = !ring && long > 2 && !Array.from({ length: n * n }, (_, q) => q).some(q => free(q) && [1, 2].includes(kind(q)));
+  const update = () => { const b = B[n], done = shown >= length(), s = b[ring ? 'ring' : 'snake'], long = path.length, best = el('b', {}, `${long} ${long === 1 ? 'square' : 'squares'}`), every = Array.from({ length: n * n }, (_, q) => q), stuck = !ring && long > 2 && !every.some(q => free(q) && [1, 2].includes(kind(q)));
     const limit = s.sure ? `The longest possible ${ring ? 'ring ' : ''}here is ${s.best}.` : `The longest found so far is ${s.best}.`;
     say.setAttribute('aria-live', done ? 'polite' : 'off');
-    say.replaceChildren(...(!done && example ? [el('b', {}, `${Math.floor(shown) + 1} squares`), ' and growing …']
+    say.replaceChildren(...(!done && example ? [el('b', {}, shown < 1 ? '1 square' : `${Math.floor(shown) + 1} squares`), ' and growing …']
       : example ? [best, ring ? ', and it bites its own tail. ' : ' long, and it never touches itself. ', s.sure ? 'Nothing longer fits here.' : 'The longest found so far.', ring && s.old && s.old !== s.best ? ` The encyclopedia says ${s.old}.` : goal || ring ? '' : ' Now draw your own.']
       : !long ? ['Put a finger on any square and draw a snake.']
       : bump ? ['There the snake would touch itself. ', best, ' so far.']
-      : long >= s.best ? [best, long > s.best ? '! That is longer than any snake found so far.' : s.sure ? '! That is the longest possible. You charmed it.' : '! As long as the longest found so far.']
+      : long >= s.best ? [best, ring ? ' in a ring' : '', long > s.best ? '! That is longer than any found so far.' : s.sure ? '! That is the longest possible. You charmed it.' : '! As long as the longest found so far.', !ring && every.some(q => free(q) && kind(q) === 2) ? ' Now tap the gold dot.' : '']
       : ring ? ['It bites its own tail: a ring of ', best, '. ', limit]
-      : stuck ? [best, ' and stuck. ', limit, ' Drag back and try another way.'] : [best, '. ', limit]));
+      : stuck ? [best, ' and stuck. ', limit, ' Drag back and try another way.'] : [best, '. ', limit, record[n] > long + 2 ? ` Your best here: ${record[n]}.` : '']));
     help.textContent = music ? 'Now charm a snake and listen. No sound? Check the silent switch.' : goal ? 'Drag to turn the wreath. Tap it to roll it out and draw your own snake.' : 'Go out on the right and you come back on the left. A crossed square would touch the snake.';
     undo.disabled = !past.length; charmRing.disabled = !b.ring.path.length; dirty = true; };
   const pipe = (s, half, t, dur, gain = .06) => { const c = s.ctx, f = 440 * 2 ** (half / 12), a = c.createGain(), wob = c.createOscillator(), deep = c.createGain(); a.connect(c.out); a.gain.setValueAtTime(0, t); a.gain.linearRampToValueAtTime(gain, t + .025); a.gain.setValueAtTime(gain, t + Math.max(.03, dur - .03)); a.gain.linearRampToValueAtTime(0, t + dur + .04);
@@ -107,7 +110,7 @@ Toys['11'] = (root, data, kit) => {
   // ---- the person's own snake
   const keep = () => { past.push({ path: path.slice(), ring, example }); if (past.length > 300) past.shift(); };
   const set = (p, r = false, e = null) => { path = p; ring = r; example = e; flow = 0; bump = null; lay(); };
-  const grown = () => { speed = 14; shown = Math.max(0, Math.min(shown, length())); const b = B[n][ring ? 'ring' : 'snake']; if (path.length === b.best) { win = 0; const s = music && sound(); if (s) [0, 3, 7, 12].forEach((h, i) => pipe(s, h, s.now + .05 + i * .11, i === 3 ? .5 : .1)); } else { win = 9; const s = music && sound(); if (s) { const k = path.length - 1; pipe(s, SCALE[k % 8] + (k >> 3 & 1 ? 0 : -12), s.now, .09); } } };
+  const grown = () => { speed = 14; if (!ring) record[n] = Math.max(record[n] || 0, path.length); shown = Math.max(0, Math.min(shown, length())); const b = B[n][ring ? 'ring' : 'snake']; if (path.length === b.best) { win = 0; const s = music && sound(); if (s) [0, 3, 7, 12].forEach((h, i) => pipe(s, h, s.now + .05 + i * .11, i === 3 ? .5 : .1)); } else { win = 9; const s = music && sound(); if (s) { const k = path.length - 1; pipe(s, SCALE[k % 8] + (k >> 3 & 1 ? 0 : -12), s.now, .09); } } };
   const step = q => { const long = path.length, head = path[long - 1]; if (q === head || ring) return; const i = path.indexOf(q);
     if (i >= 0) { if (i >= long - 4) { set(path.slice(0, i + 1)); shown = length(); win = 9; update(); } return; }
     const [r, c] = [q / n | 0, q % n]; if (!near(n, head).includes(q)) { // the finger cut a corner: go round it, on whichever side is allowed
@@ -115,20 +118,24 @@ Toys['11'] = (root, data, kit) => {
     add(q); };
   const add = q => { const head = path[path.length - 1], others = touching(q).filter(p => p !== head); if (!others.length) set([...path, q]); else if (others.length === 1 && others[0] === path[0] && path.length > 2) { set([...path, q], true); } else { bump = { touch: others, t: clock }; update(); return; } grown(); update(); };
   const cell = e => { const [x, y] = picture.at(e), u = picture.w / (n + 2 * RIM); return [Math.floor(y / u - RIM), Math.floor(x / u - RIM), y / u - RIM, x / u - RIM]; };
+  const face = s => { const [x, y] = at(s); spin = -TAU * (x / n - .5) - .25; roll = -TAU * (y / n - .5) - .3; };
+  const settle = () => { const p = past[past.length - 1]; if (p && p.path.join() === path.join() && p.ring === ring && p.example === example) past.pop(); update(); }; // nothing changed? then there is nothing to undo
   let hand = null; // what the finger is doing: { x, y, last place, turning?, moved? }
-  const down = e => { if (m > 0 && m < 1) return; const [x, y] = picture.at(e); picture.el.setPointerCapture?.(e.pointerId); if (m === 1) { hand = { x, y, turning: true, moved: 0 }; return; }
+  const useful = q => example || ring || !path.length || !free(q) || near(n, path[0]).includes(q) || near(n, path[path.length - 1]).includes(q); // can a finger on this square draw something?
+  const down = e => { if (m > 0 && m < 1 || e.isPrimary === false || e.button > 0) return; const [x, y] = picture.at(e); picture.el.setPointerCapture?.(e.pointerId); if (m === 1) { hand = { x, y, turning: true, moved: 0 }; return; }
     const [r, c, fy, fx] = cell(e), q = mod(r, n) * n + mod(c, n); hand = { fx, fy }; keep();
     if (example || ring || !path.length) { set([q]); shown = 0; win = 9; update(); return; }
     if (path.length > 1 && q !== path[path.length - 1] && (q === path[0] || (free(q) && !near(n, path[path.length - 1]).includes(q) && near(n, path[0]).includes(q)))) { set(path.slice().reverse()); shown = length(); } // take hold of the other end
     const i = path.indexOf(q); if (i >= 0) { set(path.slice(0, i + 1)); shown = length(); win = 9; update(); } else if (near(n, path[path.length - 1]).includes(q)) step(q); else { say.textContent = 'Go on from the head or from the tail, square by square.'; past.pop(); hand = null; } };
-  const move = e => { if (!hand) return; const [x, y] = picture.at(e); if (hand.turning) { const d = x - hand.x; hand.moved += Math.abs(d) + Math.abs(y - hand.y); spin -= d / picture.w * 3.4; hand.x = x; hand.y = y; dirty = true; return; }
+  const move = e => { if (!hand || e.isPrimary === false) return; const [x, y] = picture.at(e); if (hand.turning) { const d = x - hand.x; hand.moved += Math.abs(d) + Math.abs(y - hand.y); spin -= d / picture.w * 3.4; hand.x = x; hand.y = y; dirty = true; return; }
     const [, , fy, fx] = cell(e), k = Math.ceil(Math.hypot(fx - hand.fx, fy - hand.fy) / .3); for (let i = 1; i <= k; i++) { const r = Math.floor(mix(hand.fy, fy, i / k)), c = Math.floor(mix(hand.fx, fx, i / k)); if (r < -1 || c < -1 || r > n || c > n) continue; const q = mod(r, n) * n + mod(c, n); if (q !== hand.q) { hand.q = q; step(q); } } hand.fx = fx; hand.fy = fy; };
-  const up = () => { if (hand?.turning && hand.moved < 8) turn(0); else if (hand && !hand.turning) { const p = past[past.length - 1]; if (p && p.path.join() === path.join() && p.ring === ring && p.example === example) past.pop(); update(); } hand = null; };
+  const up = e => { if (hand?.turning) { if (hand.moved < 8 && e.type === 'pointerup') turn(0); } else if (hand) settle(); hand = null; };
   for (const [t, f] of [['pointerdown', down], ['pointermove', move], ['pointerup', up], ['pointercancel', up]]) picture.el.addEventListener(t, f);
-  picture.el.addEventListener('touchstart', e => { if (m === 0 && e.cancelable) e.preventDefault(); }, { passive: false }); // while drawing the page must not scroll
+  picture.el.addEventListener('touchstart', e => { const [r, c] = cell(e.touches[0]); if (m === 0 && e.cancelable && useful(mod(r, n) * n + mod(c, n))) e.preventDefault(); }, { passive: false }); picture.el.style.cssText += ';touch-action:pan-y;max-width:max(300px,74vh);margin-inline:auto';
+  picture.el.tabIndex = 0; picture.el.addEventListener('keydown', e => { const d = ['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp'].indexOf(e.key); if (d < 0 || m > 0) return; e.preventDefault(); keep(); if (example || ring || !path.length) { set([(n >> 1) * (n + 1)]); shown = 0; win = 9; } else step(near(n, path[path.length - 1])[d]); settle(); }); // on a computer
 
   // ---- buttons
-  const turn = to => { goal = to; view.set(to); if (reduced) { m = to; } if (!to) { spin = mod(spin + Math.PI, TAU) - Math.PI; roll = mod(roll + Math.PI, TAU) - Math.PI; } update(); };
+  const turn = to => { goal = to; view.set(to); if (reduced) { m = to; if (to && path.length) face(ring ? flow : length()); } if (!to) { spin = mod(spin + Math.PI, TAU) - Math.PI; roll = mod(roll + Math.PI, TAU) - Math.PI; } update(); };
   const charm = what => { const now = music && sound(); if (example === what && shown < length()) { shown = length(); update(); return; } if (example !== what || path !== B[n][what].path) keep(); set(B[n][what].path, what === 'ring', what); win = 9; shown = reduced ? length() : 0; speed = length() / Math.max(1.6, Math.min(8.6, length() * .11)); note = 0; if (now) noteAt = now.now + .05; update(); };
   const view = choice(['Flat', 'Wreath'], 1, i => turn(i)), undo = button('Undo', () => { const p = past.pop(); if (!p) return; set(p.path, p.ring, p.example); shown = length(); win = 9; update(); }, 'alt');
   view.append(undo, button('Clear', () => { if (path.length) keep(); set([]); shown = 0; win = 9; turn(0); }, 'alt'));
@@ -144,11 +151,11 @@ Toys['11'] = (root, data, kit) => {
     if (m !== goal) { m = goal > m ? Math.min(1, m + dt / 2.1) : Math.max(0, m - dt / 1.7); if (!goal) { const k = Math.max(0, 1 - dt * 3.2); spin *= k; roll *= k; if (m === 0) spin = roll = 0; } dirty = true; }
     if (goal && !reduced) { if (!hand) spin += dt * .16 * m; roll += dt * .11 * m; dirty = true; }
     if (ring && shown >= length() && !reduced) { flow = mod(flow + dt * 1.6, path.length); dirty = true; }
-    if (win < 1.2) { win += dt; dirty = true; } if (bump && clock - bump.t > 1.3) { bump = null; update(); }
-    const out = reduced ? .6 : Math.max(0, Math.sin((t % 2.6) / .42 * Math.PI)) * (t % 2.6 < .42); if (Math.abs(out - tongue) > .04) { tongue = out; dirty = true; } else if (!goal && path.length && !reduced && !ring) dirty = true;
+    if (win < 1.8) { win += dt; dirty = true; } if (bump && clock - bump.t > 1.3) { bump = null; update(); }
+    const out = reduced ? .6 : Math.max(0, Math.sin((t % 2.6) / .42 * Math.PI)) * (t % 2.6 < .42); if (Math.abs(out - tongue) > .04) { tongue = out; dirty = true; } else if (!goal && path.length && !reduced && !ring && t - swayed > .05) { swayed = t; dirty = true; }
     if (goal && m === 1 && dt) { lag = mix(lag, dt, .04); if (lag > .03 && needles && t > 3) { needles--; lag = .016; } } // a slow phone gets a smoother wreath with fewer needles
     if (dirty) { dirty = false; picture.redraw(); } });
-  set(B[n].snake.path, false, 'snake'); shown = length(); update();
+  set(B[n].snake.path, false, 'snake'); shown = length(); face(reduced ? shown : 0); update();
   return () => { stop(); eye.disconnect(); picture.stop(); };
 };
 
@@ -177,14 +184,17 @@ const hunt = async (n, k, ring, rest) => { const all = n * n, spare = 2 * all - 
 Checks['11'] = async (data, say, kit) => {
   const { fmt, wait } = kit, B = read(data); let ok = true, count = 0, squares = 0; const sizes = Object.keys(B).map(Number);
   for (const n of sizes) for (const [key, what] of [['open', 'snake'], ['closed', 'ring']]) { const cells = data.snakes[key][n]; if (!cells) continue; count++; squares += cells.length; ok &&= right(n, cells, what === 'ring') && cells.length === B[n][what].best; }
-  await say(`Walked along all ${count} stored snakes and rings, from ${sizes[0]} × ${sizes[0]} to ${sizes[sizes.length - 1]} × ${sizes[sizes.length - 1]}, ${fmt(squares)} squares in all. Every square touches the one before and the one after and nothing else, also across the edges, and the lengths are the ones in the table.`, ok);
+  await say(`Walked along all ${count} stored snakes and rings, from ${sizes[0]} × ${sizes[0]} to ${sizes[sizes.length - 1]} × ${sizes[sizes.length - 1]}, ${fmt(squares)} squares in all. ${ok ? 'Every square touches the one before and the one after and nothing else, also across the edges, and the lengths are the ones in the table.' : 'At least one of them touches itself, is broken or has the wrong length.'}`, ok);
   let last = 0, fine = true; for (let n = 5; n <= 101; n += 3) { const cells = []; for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (mod(c - 2 * r, n) % 3) cells.push(r * n + c); // the rule: each row is the row above, moved two squares
     const set = new Set(cells), two = cells.every(q => near(n, q).filter(p => set.has(p)).length === 2); let long = 1, from = cells[0], q = near(n, from).find(p => set.has(p)); while (two && q !== cells[0]) { [from, q] = [q, near(n, q).find(p => set.has(p) && p !== from)]; long++; }
     fine &&= two && long === cells.length && long === n * (2 * n - 1) / 3 && (!B[n] || B[n].ring.best === long); last = n; await wait(0); }
-  await say(`The rule for 5, 8, 11, …: each row is the row above, moved two squares to the right. Built all these boards up to ${last} × ${last}: always one single ring of n(2n − 1)/3 squares.`, fine);
-  const line = async (list, what) => { const t = []; let good = true, steps = 0; for (const n of list) { const r = await hunt(n, B[n][what].best + 1, what === 'ring', () => wait(0)); steps += r.steps; good &&= !r.found; t.push(B[n][what].best); } return { t, good, steps }; };
-  const old = [3, 4, 5, 6, 7, 8, 9], a = await line(old, 'snake'); await say(`Complete search, 3 × 3 to 9 × 9: no snake is longer than ${a.t.join(', ')} squares. ${fmt(a.steps)} steps.`, a.good);
-  const s = await line([11], 'snake'); await say(`Complete search, 11 × 11: no snake with a head and a tail has more than ${s.t[0]} squares. ${fmt(s.steps)} steps.`, s.good);
-  const r = await line([11], 'ring'); await say(`Complete search, 11 × 11: no ring has more than ${r.t[0]} squares, and the stored ring has exactly that many. ${fmt(r.steps)} steps.`, r.good);
+  await say(`The rule for 5, 8, 11, …: each row is the row above, moved two squares to the right. Built all these boards up to ${last} × ${last}: ${fine ? 'always' : 'NOT always'} one single ring of n(2n − 1)/3 squares, as in the table.`, fine);
+  const line = async (list, what) => { const t = []; let good = true, steps = 0; for (const n of list) { const r = await hunt(n, B[n][what].best + 1, what === 'ring', () => wait(0)); steps += r.steps; good &&= !r.found; if (n < 10) { const f = await hunt(n, B[n][what].best, what === 'ring', () => wait(0)); steps += f.steps; good &&= f.found; } t.push(B[n][what].best); } return { t, good, steps }; };
+  const a = await line([3, 4, 5, 6, 7, 8, 9], 'snake'); await say(`A complete search from scratch, 3 × 3 to 9 × 9: ${a.good ? 'it finds snakes of' : 'it does NOT agree with'} ${a.t.join(', ')} squares${a.good ? ' and none longer' : ''}. ${fmt(a.steps)} steps.`, a.good);
+  const c = await line([3, 4, 5, 6, 7, 8], 'ring'); await say(`The same for rings, 3 × 3 to 8 × 8: ${c.t.join(', ')} squares${c.good ? ' and none longer' : ' is NOT what it finds'}. ${fmt(c.steps)} steps.`, c.good);
+  const s = await line([11], 'snake'); await say(`Eleven pipers, 11 × 11: a complete search ${s.good ? 'finds no' : 'DOES find a'} snake with a head and a tail longer than ${s.t[0]} squares. ${fmt(s.steps)} steps.`, s.good);
+  const r = await line([11], 'ring'); await say(`${r.good ? 'And no ring' : 'But it DOES find a ring'} longer than ${r.t[0]} squares.${r.good ? ' The stored ring has exactly that many.' : ''} ${fmt(r.steps)} steps.`, r.good);
+  const others = (what, sure) => sizes.filter(n => (n === 10 || n > 11) && B[n][what].best && B[n][what].sure === sure).join(', ');
+  await say(`Not checked here: that nothing longer fits on the other boards (for rings that includes 9 × 9). For snakes that rests on a proof for ${others('snake', 2)} and on longer searches by a larger computer for ${others('snake', 1)}.` + (others('snake', 0) ? ` For ${others('snake', 0)} the stored snake is only the longest found so far.` : ''));
 };
 }

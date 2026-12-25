@@ -2,6 +2,8 @@
 // Fills the narrowest valley of the skyline, left corner first. Prunes with a closing bound:
 // the area that squares of size >= k can still reach must be at least the area of those squares.
 // Optional table of already solved positions (skyline + stock -> number of completions).
+//   tube n=7: g++ -O3 -march=native -DN=7 -DMODE=1 -o tube7 skyline.cpp && ./tube7 20     (20: table with 2^20 entries)
+//   flat n=8: g++ -O3 -march=native -DN=8 -DMODE=0 -o flat8 skyline.cpp && ./flat8 24     (counts all 8 x 2332 placements)
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>

@@ -11,6 +11,7 @@ import os
 import sys
 from collections import Counter, defaultdict
 from fractions import Fraction as Fr
+from functools import lru_cache
 from itertools import permutations, product
 from math import comb, factorial
 
@@ -105,7 +106,35 @@ def insertion(n, s, mirror):
     return states.get((), 0)
 
 
-# ------------------------------------------------------------------ method 3: closed formula and fast recurrences
+# ------------------------------------------------------------------ method 3: build the rings person by person (rules i+ii)
+@lru_cache(None)
+def rings(two, one, single, length=0, mate=0, first=0):
+    """Only additions, no formula.  Legal under rules (i)+(ii) = everybody stands in rings of at least 3 people, each person
+    gives to the next one, and no two neighbours are partners.  The rings are filled one person at a time.
+    Still to be placed: two / one = couples of whom both / one are missing, single = single guests.
+    Open ring: length (3 = three or more, 0 = none open), mate = 1 if the partner of its last person is still missing,
+    first = where the partner of its first person is: 1 still missing, 2 is the last person, 0 otherwise."""
+    if not length:                                      # open a ring with somebody who is left (a fixed choice, so one way)
+        if one:
+            return rings(two, one - 1, single, 1, 0, 0)
+        if two:
+            return rings(two - 1, one + 1, single, 1, 1, 1)
+        return rings(two, one, single - 1, 1, 0, 0) if single else 1
+    total = rings(two, one, single) if length == 3 and first != 2 else 0                    # close the ring
+    more, f = min(3, length + 1), int(first == 1)
+    if two:
+        total += 2 * two * rings(two - 1, one + 1, single, more, 1, f)
+    if single:
+        total += single * rings(two, one, single - 1, more, 0, f)
+    others = one - mate - (f if length > 1 else 0)      # not the last person's partner; the first person's partner comes below
+    if others:
+        total += others * rings(two, one - 1, single, more, 0, f)
+    if f and length > 1:
+        total += rings(two, one - 1, single, more, 0, 2)
+    return total
+
+
+# ------------------------------------------------------------------ method 4: closed formula and fast recurrences
 def fall(n, k):
     r = 1
     for i in range(k):
@@ -150,6 +179,8 @@ top = 9
 check(all(insertion(n, 0, m) == (B if m else A)[n] for n in range(1, top + 1) for m in (0, 1)),
       "independent household-by-household count agrees for 1..%d couples; new terms: %d, %d | %d, %d" % (
           top, A[8], A[9], B[8], B[9]))
+check(all(rings(n, 0, 0) == A[n] for n in range(1, 61)),
+      "second count without a formula (rings filled person by person) agrees for A367537, 1..60 couples")
 sub = [1, 0]
 while len(sub) < 420:
     sub.append((len(sub) - 1) * (sub[-1] + sub[-2]))
@@ -268,6 +299,7 @@ for nn in range(SMALL // 2 + 1):
 ok = all(T[nn, s + 1, 0] == (nn + s) * T[nn, s, 0] + (s * (s - 1) * T[nn, s - 2, 0] if s > 1 else 0)
          + (4 * nn * s * T[nn - 1, s, 0] if nn and s else 0) + (4 * nn * (nn - 1) * T[nn - 2, s + 2, 0] if nn > 1 else 0)
          + (nn * T[nn - 1, s + 2, 0] if nn else 0) for nn, s, _ in list(T) if 2 * nn + s < SMALL)
+ok &= all(rings(nn, 0, s) == v for (nn, s, _), v in T.items())
 check(ok, "adding one single guest: the all-positive counting identity holds for every party of up to %d people" % SMALL)
 T3 = {(a, s): insertion(a, s, 1) for a in range(5) for s in range(10) if 2 * a + s <= 9}
 ok = all(T3[a, s + 1] >= (2 * a + s) * T3[a, s] + (s * (s - 1) * T3[a, s - 2] if s > 1 else 0)
@@ -308,7 +340,17 @@ def patched(n, mirror):
 
 
 check(patched(3, 0) == (48, 4, Fr(1, 3)) and patched(4, 0) == (2652, 15, Fr(52889, 162000)) and patched(4, 1)[:2] == (1200, 18),
-      "putting back only the bad slip is unfair: with 4 couples some legal draws are 15 times likelier than others, 33% get stuck")
+      "putting back only the bad slip (couple by couple) is unfair: with 4 couples some legal draws are 15 times likelier than "
+      "others, 33% get stuck")
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.join(HERE, "src"))
+try:
+    import patching
+    every = [patching.patched(q) for q in patching.queues(4)]
+    check(len(every) == 105 and all(0.26 < r[0] < 0.33 and r[1] >= 8 and r[2] == 2652 for r in every),
+          "4 couples in any pulling order (105 queues): 26% to 33% get stuck, the likeliest legal draw is 8 or more times as likely as the rarest")
+except ImportError as err:
+    check(False, "patching: %r" % err)
 
 print("--- the limit")
 
@@ -351,8 +393,6 @@ check(all(P(A, k) < exp_minus(Fr(5, 2)) < P(A, 2) == Fr(1, 12) for k in range(3,
       "couples only: 2 couples (exactly 1 in 12) beat the limit 1 in 12.1825; 3, 4, 5, ... couples stay below it")
 
 print("--- how many really different draws? (names forgotten, partners exchangeable)")
-sys.dont_write_bytecode = True
-sys.path.insert(0, os.path.join(HERE, "src"))
 PATTERNS = [0, 1, 4, 14, 87, 839, 10212, 152340, 2601879, 49782116]
 PATTERNS_M = [0, 0, 2, 6, 42, 438, 5419, 82502, 1430523, 27682336]
 

@@ -1,3 +1,4 @@
+# Needs the package python-sat (pip install python-sat).
 # Count ALL longest open snakes with SAT: one end is moved to the corner and leaves to the right; then
 #   number of snakes on the board = 2 n^2 * (number of solutions).      usage: count_sat.py n K
 import sys,time,itertools
