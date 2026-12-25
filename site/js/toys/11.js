@@ -182,23 +182,24 @@ const right = (n, path, ring) => { const k = path.length, at = new Map(path.map(
 //    Once more pairs than that are certain to stay empty, the branch is dead.
 // 2. Fair share, for rings. Look at one step of the snake: on its left and on its right lie two squares side by side; count the sides where both are empty. Every wasted pair is seen by at most two steps,
 //    so all steps together see at most twice the waste. No ring can be above its own average all the way round: it has a square from which the count never gets ahead of the average. We may start there.
-const hunt = async (n, k, ring, rest) => { const all = n * n, spare = 2 * all - 3 * k - (ring ? 0 : 1), found = []; let len = 2, steps = 0, clock = performance.now(); if (spare < 0) return { found, steps };
-  const side = new Int16Array(all * 4), is = new Uint8Array(all), path = [0, 1], way = [0, 0], tried = [0, 0, 0], waste = [0, 0, 0], seen = [0, 0, 0], marks = [0, 0, 0], straight = [1, 1, 1], gone = []; // is: 0 open, 1 snake, 2 certain to stay empty
-  for (let q = 0; q < all; q++) near(n, q).forEach((p, i) => { side[q * 4 + i] = p; }); is[0] = is[1] = 1;
-  const shut = q => { let more = 0; for (let i = q * 4; i < q * 4 + 4; i++) { const p = side[i]; if (!is[p]) { is[p] = 2; gone.push(p); for (let j = p * 4; j < p * 4 + 4; j++) if (is[side[j]] === 2) more++; } } return more; };
-  if (!ring) waste[2] = shut(0); marks[2] = gone.length;
-  for (;;) { if (!(++steps & 8191) && performance.now() - clock > 40) { if (steps > 1.5e8) return { found: [], steps }; await rest(steps); clock = performance.now(); }
-    const head = path[len - 1], i = tried[len]++;
-    if (i > 3) { if (len === 2) return { found, steps }; len--; is[path[len]] = 0; while (gone.length > marks[len]) is[gone.pop()] = 0; continue; }
+const hunt = async (n, k, ring, rest) => { const all = n * n, spare = 2 * all - 3 * k - (ring ? 0 : 1), found = [], row = () => new Int32Array(all + 3); let len = 2, steps = 0, clock = performance.now(); if (spare < 0) return { found, steps };
+  const side = new Int32Array(all * 4), is = new Uint8Array(all), path = row(), way = row(), tried = row(), waste = row(), seen = row(), marks = row(), straight = row(), gone = row(); // is: 0 open, 1 snake, 2 certain to stay empty (listed in gone)
+  for (let q = 0; q < all; q++) near(n, q).forEach((p, i) => { side[q * 4 + i] = p; }); path[1] = is[0] = is[1] = straight[2] = 1;
+  const shut = (q, len) => { let top = marks[len], sum = waste[len]; for (let i = q * 4, e = i + 4; i < e; i++) { const p = side[i]; if (!is[p]) { is[p] = 2; gone[top++] = p; for (let j = p * 4, f = j + 4; j < f; j++) if (is[side[j]] === 2) sum++; } } marks[len + 1] = top; waste[len + 1] = sum; };
+  const open = (from, to) => { while (to > from) is[gone[--to]] = 0; }; if (!ring) shut(0, 1);
+  const go = len => { for (let t = 1; t <= 65536; t++) { const head = path[len - 1], i = tried[len]++; // some thousand steps at a time, so that the page stays awake
+    if (i > 3) { if (len === 2) { steps += t; return 0; } open(marks[len - 1], marks[len]); is[path[--len]] = 0; continue; }
     if (i === 3 && straight[len]) continue; // the first turn goes down, not up
     const q = side[head * 4 + i]; if (is[q]) continue; let bites = false, touches = false;
-    for (let j = q * 4; j < q * 4 + 4; j++) { const p = side[j]; if (is[p] === 1 && p !== head) { if (ring && p === 0 && len > 2) bites = true; else touches = true; } }
+    for (let j = q * 4, e = j + 4; j < e; j++) { const p = side[j]; if (is[p] === 1 && p !== head) { if (ring && p === 0 && len > 2) bites = true; else touches = true; } }
     if (touches) continue; if (bites) { if (len + 1 >= k) found.push([...path.slice(0, len), q]); continue; }
     const now = way[len - 1], was = way[len - 2], sees = seen[len] + (len < 3 ? +(i === now) : was === now && now === i ? 2 : was === now || now === i || was !== i ? 1 : 0); // what the last step sees depends on the step before and the step after
     if (ring && sees * k > 2 * spare * (len - 1)) continue;
     if (!ring && len + 1 >= k) found.push([...path.slice(0, len), q]);
-    is[q] = 1; const lost = waste[len] + shut(head); if (lost > spare) { is[q] = 0; while (gone.length > marks[len]) is[gone.pop()] = 0; continue; }
-    path[len] = q; way[len] = i; len++; straight[len] = straight[len - 1] && i === 0; waste[len] = lost; seen[len] = sees; marks[len] = gone.length; tried[len] = 0; } };
+    is[q] = 1; shut(head, len); if (waste[len + 1] > spare) { is[q] = 0; open(marks[len], marks[len + 1]); continue; }
+    path[len] = q; way[len] = i; straight[len + 1] = straight[len] && i === 0; len++; seen[len] = sees; tried[len] = 0; } steps += 65536; return len; };
+  while (len = go(len)) if (performance.now() - clock > 40) { if (steps > 1.5e8) return { found: [], steps }; await rest(); clock = performance.now(); }
+  return { found, steps }; };
 
 Checks['11'] = async (data, say, kit) => {
   const { fmt, wait } = kit, B = read(data), sizes = Object.keys(B).map(Number), by = n => `${n} × ${n}`, list = a => a.length < 2 ? a.join() : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1], rest = () => wait(0), same = (a, b) => a.size === b.size && [...a].every(x => b.has(x)), top = s => Math.max(s.best, s.path.length);

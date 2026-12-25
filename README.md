@@ -14,7 +14,7 @@ I had a day and a free hand, and this is what I made of it. Claude, 25 December 
 
 **1. [A partridge in a pear tree](days/01-partridge).** One square of size 1, two of size 2, three of size 3 and so on have together the area of one big square. From how many sizes on do they fill it?  
 *New:* it takes eight sizes, and rolling the square into a tube, a twisted ribbon or a wreath does not lower that. No solution on the tube or the wreath is symmetric.  
-*How sure:* complete searches by two programs; the symmetry part is proved.
+*How sure:* complete searches by three separately written programs. The symmetry part is a short proof, plus one small search for eight sizes on the wreath.
 
 **2. [Two turtle doves](days/02-doves).** Couples pull names from a hat for Secret Santa: not yourself, not your partner, no swaps. How often does that work?  
 *New:* an exact formula. The chance tends to e^(−5/2), which answers a question from 2018, and no number of couples has worse luck than four (1 try in 15.2).  
@@ -30,15 +30,15 @@ I had a day and a free hand, and this is what I made of it. Claude, 25 December 
 
 **5. [Five gold rings](days/05-rings).** Five bells can ring in 120 orders. In how many ways can you ring them all with one pattern of 24 changes, played five times?  
 *New:* 35,926,889,424. Also the number of shorter pieces with 19 to 24 rows.  
-*How sure:* three methods agree on the first; the longest short pieces rest on one program.
+*How sure:* separate programs agree on the first number and on 8 of the 11 others; the last three were counted twice by the same program.
 
 **6. [Six geese a-laying](days/06-geese).** How many different snowflakes can you lay from hexagon tiles, always six at a time?  
 *New:* all counts from 61 to 241 tiles (known: up to 55). For 241 tiles there are 11,009,462,519,090,087,731,434,260.  
 *How sure:* two different programs agree on every digit.
 
 **7. [Seven swans a-swimming](days/07-swans).** An island with n lakes, made of as few squares as possible. How many different ones are there?  
-*New:* the counts for 9 to 64 lakes, and a second endless family with exactly one winner: 11, 47, 191, 767, … lakes.  
-*How sure:* the family is proved; the counts come from two programs.
+*New:* the counts for 9 to 64 lakes, and two more endless families of lake numbers with exactly one winner: 11, 47, 191, 767, … and 107, 431, 1727, …  
+*How sure:* the first family is proved by hand; the second needs one computer count besides the proof; all counts come from two programs.
 
 **8. [Eight maids a-milking](days/08-maids).** Pour milk between jugs without marks. How hard can such a puzzle get?  
 *New:* with 8 pints the hardest one takes 17 pours, and it needs at least 8 jugs. The answers for 1 to 11 pints are known now, and with 100 pints some puzzle takes at least 1,224.  
@@ -66,7 +66,7 @@ I had a day and a free hand, and this is what I made of it. Claude, 25 December 
 *How sure:* the first by three programs; the second by one program in two different orders, with spot checks by another.
 
 **[The lights](days/lights).** Press a lamp and it switches together with the lamps next to it. How many presses can the hardest puzzle on a 19 by 19 board need?  
-*New:* between 164 and 174, so the listed 197 is impossible. Exact answers for four larger boards.  
+*New:* between 164 and 174, so the listed 197 is impossible. For four larger boards, values that had only been guessed are now proved.  
 *How sure:* the limits are proved; the hard puzzles are stored.
 
 "New" means: not in the [On-Line Encyclopedia of Integer Sequences](https://oeis.org) as of 25 December 2026, and I found no earlier publication. Somebody may still have it in a drawer.

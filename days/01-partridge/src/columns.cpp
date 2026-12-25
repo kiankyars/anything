@@ -1,5 +1,5 @@
-// A third search for the tube, the ribbon and the wreath, with a different idea. It was written from the rules alone, as a cross-check,
-// before reading the other programs here. No vector instructions, so it runs on any computer.
+// A third search for the tube, the ribbon and the wreath, with a different idea. The method was worked out as a cross-check from the rules
+// alone, before looking at the other programs here. This is a tidied version of it. No vector instructions: it runs on any computer.
 //
 // THE IDEA. Take one unit-wide column of the T x T sheet. The squares it crosses have sides that add up to T.
 // A square of size k is crossed by k columns, so all T columns together cross 1*1 + 2*2 + ... + n*n squares.
@@ -10,9 +10,10 @@
 //
 //   g++ -O3 -march=native -o columns columns.cpp
 //   ./columns 7 tube ; ./columns 7 ribbon ; ./columns 7 wreath       (about a minute each or less, 300 MB of memory)
-//   ./columns 8 flat                       the ordinary box, to check the program: 18656 = 8 x 2332 solutions (some minutes)
+//   ./columns 8 flat                       the ordinary box. It should find 18656 = 8 x 2332, but this takes long and was not run to the end
 //   ./columns test 7 ribbon 3  3 3 2 1     a test on a 7 x 7 sheet with three 1x1, three 2x2, two 3x3 and one 4x4: counts the tilings
-//                                          whose column 0 crosses exactly 3 squares. A naive counter must give the same number.
+//                                          whose column 0 crosses exactly 3 squares (wreath: and one of them starts in row 0; flat: all
+//                                          tilings). A naive counter must give the same number.
 #include <algorithm>
 #include <cstdint>
 #include <cstdio>
@@ -97,15 +98,16 @@ static vector<int> smallestImage(const Stack &s, char surface) {               /
   return best;
 }
 int main(int argc, char **argv) {
-  if (argc < 3) { puts("columns n flat|tube|ribbon|wreath     or     columns test T tube|ribbon|wreath c  how-many-1x1 how-many-2x2 ..."); return 1; }
+  if (argc < 3) { puts("columns n flat|tube|ribbon|wreath     or     columns test T flat|tube|ribbon|wreath c  how-many-1x1 how-many-2x2 ..."); return 1; }
   int all[12] = {0}; Stack s; vector<Stack> list;
-  if (string(argv[1]) == "test") { SLOTS = 1 << 10; T = atoi(argv[2]); n = argc-5; for (int k = 1; k <= n; k++) all[k] = atoi(argv[4+k]); prepare(all); allEqual = getenv("EQUAL"); int c = atoi(argv[4]); spare = c*n-T;
+  auto box = [&] { uint8_t floor[64]; memset(floor, 255, 64); memset(floor, 0, T); memset(top, T, 64); memcpy(stock, all, sizeof stock); allEqual = ring = false;   // the ordinary box, filled from the bottom
+    squaresLeft = 0; code = 0; for (int k = 1; k <= n; k++) { squaresLeft += all[k]; code += all[k]*weight[k]; } return fill(floor); };
+  if (string(argv[1]) == "test") { SLOTS = 1 << 10; T = atoi(argv[2]); n = argc-5; for (int k = 1; k <= n; k++) all[k] = atoi(argv[4+k]); prepare(all); if (argv[3][0] == 'f') { printf("%llu\n", (u64)box()); return 0; }
+    allEqual = getenv("EQUAL"); int c = atoi(argv[4]); spare = c*n-T;
     stacks(c, T, all, s, list); u64 t = 0; for (auto &q : list) t += run(q, argv[3][0], all); printf("%llu\n", t); return 0; }
   n = atoi(argv[1]); T = n*(n+1)/2; char surface = argv[2][0]; int total = 0; for (int k = 1; k <= n; k++) { all[k] = k; total += k*k; } prepare(all);
   printf("n = %d, %s: %d columns cross %d squares altogether, and no column crosses fewer than %d\n", n, argv[2], T, total, (T+n-1)/n);
-  if (surface == 'f') { uint8_t floor[64]; memset(floor, 255, 64); memset(floor, 0, T); memset(top, T, 64); memcpy(stock, all, sizeof stock); allEqual = ring = false;   // the ordinary box, filled from the bottom
-    squaresLeft = T; code = 0; for (int k = 1; k <= n; k++) code += k*weight[k];
-    u64 r = fill(floor); printf("n = %d, flat: %llu solutions, %llu positions\n", n, r, positions); return 0; }
+  if (surface == 'f') { u64 r = box(); printf("n = %d, flat: %llu solutions, %llu positions\n", n, r, positions); return 0; }
   u64 found = 0;
   for (int c = (T+n-1)/n; c*T <= total; c++) {                                  // some column crosses c squares; keep the first column of its kind (a square starts there)
     allEqual = c*T == total; spare = c*n-T; list.clear(); stacks(c, T, all, s, list); set<vector<int>> seen; u64 before = positions, ways = 0;

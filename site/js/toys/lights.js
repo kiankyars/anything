@@ -2,8 +2,8 @@
 {
 // A set of lamps is one long whole number: bit r * n + c stands for the lamp in row r, column c. read() is the only place that knows the layout of data.json.
 const read = data => { const S = data.story, big = x => BigInt(x), row = n => data.table.find(t => t.n === n) || {};
-  const hardest = n => { const { hard: h, hybrid, peel } = data.boards[n] || {};  // most = nobody ever needs more than this
-    return h ? { press: big(h.press), lamps: big(h.lamps), need: h.presses, most: h.presses === row(n).oeis ? h.presses : (hybrid || peel).bound } : { press: (1n << BigInt(n * n)) - 1n, need: n * n, most: n * n }; };  // without quiet patterns: the puzzle that needs every single lamp
+  const hardest = n => { const { hard: h, hybrid, peel } = data.boards[n] || {};  // most = nobody ever needs more than this, and that is proved
+    return h ? { press: big(h.press), lamps: big(h.lamps), need: h.presses, most: (hybrid || peel).bound } : { press: (1n << BigInt(n * n)) - 1n, need: n * n, most: n * n }; };  // without quiet patterns: the puzzle that needs every single lamp
   return { n: S.n, old: S.oeis_claim, solutions: S.solutions_per_puzzle, average: S.averaging_bound, most: S.proved_upper, hardest, value: n => row(n).oeis,
     others: Object.values(data.boards).filter(b => b.hard && b.n > S.n && b.nullity > 2).map(b => b.n),   // boards with only 4 quiet patterns are not news: William Boyles solved them all
     layers: n => { const b = data.boards[n]; return { quiet: b.kernel.map(big), flag: (b.hybrid || b.peel).flag, block: b.hybrid?.block_dim || 0 }; } }; };
@@ -112,7 +112,7 @@ Toys.lights = (root, data, kit) => {
     const todo = cells(some(Q)), len = todo.length; dawn(); mark(todo, 2); auto = { todo, calm: len, wait: 1.1, gap: reduced ? .7 : Math.min(.4, 9 / len), many: reduced ? Math.ceil(len / 12) : 1 }; tell(b('A quiet pattern: '), `watch ${len} presses that change nothing in the end.`); run(); });
   const pick = choice(SIZES.map(v => `${v}×${v}`), size, i => { size = i; n = SIZES[i]; N = n * n; Q = quiet(n); level = EASY[i]; auto = null; dark = here = -1; sparks = []; lit = 0n; marks = new Set(); now = new Float32Array(N); late = new Float32Array(N); board.redraw(); n === known.n ? hardest() : next(); });
   // rows with fixed columns, so that no button moves when a label changes
-  const row = (columns, e) => { e.style.cssText = `display:grid;gap:8px;grid-template-columns:${columns}`; [...e.children].forEach(c => { c.style.paddingInline = 0; }); return e; };
+  const row = (columns, e) => { e.style.cssText = `display:grid;align-items:stretch;gap:8px;grid-template-columns:${columns}`; [...e.children].forEach(c => { c.style.paddingInline = 0; }); return e; };
   pick.setAttribute('role', 'group'); pick.setAttribute('aria-label', 'Size of the board');
   root.append(say, board.el, row('repeat(3,1fr)', btns(button('New puzzle', next), button('The hardest', hardest), button('Start again', again))), row('repeat(5,1fr) 1.3fr', pick), row('1fr 1.5fr 1.65fr', btns(hint, hush, watch)), el('p', { class: 'dim' }, 'The order does not matter, and pressing a lamp twice changes nothing.'));
   for (const e of root.children) e.style.cssText += ';width:100%;max-width:clamp(20rem,100vh - 20rem,34rem);margin-inline:auto';   // on a wide screen the board and its buttons still fit in one view

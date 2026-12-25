@@ -30,7 +30,8 @@ Gluing removes walls, so the squares get more freedom. Is 8 still the smallest n
    straight from end to end, you slice at least 3 squares. Its bottom ring can be turned by itself, but above that ring every
    cut still slices at least 2. So it can never be unrolled into a flat solution.
 3. **No solution is ever symmetric**, for any n from 2 up, on any of the four sheets: no mirror, no turn and no slide leaves it
-   looking the same. (For the flat box this was known, see above. The rolled sheets are new.)
+   looking the same. (For the flat box this was known, see above. The rolled sheets are new. On the ribbon we need all squares at
+   whole-number positions, see below.)
 
 These facts are not in the OEIS as of 25 Dec 2026, and we found no earlier publication. Experts may know unpublished work.
 
@@ -57,11 +58,11 @@ odd sizes than fixed points. The few small cases left over have no solutions at 
 small computer search finds none with a half turn. A quarter turn done twice is a half turn, so it is out as well.
 
 **The ribbon** has a surprise. Mirror it across a line, and one lonely point on its far side stays fixed, too. Around that point
-the mirror acts like a half turn, so the 1x1 could sit there. (`verify.py` shows this on a 12 x 5 ribbon.) Then every other
-square that keeps its place is centred on the mirror line. These squares fill the line, whose length is T = 1 + 2 + ... + n. The
-squares that move swap places in pairs. So the line has an odd number of 3x3s, of 5x5s, ..., and an even number of 2x2s, of
-4x4s, ... Compared with 1 + 2 + ... + n, one odd size is missing: the 1x1. So the sides on the line add up to an even number when
-T is odd, and to an odd number when T is even. They cannot fill the line.
+the mirror acts like a half turn, so the 1x1 could sit there. (`verify.py` shows this on a 12 x 5 ribbon.) But there is an odd
+number of 3x3s, and a mirror swaps squares in pairs, so one 3x3 must stay in place as well, centred on the mirror line.
+From the middle of this 3x3 to the middle of the 1x1 it is half a lap, T/2. For squares at whole-number positions that is a whole
+number, so T is even. But the lonely point is also T/2 above the edge, and the middle of a 1x1 is always at some whole number plus
+a half. So T is odd. Both cannot be true.
 
 ## How it was found and checked
 
@@ -72,8 +73,9 @@ T is odd, and to an odd number when T is even. They cannot fill the line.
 | wreath | `corners.cpp` (294 million), `second.cpp` (1521 million), `columns.cpp` (194 million) |
 
 * The skyline programs build upwards and always fill the narrowest gap. `corners.cpp` and `second.cpp` start from the pinwheel and
-  always work on the corner with the fewest choices. `columns.cpp` uses the column counting above. It was written later, as a
-  cross-check, before its author read the other programs. For n = 2 to 6, too, at least two programs per sheet all found 0.
+  always work on the corner with the fewest choices. `columns.cpp` uses the column counting above. Its method was worked
+  out as a cross-check from the rules alone, before looking at the other programs. For n = 2 to 6, too, at least two programs per
+  sheet all found 0.
 * Known values: the flat box gives 0 for n = 2 to 7 and 18656 = 8 x 2332 for n = 8, exactly as published.
 * `skyline.cpp`, `ribbon.cpp`, `corners.cpp`, `second.cpp` and `columns.cpp` were also tested on small sheets that *do* have
   solutions. There they agree with naive counters like `brute.cpp`.
@@ -85,7 +87,7 @@ T is odd, and to an odd number when T is even. They cannot fill the line.
 ## Reproduce
 
 ```
-python3 verify.py                                           # under a minute; repeats n = 2 to 5 on all sheets, but not n = 7
+python3 verify.py                                           # about 20 seconds; repeats n = 2 to 5 on all sheets, not n = 7
 g++ -O3 -march=native -o columns src/columns.cpp
 ./columns 7 tube ; ./columns 7 ribbon ; ./columns 7 wreath  # about a minute each, or less
 ```
@@ -95,4 +97,6 @@ and `brute.cpp` run on any computer. The others need a processor with AVX-512.
 ## Honest caveats
 
 * The n = 7 results, and n = 8 with a half turn on the wreath, are exhaustive computer searches, not proofs a person can read.
+* A ring of squares on the ribbon could also be shifted by half a unit. Then the argument above fails, and a mirror-symmetric
+  solution is not ruled out for n = 9, 10, 13, 14, ... (where T is odd). We leave that case open.
 * The 78 x 78 picture (n = 12) on the front page is just one solution of very many. It is not a record of any kind.

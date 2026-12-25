@@ -30,7 +30,7 @@
 <li><a href="#day-4"><canvas data-k="4" aria-hidden="true"></canvas><div><strong>Four calling birds</strong><span>How many telephone lines do 13 birds need to share all their news quickly? The one missing answer is 17.</span></div></a></li>
 <li><a href="#day-5"><canvas data-k="5" aria-hidden="true"></canvas><div><strong>Five gold rings</strong><span>Ring all 120 rows on five bells with one pattern, played five times: 35,926,889,424 ways.</span></div></a></li>
 <li><a href="#day-6"><canvas data-k="6" aria-hidden="true"></canvas><div><strong>Six geese a-laying</strong><span>From 193 tiles you can make exactly 31,155,460,401,652,963,717 different snowflakes.</span></div></a></li>
-<li><a href="#day-7"><canvas data-k="7" aria-hidden="true"></canvas><div><strong>Seven swans a-swimming</strong><span>Islands with a lake for every swan. For 11 and 47 lakes, one smallest island is unlike all others.</span></div></a></li>
+<li><a href="#day-7"><canvas data-k="7" aria-hidden="true"></canvas><div><strong>Seven swans a-swimming</strong><span>Islands with a lake for every swan. With 11 lakes there is only one smallest island, and again with 47, with 191, with 767, without end.</span></div></a></li>
 <li><a href="#day-8"><canvas data-k="8" aria-hidden="true"></canvas><div><strong>Eight maids a-milking</strong><span>The hardest puzzle you can set with 8 pints of milk takes 17 pours, and it needs at least 8 jugs.</span></div></a></li>
 <li><a href="#day-9"><canvas data-k="9" aria-hidden="true"></canvas><div><strong>Nine ladies dancing</strong><span>Queens holding hands. On every full floor up to 50 by 50 they end up in one single ring.</span></div></a></li>
 <li><a href="#day-10"><canvas data-k="10" aria-hidden="true"></canvas><div><strong>Ten lords a-leaping</strong><span>In a hall 25 squares wide, a lord who leaps 12 by 13 needs a length of 302 to visit each square once and come home. That is 1 + 2 + … + 24, plus 2.</span></div></a></li>
@@ -43,7 +43,7 @@
 <div><h2>And on the tree</h2>
 <ul class="verses">
 <li><a href="#star"><canvas data-scene="star" aria-hidden="true"></canvas><div><strong>The star</strong><span>A star with 16 tips can be made magic in exactly 956,536,024 ways.</span></div></a></li>
-<li><a href="#lights"><canvas data-scene="lights" aria-hidden="true"></canvas><div><strong>The lights</strong><span>An encyclopedia says that the hardest 19 by 19 puzzle takes 197 presses. One paragraph shows that it cannot.</span></div></a></li>
+<li><a href="#lights"><canvas data-scene="lights" aria-hidden="true"></canvas><div><strong>The lights</strong><span>An encyclopedia says that the hardest 19 by 19 puzzle takes 197 presses. Two paragraphs show that it cannot.</span></div></a></li>
 </ul></div>
 </div></section>
 <section class="about wrap">
@@ -212,20 +212,20 @@
 <div class="row"><canvas data-k="7" aria-hidden="true"></canvas><div><p class="when">On the seventh day of Christmas</p><h1 tabindex="-1">Seven swans a-swimming</h1></div></div></div></header>
 <div class="text"><p class="lead">Every swan wants a lake of its own. Build an island from square tiles, edge to edge. A lake is water that the land cuts off from the sea, and two lakes may touch at a corner. How small can an island with seven lakes be? And how many islands are that small?</p></div>
 <section class="toy" aria-label="Play"></section>
-<div class="fact"><div class="text"><p class="big">11, 47, 191, 767, …</p><p>With this many lakes there is exactly one smallest island. Every other one needs more land. An endless family like this was known: 1, 5, 21, 85, … lakes. This is a second one, with a proof that it never ends.</p></div></div>
+<div class="fact"><div class="text"><p class="big">11, 47, 191, 767, …</p><p>With this many lakes there is only one smallest island. Any other shape needs more land. One endless family like this was known: 1, 5, 21, 85, … lakes. This is a second one, with a proof that it never ends.</p></div></div>
 <div class="text">
 <h2>Press “Double it”</h2>
-<p>Set Lakes to 2 and press “Double it” three times. You get 11 lakes, then 47, then 191. Every square moves twice as far out, a new lake opens at each point where four squares met, and land fills the gaps. Each time you get the only smallest island there is.</p>
+<p>Set Lakes to 2 and press “Double it” three times. You get 11 lakes, then 47, then 191. Every square moves twice as far out, a new lake opens wherever four squares met, and land fills the gaps. Each time you get the one smallest island with that many lakes.</p>
 <h2>Why there is no other</h2>
-<p>The proof runs backwards. Counting sides shows that a smallest island with 47 lakes fills a box of 13 by 13 squares, and only three of them are sea. They have to be three corners. Then the rest has no choice: in every second row and column, land and lake take turns.</p>
+<p>The doubling comes from Greg Malen and Érika Roldán, who found the first family in 2020. For the second one, run it backwards. Counting sides shows that a smallest island with 47 lakes fills a box of 13 by 13 squares, and only three of them are sea. They have to be three of the corners. Then the rest has no choice: in every second row and column, land and lake take turns.</p>
 <p>Take these rows and columns away. What is left is a smallest island with 11 lakes, again with three corners missing. Halve it once more, and you are in a box of 4 by 4. There, only one island has two lakes and three missing corners.</p>
 <h2>From one to 46,890,392</h2>
-<p>For seven swans you need 25 squares, and there are four such islands. For 47 lakes there is one. For 60 lakes there are 46,890,392. It depends on how much sea is left in the box. Three squares of sea have nowhere to go. With 60 lakes there are up to 16, and that leaves millions of choices.</p>
-<p class="terms">Smallest islands with 1, 2, 3, … lakes: 1, 4, 3, 8, 1, 64, 4, 37, <b>3</b>, <b>37</b>, <b>1</b>, <b>38</b>, <b>3</b>, <b>79</b>, <b>7</b>, <b>227</b>, <b>17</b>, <b>1092</b>, <b>99</b>, <b>11</b>, 1, <b>60</b>, …</p>
-<p class="small">Turned and mirrored copies count as one. The gold numbers are new, and so are the next ones up to 64 lakes: not in the On-Line Encyclopedia of Integer Sequences (OEIS) as of 25 December 2026, and I found no earlier publication.</p>
+<p>Seven swans need 25 squares, and there are four such islands. That was known. For 47 lakes there is one, and for 60 lakes there are 46,890,392. What counts is how much of the box is sea. With 47 lakes it is three squares, and they leave no choice. With 60 lakes it can be 16, and they leave millions.</p>
+<p class="terms">The number of smallest islands for 1, 2, 3, … lakes: 1, 4, 3, 8, 1, 64, 4, 37, <b>3</b>, <b>37</b>, <b>1</b>, <b>38</b>, <b>3</b>, <b>79</b>, <b>7</b>, <b>227</b>, <b>17</b>, <b>1092</b>, <b>99</b>, <b>11</b>, 1, <b>60</b>, …</p>
+<p class="small">Turned and mirrored copies count as one. The gold numbers and the next ones, up to 64 lakes, are not in the On-Line Encyclopedia of Integer Sequences (OEIS) as of 25 December 2026, and I found no earlier publication.</p>
 <h2>How sure is this?</h2>
 <p>The family is proved, but no mathematician has read the proof yet. The counts are complete searches by computer. Three programs that work in different ways agree on all of them, from 1 to 64 lakes. There is at least one more family, 107, 431, 1727, … lakes, which rests partly on such a search. Whether there are others, I do not know.</p>
-<p class="small">Sources: the smallest sizes, the doubling and the first family are by <a target="_blank" rel="noopener" href="https://doi.org/10.37236/9086">Greg Malen and Érika Roldán</a>, 2020. They call it an open problem to count the smallest islands. The first eight counts are in <a target="_blank" rel="noopener" href="https://sweet.ua.pt/tos/animals/a44.html">tables by Tomás Oliveira e Silva</a>.</p>
+<p class="small">Sources: <a target="_blank" rel="noopener" href="https://doi.org/10.37236/9086">Malen and Roldán</a>, 2020, have the smallest size for every number of lakes, and call it an open problem to count the islands. The first eight counts are in <a target="_blank" rel="noopener" href="https://sweet.ua.pt/tos/animals/a44.html">tables by Tomás Oliveira e Silva</a>, 2015.</p>
 </div>
 <section class="check"><div class="text"><h3>Check it here</h3><p class="small">Draws every island of up to 14 squares. Finds all the smallest islands with 1 to 12, 21, 26 and 47 lakes, and with as many other numbers as it can in 8 seconds. Doubles on to 767 lakes, and tests every picture and the sums of the whole table.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
 <nav class="turn" aria-label="Other presents"><a href="#day-6">Before<b>Six geese a-laying</b></a><a href="#day-8">Next<b>Eight maids a-milking</b></a></nav>
@@ -264,16 +264,16 @@
 <h2>Pushed to the walls</h2>
 <p>A floor of 9 by 9 has 52 rows, columns and diagonals. Sixteen ladies with two hands each stand on exactly 48 of them. Only four lines stay empty, and that pushes the ladies to the walls. On every full floor at least half of them stand on the very edge, and at most two pairs hold hands along a diagonal.</p>
 <h2>Heads or tails</h2>
-<p>Press “Flip a coin” in the game, and four ladies change places. Look at the eight squares, four old and four new. Twelve lines join them, and that is a cube: eight corners, twelve edges. Before and after, each of these lines holds exactly one lady. So the four must stand on every other corner of the cube, and there are two ways to do that.</p>
+<p>Press “Flip a coin” in the game, and four ladies change places. That makes eight squares, four old and four new. The twelve white lines between them are rows, columns and diagonals, and together they make a cube: eight corners, twelve edges. Before and after, each of these lines holds exactly one lady. So the four must stand on every other corner of the cube, and there are two ways to do that.</p>
 <h2>Two short formulas</h2>
 <p>Every coin doubles the number of dances. Coins and a few side-steps along the walls make a recipe that writes down full dances without any searching. If the side <i>n</i> is odd, it gives <span class="nb">3 · 2<sup>(<i>n</i>−3)/2</sup> − <i>n</i></span> dances. If <i>n</i> is even, it gives <span class="nb">2<sup>(<i>n</i>−8)/2</sup> + 1.</span> From 7 by 7 to 50 by 50 that is all there are.</p>
 <p class="terms">Sides 7, 8, 9, …: 5, 2, 15, 3, 37, 5, 83, 9, 177, 17, 367, <b>33</b>, <b>749</b>, <b>65</b>, <b>1515</b>, <b>129</b>, <b>3049</b>, <b>257</b>, <b>6119</b></p>
 <p class="small">Turned and mirrored dances count as one. The list in the On-Line Encyclopedia of Integer Sequences stops at 17 by 17, without a formula. The gold numbers were not in it on 25 December 2026, and I found no earlier publication.</p>
 <h2>How sure is this?</h2>
 <p>The recipe is proved for every floor from 7 by 7 on: its dances are right, all different, and each is one ring. That it misses nothing was checked by complete searches up to 50 by 50, with two programs that share no code. Beyond that the formulas are proved only as “at least”. I expect them to be exact, but I cannot prove it yet.</p>
-<p class="small">Sources: <a target="_blank" rel="noopener" href="https://oeis.org/A051568">A051568</a>, brought to 17 by 17 by Jeff Sponaugle in November 2026. The puzzle is in Martin Gardner’s <i>The Last Recreations</i>, 1997, and in an article by Peter Hayes, 1992. I could not read these two.</p>
+<p class="small">Sources: <a target="_blank" rel="noopener" href="https://oeis.org/A051568">A051568</a>, brought to 17 by 17 by Jeff Sponaugle in November 2026. The puzzle is in Martin Gardner’s <i>The Last Recreations</i>, 1997, in an article by Peter Hayes, 1992, and on Ken Duisenberg’s puzzle page, 2000. I could not read these three.</p>
 </div>
-<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Looks at every dance stored with this page, writes down all dances of the recipe up to 25 by 25, and then searches floor after floor from scratch, for about ten seconds, to see whether the recipe missed one.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
+<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Looks at every stored dance, writes down all dances of the recipe up to 25 by 25, and tries every way to fill a 4 by 4 floor. Then it searches from scratch, floor after floor, for about ten seconds, to see whether the recipe missed one.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
 <nav class="turn" aria-label="Other presents"><a href="#day-8">Before<b>Eight maids a-milking</b></a><a href="#day-10">Next<b>Ten lords a-leaping</b></a></nav>
 </article>
 
@@ -306,7 +306,7 @@
 <div class="row"><canvas data-k="11" aria-hidden="true"></canvas><div><p class="when">On the eleventh day of Christmas</p><h1 tabindex="-1">Eleven pipers piping</h1></div></div></div></header>
 <div class="text"><p class="lead">Snake charmers are pipers, so this present is about snakes. Glue the left edge of a square board to the right edge and the top to the bottom, like a wreath. Lay a snake along the squares. It may bend, but it must never touch itself, not even side by side. How long can it get?</p></div>
 <section class="toy" aria-label="Play"></section>
-<div class="fact"><div class="text"><p class="big">Only one longest ring</p><p>On the 11 by 11 wreath, the longest snake that bites its own tail covers 77 squares. There is only one: any other ring of 77 is this one, shifted, turned or mirrored. The same is true on boards of 5, 8, 14, 17 and so on, forever.</p></div></div>
+<div class="fact"><div class="text"><p class="big">Only one ring of 77</p><p>On the 11 by 11 wreath, the longest snake that bites its own tail covers 77 squares. There is only one: any other ring of 77 is this one, shifted, turned or mirrored. The same is true on boards of 5, 8, 14, 17 and so on, forever.</p></div></div>
 <div class="text">
 <h2>Two to the right</h2>
 <p>Start a row with a gap, two squares of snake, a gap, two squares, and so on. Each row below is the same, moved two squares to the right. After 11 rows, all 77 squares form one ring. Any other move breaks it, except 9, the mirror image.</p>
@@ -362,21 +362,25 @@
 <div class="row"><canvas data-scene="star" aria-hidden="true"></canvas><div><p class="when">At the top of the tree</p><h1 tabindex="-1">The star</h1></div></div></div></header>
 <div class="text"><p class="lead">Draw a star by joining every tip to the next but one. Now write a different number on every tip and every crossing, starting from 1 and leaving none out, so that every line has the same sum. That is a magic star. How many are there?</p></div>
 <section class="toy" aria-label="Play"></section>
-<div class="fact"><div class="text"><p class="big">956,536,024</p><p>is the number of magic stars with 16 tips. The list of these numbers had stopped at 15 tips since 2011, marked “more terms wanted”.</p></div></div>
+<div class="fact"><div class="text"><p class="big">956,536,024</p><p>different magic stars have 16 tips. Drawing one every second, day and night, would take thirty years. The list in the On-Line Encyclopedia of Integer Sequences had ended at 15 tips since 2011. This is the next number.</p></div></div>
 <div class="text">
 <h2>None with five</h2>
-<p>A star with 16 tips has 16 crossings, so it takes the numbers 1 to 32, and every line adds up to 66. With 6 tips there are 80 magic stars. With 7 there are fewer, only 72. And with 5 there is none at all: the ordinary Christmas star cannot be magic.</p>
+<p>With 6 tips there are 80 magic stars. With 7 there are fewer, only 72. And with 5 there is none at all: the ordinary Christmas star cannot be magic.</p>
+<p>A star with 16 tips has 16 crossings, so it takes the numbers 1 to 32. Each number sits on two lines. So all 16 lines together make twice <span class="nb">1 + 2 + … + 32</span>, which is 1056, and each line must make 66.</p>
 <h2>Cut the star in two</h2>
-<p>Filling the star line by line would mean walking through trillions of stars that are half finished. Instead I cut it. Choose two opposite tips and leave out the two lines that jump over them. What remains is two halves that share nothing but these two tips.</p>
-<p>List all ways to fill one half, and all ways to fill the other. Two halves fit together when one uses exactly the numbers that the other has left over. So the question becomes: how many equal entries are there in two very long lists? For 16 tips, they have about 25 billion entries.</p>
+<p>Going line by line would mean trillions of half-finished stars. Instead I cut the star. Choose two opposite tips and leave out the two lines that jump over them. What remains is two halves that share nothing but these two tips.</p>
+<p>List all ways to fill one half, and all ways to fill the other. Two halves make a magic star when one uses exactly the numbers that the other has left over, and one of the missing lines makes 66 too. The last line is then right by itself. For 16 tips the lists have about 25 billion entries.</p>
+<h2>608 calm ones</h2>
+<p>In 608 of these stars the tips hold only the middle numbers, 9 to 24. Then small and large numbers must take turns around the inner ring. An odd ring cannot do that, so an odd number of tips never works. The smallest number that works is 16. Choose 16 above and tap “Another magic star” to see one.</p>
 <h2>The numbers</h2>
-<p class="terms">Magic stars with 5, 6, 7, … tips: 0, 80, 72, 112, 3014, 10882, 53528, 396930, 2434692, 15278390, 120425006, <b>956536024</b></p>
-<p class="small">Turned and flipped stars count as one. The gold number is not in the encyclopedia as of 25 December 2026.</p>
+<p class="terms">Magic stars with 5, 6, 7, … tips: 0, 80, 72, 112, 3014, 10882, 53528, 396930, 2434692, 15278390, 120425006, <b>956536024</b>, <b>7862579934</b></p>
+<p class="small">Turned and flipped stars count as one. Gold numbers are not in the encyclopedia as of 25 December 2026, and I found no earlier publication.</p>
 <h2>How sure is this?</h2>
-<p>The count for 16 tips was made twice, by two programs that match the halves in different ways. Their partial results differ, as they should, and the totals agree to the last digit. A third, very simple program estimated the number from random samples and got 956 million, give or take 5 million.</p>
-<p class="small">Sources: <a target="_blank" rel="noopener" href="https://oeis.org/A200720">A200720</a>, added by William Rex Marshall in 2011. Martin Gardner wrote about small magic stars in <i>Mathematical Carnival</i>.</p>
+<p>Three separate programs have counted all stars with 16 tips, and they agree to the last digit. All three cut the star. A plain search without the cut confirms the list up to 12 tips, and a guess from random samples gives 956 million, give or take 5 million.</p>
+<p>The number for 17 tips is less certain. One program counted it twice, in two different orders. Another one repeated only 7.7 percent of it.</p>
+<p class="small">Sources: <a target="_blank" rel="noopener" href="https://oeis.org/A200720">A200720</a>, all numbers up to 15 tips by William Rex Marshall, 2011. <a target="_blank" rel="noopener" href="http://recmath.org/Magic%20Squares/howroyd.htm">Andrew Howroyd</a> had counted 10 to 13 tips in 2005. Martin Gardner wrote about small magic stars in <i>Mathematical Carnival</i>.</p>
 </div>
-<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Counts the small magic stars from scratch, and adds up the lines of every star on this page.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
+<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Adds up every line of 84 stored stars and finds all magic stars with 5 to 10 tips. For 16 tips it finds the 608 calm ones and 19,311 others, and guesses the whole number by dice. Then it adds up the stored parts of the big counts for 16 and 17 tips.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
 <nav class="turn" aria-label="Other presents"><a href="#day-12">Before<b>Twelve drummers drumming</b></a><a href="#lights">Next<b>The lights</b></a></nav>
 </article>
 
@@ -385,16 +389,16 @@
 <div class="row"><canvas data-scene="lights" aria-hidden="true"></canvas><div><p class="when">All around the tree</p><h1 tabindex="-1">The lights</h1></div></div></div></header>
 <div class="text"><p class="lead">Press a lamp and it flips, together with the lamps above, below, left and right of it. The goal is darkness. If you play perfectly, how many presses can the hardest puzzle cost you?</p></div>
 <section class="toy" aria-label="Play"></section>
-<div class="fact"><div class="text"><p class="big">174 at most, not 197</p><p>That is for 19 by 19 lamps. The On-Line Encyclopedia of Integer Sequences (OEIS) says 197. Two short paragraphs show that this is impossible.</p></div></div>
+<div class="fact"><div class="text"><p class="big">174 at most, not 197</p><p>That is for 19 by 19 lamps. The On-Line Encyclopedia of Integer Sequences (OEIS) says 197. Two paragraphs show that this is impossible.</p></div></div>
 <div class="text">
 <h2>Why it cannot be 197</h2>
 <p>A quiet pattern is a set of presses that changes nothing in the end, because every lamp flips an even number of times. Tap “Quiet pattern” above and watch one. The 19 by 19 board has 65,536 of them, if you count doing nothing. Solve a puzzle, then add a quiet pattern. It is still dark: you have found another solution. That way, every puzzle that can be solved has 65,536 solutions.</p>
-<p>Now take one lamp and a quiet pattern that presses it. Two presses of a lamp cancel, so adding the pattern turns each solution with this lamp into one without it, and back. The solutions come in pairs, and the lamp is pressed in exactly half of them. This works for 360 lamps. Only the one in the very middle is in no quiet pattern. So an average solution has at most <span class="nb">360/2 + 1 = 181</span> presses, and the shortest is never longer than the average. Nobody ever needs 197.</p>
+<p>Now take one lamp and a quiet pattern that presses it. Two presses of a lamp cancel, so adding the pattern turns each solution with this lamp into one without it, and back. The solutions come in pairs, and the lamp is pressed in exactly half of them. This works for 360 of the 361 lamps. Only the one in the middle is in no quiet pattern. So an average solution has at most <span class="nb">360/2 + 1 = 181</span> presses, and the shortest is never longer than the average. Nobody ever needs 197.</p>
 <h2>Down to 174, up to 164</h2>
 <p>The 360 lamps fall into 16 groups, each with a quiet pattern that presses all of it and nothing in earlier groups. Take any solution and go through the groups in order. If more than half of a group is pressed, add its pattern. In the 14 groups of odd size, half is rounded down. That saves 7 presses, so 174 are enough.</p>
-<p>The hardest puzzle my search found is the one above on 19×19. Its shortest solution takes 164 presses. So the truth lies somewhere from 164 to 174.</p>
+<p>The hardest puzzle my search found is the one above on 19×19. Its shortest solution takes 164 presses. So the truth lies from 164 to 174.</p>
 <h2>Four boards are settled</h2>
-<p>William Boyles asked this question for all sizes in 2022 and guessed five formulas. Two are now proved for the sizes he named. They give the four exact numbers below. The other three are right or one too low.</p>
+<p>William Boyles asked this for all sizes in 2022. He solved one family of boards and guessed formulas for five more. Two are now proved for the sizes he named, and give the four exact numbers below. The other three are right or one too low.</p>
 <div class="scroll"><table><tr><th>board</th><th class="n">hardest puzzle</th><th class="n">known before</th></tr>
 <tr><td>19×19</td><td class="n">164 to 174</td><td class="n">197 (impossible)</td></tr>
 <tr><td>23×23</td><td class="n">261 to 265</td><td class="n">239 to 305</td></tr>

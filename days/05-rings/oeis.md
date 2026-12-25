@@ -45,10 +45,11 @@ Method note for the editors: every walk is cut in the middle; the two halves are
 pairs of halves with no other row in common are counted by inclusion-exclusion over the rows, one row at a time, merging halves
 that have become equal. (The cut in the middle is in the spirit of the length-doubling method of Schram, Barkema and Bisseling,
 arXiv:1104.2184.) The program reproduces a(1)-a(18) of both entries.
-Second computations that agree: A324945 a(19)-a(22) with a cut at the middle change instead of the middle row; A324944 a(19)-a(21) by
-a plain program that compares all pairs of halves, a(20) and a(22) with an uneven cut. A324945 a(23) and A324944 a(23)-a(24) were
+Second computations that agree: A324945 a(19)-a(22) with a cut at the middle change instead of the middle row; A324944 a(19) by
+the separate Python program verify.py --deep, a(20)-a(21) by a plain program that compares all pairs of halves, a(20) and a(22)
+with an uneven cut. A324945 a(23) and A324944 a(23)-a(24) were
 computed twice with the same program, the second time with the rows in another order (for A324945 a(23), 56 of the 64 partial sums
 changed and the total did not).
 A separately written program (src/second_opinion_walks.cpp: same principle, other code, sorted lists instead of hash tables)
-gives the same A324945 a(19)-a(21) and A324944 a(19)-a(22), and the same shares of A324944 a(23)-a(24) for 3 of the 44 classes
+gives the same A324945 a(19)-a(21), a(23) and A324944 a(19)-a(22), and the same shares of A324944 a(23)-a(24) for 3 of the 44 classes
 of half-way rows, drawn at random.

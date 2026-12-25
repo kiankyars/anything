@@ -12,7 +12,7 @@ How the files in results/ were made ("fixed" counts: mirror images counted separ
   turn_holes_labels.txt    label_stream 30 1             turn_holes_strands.txt  strand_fast 30 1 1
   turn_holes_brackets.txt  cone_tm cone 1 26 1           mirror_holes.txt        wedge_labels 30 1
   second_opinion.txt       second_opinion 38 (modulo 2^64)       third_opinion.txt       third_opinion 40 (modulo 2^32)
-  half_slice.txt           half_slice 60 (modulo 2^64)
+  half_slice.txt           half_slice 72 (modulo 2^32, compiled with -DCOEF=uint32_t)
                            (later checks, not used by this script)
   samples_mirror.txt       sample_perfect.py 30 6 12 60 20 60 30 60   and   sample_perfect.py 36 6 36 45
   samples_turn.txt         ring_sampler N DIR 20261225 n m   for n = 8 (60 draws), 12, 16, 20, 24, 28 (50 each) with

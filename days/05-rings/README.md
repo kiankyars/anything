@@ -61,12 +61,12 @@ the simpler game with only one swap at a time there is just an
 - The same way of gluing finds Richard Smith's 101 rings, one by one, and his count of 3,799 rings with only one swap at a time.
 - On four bells the same idea gives 216, 88 and 24 extents with 2, 3 and 4 equal parts. Listing all 10,792 one by one agrees.
 - The table programs give all 18 + 18 published numbers, and every new number was computed twice. The ways for 19 to 22 rows
-  were computed again with the cut at the middle change instead of the middle row. The ways home for 19 to 21 rows were
-  computed again by a plain program that compares all pairs of half walks, and for 22 rows with an uneven cut. The largest
-  numbers (23 rows; 23 and 24 rows with the way home) were computed again only by the same program, with the rows peeled off
-  in another order.
+  were computed again with the cut at the middle change instead of the middle row. The ways home were computed again for 19
+  rows by `verify.py --deep`, for 20 and 21 rows by a plain program that compares all pairs of half walks, and for 22 rows with
+  an uneven cut. The largest numbers (23 rows; 23 and 24 rows with the way home) were computed again by the same program, with
+  the rows peeled off in another order.
 - A second program for the table was also written separately (`src/second_opinion_walks.cpp`). It agrees with the published
-  numbers for 4 to 18 rows. It gives the same new numbers for 19, 20 and 21 rows, and for 19 to 22 rows with the way home. For
+  numbers for 4 to 18 rows. It gives the same new numbers for 19, 20, 21 and 23 rows, and for 19 to 22 rows with the way home. For
   23 and 24 rows with the way home it recounted 3 of the 44 kinds of half-way row each, drawn by lot. All agree.
 
 **Reproduce.** `python3 verify.py` needs about 20 seconds of computing. With `--deep` it also recounts the five-part number for

@@ -172,8 +172,17 @@ lap = lambda x, y, k: (x, y, k) if x < 12 else (x-12, 5-y-k, k)                 
 report({(x+i, y+j) for x, y, k in band for i in range(k) for j in range(k)} == {(x, y) for x in range(12) for y in range(5)} and sum(k*k for x, y, k in band) == 60
        and {lap((19-x-k) % 24, y, k) for x, y, k in band} == band and lap(19-3-1, 2, 1) == (3, 2, 1),
        'ribbon: a mirror can keep a 1x1 and its pinwheel in place (example on a 12 x 5 ribbon), so the ribbon needs the next check, too')
-report(all((sum(range(3, n+1, 2))+n*(n+1)//2) % 2 for n in range(2, 1000)),
-       'ribbon: on a mirror line the odd sizes from 3 up can never add up to T together with pairs (checked up to n = 999)')
+
+
+def kept(T, c, k, lonely):
+    """All k-squares at whole-number positions that the mirror x -> c-x of a T x T ribbon keeps: on the mirror line, or on the lonely point."""
+    return [(x, y) for x in range(T) for y in range(T-k+1) if (c-x-k) % (2*T) == x+T*lonely and (y == T-y-k or not lonely)]
+
+
+sheets = [n*(n+1)//2 for n in range(3, 11)]
+report(any(kept(15, c, 1, True) for c in range(30)) and any(kept(15, c, 3, False) for c in range(30))
+       and not any(kept(T, c, 1, True) and kept(T, c, 3, False) for T in sheets for c in range(2*T)),
+       'ribbon: no mirror keeps a 1x1 on the lonely point and also a 3x3 on the mirror line (all mirrors, n = 3 to 10, whole-number positions)')
 
 
 def skyline_count(n, T, stock, tube):

@@ -6,7 +6,7 @@
   {"id":"day-4","key":"04","k":4,"folder":"04-calling","cloth":"I","when":"On the fourth day of Christmas","title":"Four calling birds","fact":"How many telephone lines do 13 birds need to share all their news quickly? The one missing answer is 17."},
   {"id":"day-5","key":"05","k":5,"folder":"05-rings","cloth":"R","when":"On the fifth day of Christmas","title":"Five gold rings","fact":"Ring all 120 rows on five bells with one pattern, played five times: 35,926,889,424 ways."},
   {"id":"day-6","key":"06","k":6,"folder":"06-geese","cloth":"G","when":"On the sixth day of Christmas","title":"Six geese a-laying","fact":"From 193 tiles you can make exactly 31,155,460,401,652,963,717 different snowflakes."},
-  {"id":"day-7","key":"07","k":7,"folder":"07-swans","cloth":"B","when":"On the seventh day of Christmas","title":"Seven swans a-swimming","fact":"Islands with a lake for every swan. For 11 and 47 lakes, one smallest island is unlike all others."},
+  {"id":"day-7","key":"07","k":7,"folder":"07-swans","cloth":"B","when":"On the seventh day of Christmas","title":"Seven swans a-swimming","fact":"Islands with a lake for every swan. With 11 lakes there is only one smallest island, and again with 47, with 191, with 767, without end."},
   {"id":"day-8","key":"08","k":8,"folder":"08-maids","cloth":"I","when":"On the eighth day of Christmas","title":"Eight maids a-milking","fact":"The hardest puzzle you can set with 8 pints of milk takes 17 pours, and it needs at least 8 jugs."},
   {"id":"day-9","key":"09","k":9,"folder":"09-ladies","cloth":"D","when":"On the ninth day of Christmas","title":"Nine ladies dancing","fact":"Queens holding hands. On every full floor up to 50 by 50 they end up in one single ring."},
   {"id":"day-10","key":"10","k":10,"folder":"10-lords","cloth":"Y","when":"On the tenth day of Christmas","title":"Ten lords a-leaping","fact":"In a hall 25 squares wide, a lord who leaps 12 by 13 needs a length of 302 to visit each square once and come home. That is 1 + 2 + … + 24, plus 2."},
@@ -15,6 +15,6 @@
  ],
  "tree": [
   {"id":"star","key":"star","folder":"star","cloth":"B","when":"At the top of the tree","title":"The star","fact":"A star with 16 tips can be made magic in exactly 956,536,024 ways."},
-  {"id":"lights","key":"lights","folder":"lights","cloth":"K","when":"All around the tree","title":"The lights","fact":"An encyclopedia says that the hardest 19 by 19 puzzle takes 197 presses. One paragraph shows that it cannot."}
+  {"id":"lights","key":"lights","folder":"lights","cloth":"K","when":"All around the tree","title":"The lights","fact":"An encyclopedia says that the hardest 19 by 19 puzzle takes 197 presses. Two paragraphs show that it cannot."}
  ]
 }

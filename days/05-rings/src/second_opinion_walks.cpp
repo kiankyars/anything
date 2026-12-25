@@ -15,7 +15,7 @@
 //                                        10 10: 10 s for n = 20.   12 12: 5 to 15 s per class for n = 24.
 //   ./walks open m1 m2 32 [i0 i1]        ways to ring n = m1+m2+1 rows (m1 = m2 or m1 = m2+1).  9 9: 6 s for n = 19.  With i0 i1: only the
 //                                        share of rows i0..i1-1 in the order of peeling (pieces that need less memory; the result is
-//                                        allpairs + the sum of the shares, modulo 2^64).  For n = 23: 0 29, 29 59, 59 119.
+//                                        allpairs + the sum of the shares, modulo 2^64).  For n = 23: 0 29, 29 41, 41 59, 59 119.
 #include <immintrin.h>
 #include <cstdio>
 #include <cstdlib>
