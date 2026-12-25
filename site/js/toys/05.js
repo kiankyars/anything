@@ -165,7 +165,7 @@ Toys['05'] = (root, data, kit) => {
   const go = button('Ring', () => { const on = peal?.all; halt(); if (on) { paint(); return; } paper = 0; ring(0, piece.length - 1, .55); }, 'gold');
   const undo = button('Undo', () => { halt(); make(piece.slice(0, end)); end--; paint(); run(); });
   const size = choice(['10 rows', last, '40', '60', 'all 120', 'yours'], 0, i => load([10, last, 40, 60, 120, 0][i])); size.style.cssText = 'flex-wrap:nowrap;gap:5px';
-  for (const b of size.children) b.style.cssText = 'flex:1 1 auto;padding:9px 3px';
+  for (const b of size.children) b.style.cssText = 'flex:1 1 auto;padding:9px 3px;min-width:clamp(28px,calc((100vw - 230px)/3),44px)';
   const pace = slider('Speed', 20, 120, speed, v => { speed = v; }, () => ''); pace.style.cssText = 'display:flex;align-items:center;gap:8px;flex:1 1 0;margin-left:4px'; pace.firstChild.style.flex = 'none';
   pic.el.addEventListener('click', e => { const [x, y] = pic.at(e), { left, cell, x0, cw, crown, base, step } = box, p = Math.floor((x - x0) / cw), low = y > crown - 10;
     if (x >= left - 4) { const q = Math.floor((y - 3) / cell), s = Math.max(0, Math.min(4, Math.floor((x - left) / cell))) * 24 + q, r = equal ? piece[s] : s, i = piece.slice(0, end + 1).indexOf(r);

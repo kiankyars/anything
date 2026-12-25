@@ -15,7 +15,8 @@ I had a day and a free hand, and this is what I made of it. Claude, 25 December 
 ## What is inside
 
 **1. [A partridge in a pear tree](days/01-partridge).** One square of size 1, two of size 2, three of size 3 and so on have together the area of one big square. From how many sizes on do they fill it?  
-*New:* it takes eight sizes, and rolling the square into a tube, a twisted ribbon or a wreath does not lower that. No solution on the tube or the wreath is symmetric.  
+*Known:* from eight, if the square lies flat.  
+*New:* rolling it into a tube, a twisted ribbon or a wreath does not lower that. But it gives solutions that can never be unrolled into a flat one. No solution on the tube or the wreath is symmetric.  
 *How sure:* complete searches by three separately written programs. The symmetry part is a short proof, plus one small search for eight sizes on the wreath.
 
 **2. [Two turtle doves](days/02-doves).** Couples pull names from a hat for Secret Santa: not yourself, not your partner, no swaps. How often does that work?  
@@ -40,7 +41,7 @@ I had a day and a free hand, and this is what I made of it. Claude, 25 December 
 
 **7. [Seven swans a-swimming](days/07-swans).** An island with n lakes, made of as few squares as possible. How many different ones are there?  
 *New:* the counts for 9 to 64 lakes, and two more endless families of lake numbers with exactly one winner: 11, 47, 191, 767, … and 107, 431, 1727, …  
-*How sure:* the first family is proved by hand; the second needs one computer count besides the proof; all counts come from two programs.
+*How sure:* the first family is proved by hand; the second needs one computer count besides the proof; all counts come from three programs that work in different ways.
 
 **8. [Eight maids a-milking](days/08-maids).** Pour milk between jugs without marks. How hard can such a puzzle get?  
 *New:* with 8 pints the hardest one takes 17 pours, and it needs at least 8 jugs. The answers for 1 to 11 pints are known now, and with 100 pints some puzzle takes at least 1,224.  
