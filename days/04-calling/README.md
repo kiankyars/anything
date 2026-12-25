@@ -1,7 +1,7 @@
 # Day 4 - Four calling birds: how many telephone lines for thirteen?
 
 **When all the news has to get round as fast as possible, thirteen birds need exactly 17 telephone lines.
-That is one line fewer than twelve birds need.**
+That is one line fewer than twelve birds need. Seventeen birds need exactly 20.**
 
 ## The question
 Every bird knows one piece of news. When two birds phone, they tell each other everything they know.
@@ -40,10 +40,12 @@ for 13 birds.
 
 Why fewer lines than for 12 birds? An odd flock gets an extra round, and the extra time saves lines.
 
-| birds | 11 | 12 | 13 | 14 | 15 | 16 |
-|---|---|---|---|---|---|---|
-| rounds | 5 | 4 | 5 | 4 | 5 | 4 |
-| fewest lines | 11 | 18 | **17 (new)** | 21 | 19 | 32 |
+| birds | 11 | 12 | 13 | 14 | 15 | 16 | 17 |
+|---|---|---|---|---|---|---|---|
+| rounds | 5 | 4 | 5 | 4 | 5 | 4 | 6 |
+| fewest lines | 11 | 18 | **17 (new)** | 21 | 19 | 32 | **20 (new)** |
+
+For 17 birds the same recipe gives 20 lines, from a club of 10 and 7 shy friends. New is that 19 are never enough.
 
 ## How it was found
 With two computer programs that work in quite different ways. Both try *everything*, so "cannot be done" means just that.
@@ -67,6 +69,12 @@ With two computer programs that work in quite different ways. Both try *everythi
   With 17 lines the program finds the same 294 networks.
 - The web page of this present repeats the referee's search on your phone, with its own way of building the networks. It needs 107,308
   of them: the same ones, without the repeats that come from symmetry.
+- **17 birds.** Two programs had searched everything with 19 lines and found nothing. They build the networks in different ways
+  but test them in the same way, so a third search was made that tests differently: it takes all 81,134,475 connected
+  networks with 17 birds and 19 lines (Pólya's formula gives the same number), throws out those where some bird's news cannot
+  reach everybody in 6 rounds even at its best (`src/sieve.cpp`), and plays every course of calls on the 3,153,250 that
+  are left (`src/networks.cpp`). None works. The sieve lets all 294 best networks for 13 birds through, as it must, and
+  of 200 networks for 17 birds that do work (20 or 21 lines) the two programs recognise all 200.
 - `verify.py` is one more program, in plain Python. It replays all the networks given here, redoes the small cases and
   shows from scratch that 14 lines are not enough for 13 birds. With `--full` it also compiles program 2 and repeats the
   whole search for 16 lines.
@@ -80,6 +88,8 @@ With two computer programs that work in quite different ways. Both try *everythi
     geng -c -q 13 16:16 | ./networks 5                   # program 1: "2179949 networks read, ... 0 work"
     g++ -O3 -march=native -o referee src/referee.cpp
     for p in 0 1 2 3 4 5 6; do geng -c -q -d2 $((13-p)) $((16-p)):$((16-p)); done | ./referee 13    # "... 0 work"
+    g++ -O3 -march=native -o sieve src/sieve.cpp
+    geng -c -q 17 19:19 | ./sieve 6 | ./networks 6       # 17 birds: "... 0 work"; about an hour on one core
 (`geng` and `shortg` belong to the free package [nauty](https://pallini.di.uniroma1.it). In Debian and Ubuntu they are called `nauty-geng` and `nauty-shortg`. Each line takes a minute or two.)
 
 ## Honest caveats
@@ -87,8 +97,6 @@ With two computer programs that work in quite different ways. Both try *everythi
   the abstracts, but not the full papers of 1993 and 2000.
 - That 16 lines fail rests on computer search. There is no short proof here that you could check by hand.
 - The values for 14, 15 and 16 birds were known before. I only recomputed them.
-- For 17 birds, 20 lines are enough (`verify.py` checks the network; Fertin's recipe gives them too, from 10 + 7 birds). Two programs have searched everything with 19 lines
-  and found nothing. They build the networks in different ways, but they test a network in the same way, and nobody else
-  has checked them. So: very probably 20, but not as sure as 13, and not a result yet.
+- The same holds for 17 birds. The first two searches with 19 lines are not in this folder; the third one is, and it can be repeated.
 - For every odd flock from 5 to 15 one of the best networks is "a smaller even club plus shy friends" (13 = 8 + 5).
   Whether that goes on for ever, I do not know.

@@ -406,6 +406,9 @@ def main():
     report(ok, "13 birds, 16 lines, 5 rounds: the near miss fills 168 of the 169 boxes (bird %d never hears the news of bird %d)" % (near["bird"], near["misses"]))
     report([count_connected(13, m) for m in (12, 13, 14, 15, 16)] == [1301, 13999, 93569, 489387, 2179949],
            "13 birds: Polya's formula gives 2,179,949 connected networks with 16 lines, as many as method 1 went through")
+    s = DATA["search17"]
+    report(count_connected(17, 19) == s["networks"] == 81134475 and s["work"] == 0,
+           "17 birds: Polya's formula gives 81,134,475 connected networks with 19 lines, as many as the search went through")
 
     # fewer rounds are impossible: in an odd flock somebody is silent in round 1, and her news at most doubles afterwards
     report(all(2 ** (least_rounds(n) - 1 - (n % 2)) < n for n in range(2, 65)), "rounds: the doubling argument shows that fewer rounds never suffice (n<=64)")
