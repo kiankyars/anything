@@ -196,7 +196,7 @@ Toys['10'] = (root, data, kit) => {
 };
 
 Checks['10'] = async (data, print, kit) => {
-  const say = (text, ok) => print(text.replaceAll('n = ', 'n\u00a0=\u00a0'), ok);   // "n = 32" stays on one line
+  const say = (text, ...ok) => print(text.replaceAll('n = ', 'n\u00a0=\u00a0'), ...ok);   // "n = 32" stays on one line
   const { fmt, wait } = kit, halls = Object.values(read(data)), top = halls.at(-1).n, list = a => a.length > 2 ? a.slice(0, -1).join(', ') + ' and ' + a.at(-1) : a.join(' and ');
   const span = a => { const runs = []; for (const n of a) runs.length && runs.at(-1)[1] === n - 1 ? runs.at(-1)[1] = n : runs.push([n, n]); return list(runs.flatMap(([p, q]) => q > p + 1 ? `${p} to ${q}` : q > p ? [p, q] : p)); };   // 3, 5, 7, 8, 9 is "3, 5 and 7 to 9"
   let clock = performance.now(); const breathe = async () => { if (performance.now() - clock > 60) { await wait(0); clock = performance.now(); } };

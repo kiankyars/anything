@@ -87,6 +87,7 @@ Others: `g++ -O3 -o xcyc src/xcyc.cpp && ./xcyc 9 0`, `g++ -O3 -o xc src/xc.cpp 
 
 ## Honest caveats
 - Is it new? The numbers are not in the OEIS (25 Dec 2026) and we found them nowhere else. But we could not open Davalan's
-  page on circular tilings or the article in *Perspectives of New Music* 49 (2011). If the tables there reach five strokes, Davalan was first.
+  old page on circular tilings (at the site's new address, the [chapter](https://jeux-et-mathematiques.davalan.fr/rythm/ryt4.html) that has them
+  in its title shows none) or the article in *Perspectives of New Music* 49 (2011). If the tables there reach five strokes, Davalan was first.
 - "None" always means a complete computer search, not a proof on paper. At least two different programs agree each time.
 - Our own counting guess puts the first line tiling at about 31 drummers. It is only a guess.
