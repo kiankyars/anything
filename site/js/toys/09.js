@@ -29,7 +29,7 @@ const formula = n => n % 2 ? 3 * 2 ** ((n - 3) / 2) - n : 2 ** ((n - 8) / 2) + 1
 
 // the only place that knows how data.json is laid out
 const book = data => { const all = { ...data.boards, 9: data.nine, ...data.big_examples };
-  return { count: n => data.counts.find(c => c.n === n)?.different, top: data.exhaustively_checked_to, two: data.found_by_two_programs_to, known: Math.max(...data.counts.filter(c => !c.new).map(c => c.n)),
+  return { count: n => data.counts.find(c => c.n === n)?.different, known: Math.max(...data.counts.filter(c => !c.new).map(c => c.n)),
     stored: Object.keys(all).map(Number), complete: n => n === 9 || n in data.boards, dances: n => all[n].map(d => d.rings.map(ring => ring.map(([r, c]) => r * n + c))) }; };
 // the floors 3, 4 and 6 are too small for the recipe; their dances come from the data
 const SMALL = [3, 4, 6], TOP = 25, listOf = (facts, n) => SMALL.includes(n) ? facts.dances(n).map(d => ({ given: d.flat(), free: 0 })) : recipe(n), squaresOf = (n, d) => d.given || place(n, d);
