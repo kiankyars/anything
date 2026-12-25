@@ -2,6 +2,7 @@
 """verify.py -- checks for "Twelve drummers drumming" (perfect quintuplet rhythmic tilings).
 
 Standard library only.  One PASS/FAIL line per check; exit code 1 if anything fails.
+"python3 verify.py long" also recounts T(9) and goes up to n=16 for "within one round" (about 2 more minutes of CPU time).
 A perfect rhythmic tiling of the beats 1..k*n: n voices, each plays k evenly spaced beats a, a+d, ..., a+(k-1)d,
 all tempos (spacings) d different, every beat played by exactly one voice.
 """
@@ -253,6 +254,87 @@ report(is_loop(21, l21, one_round=True) and all(4 * d < 105 for d in steps21)
 
 t0 = time.time()
 none_round = all(len(all_loops(n, True)) == 0 for n in range(2, 10))
-report(none_round, "no loop 'within one round' (all 4d < 5n) for n=2..9  [%.1fs]" % (time.time() - t0))
+report(none_round, "no loop 'within one round' (all 4d < 5n) for n=2..9, any steps  [%.1fs]" % (time.time() - t0))
+
+
+def completions(n, steps, placed):
+    """In how many ways can the drummers `placed` (pairs step, start) be completed to a loop of n drummers with the other
+    `steps`, each used at most once?  Complete search on the circle: branch on the empty beat that the fewest drummers can
+    still hit or, when every remaining step must be used, on the step with the fewest starts."""
+    N = 5 * n
+    full = (1 << N) - 1
+
+    def rot(x, s):
+        s %= N
+        return ((x << s) | (x >> (N - s))) & full
+
+    def pat(d, a):
+        return sum(1 << x for x in hits(N, d, a))
+
+    def rec(free, unused, left):
+        if left == 0:
+            return 1
+        c0 = c1 = c2 = 0                       # for every beat: how many placements hit it, in binary (c2 means "4 or more")
+        alive = []
+        for d in unused:
+            s = free                           # bit a of s: the five beats a, a+d, ..., a+4d are all free
+            for j in range(1, 5):
+                s &= rot(free, -j * d)
+            if d == n:
+                s &= (1 << n) - 1              # step n: starts a and a+n give the same five beats
+            if s:
+                alive.append((d, s))
+                for j in range(5):
+                    k0 = c0 & s
+                    c0 ^= s
+                    c2 |= c1 & k0
+                    c1 ^= k0
+                    s = rot(s, d)
+        if len(alive) < left or free & ~(c0 | c1 | c2):
+            return 0
+        few = free & ~c2
+        one, two = few & c0 & ~c1, few & c1 & ~c0
+        total = 0
+        if len(alive) == left and not one:
+            m, d, s = min((bin(s).count("1"), d, s) for d, s in alive)
+            if m <= (2 if two else 3 if few else 99):
+                for a in range(N):
+                    if s >> a & 1:
+                        total += rec(free & ~pat(d, a), [e for e, _ in alive if e != d], left - 1)
+                return total
+        beat = one or two or few or free
+        x = (beat & -beat).bit_length() - 1
+        for d, s in alive:
+            for a in {(x - j * d) % (n if d == n else N) for j in range(5)}:
+                if s >> a & 1:
+                    total += rec(free & ~pat(d, a), [e for e, _ in alive if e != d], left - 1)
+        return total
+
+    free = full
+    for d, a in placed:
+        free &= ~pat(d, a)
+    return rec(free, [d for d in steps if d not in {e for e, _ in placed}], n - len(placed))
+
+
+def count_loops(n):
+    """T(n): turn every loop until its smallest step starts at beat 0; for n>=2 each loop has 5n different turnings."""
+    order = [d for d in loop_steps(n) if d != n] + [n]
+    return 5 * n * sum(completions(n, order[i:], [(order[i], 0)]) for i in range(len(order) - n + 1))
+
+
+longer = len(sys.argv) > 1 and sys.argv[1] == "long"
+t0 = time.time()
+want = {n: lp["counts_T"][str(n)] for n in range(6, 10 if longer else 9)}
+got = {n: count_loops(n) for n in want}
+report(got == want, "a second, faster search gives the same loop counts: %s  [%.1fs]" % (got, time.time() - t0))
+report(completions(21, list(range(1, 27)), sorted(l21, reverse=True)[:8]) == 1,
+       "told only the 8 largest steps of the 21-drummer loop, this search finds the other 13 drummers (one way)")
+t0 = time.time()
+top = 16 if longer else 14
+ok = True
+for n in range(2, top + 1):                    # the steps are forced (checks 1-2, residue theorem); turn one drummer to beat 0
+    D = [d for d in range(1, (5 * n - 1) // 4 + 1) if d % 5]
+    ok &= len(D) == n and completions(n, D, [(D[-1], 0)]) == 0
+report(ok, "no loop 'within one round' for n=2..%d (forced steps)  [%.1fs]" % (top, time.time() - t0))
 
 sys.exit(1 if FAILS else 0)

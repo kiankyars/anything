@@ -32,18 +32,19 @@ const invent = (n, Q, need) => { const m = n - 1, end = performance.now() + 25, 
 Toys.lights = (root, data, kit) => {
   const { C, el, button, btns, choice, canvas, loop, reduced, fmt } = kit, T = Stitch.THREAD, known = read(data);
   const SIZES = [3, 4, 5, 7, 9, 19], ACROSS = [15, 13, 11, 9, 7, 5], GLASS = [5.4, 4.3, 3.4, 2.4, 2.4, 1.5], EASY = [2, 3, 3, 4, 5, 12];   // stitches from lamp to lamp, half a lamp, presses of the first puzzle
-  let size = 2, n = 5, N = 25, Q = quiet(5), first = 0n, x = 0n, lit = 0n, need = 0, used = 0, level = 3, marks = new Set(), dots = false, stage = 0, auto = null, dark = -1, dusk = 0, watched = false, title = [], last = 0;
+  let size = 2, n = 5, N = 25, Q = quiet(5), first = 0n, x = 0n, lit = 0n, need = 0, used = 0, level = 3, marks = new Set(), dots = false, stage = 0, auto = null, dark = -1, dusk = 0, watched = false, fresh = true, title = [], last = 0, here = -1;
 
   /* ---------- the picture: one cloth, a grid of stitches with the lamps, the wires and the light all in it ---------- */
   const mix = (a, b, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('');
   const NIGHT = mix(C.deep, '#000000', .22), SUN = mix(T.L, C.gold, .6), CLOTH = [NIGHT, C.felt, C.light, mix(C.light, SUN, .3), mix(C.light, SUN, .55)], STEP = [130, 440, 900, 1550], WIRE = CLOTH.map((c, i) => mix(c, T.L, i < 3 ? .5 : .7));
   // four colours of glass; each part of a lamp (edge, glass, heart, shine) has nine tones from off to on
-  const TONES = [C.gold, C.red, C.blue, mix(C.white, C.ice, .6)].map(c => { const off = mix(c, mix(C.deep, T.K, .5), .8); return [[off, mix(c, T.K, .16)], [mix(off, c, .08), c], [mix(off, c, .08), mix(c, C.white, .4)], [mix(off, C.white, .36), C.white]].map(([a, b]) => Array.from({ length: 9 }, (_, i) => mix(a, b, i / 8))); });
+  const TONES = [[C.gold, .4], [C.red, .4], [C.blue, .4], [C.ice, .8]].map(([c, pale]) => { const off = mix(c, mix(C.deep, T.K, .5), .8), on = mix(c, C.white, pale);
+    return [[off, mix(c, T.K, .16)], [mix(off, c, .08), mix(c, on, .25)], [mix(off, c, .08), on], [mix(off, C.white, .36), C.white]].map(([a, b]) => Array.from({ length: 9 }, (_, i) => mix(a, b, i / 8))); });
   const hue = q => [0, 1, 0, 2, 0, 3, 0, 1, 0, 2, 0, 3, 0][(q % n * 3 + (q / n | 0) * 5) % 13];
   let g, s, off, W, m, k, part, ring, owner, light, seen, reach, tone, now = new Float32Array(N), late = new Float32Array(N), hot = new Map(), sparks = [], sky = new Map(), stars = [], pulse = 0; const tiles = new Map();
   const tile = c => { let t = tiles.get(c); if (!t) { t = el('canvas', { width: s, height: s }); Stitch.stitch(t.getContext('2d'), 0, 0, s, c); tiles.set(c, t); } return t; };
   const mid = q => (m + (q / n | 0) * k + (k >> 1)) * W + m + q % n * k + (k >> 1);
-  const colour = i => { const q = owner[i], p = part[i];
+  const colour = i => { const q = owner[i], p = part[i]; if (q === here && ring[i] === 1) return C.gold;   // the lamp chosen with the arrow keys
     if (dots ? ring[i] > 1 && marks.has(q) : ring[i] === 1 && marks.has(q)) return dots ? tone[q] > 4 ? T.K : C.white : pulse > .6 ? C.gold : C.white;   // a mark is a ring around the lamp, or a dot in it when there are many
     if (p > 1) return TONES[hue(q)][p - 2][tone[q]]; if (p && hot.has(i)) return C.gold;
     const v = light[i] * ((i % W + (i / W | 0)) % 2 ? 1.22 : 1), l = STEP.findIndex(a => v < a), z = l < 0 ? 4 : l; return p ? WIRE[z] : sky.get(i) || CLOTH[z]; };
@@ -64,9 +65,9 @@ Toys.lights = (root, data, kit) => {
 
   /* ---------- light and dark take a moment ---------- */
   let stop = null; const run = () => { stop ||= loop((t, dt) => part && tick(dt)); }, rest = () => { stop?.(); stop = null; }, wants = q => Number(lit >> BigInt(q) & 1n);
-  const tick = dt => { let busy = !!auto; const fresh = [];
-    for (let q = 0; q < N; q++) { if (late[q] > 0) { late[q] -= dt; busy = true; continue; } const w = wants(q); if (now[q] !== w) { now[q] = w ? Math.min(1, now[q] + dt / .14) : Math.max(0, now[q] - dt / .3); busy = true; const v = Math.round(now[q] * 8); if (v !== tone[q]) { shine(q, v); fresh.push(q); } } }
-    for (const q of fresh) around(q, reach.r, put);
+  const tick = dt => { let busy = !!auto; const moved = [];
+    for (let q = 0; q < N; q++) { if (late[q] > 0) { late[q] -= dt; busy = true; continue; } const w = wants(q); if (now[q] !== w) { now[q] = w ? Math.min(1, now[q] + dt / .14) : Math.max(0, now[q] - dt / .3); busy = true; const v = Math.round(now[q] * 8); if (v !== tone[q]) { shine(q, v); moved.push(q); } } }
+    for (const q of moved) around(q, reach.r, put);
     // a spark runs along the wires from the pressed lamp to its neighbours
     if (sparks.length || hot.size) { const was = hot; hot = new Map(); sparks = sparks.filter(p => (p.t += dt) < .34); for (const p of sparks) for (const o of near(n, p.q).slice(1)) { const d = o - p.q, step = d === n ? W : d === -n ? -W : d; for (let j = 1; j < k && j < p.t * k / .1; j++) hot.set(mid(p.q) + j * step, 1); } for (const i of [...was.keys(), ...hot.keys()]) put(i); busy = true; }
     if (marks.size === 1 && !dots && stage < 2 && !auto && !reduced) { pulse = (pulse + dt) % 1.2; marks.forEach(q => around(q, k >> 1, put)); busy = true; }   // a single ring blinks slowly
@@ -74,7 +75,7 @@ Toys.lights = (root, data, kit) => {
     if (dark >= 0 && stars.length) { dark += dt; busy = true; while (stars.length && stars[0][0] <= dark) { const [, i, c] = stars.shift(); sky.set(i, c); put(i); } }
     if (!busy) rest(); };
   // When all the lamps are out you can see the stars. After a perfect game they are golden and come out around the last lamp first.
-  const night = () => { stars = []; if (!part) return; const gold = !watched && used === need, C1 = gold ? C.gold : C.ice, tones = [C.white, mix(C1, C.white, .3), mix(NIGHT, C1, .8), mix(NIGHT, C1, .45)], any = v => Math.random() * v | 0;
+  const night = () => { stars = []; if (!part) return; const gold = !watched && used === need, tint = gold ? C.gold : C.ice, tones = [C.white, mix(tint, C.white, .3), mix(NIGHT, tint, .8), mix(NIGHT, tint, .45)], any = v => Math.random() * v | 0;
     const star = (y, z, t, arms) => { for (let j = 0; j <= arms; j++) for (const [a, b] of j ? [[j, 0], [-j, 0], [0, j], [0, -j]] : [[0, 0]]) { const i = (y + a) * W + z + b; if (y + a >= 0 && y + a < W && z + b >= 0 && z + b < W && !part[i]) stars.push([reduced ? 0 : t + j * .08, i, tones[arms ? Math.min(3, j + (arms < 3 && j ? 1 : 0)) : any(4)]]); } };
     for (let j = 0; j < W * W / 90; j++) star(any(W), any(W), .5 + Math.random() * 1.8, 0);
     for (let r = 0; r <= n; r++) for (let c = 0; c <= n; c++) if (Math.random() < (gold ? .62 : .2)) star(m + r * k - (r ? 1 : 0), m + c * k - (c ? 1 : 0), .45 + Math.hypot(r - .5 - (last / n | 0), c - .5 - last % n) * (gold ? .9 : 1.6) / n, 1 + any(Math.min(3, (k - 3) / 2)));
@@ -82,10 +83,11 @@ Toys.lights = (root, data, kit) => {
 
   /* ---------- the game ---------- */
   const say = el('p', { class: 'say', 'aria-live': 'polite', style: 'min-height:2.9em' }), presses = v => v + (v === 1 ? ' press' : ' presses'), b = t => el('b', {}, t), quit = () => { auto = null; mark([]); tell(); };
-  const tell = (...t) => { say.replaceChildren(...(t.length ? t : !lit ? done() : used ? [`${presses(used)} so far. Best possible: ${need}.`] : title)); watch.textContent = auto ? 'Stop' : 'Watch it go out'; hint.textContent = ['Hint', 'Show all', 'Another'][stage]; hint.disabled = !lit || !!auto; };
+  const tell = (...t) => { const idle = lit && !auto; say.setAttribute('aria-live', auto ? 'off' : 'polite'); say.replaceChildren(...(t.length ? t : !lit ? done() : used ? [`${presses(used)} so far. Best possible: ${need}.`] : title));
+    watch.textContent = auto ? 'Stop' : 'Watch it go out'; hint.disabled = !idle; hint.textContent = idle && stage ? stage === 1 ? 'Show all' : Q.length ? 'Another' : 'Hide' : 'Hint'; };
   const done = () => watched ? [b(`Dark after ${presses(used)}. `), used > need ? `The best possible is ${need}.` : Q.length ? `None of the ${fmt(2 ** Q.length)} solutions is shorter.` : 'There is no other solution.']
     : used === need ? [b(`All dark in ${presses(used)}, the best possible! `), 'Tap the lamps for the next one.'] : [b(`All dark after ${presses(used)}. `), `Best possible: ${need}. Tap the lamps to try again.`];
-  const flip = q => { x ^= bit(q); lit ^= all(near(n, q)); used++; last = q; if (marks.delete(q)) around(q, k >> 1, put); if (!lit) { dark = 0; dusk = performance.now(); night(); }
+  const flip = q => { x ^= bit(q); lit ^= all(near(n, q)); used++; last = q; if (marks.delete(q)) around(q, k >> 1, put); if (!lit) { dark = 0; dusk = performance.now(); night(); if (!watched && used === need) level++; }
     if (reduced) { near(n, q).forEach(p => { now[p] = wants(p); shine(p, now[p] * 8); }); near(n, q).forEach(p => around(p, reach.r, put)); } else { near(n, q).slice(1).forEach(p => { late[p] = .09; }); sparks.push({ q, t: 0 }); } run(); };
   const mark = (list, st = 0, many = list.length > 1) => { const old = marks; marks = new Set(list); dots = many && size > 2; stage = st; pulse = 0; if (part) for (const q of [...old, ...marks]) if (q < N) around(q, k >> 1, put); run(); };
   const begin = (sol, words) => { auto = null; first = x = sol.x; need = sol.need; lit = flips(n, x); used = 0; watched = false; dark = -1; stars = []; const old = [...sky.keys()]; sky = new Map(); if (part) old.forEach(put); mark([]); title = words;
@@ -93,22 +95,27 @@ Toys.lights = (root, data, kit) => {
   const next = () => { const p = invent(n, Q, Math.min(level, known.hardest(n).need)); begin(p, [b('A new puzzle. '), `Best possible: ${presses(p.need)}.`]); }, again = () => begin({ x: first, need }, title);
   const hardest = () => { const h = known.hardest(n), name = `The hardest ${n} × ${n}`; begin({ x: h.press, need: h.need }, h.need === N ? [b(name + '. '), `Every single lamp has to be pressed: ${presses(N)}.`]
     : h.most > h.need ? [b(`${name} found so far: ${presses(h.need)}. `), `None can need more than ${h.most}.`] : [b(name + '. '), `Even a perfect player needs ${presses(h.need)}.`]); };
-  // first tap: one lamp of a shortest solution. Second tap: all of them. After that: other solutions, as many as you like.
-  const gain = q => near(n, q).reduce((v, p) => v + (wants(p) ? 1 : -1), 0), hint = button('Hint', () => { const best = shortest(n, x, Q);
+  // first tap: one lamp of a shortest solution. Second tap: all of them. After that: other solutions, as many as you like, if there are any.
+  const gain = q => near(n, q).reduce((v, p) => v + (wants(p) ? 1 : -1), 0), hint = button('Hint', () => { if (stage === 2 && !Q.length) return quit(); const best = shortest(n, x, Q);
     if (!stage) { mark([cells(best.x).reduce((a, q) => gain(q) > gain(a) ? q : a)], 1); tell('Press the lamp in the ', b('ring'), '. Or see the whole solution.'); }
-    else if (stage === 1) { mark(cells(best.x), 2); if (!Q.length) stage = 0; tell(b(Q.length ? 'The shortest solution: ' : 'The only solution: '), `press ${best.need === 1 ? 'this lamp' : `these ${best.need} lamps`}, in any order.`); }
+    else if (stage === 1) { mark(cells(best.x), 2); tell(b(Q.length ? 'The shortest solution: ' : 'The only solution: '), `press ${best.need === 1 ? 'this lamp' : `these ${best.need} lamps`}, in any order.`); }
     else { const c = 1 + Math.random() * (2 ** Q.length - 1) | 0, other = cells(Q.reduce((y, q, j) => c >> j & 1 ? y ^ q : y, best.x)); mark(other, 2); tell(b(`Another way: ${presses(other.length)}. `), `None of the ${fmt(2 ** Q.length)} ways has fewer than ${best.need}.`); } });
-  const watch = button('Watch it go out', () => { if (auto) return quit(); if (!lit) again(); const todo = marks.size > 1 ? [...marks].sort((a, b) => a - b) : cells(shortest(n, x, Q).x); watched = true; mark(todo, 2); stage = 0; auto = { todo, wait: 1, gap: reduced ? .7 : Math.min(.45, 13 / todo.length), many: reduced ? Math.ceil(todo.length / 18) : 1 }; tell(b('Watch: '), `${presses(todo.length)}, from top to bottom.`); run(); }, 'gold');
-  const pick = choice(SIZES.map(v => `${v}×${v}`), size, i => { size = i; n = SIZES[i]; N = n * n; Q = quiet(n); level = EASY[i]; auto = null; dark = -1; sparks = []; lit = 0n; marks = new Set(); now = new Float32Array(N); late = new Float32Array(N); board.redraw(); n === known.n ? hardest() : next(); });
+  const watch = button('Watch it go out', () => { if (auto) return quit(); if (!lit) again(); const todo = stage === 2 ? [...marks].sort((a, b) => a - b) : cells(shortest(n, x, Q).x); watched = true; mark(todo, 2); auto = { todo, wait: 1, gap: reduced ? .7 : Math.min(.45, 13 / todo.length), many: reduced ? Math.ceil(todo.length / 18) : 1 }; tell(b('Watch: '), `${presses(todo.length)}, from top to bottom.`); run(); }, 'gold');
+  const pick = choice(SIZES.map(v => `${v}×${v}`), size, i => { size = i; n = SIZES[i]; N = n * n; Q = quiet(n); level = EASY[i]; auto = null; dark = here = -1; sparks = []; lit = 0n; marks = new Set(); now = new Float32Array(N); late = new Float32Array(N); board.redraw(); n === known.n ? hardest() : next(); });
   // rows with fixed columns, so that no button moves when a label changes
   const row = (columns, e) => { e.style.cssText = `display:grid;gap:8px;grid-template-columns:${columns}`; [...e.children].forEach(c => { c.style.paddingInline = 0; }); return e; };
   pick.setAttribute('role', 'group'); pick.setAttribute('aria-label', 'Size of the board');
-  root.append(say, board.el, row('1.2fr 1.15fr 1fr', btns(button('New puzzle', next), button('Start again', again), hint)), row('repeat(5,1fr) 1.3fr', pick), row('1fr 1.35fr', btns(button('The hardest', hardest), watch)), el('p', { class: 'dim' }, 'The order of the presses does not matter, and pressing a lamp twice changes nothing.'));
+  root.append(say, board.el, row('1.2fr 1.15fr 1fr', btns(button('New puzzle', next), button('Start again', again), hint)), row('repeat(5,1fr) 1.3fr', pick), row('1fr 1.35fr', btns(button('The hardest', hardest), watch)), el('p', { class: 'dim' }, 'The order does not matter, and pressing a lamp twice changes nothing.'));
   for (const e of root.children) e.style.cssText += ';width:100%;max-width:34rem;margin-inline:auto';   // on a wide screen the board and its buttons still fit in one view
-  board.el.addEventListener('click', e => { if (auto) return quit(); if (!lit) { if (performance.now() - dusk < 700) return; if (watched || used > need) return again(); level++; return next(); }  // a double tap must not skip the stars
-    const [X, Y] = board.at(e), f = v => Math.max(0, Math.min(n - 1, Math.floor(((v * g.canvas.width / board.w - off) / s - m) / k))), q = f(Y) * n + f(X), many = marks.size > 1, had = marks.has(q);
-    if (!many) mark([]); flip(q); if (many && !had) mark([...marks, q], stage, true); tell(); });
-  board.redraw(); begin({ x: all([0, 4, 12, 20, 24]), need: 5 }, [b('Switch all the lamps off. '), 'Start with the one in the ring.']); mark([12]);
+  const press = q => { if (auto) return quit(); if (!lit) { if (performance.now() - dusk < 700) return; return watched || used > need ? again() : next(); }   // a double tap must not skip the stars
+    const extra = stage === 2 && !marks.has(q); if (stage < 2) mark([]); flip(q); if (extra) mark([...marks, q], 2, true);   // a press that is not in the shown solution has to be taken back, so it gets a mark
+    fresh && lit ? tell('1 press flips a lamp and the ones it is wired to. ', `Best possible: ${need}.`) : tell(); fresh = false; };
+  const point = q => { const old = here; here = q; if (part) for (const p of [old, q]) if (p >= 0) around(p, k >> 1, put); };
+  board.el.addEventListener('click', e => { const [X, Y] = board.at(e), f = v => Math.max(0, Math.min(n - 1, Math.floor(((v * g.canvas.width / board.w - off) / s - m) / k))); point(-1); press(f(Y) * n + f(X)); });
+  // on a computer: the arrow keys move a golden ring, Enter or the space bar presses the lamp in it
+  board.el.tabIndex = 0; board.el.addEventListener('keydown', e => { const d = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key], go = e.key === 'Enter' || e.key === ' '; if (!d && !go) return; e.preventDefault();
+    if (here < 0) point(N >> 1); else if (go) press(here); else { const r = (here / n | 0) + d[0], c = here % n + d[1]; if (r >= 0 && r < n && c >= 0 && c < n) point(r * n + c); } });
+  board.redraw(); begin({ x: all([0, 4, 12, 20, 24]), need: 5 }, [b('Switch all the lamps off. '), 'Best possible: 5 presses.']); mark([12]); tell(b('Switch all the lamps off. '), 'Start with the one in the ring.');
   return () => { rest(); board.stop(); };
 };
 
@@ -120,18 +127,24 @@ const limit = (n, { quiet: K, flag, block }) => { const type = Array(n * n).fill
   let sum = layer[0]; for (const v of layer.slice(1)) sum += v >> 1; if (!block) return sum;
   const words = Array.from({ length: 2 ** block }, (_, v) => inside.reduce((y, w, i) => ones(v & w) & 1 ? y | 1 << i : y, 0)); let far = 0; for (let y = 0; y < 2 ** inside.length; y++) { let d = 99; for (const w of words) d = Math.min(d, ones(y ^ w)); far = Math.max(far, d); } return sum + far; };
 
+// The counting loops are plain functions, because a phone runs those much faster than loops that stop to breathe.
+// the hardest puzzle among the solutions y = from ... to: each y is compared with the other solutions of the same puzzle, y plus a pattern of P
+const worstOf = (P, from, to) => { let most = 0; for (let y = from; y < to; y += P.length) { let w = 99; for (let j = 0; j < P.length; j++) { const o = ones(y ^ P[j]); if (o < w) w = o; } if (w > most) most = w; } return most; };
+// press the lamps `top` in the first row and repair every row from the one below it. The answer is what a row below the board would have to press: 0 means that `row` is a quiet pattern
+const chase = (n, top, row) => { const full = (1 << n) - 1; let a = 0, b = top; for (let r = 0; r < n; r++) { row[r] = b; const below = (a ^ b ^ b << 1 ^ b >> 1) & full; a = b; b = below; } return b; };
+// how many presses are left when the quiet pattern `row` is added to `press`; also counts for every lamp in how many quiet patterns it is
+const tally = (n, row, press, times) => { let w = 0; for (let r = 0; r < n; r++) { w += ones(row[r] ^ press[r]); for (let v = row[r]; v; v &= v - 1) times[r * n + 31 - Math.clz32(v & -v)]++; } return w; };
+
 Checks.lights = async (data, say, kit) => {
   const { fmt, wait } = kit, D = read(data), n = D.n, h = D.hardest(n), full = 2 ** n - 1; let clock = performance.now(); const breathe = async () => { if (performance.now() - clock > 40) { await wait(0); clock = performance.now(); } };
   // 1. Small boards from scratch. The quiet patterns already differ in their first few lamps, so every puzzle has exactly one solution y that leaves those lamps alone; compare it with all the others.
-  const worst = [], puzzles = []; let fine = true; for (let a = 1; a <= 5; a++) { const P = [0]; for (const q of quiet(a).map(Number)) P.push(...P.map(p => p ^ q)); const step = P.length; fine &&= new Set(P.map(p => p & step - 1)).size === step; let most = 0;
-    for (let y = 0, i = 0; y < 2 ** (a * a); y += step) { let w = 99; for (const p of P) { const o = ones(y ^ p); if (o < w) w = o; } if (w > most) most = w; if (!(++i & 65535)) await breathe(); } worst.push(most); puzzles.push(2 ** (a * a) / step); }
+  const worst = [], puzzles = []; let fine = true; for (let a = 1; a <= 5; a++) { const P = [0]; for (const q of quiet(a).map(Number)) P.push(...P.map(p => p ^ q)); const step = P.length, end = 2 ** (a * a), part = 2 ** 18; fine &&= new Set(P.map(p => p & step - 1)).size === step; let most = 0;
+    for (let y = 0; y < end; y += part) { most = Math.max(most, worstOf(P, y, Math.min(end, y + part))); await breathe(); } worst.push(most); puzzles.push(end / step); }
   await say(`Solved every puzzle on the small boards, ${fmt(puzzles[4])} of them on 5 by 5. The hardest need ${worst.slice(0, 4).join(', ')} and ${worst[4]} presses, as the encyclopedia says.`, fine && worst.every((v, i) => v === D.value(i + 1)));
   // 2. The big board: the stored puzzle, all quiet patterns, all solutions
   const lamps = cells(h.press).length; await say(`${n} by ${n}: pressing the ${lamps} stored lamps lights exactly the stored puzzle of ${cells(h.lamps).length} lamps.`, lamps === h.need && flips(n, h.press) === h.lamps);
-  const press = Array.from({ length: n }, (_, r) => Number(h.press >> BigInt(r * n) & BigInt(full))), row = Array(n), times = new Uint32Array(n * n); let patterns = 0, min = 1e9;
-  for (let top = 0; top <= full; top++) { let a = 0, b = top; for (let r = 0; r < n; r++) { row[r] = b; const below = (a ^ b ^ b << 1 ^ b >> 1) & full; a = b; b = below; }
-    if (!(top & 4095)) await breathe(); if (b) continue;   // a row below the board would have to be pressed as well: not a quiet pattern
-    let w = 0; for (let r = 0; r < n; r++) { w += ones(row[r] ^ press[r]); for (let v = row[r]; v; v &= v - 1) times[r * n + 31 - Math.clz32(v & -v)]++; } patterns++; if (w < min) min = w; }
+  const press = Int32Array.from({ length: n }, (_, r) => Number(h.press >> BigInt(r * n) & BigInt(full))), row = new Int32Array(n), times = new Uint32Array(n * n); let patterns = 0, min = 1e9;
+  for (let top = 0; top <= full; top++) { if (!(top & 4095)) await breathe(); if (chase(n, top, row)) continue; patterns++; min = Math.min(min, tally(n, row, press, times)); }
   await say(`Tried all ${fmt(full + 1)} ways to press the top row. Exactly ${fmt(patterns)} of them continue to a quiet pattern, so every puzzle that can be solved has ${fmt(patterns)} solutions.`, patterns === D.solutions);
   await say(`Counted all ${fmt(patterns)} solutions of the stored puzzle: the shortest takes ${min} presses.`, min === h.need);
   const half = times.filter(v => v * 2 === patterns).length, fixed = n * n - half, mean = half / 2 + fixed;

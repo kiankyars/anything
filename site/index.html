@@ -31,7 +31,7 @@
 <li><a href="#day-6"><canvas data-k="6" aria-hidden="true"></canvas><div><strong>Six geese a-laying</strong><span>From 193 tiles you can make exactly 31,155,460,401,652,963,717 different snowflakes.</span></div></a></li>
 <li><a href="#day-7"><canvas data-k="7" aria-hidden="true"></canvas><div><strong>Seven swans a-swimming</strong><span>Islands with a lake for every swan. For 11 and 47 lakes, one smallest island is unlike all others.</span></div></a></li>
 <li><a href="#day-8"><canvas data-k="8" aria-hidden="true"></canvas><div><strong>Eight maids a-milking</strong><span>The hardest puzzle you can set with 8 pints of milk takes 17 pours, and it needs exactly 8 jugs.</span></div></a></li>
-<li><a href="#day-9"><canvas data-k="9" aria-hidden="true"></canvas><div><strong>Nine ladies dancing</strong><span>Queens holding hands. On a full floor they always end up in one single ring.</span></div></a></li>
+<li><a href="#day-9"><canvas data-k="9" aria-hidden="true"></canvas><div><strong>Nine ladies dancing</strong><span>Queens holding hands. On every full floor up to 50 by 50 they end up in one single ring.</span></div></a></li>
 <li><a href="#day-10"><canvas data-k="10" aria-hidden="true"></canvas><div><strong>Ten lords a-leaping</strong><span>However long his legs, a lord needs a hall longer than 1 + 2 + 3 + … + 2<i>n</i> squares. Donald Knuth asked in 1994.</span></div></a></li>
 <li><a href="#day-11"><canvas data-k="11" aria-hidden="true"></canvas><div><strong>Eleven pipers piping</strong><span>The longest snake on an 11 by 11 wreath covers 77 squares. The encyclopedia says 73.</span></div></a></li>
 <li><a href="#day-12"><canvas data-k="12" aria-hidden="true"></canvas><div><strong>Twelve drummers drumming</strong><span>A round of 60 beats, shared by twelve drummers without a gap or a clash. There are 9664 ways.</span></div></a></li>
@@ -85,49 +85,51 @@
 <article class="day" id="day-2" data-key="02" hidden>
 <header class="band" style="--b:#235a85;--on:#fffaf5"><div class="wrap"><a class="back" href="#">All the presents</a>
 <div class="row"><canvas data-k="2" aria-hidden="true"></canvas><div><p class="when">On the second day of Christmas</p><h1 tabindex="-1">Two turtle doves</h1></div></div></div></header>
-<div class="text"><p class="lead">Secret Santa among couples. Every name goes into a hat and everybody pulls one. Nobody may pull themselves or their own partner, and no two people may simply swap presents. If that goes wrong anywhere, all the names go back into the hat.</p></div>
+<div class="text"><p class="lead">Secret Santa among couples. Every name goes into a hat and everybody pulls one. Nobody may pull themselves or their partner, and no two people may pull each other. If that goes wrong, all names go back into the hat.</p></div>
 <section class="toy" aria-label="Play"></section>
-<div class="fact"><div class="text"><p class="big">1 try in 15.2</p><p>is what four couples get, and nobody has worse luck. Not two couples, not two million, and no mix of couples and single guests either, as long as a fair draw exists at all.</p></div></div>
+<div class="fact"><div class="text"><p class="big">1 try in 15.2</p><p>is what four couples get. Every other party of couples and single guests is luckier, from two couples to two million, as long as a fair draw exists.</p></div></div>
 <div class="text">
 <h2>Bad luck has a limit</h2>
-<p>Two couples get a fair draw once in 12 tries, three couples once in 15, four couples once in 15.2. From there on, every extra couple makes it a little easier, for ever. A huge party needs 12.18 tries on average, because the chance of a fair draw settles at <i>e</i><sup>−5/2</sup>, about 8.2 percent.</p>
+<p>Two couples get a fair draw once in 12 tries, three couples once in 15, four once in 15.2. After that, every extra couple makes it a little easier, for ever. The chance settles at <i>e</i><sup>−5/2</sup>, about 8.2 percent, or one try in 12.18.</p>
 <h2>Where the 5/2 comes from</h2>
-<p>Picture a big party and one blind pull from the hat. On average, one person gets their own name, one gets their partner, and there is half a swap. That adds up to 5/2 accidents. When many small, almost unrelated accidents add up to 5/2 on average, the chance that none of them happens is <i>e</i><sup>−5/2</sup>.</p>
-<p>That is a rule of thumb. The proof counts every fair draw exactly, for any number of couples, and the four couples fall out of it.</p>
+<p>Picture a big party and one blind draw. On average, one person gets their own name, one gets their partner, and there is half a swap: 5/2 accidents. When rare, almost unrelated accidents add up to 5/2 on average, the chance that none happens is close to <i>e</i><sup>−5/2</sup>.</p>
+<h2>Why four</h2>
+<p>The proof builds each chance from the ones before: take the chance with one couple fewer, add two small extras, subtract a correction. For three and four couples the correction wins. From the fifth couple on it melts away, and the extras always win.</p>
 <h2>A question from Christmas 2018</h2>
-<p>In the Christmas week of 2018 Russell Webb added a close cousin of this game to the On-Line Encyclopedia of Integer Sequences, with a question: “Is there a way to compute the percentage of graphs satisfying the condition in the limit as n approaches infinity?” Eight years later it still stood there without an answer. The answer is <i>e</i><sup>−5/2</sup>.</p>
-<p>The entry thanks the seven other members of the gift group that gave Webb the idea. That makes eight people. If those eight were four couples, they had found the unluckiest party there is.</p>
+<p>At Christmas 2018 Russell Webb added a close cousin of this game to the On-Line Encyclopedia of Integer Sequences, and asked: “Is there a way to compute the percentage of graphs satisfying the condition in the limit as n approaches infinity?” Eight years later there was still no answer. It is <i>e</i><sup>−5/2</sup>.</p>
+<p>The entry thanks the seven other members of Webb’s gift group. If these eight were four couples, they had found the unluckiest number of couples there is.</p>
 <h2>The numbers</h2>
-<p class="terms">Fair draws for 2, 3, 4, … couples: 2, 48, 2652, 251328, 34213080, 6362490816, <b>1551337330704</b></p>
-<p class="small">A gold number is not in the encyclopedia as of 25 December 2026. The folder of this door has the first 200.</p>
+<p class="terms">Fair draws for 2, 3, 4, … couples: 2, 48, 2652, 251328, 34213080, 6362490816, <b>1551337330704</b>, <b>480482366593536</b></p>
+<p class="small">Gold numbers are not in the encyclopedia as of 25 December 2026.</p>
 <h2>How sure is this?</h2>
-<p>The exact count, the limit and the four couples are proved. The formula gives all the values that were known before, and a second program that uses no formula at all agrees with it up to 15 couples. No other mathematician has read the proof yet. That the limit is <i>e</i><sup>−5/2</sup> is an easy guess for anyone who knows this kind of problem; I found no proof of it, and no trace of the four couples, in print or online.</p>
-<p class="small">Sources: <a target="_blank" rel="noopener" href="https://oeis.org/A367537">A367537</a> and <a target="_blank" rel="noopener" href="https://oeis.org/A367538">A367538</a> by Jeremy Alm, <a target="_blank" rel="noopener" href="https://oeis.org/A322750">A322750</a> by Russell Webb. Without the swap rule the game is a classic: S. Penrice, “Derangements, permanents, and Christmas presents”, American Mathematical Monthly, 1991.</p>
+<p>The count, the limit and the four couples are proved, but no mathematician has read the proof yet. A second program without any formula agrees up to 15 couples. The limit is an easy guess for experts, and the fractions printed next to Webb’s question already dip at four couples. I found no proof of either.</p>
+<p class="small">Sources: <a target="_blank" rel="noopener" href="https://oeis.org/A367537">A367537</a> and <a target="_blank" rel="noopener" href="https://oeis.org/A367538">A367538</a> (Jeremy Alm), <a target="_blank" rel="noopener" href="https://oeis.org/A322750">A322750</a> (Russell Webb). Without the swap rule it is a classic: S. Penrice, “Derangements, permanents, and Christmas presents”, 1991.</p>
 </div>
-<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Counts all fair draws for small parties from scratch and compares them with the formula.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
+<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Tries every possible draw for up to 5 couples, counts 6 to 9 couples a second way, goes on step by step to two million couples, mixes in single guests, and tests the hat itself.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
 <nav class="turn" aria-label="Other presents"><a href="#day-1">Before<b>A partridge in a pear tree</b></a><a href="#day-3">Next<b>Three French hens</b></a></nav>
 </article>
 
 <article class="day" id="day-3" data-key="03" hidden>
 <header class="band" style="--b:#14614a;--on:#fffaf5"><div class="wrap"><a class="back" href="#">All the presents</a>
 <div class="row"><canvas data-k="3" aria-hidden="true"></canvas><div><p class="when">On the third day of Christmas</p><h1 tabindex="-1">Three French hens</h1></div></div></div></header>
-<div class="text"><p class="lead">There is a quick test for prime numbers that almost never fails. The numbers that fool it are called Poulet numbers, after Paul Poulet, a Belgian who hunted them in the 1920s. And <i>poulet</i> is French for chicken. So what can three French hens do together?</p></div>
+<div class="text"><p class="lead">There is a quick test for prime numbers that almost never fails. The numbers that fool it are called Poulet numbers, after Paul Poulet, a Belgian who hunted them in the 1920s. And <i>poulet</i> is French for chicken. So what can three French hens do together? Walk them along the perch below, then switch it to Multiplying.</p></div>
 <section class="toy" aria-label="Play"></section>
-<div class="fact"><div class="text"><p class="big">7,834,968,050 trios</p><p>of hens stand in a row where each is 1093 times the one before. Not roughly that many, and not endlessly many. The first trio is 3277, 3,581,761 and 3,914,864,773. The last hen of the biggest trio has 321 digits.</p></div></div>
+<div class="fact"><div class="text"><p class="big">7,834,968,050 trios</p><p>of hens in which each hen is 1093 times the one before. Not roughly that many, and not endlessly many. The smallest trio is 3277, 3,581,761 and 3,914,864,773. The last hen of the largest trio has 321 digits.</p></div></div>
 <div class="text">
 <h2>The test they fool</h2>
-<p>Take a number <i>n</i> and work out 2<sup><i>n</i></sup> − 2. If <i>n</i> is prime, it always divides the result. So does 341, the first hen, although 341 is 11 × 31. Hens are rare. Below a million million there are 37,607,912,018 primes and only 101,629 hens.</p>
+<p>Take an odd number <i>n</i> and work out 2<sup><i>n</i></sup> − 2. If <i>n</i> is prime, it always divides the result. So does 341, the first hen, although 341 is 11 × 31. Hens are rare. Below a million million there are 37,607,912,018 primes and only 101,629 hens.</p>
 <h2>Why 1093?</h2>
-<p>The last hen of such a trio can be divided by 1093 twice. A hen allows that only for a very rare kind of prime, named after Arthur Wieferich. Two are known, 1093 and 3511. They were found in 1913 and 1922, and there is no third below 6,700,000,000,000,000.</p>
+<p>The last hen of such a trio can be divided by 1093 twice. A hen can be divided twice by a prime only if it is a very rare kind of prime, named after Arthur Wieferich. Two are known, 1093 and 3511. They were found in 1913 and 1922, and there is no third below 6,700,000,000,000,000. Trios with 3511 exist too, but counting them all needs ten huge numbers that nobody has proved prime yet.</p>
 <h2>Why the list ends</h2>
-<p>Every prime inside the first hen of a trio must divide one single number, 2<sup>1092</sup> − 1. That number has 329 digits and exactly 45 prime factors. So all the trios are built from one small box of bricks, and a computer can count the ways to combine them.</p>
-<h2>Three hens at equal steps</h2>
-<p>The primes 3, 5, 7 come one after the other at equal steps. Do three hens ever do that? Below a million million they never do. The closest call is 7,808,593, 7,814,401 and 7,820,201, with steps of 5808 and 5800.</p>
+<p>Every prime inside the first hen of a trio must divide one single number, 2<sup>1092</sup> − 1. That number has 329 digits and exactly 45 different prime factors. So all the trios are built from one small box of bricks, and a computer can count the ways to combine them.</p>
+<h2>Equal steps: not yet seen</h2>
+<p>The primes 3, 5, 7 come one after the other at equal steps. Do three hens in a row ever do that? Below a million million they never do. The closest call is 7,808,593, 7,814,401 and 7,820,201, with steps of 5808 and 5800. With other hens in between it does happen: 561, 2465 and 4369 are 1904 apart.</p>
 <h2>How sure is this?</h2>
-<p>The number of trios comes from a short proof and a count that was done in two different ways. All 45 factors are proved to be prime. The statement about equal steps rests on Richard Pinch’s published list of hens; I tested every number on it. Andrzej Rotkiewicz wrote about rows of such numbers as early as 1964. I could not read that paper, so the first step of the proof may well be his. The count itself I found nowhere.</p>
-<p class="small">Sources: the hens are <a target="_blank" rel="noopener" href="https://oeis.org/A001567">A001567</a> in the On-Line Encyclopedia of Integer Sequences, with the list by Richard Pinch. The search for Wieferich primes: F. Dorais and D. Klyve, 2011.</p>
+<p>The number of trios comes from a short proof and a count that was done in two different ways. All 45 factors are proved to be prime. As a test, I searched the published list of hens: it holds exactly the 142 trios below a million million that the proof predicts. The statement about equal steps rests on that list, by Richard Pinch. I tested every number on it, and my own program rebuilt it up to 100,000,000,000.</p>
+<p>Andrzej Rotkiewicz wrote about rows of such numbers as early as 1964. I could not read that paper, so the first step of the proof may well be his. As of 25 December 2026 neither the count nor the result about equal steps is in the On-Line Encyclopedia of Integer Sequences, and I found no earlier publication.</p>
+<p class="small">Sources: the hens are <a target="_blank" rel="noopener" href="https://oeis.org/A001567">A001567</a> in the encyclopedia, with the list by Richard Pinch. A. Rotkiewicz, Acta Arithmetica 10 (1964). The search for Wieferich primes: F. Dorais and D. Klyve, 2011. The factors of 2<sup>1092</sup> − 1: factordb.com.</p>
 </div>
-<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Counts the 7,834,968,050 trios again, and tests small hens one by one.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
+<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Finds every hen below 10,000,000 from scratch and looks there for trios and equal steps. Then it checks the certificate behind the 7,834,968,050 trios step by step, counts them again and tests the largest trio.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
 <nav class="turn" aria-label="Other presents"><a href="#day-2">Before<b>Two turtle doves</b></a><a href="#day-4">Next<b>Four calling birds</b></a></nav>
 </article>
 
@@ -255,7 +257,7 @@
 <div class="row"><canvas data-k="9" aria-hidden="true"></canvas><div><p class="when">On the ninth day of Christmas</p><h1 tabindex="-1">Nine ladies dancing</h1></div></div></div></header>
 <div class="text"><p class="lead">In German and in French, the chess queen is called the lady. So here is a dance floor for ladies. Each one looks along her row, her column and her diagonals, and holds hands with the first lady she sees. Everybody must hold exactly two hands. On a floor of 9 by 9 there is room for 16 ladies, and not for one more.</p></div>
 <section class="toy" aria-label="Play"></section>
-<div class="fact"><div class="text"><p class="big">Always one single ring</p><p>Nobody told them to. Two or three small rings would be fine as well. But when the floor is as full as it can be, all the ladies end up in one big ring. That holds for every floor from 4 by 4 to 25 by 25.</p></div></div>
+<div class="fact"><div class="text"><p class="big">Always one single ring</p><p>Nobody told them to. Two or three small rings would be fine as well. But when the floor is as full as it can be, all the ladies end up in one big ring. That holds for every floor from 3 by 3 to 50 by 50.</p></div></div>
 <div class="text">
 <h2>A row of coin flips</h2>
 <p>The number of full dances looks wild: 5, 2, 15, 3, 37, 5, 83, 9, 177, 17, 367. Until now it had been found by long searches. But there is a recipe that writes down every one of them, and most of it is coin flips.</p>
@@ -265,7 +267,7 @@
 <p class="terms">Sides 7, 8, 9, …: 5, 2, 15, 3, 37, 5, 83, 9, 177, 17, 367, <b>33</b>, <b>749</b>, <b>65</b>, <b>1515</b>, <b>129</b>, <b>3049</b>, <b>257</b>, <b>6119</b></p>
 <p class="small">Turned and mirrored dances count as one. The gold numbers are not in the encyclopedia as of 25 December 2026.</p>
 <h2>How sure is this?</h2>
-<p>It is proved that the recipe works on every floor, however large, that its dances are all different, and that each is one ring. That the recipe misses nothing was checked by complete search up to 25 by 25. Beyond that I expect it, but I cannot prove it yet.</p>
+<p>It is proved that the recipe works on every floor, however large, that its dances are all different, and that each is one ring. That the recipe misses nothing was checked by complete search, with two programs up to 27 by 27 and with one up to 50 by 50. Beyond that I expect it, but I cannot prove it yet.</p>
 <p class="small">Sources: <a target="_blank" rel="noopener" href="https://oeis.org/A051568">A051568</a>, which stops at 17 by 17. The puzzle is in Martin Gardner’s <i>The Last Recreations</i> and goes back to Peter Hayes, 1992.</p>
 </div>
 <section class="check"><div class="text"><h3>Check it here</h3><p class="small">Looks at every dance on this page, finds all dances on small floors by search, and compares them with the recipe.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>

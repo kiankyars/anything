@@ -55,15 +55,17 @@ const layout = (w, H, n) => {
   const hearts = Array.from({ length: n }, (_, k) => {                                                                // as close to the middle of the couple as it can sit without touching a bird or a name
     const p = seats[2 * k], q = seats[2 * k + 1], x = (p.x + q.x) / 2, y = (p.y + q.y) / 2 - f * .5; let best = [x, y], least = 1e9;
     for (let i = -11; i <= 11; i++) for (let j = -11; j <= 11; j++) { const X = x + i * u, Y = y + j * u, inside = i * (x - cx) + j * (y - cy) < -1, d = Math.hypot(i, j) + (inside ? 5 : 0);
-      if (d < least && X > 1.6 * u && X < w - 1.6 * u && Y > 1.3 * u && !seats.some(s => touches(s, X, Y))) { least = d; best = [X, Y]; } }
+      if (d < least && X > 1.6 * u && X < w - 1.6 * u && Y > 1.3 * u && Y < H - 1.3 * u - 6 && !seats.some(s => touches(s, X, Y))) { least = d; best = [X, Y]; } }
     return best;
   });
   return { w, H, n, u, f, bw, bh, cx, cy, seats, hearts };
 };
+// Every dove has one thread going out and one coming in, a little apart: the one that bends more to the right starts on the right. 1 = the thread going out does.
+const sides = (lay, s) => s.map((to, a) => { const q = lay.seats[a], bend = o => (o.x - q.x) * -q.ey + (o.y - q.y) * q.ex; return bend(lay.seats[to]) >= bend(lay.seats[s.indexOf(a)]) ? 1 : -1; });
 // a running stitch from giver a to receiver b that swings round the hat: short threads, the last two are the arrow head
-const sew = (lay, a, b) => {
-  const { seats, cx, cy, u, H } = lay, P = seats[a], Q = seats[b], gap = Math.max(3, u * .9), big = Math.max(1, u / 3.6), side = (q, o) => (Math.sign((o.x - q.x) * -q.ey + (o.y - q.y) * q.ex) || 1) * gap;
-  const i = a === b ? 7 * big : side(P, Q), j = a === b ? -i : side(Q, P), p0 = [P.px - P.ey * i, P.py + P.ex * i], p3 = [Q.px - Q.ey * j, Q.py + Q.ex * j], c = a === b ? 44 * big : b === (a ^ 1) ? 40 * big : clamp(Math.hypot(P.x - Q.x, P.y - Q.y) * .42, 16, 200);
+const sew = (lay, a, b, side) => {
+  const { seats, cx, cy, u, H } = lay, P = seats[a], Q = seats[b], gap = Math.max(3, u * .9), big = Math.max(1, u / 3.6);
+  const i = a === b ? 7 * big : side[a] * gap, j = a === b ? -i : -side[b] * gap, p0 = [P.px - P.ey * i, P.py + P.ex * i], p3 = [Q.px - Q.ey * j, Q.py + Q.ex * j], c = a === b ? 44 * big : b === (a ^ 1) ? 40 * big : clamp(Math.hypot(P.x - Q.x, P.y - Q.y) * .42, 16, 200);
   const c1 = [p0[0] + P.ex * c, p0[1] + P.ey * c], c2 = [p3[0] + Q.ex * c, p3[1] + Q.ey * c];
   if (a === b) { const v = 30 * big; c1[0] -= P.ey * v; c1[1] += P.ex * v; c2[0] += P.ey * v; c2[1] -= P.ex * v; }
   else { const dx = p3[0] - p0[0], dy = p3[1] - p0[1], l = Math.hypot(dx, dy) || 1, ox = -dy / l, oy = dx / l, [mx, my] = [cx, cy].map((o, k) => (p0[k] + 3 * c1[k] + 3 * c2[k] + p3[k]) / 8 - o), d = mx * ox + my * oy, r = H * .13;
@@ -92,7 +94,7 @@ Toys['02'] = (root, data, kit) => {
   /* ---------- the picture ---------- */
   const write = (g, t, x, y, size, colour, align = 'center', edge = false) => { g.font = `700 ${size}px ${FONT}`; g.textAlign = align; if (edge) { g.strokeStyle = C.felt; g.lineWidth = 5; g.strokeText(t, x, y); } g.fillStyle = colour; g.fillText(t, x, y); };
   const thread = (g, arrow, part, colour, width) => { const m = Math.round(arrow.threads.length * part); if (!m) return; g.beginPath(); for (const [p, q] of arrow.threads.slice(0, m)) { g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); } g.lineWidth = width; g.strokeStyle = colour; g.stroke(); };
-  const place = () => { if (!ring.w) return; const H = ring.h - 66; if (lay?.w !== ring.w || lay.H !== H || lay.n !== n) lay = layout(ring.w, H, n); arrows = s ? s.map((to, a) => sew(lay, a, to)) : [];
+  const place = () => { if (!ring.w) return; const H = ring.h - 66; if (lay?.w !== ring.w || lay.H !== H || lay.n !== n) lay = layout(ring.w, H, n); const side = s && sides(lay, s); arrows = s ? s.map((to, a) => sew(lay, a, to, side)) : [];
     wrong = bad ? (bad[0] === 1 ? [bad[1]] : [bad[1], bad[2]]) : []; crosses = []; const { u, cx, cy } = lay, z = Math.min(u, 5), v = Math.max(5, u * 1.3), mid = bad?.[0] > 1 ? .36 : .5;
     for (const a of wrong) {                                                                                         // cross out the wrong arrows near the middle, but clear of the hat, its number and each other
       const spots = Array.from({ length: 41 }, (_, i) => arrows[a].at(mid + (i % 2 ? -1 : 1) * Math.ceil(i / 2) * .02));
@@ -152,11 +154,11 @@ Toys['02'] = (root, data, kit) => {
     while (more > 0) { const k = reduced ? more : Math.min(more, Math.max(80, more / 40 | 0)); let fair = 0; for (let i = 0; i < k; i++) { const h = shuffle(2 * n); if (!faults(h, mate, rules).length) { fair++; last = h; } }
       add(k, fair); more -= k; label = fmt(seen()[0]); wake(200); await frame(); if (me !== turn) return; }
     calm(); label = ''; show(last); if (!last) return never(); const [h, f] = seen(), off = Math.abs(h / f / odds() - 1);
-    tell(b(off < .01 ? 'Right on the mark. ' : off < .03 ? 'Very close. ' : 'Not far off. '), `Counting says 1 in ${odds().toFixed(1)}. `, n === unluckiest() ? 'No number of couples has worse luck.' : 'Which number of couples has the worst luck?');
+    tell(b(off < .01 ? 'Right on the mark. ' : off < .03 ? 'Very close. ' : 'Not far off. '), n === unluckiest() ? 'No number of couples has worse luck.' : 'Which number of couples has the worst luck?');
   };
-  const fresh = hello => {
+  const fresh = (hello, before) => {                                                                                   // before: how many tries the party took that was here until now
     calm(); label = ''; let h = null; if (count()) do h = shuffle(2 * n); while (faults(h, couples(n), rules).length); show(h);
-    if (hello) tell('Five couples drew names for presents. This draw was fair. Will the next one be?'); else if (!h) never(); else tell(`Of ${fmt(fact(2 * n))} possible draws `, b(fmt(count())), ' are fair.', n === unluckiest() ? ' The unluckiest number of couples there is.' : '');
+    if (hello) tell('Five couples drew names for presents. This draw was fair. Will the next one be?'); else if (!h) never(); else tell(`Of ${fmt(fact(2 * n))} possible draws `, b(fmt(count())), ' are fair.', n === unluckiest() ? ' No number of couples has worse luck.' : !before || n > 8 ? '' : odds() > before ? ' Worse luck.' : ' Better luck.');
   };
   const choose = a => { chosen = a; born = -1e9; if (a >= 0) { hop = { k: a >> 1, t: now() }; wake(900); tell(b(NAMES[a]), ' gives to ', b(NAMES[s[a]]), ` and gets a present from ${NAMES[s.indexOf(a)]}.`); } else tell('Tap a dove to follow its gifts.'); ring.redraw(); };
   ring.el.addEventListener('click', e => {
@@ -194,7 +196,7 @@ Toys['02'] = (root, data, kit) => {
   const card = el('div', { style: 'display:grid;gap:12px;justify-items:center;text-align:center;padding:26px 14px;background:' + C.deep });
   const bar = el('div', { class: 'btns' }), small = el('p', { class: 'dim' }), slim = x => { x.style.paddingInline = '12px'; return x; };
   const drawIt = slim(button('Draw', draw, 'gold')); drawIt.style.minWidth = '66px';
-  const size = stepper('Couples', [2, 3, 4, 5, 6, 7, 8, 9, 10], 3, v => { n = v; mode === 'play' ? fresh() : (calm(), drawForm()); });
+  const size = stepper('Couples', [2, 3, 4, 5, 6, 7, 8, 9, 10], 3, v => { const before = odds(); n = v; mode === 'play' ? fresh(false, before) : (calm(), drawForm()); });
   const LAW = ['Nobody draws themselves or their partner.', 'No two people draw each other.', 'No couple gives both gifts to one couple.'], law = el('p', { class: 'dim' });
   const drawLaw = () => law.replaceChildren(...LAW.map((t, i) => el('span', { style: `display:block;color:${i < rules ? C.white : C.dim}` }, `${i + 1}. ${t}`)));
   const ruleBtns = choice(['1 rule', '2 rules', '3 rules'], 1, i => { rules = i + 1; drawLaw(); if (mode === 'play') fresh(); else calm(); }); ruleBtns.querySelectorAll('button').forEach(slim); ruleBtns.prepend(el('span', {}, 'Fair with'));
@@ -216,6 +218,13 @@ Toys['02'] = (root, data, kit) => {
 };
 
 /* ---------- the check ---------- */
+// Go through every possible draw of one party, judged by the same lines of code that judge the draws in the game: [all, fair with two rules, fair with three rules].
+const tryAll = async (mate, breathe) => {
+  const N = mate.length, s = mate.map((_, a) => a), swap = (i, j) => { const t = s[i]; s[i] = s[j]; s[j] = t; }; let all = 0, two = 0, three = 0;
+  const go = k => { if (k === N) { all++; const f = faults(s, mate, 3); if (!f.length) three++; if (f.every(x => x[0] === 3)) two++; return; } for (let i = k; i < N; i++) { swap(k, i); go(k + 1); swap(k, i); } };
+  for (let i = 0; i < N; i++) { swap(0, i); for (let j = 1; j < N; j++) { swap(1, j); go(2); swap(1, j); await breathe(); } swap(0, i); }
+  return [all, two, three];
+};
 // Another way to count, couple by couple. Every couple gives two presents and gets two. Go through all patterns of "which couple gives to which"; couples that have not
 // been met yet are interchangeable, so one of them stands for all. Then count the ways to share out the jobs inside the couples without a swap.
 const byCouples = async (n, breathe) => {
@@ -245,33 +254,64 @@ const STEPS = [[[[0, 1, -4], [1, 2, -4], [1, 1, 2], [2, 2, 8]], [[1, 2, 4], [1, 
 const climb = ([forE, forA, mix], top) => { const e = [1n], a = [1n], add = (terms, list, n) => terms.reduce((t, [i, k, c]) => { if (i > n) return t; let v = BigInt(c) * list[n - i]; for (let j = 0; j < k; j++) v *= BigInt(n - j); return t + v; }, 0n);
   for (let n = 0; n < top; n++) { e.push(add(forE, e, n)); a.push(add(forA, a, n + 1) + add(mix, e, n + 1)); } return a; };
 
+// The same rule for the chance itself, in plain decimals, as far as you like: p[n & 15] is the chance for n couples. (The helper list can stay out: after 60 couples its share is below 1 in 10^70.)
+const onward = async (terms, p, from, to, breathe) => {
+  const [I, K, C] = [0, 1, 2].map(j => terms.map(t => t[j])), f = [1], d = [1]; let up = true;
+  for (let n = from + 1; n <= to; n++) {
+    for (let k = 1; k < 9; k++) { f[k] = f[k - 1] * (n - k + 1); d[k] = d[k - 1] * (2 * n - 2 * k + 2) * (2 * n - 2 * k + 1); }
+    let v = 0; for (let j = 0; j < I.length; j++) v += C[j] * f[K[j]] / d[I[j]] * p[n - I[j] & 15];
+    if (v <= p[n - 1 & 15]) up = false; p[n & 15] = v; if (n % 20000 === 0) await breathe();
+  }
+  return [p[to & 15], up];                                                                                           // the chance at the end, and whether every extra couple helped
+};
+// One more guest who comes alone, two rules: how many fair draws for n couples and s single guests, for all parties up to a size. The new guest slips into an arrow or joins a ring of three.
+const guests = (fair, people) => {
+  const a = Array.from({ length: (people >> 1) + 1 }, (_, n) => [n ? fair.get(n)?.[0] ?? 0n : 1n]), at = (n, s) => a[n]?.[s] ?? 0n;
+  for (let N = 0; N < people; N++) for (let n = 0; 2 * n <= N; n++) { const s = N - 2 * n, x = BigInt(n), y = BigInt(s);
+    a[n][s + 1] = (x + y) * at(n, s) + y * (y - 1n) * at(n, s - 2) + 4n * x * y * at(n - 1, s) + 4n * x * (x - 1n) * at(n - 2, s + 2) + x * at(n - 1, s + 2); }
+  return a;
+};
+
 Checks['02'] = async (data, say, kit) => {
-  const { fmt, wait } = kit, { fair, huge, worst } = read(data), top = Math.max(...fair.keys()), all = Array.from({ length: top }, (_, i) => i + 1), oneIn = (n, k) => { const c = fair.get(n)?.[k]; return c ? Number(fact(2 * n) * 10n ** 9n / c) / 1e9 : Infinity; };
+  const { fmt, wait } = kit, { fair, mixed, huge, worst } = read(data), top = Math.max(...fair.keys()), all = Array.from({ length: top }, (_, i) => i + 1), chance = (n, k) => Number((fair.get(n)?.[k] ?? 0n) * 10n ** 20n / fact(2 * n)) / 1e20;
   let last = performance.now(); const breathe = async () => { if (performance.now() - last > 40) { await wait(0); last = performance.now(); } };
   // the seven numbers of each kind that were known before: OEIS A367537 and A367538, Jeremy F. Alm, 2023
   const OLD = [[0, 2, 48, 2652, 251328, 34213080, 6362490816], [0, 0, 32, 1200, 126720, 17862400, 3403153920]];
-  await say(`The list holds the ${OLD[0].length + OLD[1].length} numbers known before (OEIS A367537 and A367538, 2023), unchanged.`, OLD.every((o, k) => o.every((v, i) => fair.get(i + 1)?.[k] === BigInt(v))));
+  const old = OLD.every((o, k) => o.every((v, i) => fair.get(i + 1)?.[k] === BigInt(v))), agree = ok => ok ? 'The list says the same.' : 'The list says something else.', row = (list, j) => list.map(f => fmt(f[j])).join(', ').replace(/, (?=[\d,]+$)/, ' and ');
+  await say(`Behind this door is a list: the number of fair draws for 1 to ${top} couples, with two rules and with three. It ${old ? 'holds' : 'does not hold'} the ${OLD[0].length + OLD[1].length} numbers that were known before (OEIS A367537 and A367538).`, old);
 
-  // every single hat for 2 to 5 couples, judged by the same lines of code that judge the hats in the game
-  const found = []; let hats = 0;
-  for (let n = 2; n <= 5; n++) { const s = couples(n).map((_, i) => i), mate = couples(n), c = [0n, 0n]; let two = 0, three = 0; const swap = (i, j) => { const t = s[i]; s[i] = s[j]; s[j] = t; };
-    const go = k => { if (k === 2 * n) { hats++; const f = faults(s, mate, 3); if (!f.length) three++; if (f.every(x => x[0] === 3)) two++; return; } for (let i = k; i < 2 * n; i++) { swap(k, i); go(k + 1); swap(k, i); } };
-    for (let i = 0; i < 2 * n; i++) { swap(0, i); for (let j = 1; j < 2 * n; j++) { swap(1, j); go(2); swap(1, j); await breathe(); } swap(0, i); } found.push([n, two, three]); }
-  await say(`Tried every possible hat for 2, 3, 4 and 5 couples, ${fmt(hats)} in all. Fair with two rules: ${found.map(f => fmt(f[1])).join(', ')}. With three: ${found.map(f => fmt(f[2])).join(', ')}. The list says the same.`, found.every(([n, a, b]) => fair.get(n)?.[0] === BigInt(a) && fair.get(n)[1] === BigInt(b)));
+  // every single draw for 2 to 5 couples
+  const found = []; for (let n = 2; n <= 5; n++) found.push([n, ...await tryAll(couples(n), breathe)]);
+  const same = found.every(([n, , a, b]) => fair.get(n)?.[0] === BigInt(a) && fair.get(n)[1] === BigInt(b));
+  await say(`Tried every possible draw for 2, 3, 4 and 5 couples, ${fmt(found.reduce((t, f) => t + f[1], 0))} in all. Fair with two rules: ${row(found, 2)}. With three: ${row(found, 3)}. ${agree(same)}`, same);
 
   // the first numbers beyond the old lists, counted in another way
   for (const n of [6, 7, 8, 9]) { const [a, b, p] = await byCouples(n, breathe), ok = fair.get(n)?.[0] === BigInt(a) && fair.get(n)[1] === BigInt(b);
-    if (n > 7 || !ok) await say(`${n} couples, ${n > 7 ? 'not in the old lists' : 'an old number'}: counted another way, first which couple gives to which (${fmt(p)} patterns), then who does it. ${fmt(a)} fair hats with two rules, ${fmt(b)} with three.${ok ? ' The list agrees.' : ' The list says something else.'}`, ok); }
+    if (n > 7 || !ok) await say(`${n > 7 ? `A new number, ${n} couples` : `${n} couples`}, counted a second way: first which couple gives to which (${fmt(p)} patterns), then who does it. Fair with two rules: ${fmt(a)}. With three: ${fmt(b)}. ${agree(ok)}`, ok); }
 
-  const again = STEPS.map(t => climb(t, top)); await wait(0);
-  await say(`All ${2 * top} numbers, up to ${top} couples, worked out once more with the step-by-step rule. The longest has ${String(again[0][top]).length} digits.`, all.every(n => [0, 1].every(k => fair.get(n)?.[k] === again[k][n])));
-  const luck = k => all.every(n => n < 3 || n === worst || oneIn(n, k) < oneIn(worst, k)) && all.every(n => n <= worst || oneIn(n, k) < oneIn(n - 1, k));
-  await say(`Of all parties of 3 to ${top} couples, ${worst} couples is the unluckiest: 1 hat in ${oneIn(worst, 0).toFixed(1)} is fair, or 1 in ${oneIn(worst, 1).toFixed(1)} with three rules. After that every extra couple helps. At ${top} couples it is 1 in ${oneIn(top, 0).toFixed(2)} and 1 in ${oneIn(top, 1).toFixed(2)}.`, luck(0) && luck(1) && [0, 1].every(k => oneIn(top, k) > huge[k + 1]));
+  // the step-by-step rule, exactly up to the end of the list and in decimals far beyond
+  const again = STEPS.map(t => climb(t, top)), steps = all.every(n => [0, 1].every(k => fair.get(n)?.[k] === again[k][n])); await wait(0);
+  await say(`Worked out all ${2 * top} numbers up to ${top} couples once more, step by step, each from the ones before. The longest has ${String(again[0][top]).length} digits. ${agree(steps)}`, steps);
+  const far = 2000000, end = []; for (const k of [0, 1]) { const p = []; for (let n = top - 15; n <= top; n++) p[n & 15] = chance(n, k); end.push(await onward(STEPS[k][1], p, top, far, breathe)); }
+  const luck = k => all.every(n => n === worst || !fair.get(n)?.[k] || chance(n, k) > chance(worst, k)) && all.every(n => n <= worst || chance(n, k) > chance(n - 1, k)) && end[k][1];
+  await say(`The same steps go on in decimals, to ${fmt(far)} couples. No number of couples has worse luck than ${worst}: 1 try in ${(1 / chance(worst, 0)).toFixed(2)}, or 1 in ${(1 / chance(worst, 1)).toFixed(2)} with three rules. From there on every extra couple helped.`, luck(0) && luck(1));
+  // By the rule, couple number n adds less than 3/12 (three rules: 8/20) divided by (2n-1)(2n-3) to the chance. All couples after the last one together add less than `rest`.
+  const rest = [1.5 / 12, 4 / 20].map(c => c / (2 * far - 1)), high = k => 1 / end[k][0], low = k => 1 / (end[k][0] + rest[k]);
+  await say(`At the end it is 1 try in ${high(0).toFixed(5)}, and all the couples still to come cannot push it below ${low(0).toFixed(5)}. The limit from the proof, ${Math.exp(2.5).toFixed(6)}, lies in between. With three rules the limit ${Math.exp(3).toFixed(6)} lies between ${high(1).toFixed(5)} and ${low(1).toFixed(5)}.`,
+    [Math.exp(2.5), Math.exp(3)].every((x, k) => low(k) < x && x < high(k) && Math.abs(huge[k + 1] / x - 1) < 1e-9));
+
+  // couples together with guests who come alone
+  const size = 100, a = guests(fair, size), w = [2 * worst, fair.get(worst)]; let small = true, tried = 0, parties = 0, none = true;
+  for (let N = 3; N <= 8; N++) for (let n = 0; 2 * n <= N; n++) { const s = N - 2 * n, [t, two, three] = await tryAll(Array.from({ length: N }, (_, i) => i < 2 * n ? i ^ 1 : -1), breathe), row = mixed.find(r => r[0] === n && r[1] === s); tried += t;
+    if (BigInt(two) !== a[n][s] || (s && !(row?.[2] === BigInt(two) && row[3] === BigInt(three)))) small = false; }
+  const table = mixed.every(([n, s, two]) => two === a[n][s]);
+  a.forEach((line, n) => line.forEach((v, s) => { if (!n && !s) return; parties++; if (v && (n !== worst || s) && v * fact(w[0]) <= w[1][0] * fact(2 * n + s)) none = false; }));
+  await say(`Couples and single guests: tried every possible draw for every mix of 3 to 8 people, ${fmt(tried)} in all, then counted the fair draws for all ${fmt(parties)} mixes of up to ${size} people by adding one guest at a time. Where a fair draw exists, no mix has worse luck than ${worst} couples.`, small && table && none);
 
   // is the hat in the game itself honest? every fair draw should turn up about equally often
-  const mate = couples(3), box = new Map(), each = 500, kinds = found[1][1]; for (let i = 0; i < each * kinds; i++) { let h; do h = shuffle(6); while (faults(h, mate, 2).length); const k = h.join(); box.set(k, (box.get(k) || 0) + 1); if (i % 500 === 0) await breathe(); }
+  const mate = couples(3), box = new Map(), each = 500, kinds = found[1][2]; for (let i = 0; i < each * kinds; i++) { let h; do h = shuffle(6); while (faults(h, mate, 2).length); const k = h.join(); box.set(k, (box.get(k) || 0) + 1); if (i % 500 === 0) await breathe(); }
   const v = [...box.values()], odd = v.reduce((t, x) => t + (x - each) ** 2 / each, 0);                                // chi-square: about `kinds` when all is well
-  await say(`Drew ${fmt(each * kinds)} fair hats for 3 couples with the hat of this game. All ${kinds} possible draws turned up, each between ${Math.min(...v)} and ${Math.max(...v)} times, with ${each} expected. The hat plays fair.`, box.size === kinds && odd < kinds + 6 * Math.sqrt(2 * kinds));
-  await say(`Not checked here: that the rule holds for every size of party, and that the luck settles at exactly 1 in ${huge[1].toFixed(2)} and 1 in ${huge[2].toFixed(2)} as parties keep growing. That needs a proof, and it is written out in the notes to this door.`);
+  await say(`The hat of this game made ${fmt(each * kinds)} fair draws for 3 couples. All ${kinds} possible ones turned up, each between ${Math.min(...v)} and ${Math.max(...v)} times, with ${each} expected. It plays fair.`, box.size === kinds && odd < kinds + 6 * Math.sqrt(2 * kinds));
+  await say('Not checked here: that the step to one more couple and the step to one more guest are right for parties of every size. That needs a proof, and it is written out in the notes to this door.');
 };
 }

@@ -95,8 +95,8 @@ const search = async (n, wait) => {
 Checks['09'] = async (data, say, kit) => {
   const { fmt, wait } = kit; let ok = true, looked = 0;
   const stored = { ...data.boards, 9: data.nine, ...data.big_examples };
-  for (const n of Object.keys(stored).map(Number)) { const forms = new Set(); for (const d of stored[n]) { const Q = squares(n, d); looked++; ok &&= legal(n, Q) === d.rings.length && (n < 4 || d.rings.length === 1); forms.add(turned(n, Q)); } ok &&= forms.size === stored[n].length; }
-  await say(`Looked at all ${looked} stored dances: every lady holds exactly two hands, every floor is full, and from 4 by 4 on it is always one ring.`, ok);
+  for (const n of Object.keys(stored).map(Number)) { const forms = new Set(); for (const d of stored[n]) { const Q = squares(n, d); looked++; ok &&= legal(n, Q) === 1 && d.rings.length === 1; forms.add(turned(n, Q)); } ok &&= forms.size === stored[n].length; }
+  await say(`Looked at all ${looked} stored dances: every lady holds exactly two hands, every floor is full, and it is always one single ring.`, ok);
   const same = (a, b) => a.size === b.size && [...a].every(x => b.has(x)), counts = Object.fromEntries(data.counts.map(c => [c.n, c.different]));
   for (const n of [3, 4, 5, 6, 7, 8, 9]) { const found = await search(n, wait), given = new Set(dances(data, n).map(d => turned(n, d.given || place(n, d))));
     await say(`${n} by ${n}: a complete search finds ${found.size} full ${found.size === 1 ? 'dance' : 'dances'}, ${SMALL.includes(n) ? 'as stored' : 'and the recipe gives the same'}.`, same(found, given) && found.size === counts[n]); }
@@ -104,6 +104,7 @@ Checks['09'] = async (data, say, kit) => {
   for (let n = 5; n <= 25; n++) if (!SMALL.includes(n)) { const list = recipe(n), forms = new Set(); for (const d of list) { const Q = place(n, d); fine &&= legal(n, Q) === 1; forms.add(turned(n, Q)); made++; if (performance.now() - clock > 40) { await wait(0); clock = performance.now(); } }
     fine &&= forms.size === list.length && list.length === formula(n) && counts[n] === list.length; }
   await say(`Made all ${fmt(made)} dances of the recipe up to 25 by 25: all correct, all different, each one single ring, and as many as the formula says.`, fine);
-  await say('Not checked here: that the recipe misses nothing between 10 by 10 and 25 by 25. That took complete searches on a larger computer.');
+  const top = data.exhaustively_checked_to, two = data.found_by_two_programs_to;
+  await say(`Not checked here: that the recipe misses nothing from 10 by 10 on. Complete searches on a larger computer showed that up to ${top} by ${top}${two < top ? `, with two programs up to ${two} by ${two}` : ''}.`);
 };
 }

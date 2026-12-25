@@ -47,14 +47,14 @@ def closed_tour(n, N, word, start=(0, 0), stop=None):
     return (x, y) == (stop or start) and len(word) == M * N - (1 if stop else 0)
 
 
-# ---------------------------------------------------------------- 2. why narrower boards fail
+# ---------------------------------------------------------------- 2. why shorter halls fail
 def blocked(n, N):
-    """the widths ruled out by counting: up to 1+2+..+2n, and from 2n(n+1)+1 up to 1+2+..+(2n+1)"""
+    """the lengths N ruled out by counting: up to 1+2+..+2n, and from 2n(n+1)+1 up to 1+2+..+(2n+1)"""
     return N <= n * (2 * n + 1) or 2 * n * (n + 1) < N <= (n + 1) * (2 * n + 1)
 
 
 def hosts_and_guests(n, N):
-    """The two sets of columns from the proof in README.md, for every blocked width N."""
+    """The two sets of columns from the proof in README.md, for every blocked length N."""
     r, s, k = n, n + 1, 1
     while N > 2 * s * k + k:
         k += 1
@@ -291,11 +291,11 @@ def main():
     ok = all(closed_tour(n, N, w) for n, (N, w) in tours.items())
     report(ok, "closed tours: %d boards, n = %d..%d, every square visited once (largest %d x %d = %d squares)"
            % (len(tours), min(tours), top, 2 * top + 1, tours[top][0], (2 * top + 1) * tours[top][0]))
-    report(all(tours[n][0] == N for n, N in known.items()), "tour widths for n = 1..11 equal the known OEIS values "
+    report(all(tours[n][0] == N for n, N in known.items()), "hall lengths for n = 1..11 equal the known OEIS values "
            + ",".join(str(tours[n][0]) for n in sorted(known)))
     new = [n for n in tours if n > 11]
     report(sorted(tours) == list(range(1, top + 1)) and all(tours[n][0] == bound(n) for n in tours if n >= 7),
-           "for n = 7..%d the tour width is the smallest even number above n(2n+1)" % top)
+           "for n = 7..%d the hall length is the smallest even number above n(2n+1)" % top)
 
     report(all(brute_count(n, d) == 2 * d for n in range(1, top + 1) for d in (n, n + 1)),
            "two columns d = n or n+1 apart are joined by exactly 2d leaps (counted, n <= %d)" % top)
@@ -309,7 +309,7 @@ def main():
                 ok &= all(0 <= y < N for y in H | G) and surplus(n, N, H, G, lambda d: 2 * d) > 0
                 checked += 1
         top_checked = n
-    report(ok and top_checked >= min(top, 12), "forbidden widths: hosts outnumber seats on all %d boards with N <= n(2n+1)"
+    report(ok and top_checked >= min(top, 12), "forbidden lengths: hosts outnumber seats in all %d halls of length N <= n(2n+1)"
            " or 2n(n+1) < N <= (n+1)(2n+1), n = 1..%d" % (checked, top_checked))
 
     small = {1: [2, 4, 6, 8], 2: [12, 14, 18], 4: [38, 40]}
@@ -325,8 +325,8 @@ def main():
         n = int(k)
         some = ", ".join(map(str, info["lengths_that_work_below"]))
         report(complete_answer(n, info, proof["tile"][k], proof["tour"][k], proof["rings"][k]),
-               "complete answer %2d wide: closed tours exactly for length %s%d and every longer even length"
-               % (2 * n + 1, some + " and " if some else "", info["every_even_length_from"]))
+               "complete answer %2d wide: closed tours exactly for length %severy even length from %d on"
+               % (2 * n + 1, some + ", and " if some else "", info["every_even_length_from"]))
 
     print("new values:", ", ".join("a(%d)=%d" % (n, tours[n][0]) for n in sorted(new)))
     print("%.1f s of computing, %.1f s on the clock" % (CPU(), time.time() - T0))

@@ -1,19 +1,16 @@
 // Three French hens: Poulet numbers sit on a perch at their true places. Walk along three at a time: are the two gaps ever equal?
 {
 // ---- data: everything this toy reads from data.json passes through read(), so a new layout is a change here only ----
-const big = v => typeof v === 'bigint' ? v : /\^/.test(v) ? String(v).split('^').map(BigInt).reduce((a, b) => a ** b) : BigInt(String(v).replace(/\D/g, '') || 0);
 const read = d => {
-  const c = d?.consecutive ?? {}, g = d?.geometric ?? {}, r1 = g.ratio1093 ?? {}, r3 = g.ratio3511 ?? {};
-  const trio = t => { const h = Array.isArray(t) ? t : t?.triple ?? t?.hens; return Array.isArray(h) && h.length > 2 ? { hens: h.slice(0, 3).map(big), at: t?.index ?? null } : null; };
-  const sort = x => x.sort((x, y) => x.hens[0] < y.hens[0] ? -1 : 1), list = x => sort([].concat(x ?? []).map(trio).filter(Boolean));   // anything unexpected is left out
-  const geo = (r, u) => [].concat(r.w_up_to_1e12 ?? []).map(w => { const a = big(w); return { hens: [a, a * u, a * u * u], u }; });
-  return { even: [],                          // evenly spaced neighbours: this layout has none to list (balanced_triples is 0)
-    near: list(c.closest_calls),              // close calls: neighbouring hens whose two gaps almost agree
-    limit: c.checked_below ? big(c.checked_below) : 0n, count: c.poulet_numbers ?? null,   // every hen below `limit` was looked at...
-    none: c.balanced_triples === 0 && !!c.checked_below,                                   // ...and no three neighbours there sit evenly
-    geo: sort([...geo(r1, 1093n), ...geo(r3, 3511n)]),   // trios w, uw, u²w of hens with u = 1093 or 3511 and w below 10^12
-    total: r1.total ?? null, digits: r1.largest_c_digits ?? null,   // how many trios w, 1093w, 1093²w exist, and the digits of the largest
-    fac: r1['factorisation_2^1092-1'] ?? null };  // the prime factors of 2^1092 - 1, for the check
+  const c = d.consecutive, g = d.geometric, r1 = g.ratio1093, r3 = g.ratio3511;
+  const geo = (r, u) => r.w_up_to_1e12.map(w => { const a = BigInt(w); return { hens: [a, a * u, a * u * u], u }; });
+  return {
+    near: c.closest_calls.map(t => ({ hens: t.triple.map(BigInt), off: t.mismatch })),   // close calls: three hens in a row whose two gaps almost agree
+    limit: BigInt(c.checked_below), count: c.poulet_numbers, none: c.balanced_triples === 0,   // all hens below `limit` were looked at, and no three in a row sit evenly
+    geo: [...geo(r1, 1093n), ...geo(r3, 3511n)].sort((x, y) => x.hens[0] < y.hens[0] ? -1 : 1),   // trios w, uw, u²w of hens with u = 1093 or 3511 and w below 10^12
+    total: r1.total, digits: r1.largest_c_digits, largest: BigInt(r1.largest_w),   // how many trios w, 1093w, 1093²w exist; the largest w
+    counts: d['poulet_count_below_10^k'],                                          // how many hens lie below 10^k (OEIS A055550)
+    fac: r1['factorisation_2^1092-1'].map(([p, e]) => [BigInt(p), e]), orders: r1.orders, certs: g.pocklington_certificates };   // for the check
 };
 // ---- all 750 Poulet numbers below 10,000,000 (OEIS A001567; its b-file is R. G. E. Pinch's list): half of each gap, in base 36 ----
 const LIST = '4q 32 16 6e 3x 4r 2g 1z 5t 3a 1o 6c ai 4o 1 4b au fu iu 52 28 5z ir 4i a0 ks d2 3 39 73 gx 1u c0 rs 8 h3 16d 58 x4 1dq au ao 7c 2o 6 la ow 5e 1qy gc 8o fr 1hl yi bo 10u 10a u8 19k 17 r7 h2 fc 2u 136 1ug oq 9o 20i 128 4m pc og fe 2u uf 3h 154 2r6 1dc z6 2bk 11s 250 ot 157 1f0 g 8w 2ji 4oi lt 195 1d6 a4 1h4 2w wg 2u0 1ki 27w 2di 5m 280 p0 10 31u 104 pw 1iy 13i 6q 1k0 d6 10c 1c0 k0 1uc 32w 3es 12c 8w 1g7 l0 2ez la 26f 46 1ei 1r z6 sk la y0 dc 1p4 1o5 1x 7vi 1d6 22c 3ka gq 2h0 d0 2kk 3pc 3lg 7yt 18j 223 11x xc 3c0 4v9 fr 1bs 397 33s 209 20 13g 21 2od 206 4xl 1rx 1zq ts fi 1fe 2m 760 g8 bd 4op 1nk 186 776 1bw 2tg 4a0 46 242 r4 25e ca 5xi 2xc 22w 28s 15u 3no 2jo 1yo 2eq 19e i2 ci 2i0 q y 1sc y3 2sl ch 17j 1pu 8m0 bi 410 5k u 2mg 3no 18l er bu uw 12g 3l0 4hf 2n 6my 59i 6se 2q4 2da 2me 96 136 25i 20i 50 7ui ri qx 8c3 6ny 4t 6tr 6h0 a26 2io 5ho 2pi 4oq tg 1mc l9 3h9 6oi l3 5x bk 3yy 3gk 3ma 5o 3r9 c3 47u xu 116 776 1r0 2k0 pu 1l6 2pf 239 46c 9j6 ju 4wk f7k 1zq ae 8v8 kt 68f 3il 1of 7ch 2w1 9au 2i 66o 7x6 18x 9h 8ap 5bo 2yq 6fp tx i9 yu 37i 40 24 4w0 1qc 1m8 2mi 2nu 5l o9 4bi 370 m9 133 50 82 13g 4n3 7qf 3s0 1vu 9dy 2s8 1tc 8zc dge 4m4 820 366 4e0 1vk 414 3d0 720 b2c 2zc q2 1i2 455 b3 1jc 2gu xu 7i 6ii 7e0 63c 1uc 479 fr 8 b54 c60 6si 2ii g0 3qx 1m9 a8u gcs 1lw 1du 1ji 4h6 4xa 3k 2ui 508 318 x2 70s 3w 12w 25s 42o 109 896 2rd 7m8 80 b00 xk 1tm 5xc 1mg ri 398 1yn 3od 55c 8wu ej0 a3y 22s 5hg el 87f ccq 1fc 4ks 1qo zi 19g 5tg 14m 28i pd2 2e4 2gu kh 3d7 qc 832 4m 83o dac 5uu 11i 96i 1k jx 3k1 6gi 2lr 4va 1rh 55f 6dl f7i 52i qg 6rk 3mi 4m6 7ec 1ii 3n9 8sc a5 3u7 ct1 azk 3do ku 5i0 6gf 1m3 8f9 3jf 82u 7m6 5zc 22e eda lc 3w9 vci 7h0 l9 322 6oy 2wg 1p4 67 9gn 57s 5zc 2io dp5 q8v 1bo 9mi ge 51y 94q jom 350 5n0 i9i 7ma 3k8 370 5xo dki 59i r20 51i 1yc 7vr izr 7d0 3m0 4gc 4xc btc 1bo 3tu 5u9 1hf jdo vu bc ae8 2os 80i 7oy bow l8r 7tl 9si ao q0 35o gwf io3 28z 48v 8ho s0 3lq 8h2 ccw hoi e1c 7pi 4xu 5uo 3ei 2ui kp0 equ 8bc 2xi arr j3 1mc 8i 37o 6q0 3f0 210 359 69 1sc k9z 3hf cf3 5s7 1bi 3n0 1x0 htc e1q me 5pk 9pk 60 zg 4fi 2ci lvi 26r 109 52i 4ti a6i fqw ivw 8yk 80k 4s4 9h9 2yj 78 diu 1y6 5xw 2c4 3pg 5o2 5u0 3j0 cpi f6c 3ro k00 9i0 2zc ez6 kwx 555 i2d ixl 8i 370 jb0 8oc 21o od6 1p9 511 1rk 7du 9di 24o 8ys 5c4 304 j0 co 30 2ea 4vs 8y4 c3o 1gi 7z3 6ef 6ui 728 xu1 p0i u8x 418 17y ago slu c6 5ww bma 35r iv9 1gc awi 6yu 9xr fez 1co 6ra 3 9yl 3io 3jo 8ss 1gw8 bm0 370 6hw d4 9zo 5fx 8po 40l 46 15ku r6 4oi 9o a9c 2fe kw4 19o ami 16c6 71f 741 bx8 m6 d4q gws 1v0 28o 28k oid 16zr 6ti 8y2 21s yo jwr f39 160 o giu b9i 8hi 30o fq0 fzl hp 71k 5nc 2gc 8lw 1kv sel rs0 1526 23u 1v3 27x o5i 8i 290 mr 6wf pui 75c rr6 57n 46p p46 5h8 c34 vq 2fa 3xq 2jq 2d2 1ni 44r 8gf 9qu 4si upa dr iyq rrx 9x3 q7r fx2 59g fa0 br6 1co 5l0 1b6 109 1cr 8ci 9u0 kpe c8m 1z6 hbc gba 72e b2c aku 6yk 4fg t1f';
@@ -52,7 +49,7 @@ Toys['03'] = (root, data, kit) => {
   const gaps3 = (a, b, c) => [Number(b - a), Number(c - b)], closeness = ([g1, g2]) => Math.min(g1, g2) / Math.max(g1, g2);
   // trios of our own list that come nearer to even than every trio before them
   const records = []; let evenOwn = 0; for (let i = 0, best = 0; i <= last; i++) { const r = closeness(gaps3(H[i], H[i + 1], H[i + 2])); if (r === 1) evenOwn++; if (r > best) { best = r; records.push(i); } }
-  const far = D.near.filter(t => t.hens[0] > H[last + 2]), even = D.even[0];
+  const far = D.near.filter(t => t.hens[0] > H[last + 2]);
   // the walk: slowly through the first trios, quickly to trio 40, then from one near miss to the next, then the close calls in the data
   // (a near miss of our own becomes a stop only when it is at least 1.5 times closer than the last stop, or the closest of all)
   const gapsOf = v => v.t ? gaps3(...v.t.hens) : gaps3(H[v.i], H[v.i + 1], H[v.i + 2]), plan = []; let got = 1 / (1 - closeness(gapsOf({ i: 39 })));
@@ -60,11 +57,10 @@ Toys['03'] = (root, data, kit) => {
   const more = records.filter(i => i > 39);
   more.forEach((i, j) => { const r = 1 / (1 - closeness(gapsOf({ i }))); if (r >= 1.5 * got || j === more.length - 1) { got = r; plan.push({ v: { i }, kind: 'drop', dur: 900, rest: 1300 }); } });
   for (const t of far) plan.push({ v: { t }, kind: 'drop', dur: 900, rest: 1300 });
-  if (even) plan.push({ v: { t: even, even: true }, kind: 'drop', dur: 1200, rest: 0 });
 
   let view = { i: 0 }, anim = null, party = 0, hop = 0, bob = null, dirty = true, run = 0, job = 0, tune = false, mode = 0;   // mode 0: the perch counts by adding, 1: by multiplying
   const say = el('p', { class: 'say', 'aria-live': 'polite' }), out = el('p', { 'aria-live': 'polite' });
-  const big3 = Math.max(...[...D.even, ...far, ...D.geo].map(t => String(t.hens[2]).length), 0) > 15, rows = big3 ? 3 : 2;
+  const big3 = Math.max(...[...far, ...D.geo].map(t => String(t.hens[2]).length), 0) > 15, rows = big3 ? 3 : 2;
   const lg = x => { const t = String(x); return t.length + Math.log10(Number('0.' + t.slice(0, 15))); };   // log10 of a big whole number
   const stitch = w => Math.max(3, Math.min(7, Math.round(w / 72))), top = rows * 17 + 6;
   // what a view looks like at rest: which birds, the window of the number line, and the two gaps (or none)
@@ -73,7 +69,7 @@ Toys['03'] = (root, data, kit) => {
     if (v.lone != null) return { birds: [{ v: v.lone, coat: 3, egg: v.egg }], base: v.lone, lo: -1, hi: 1, gaps: null, verdict: v.verdict };
     if (v.mine != null) { const b = v.birds; return { birds: b.map(x => x === v.mine ? { v: x, coat: 3, egg: v.egg } : { v: x, coat: H.indexOf(x) % 3 }), base: b[0], lo: 0, hi: Number(b[b.length - 1] - b[0]), gaps: null, verdict: v.verdict }; }
     const b = v.t ? v.t.hens : H.slice(v.i, v.i + 3), k = v.t ? 0 : v.i;
-    return { birds: b.map((x, j) => ({ v: x, coat: x === v.gold ? 3 : (k + j) % 3, row: v.t ? j % 2 : (k + j) % 2 })), base: b[0], lo: 0, hi: Number(b[2] - b[0]), gaps: gaps3(...b), even: !!v.even };
+    return { birds: b.map((x, j) => ({ v: x, coat: x === v.gold ? 3 : (k + j) % 3, row: v.t ? j % 2 : (k + j) % 2 })), base: b[0], lo: 0, hi: Number(b[2] - b[0]), gaps: gaps3(...b), even: false };
   };
   const ease = t => t * t * (3 - 2 * t), mix = (a, b, t) => a + (b - a) * t;
   const frame = () => {            // the birds as they are this very moment
@@ -134,7 +130,7 @@ Toys['03'] = (root, data, kit) => {
     const v = view; if (v.mine != null || v.lone != null) return; sing();
     if (v.g != null) { const t = D.geo[v.g], [a, b, c] = t.hens.map(fmt); say.replaceChildren(el('b', {}, 'Evenly spaced, by multiplying! '), `${a} × ${t.u} = ${b}, and × ${t.u} again = ${c}.`,
       v.g === 0 && D.total ? ` There are exactly ${fmt(D.total)} trios like this with ${t.u}${D.digits ? `; the biggest has ${D.digits} digits` : ''}.` : ''); return; }
-    const [g1, g2] = poseOf(v).gaps, diff = Math.abs(g1 - g2), no = v.t ? v.t.at : v.i + 1, rec = v.t ? !v.even : records.includes(v.i) && v.i > 0;
+    const [g1, g2] = poseOf(v).gaps, diff = Math.abs(g1 - g2), no = v.t ? 0 : v.i + 1, rec = v.t ? true : records.includes(v.i) && v.i > 0;
     const lead = no ? `Trio ${fmt(no)}: gaps ` : 'Gaps ';
     say.replaceChildren(...(g1 === g2 ? [el('b', {}, 'Evenly spaced!'), ` ${lead}${fmt(g1)} and ${fmt(g2)}.`]
       : [`${lead}${fmt(g1)} and ${fmt(g2)}, `, rec ? el('b', {}, `off by only ${fmt(diff)}`) : `off by ${fmt(diff)}`, rec ? ` out of ${fmt(Math.max(g1, g2))}. ${v.t ? 'A close call.' : 'Closest yet!'}` : '.']));
@@ -154,9 +150,8 @@ Toys['03'] = (root, data, kit) => {
     const best = D.near.map(t => [Math.abs(Number(t.hens[2] - 2n * t.hens[1] + t.hens[0])), t.hens[0], t]).sort((x, y) => x[0] - y[0])[0];   // the data's closest call
     if (D.none && best && view.t !== best[2]) { const k = H.indexOf(best[1]); await move(k >= 0 && k <= last ? { i: k } : { t: best[2] }, 'drop', 900); if (my !== run) return; }   // fly back to it
     stop();
-    if (view.even) { party = reduced ? 0 : now(); say.append(` The first three neighbouring hens that sit evenly${D.limit ? `, found by searching all hens below ${fmt(D.limit)}` : ''}.`); }
-    else if (D.none) say.replaceChildren(el('b', {}, 'Never evenly spaced'), ` below ${fmt(D.limit)}${D.count ? ` (all ${fmt(D.count)} hens checked)` : ''}.${best ? ` Closest call: off by ${fmt(best[0])}, at ${fmt(best[1])}.` : ''}`, D.geo.length ? el('b', {}, ' Now try Multiplying.') : '');
-    else if (!evenOwn) say.append(' No three neighbours below 10,000,000 sit evenly.');   // computed above from our own list
+    if (D.none) say.replaceChildren(el('b', {}, 'Never evenly spaced'), ` below ${fmt(D.limit)} (all ${fmt(D.count)} hens checked).${best ? ` Closest call: off by ${fmt(best[0])}, at ${fmt(best[1])}.` : ''}`, el('b', {}, ' Now try Multiplying.'));
+    else if (!evenOwn) say.append(' No three hens in a row below 10,000,000 sit evenly.');   // computed above from our own list
   };
 
   const cheer = () => { if (mode) party = reduced ? 0 : now(); };
@@ -180,7 +175,7 @@ Toys['03'] = (root, data, kit) => {
     const n = BigInt(raw), two = el('span', {}, '2', el('sup', {}, fmt(n)), ' − 2');
     if (n < 2n) { out.replaceChildren(`${n} is too small to be prime or a hen. Try a bigger number.`); return; }
     const fools = pow(2n, n, n) === 2n % n, prime = isPrime(n), k = n <= H[last + 2] ? H.findIndex(x => x >= n) : -1;
-    // show it on the perch: a gold hen, or an egg between its two neighbouring hens
+    // show it on the perch: a gold hen, or an egg between the two hens on either side
     const egg = fools && n & 1n && !prime ? null : prime ? 'prime' : 'plain', verdict = prime ? 'Prime' : !fools ? 'Not a hen' : n & 1n ? 'A hen!' : 'A rooster!';
     if (k < 0) await move({ lone: n, egg, verdict }, 'drop', 700);
     else if (H[k] === n) await move({ i: Math.max(0, Math.min(last, k - 1)), gold: n }, 'drop', 700);
@@ -207,7 +202,7 @@ Toys['03'] = (root, data, kit) => {
   });
   const tuneBtn = button('Sound', () => { tune = !tune; tuneBtn.setAttribute('aria-pressed', tune); sing(); }, 'alt'); tuneBtn.setAttribute('aria-pressed', 'false');
   // the twist: on a perch that counts by multiplying, the trios w, 1093w, 1093²w sit perfectly evenly
-  const DIM = [['A hen is a number n that is not prime but still divides 2', el('sup', {}, 'n'), ' − 2, as every prime does. The blue and orange lines are the two gaps, and the bars compare them. Tap or drag the perch to walk. Sound plucks the two gaps like strings.'],
+  const DIM = [['A hen is an odd number n that is not prime but still divides 2', el('sup', {}, 'n'), ' − 2, as every prime does. The blue and orange lines are the two gaps, and the bars compare them. Tap or drag the perch to walk. Sound plucks the two gaps like strings.'],
     ['On this perch a step to the right multiplies instead of adding. So the bars compare how many times bigger each hen is than the one before. Tap Next for more trios.']];
   const dim = el('p', { class: 'dim' }, ...DIM[0]);
   const setMode = (i, quiet) => { stop(); mode = i; modeRow.set(i); dim.replaceChildren(...DIM[i]); if (!quiet) { out.replaceChildren(); move(i ? { g: 0 } : { i: 0 }, 'drop', 800).then(cheer); } };
@@ -215,19 +210,20 @@ Toys['03'] = (root, data, kit) => {
   root.append(say, pic.el, btns(walkBtn, button('Back', () => step(-1), 'alt'), button('Next', () => step(1), 'alt'), tuneBtn), modeRow,
     el('div', { style: 'display:grid;gap:8px' }, el('label', { for: 'hen03' }, 'Is your number a hen?'), el('div', { class: 'btns', style: 'flex-wrap:nowrap' }, box, button('Test it', test))), out,
     dim);
-  say.replaceChildren(`Gaps ${gaps3(H[0], H[1], H[2]).join(' and ')}: not even. Will three neighbouring hens ever sit evenly spaced? `, el('b', {}, 'Tap Walk.'));
+  say.replaceChildren(`Gaps ${gaps3(H[0], H[1], H[2]).join(' and ')}: not even. Will three hens in a row ever sit evenly spaced? `, el('b', {}, 'Tap Walk.'));
   document.fonts?.ready.then(() => { dirty = true; });
   return () => { run++; job++; tune = false; anim = null; clearInterval(idle); stopLoop(); pic.stop(); };
 };
 
 Checks['03'] = async (data, say, kit) => {
-  const D = read(data), wait = kit.wait; let t = performance.now();
+  const D = read(data), F = kit.fmt, wait = kit.wait; let t = performance.now();
   const breathe = async () => { if (performance.now() - t > 40) { await wait(0); t = performance.now(); } };
   const pw = n => { let r = 1, b = 2, e = n - 1; while (e) { if (e & 1) r = r * b % n; b = b * b % n; e = Math.floor(e / 2); } return r; };   // 2^(n-1) mod n, exact below 9·10^7
+  const passes = n => pow(2n, n - 1n, n) === 1n, same = (x, y) => x.join() === y.join(), first = x => x.slice(0, 3).map(F).join(', ');
   // 1. the plain way, a few lines anyone can follow: every odd number below 100,000 that is not prime but passes the test
   const prime = n => { for (let p = 3; p * p <= n; p += 2) if (n % p === 0) return false; return true; }, slow = [];
   for (let n = 3; n < 1e5; n += 2) { if (pw(n) === 1 && !prime(n)) slow.push(n); if (n % 2048 === 1) await breathe(); }
-  await say(`Testing every odd number below 100,000 one by one finds ${slow.length} hens (${slow.slice(0, 5).join(', ')}, …), the same as the toy's list.`, slow.join() === HENS.filter(h => h < 1e5).join());
+  await say(`Testing every odd number below 100,000 one by one finds ${slow.length} hens: ${first(slow)}, …`, same(slow, HENS.filter(h => h < 1e5)));
   // 2. a quicker sieve up to 10,000,000. Write a hen as n = q·m with q its largest prime factor. Because q is prime,
   //    2^(n-1) leaves the same remainder as 2^(m-1) when divided by q, so 2^(m-1) must leave 1. Only those few n get the full test.
   const N = 1e7, M = Math.floor(N / 3), topf = new Uint16Array(M + 1), comp = new Uint8Array(M + 1);   // topf[m] = largest prime factor of m (65535 if larger)
@@ -237,42 +233,58 @@ Checks['03'] = async (data, say, kit) => {
     for (let m = 3, y = 4 % q; m * q < N; m += 2, y = y * 4 % q) if (y === 1 && topf[m] <= q && pw(q * m) === 1) found.push(q * m);
     if (!(q & 4095)) await breathe(); }
   found.sort((a, b) => a - b);
-  // 750 hens below 10^7: OEIS A055550 (counts of Poulet numbers below powers of ten), a value known for decades
-  await say(`A quicker sieve finds every hen below 10,000,000: ${found.length} of them (the known count is 750), exactly the ${HENS.length} hens the toy walks along.`, found.length === 750 && found.join() === HENS.join());
-  // 3. walk along them: are three neighbours ever evenly spaced, and which trio comes closest?
-  let evenHere = 0, best = 0, bi = 0;
-  for (let i = 0; i + 2 < found.length; i++) { const g1 = found[i + 1] - found[i], g2 = found[i + 2] - found[i + 1], r = Math.min(g1, g2) / Math.max(g1, g2); if (g1 === g2) evenHere++; if (r > best) { best = r; bi = i; } }
-  const [a, b, c] = found.slice(bi, bi + 3), claimed = D.even.filter(t => t.hens[2] < BigInt(N)).length;
-  await say(`Among them, ${evenHere ? evenHere + ' trios of neighbours are' : 'no three neighbours are'} evenly spaced${claimed !== evenHere ? ', but the data says otherwise' : D.even.length || D.limit ? ', as the data says' : ''}. Closest: ${Kit.fmt(a)}, ${Kit.fmt(b)}, ${Kit.fmt(c)}, gaps ${Kit.fmt(b - a)} and ${Kit.fmt(c - b)}.`, claimed === evenHere);
-  // 4. the certificates in the data: every hen is taken apart into primes here, and put through the test again
-  const hen = async n => { const fs = await factor(n, wait), ok = fs.length > 1 && fs.reduce((x, y) => x * y, 1n) === n && fs.every(isPrime) && pow(2n, n - 1n, n) === 1n;
-    return [ok, `${fmt(n)} = ${product(fs)}${ok ? '' : fs.length < 2 ? ' (prime, so not a hen)' : ' (fails the test, so not a hen)'}`]; };
-  for (const t of D.even) { const [x, y, z] = t.hens, r = [await hen(x), await hen(y), await hen(z)], ok = r.every(q => q[0]) && x < y && y - x === z - y;
-    await say(`${r.map(q => q[1]).join('; ')}. ${r.every(q => q[0]) ? 'Each is not prime and passes the test' : 'So this is not a trio of hens'}; the gaps are ${fmt(y - x)} and ${fmt(z - y)}${y - x === z - y ? '' : ', not equal'}.`, ok); }
-  if (!D.even.length) await say(D.none ? `The data says that no three neighbouring hens below ${fmt(D.limit)} are evenly spaced.` : 'The data holds no evenly spaced trio yet.');
-  if (D.near.length) { const bad = [], pos = new Map(found.map((n, i) => [n, i])); let local = 0;
-    for (const t of D.near) { for (const n of t.hens) { const r = await hen(n); if (!r[0]) bad.push(r[1]); }
-      const [x, y, z] = t.hens; if (!(x < y && y < z) || y - x === z - y) bad.push(t.hens.map(fmt).join(', ') + ' (not a close call)');
-      if (z < BigInt(N)) { local++; const i = pos.get(Number(x)); if (i == null || found[i + 1] !== Number(y) || found[i + 2] !== Number(z)) bad.push(fmt(x) + ' (not three neighbours)'); } }
-    await say(`The ${D.near.length} close call${D.near.length > 1 ? 's' : ''} in the data: ${bad.length ? 'trouble with ' + bad.join('; ') : `all ${3 * D.near.length} numbers are hens (factored and tested here), no trio is evenly spaced, and the ${local} below 10,000,000 are true neighbours in the list above`}.`, !bad.length); }
-  // 5. the headline: trios w, 1093w, 1093²w (and 3511) in which all three are hens
-  if (D.geo.length) { const bad = [];
-    for (const t of D.geo) { const [a, b, c] = t.hens, ok = a > 1n && b === a * t.u && c === b * t.u && !isPrime(a) && [a, b, c].every(n => pow(2n, n - 1n, n) === 1n); if (!ok) bad.push(fmt(a)); await breathe(); }
-    const s0 = D.geo[0].hens.map(fmt).join(', ');
-    await say(`All ${D.geo.length} trios w, uw, u²w in the data (w below 10¹², u = 1093 or 3511): each number passes the test and none is prime${bad.length ? `, except for w = ${bad.join(', ')}` : ''}. The smallest: ${s0}.`, !bad.length); }
-  // 6. the count of all trios w, 1093w, 1093²w, redone from the prime factors of 2^1092 - 1 in the data. The rule (see the notes): w is a product
-  //    of at least two different primes q of 2^1092 - 1, not 1093, 7 or 13, with w leaving remainder 1 when divided by 364 and by the order of 2 for each q.
-  if (D.fac && D.total != null) {
-    const F = D.fac.map(([p, e]) => [BigInt(p), e]), whole = F.reduce((x, [p, e]) => x * p ** BigInt(e), 1n) === 2n ** 1092n - 1n, sure = F.every(([p]) => isPrime(p));
-    const divs = [...Array(1092)].map((_, k) => k + 1).filter(k => 1092 % k === 0), at = new Map(divs.map((v, i) => [v, i])), G = (a, b) => b ? G(b, a % b) : a, lcm = (a, b) => a / G(a, b) * b;
-    const allowed = F.map(([p]) => p).filter(q => q !== 1093n && 364n % q !== 0n), ord = q => divs.find(L => pow(2n, BigInt(L), q) === 1n);   // the order of 2: the smallest L with q | 2^L - 1
-    const K = divs.length, LI = divs.map(a => divs.map(b => at.get(lcm(a, b)))), cell = (r, l, s) => (r * K + l) * 3 + s; let dp = new Float64Array(1092 * K * 3); dp[cell(1, 0, 0)] = 1;   // ways by (w mod 1092, lcm of orders, primes used: 0, 1, 2+)
-    for (const q of allowed) { const rq = Number(q % 1092n), lq = at.get(ord(q)), nd = dp.slice();
-      for (let r = 0; r < 1092; r++) for (let l = 0; l < K; l++) for (let s = 0; s < 3; s++) { const v = dp[cell(r, l, s)]; if (v) nd[cell(r * rq % 1092, LI[l][lq], Math.min(2, s + 1))] += v; }
-      dp = nd; await breathe(); }
-    let total = 0; for (let r = 0; r < 1092; r++) for (let l = 0; l < K; l++) { const m = lcm(364, divs[l]); if (r % m === 1 % m) total += dp[cell(r, l, 2)]; }
-    await say(`The ${F.length} prime factors of 2¹⁰⁹² − 1 in the data ${whole ? 'multiply back to it exactly' : 'do not multiply back to it'}${sure ? '' : ', and some are not prime'}. Counting every product w that obeys the rule gives ${fmt(total)} trios w, 1093w, 1093²w; the data says ${fmt(D.total)}.`, whole && sure && total === Number(D.total)); }
-  const huge = (D.fac ?? []).filter(([p]) => BigInt(p) > 3317044064679887385961981n).length;   // factors too big for a certain Miller-Rabin answer
-  await say(`Not checked here: that the close calls are neighbours above 10,000,000, that none of the hens below ${D.limit ? fmt(D.limit) : '10¹²'} were missed, why the rule above is right (see the notes)${huge ? `, and that the ${huge} largest factors of 2¹⁰⁹² − 1 are prime (the Miller-Rabin test used here is only certain below 3.3·10²⁴; the notes have proofs)` : ''}.`);
+  const ks = D.counts.k.filter(k => k <= 7), want = ks.map(k => D.counts.count[D.counts.k.indexOf(k)]), got = ks.map(k => found.filter(n => n < 10 ** k).length);
+  await say(`A quicker sieve finds every hen below 10,000,000. Below 1000, 10,000, …, 10,000,000 there are ${got.join(', ')} (the data says ${want.join(', ')}), and they are exactly the hens the toy walks along.`,
+    same(got, want) && same(found, HENS) && same(slow, found.filter(n => n < 1e5)));
+  // 3. three hens in a row: are the two gaps ever equal below 10^7, and which trio comes closest?
+  let even = 0, bi = 0, bo = Infinity;
+  for (let i = 0; i + 2 < found.length; i++) { const off = Math.abs(found[i + 2] - 2 * found[i + 1] + found[i]); if (!off) even++; if (off < bo) { bo = off; bi = i; } }
+  const [a, b, c] = found.slice(bi, bi + 3), cc = D.near.reduce((x, y) => y.off < x.off ? y : x);
+  const nearOK = D.near.every(({ hens: [x, y, z], off }) => Math.abs(Number(z - 2n * y + x)) === off && [x, y, z].every(n => passes(n) && !isPrime(n)));
+  await say(`Three hens in a row with equal gaps below 10,000,000: ${even ? F(even) : 'none'}. The closest call is ${F(a)}, ${F(b)}, ${F(c)}, with gaps ${F(b - a)} and ${F(c - b)}. ${cc.off === bo && same(cc.hens, [a, b, c]) && nearOK ? 'It is also the closest call in the data, which looked as far as 10¹².' : 'The close calls in the data do not agree with this.'}${D.none ? '' : ' The data claims equal gaps somewhere.'}`,
+    !even && D.none && cc.off === bo && same(cc.hens, [a, b, c]) && nearOK);
+  // 4. trios w, uw, u²w the slow way, with no rule at all: for which hens w below 10^7 are 1093w and 1093²w (or 3511w and 3511²w) hens too?
+  const direct = u => found.filter(w => passes(BigInt(w) * u) && passes(BigInt(w) * u * u)), listed = u => D.geo.filter(g => g.u === u && g.hens[0] < 10000000n).map(g => Number(g.hens[0]));
+  const d1 = direct(1093n), d3 = direct(3511n), k1 = listed(1093n), k3 = listed(3511n);
+  await say(`Testing each of these hens w: for ${d1.length} of them, 1093w and 1093²w are hens too (${first(d1)}, …), and for ${d3.length} with 3511. The data lists ${k1.length} and ${k3.length}.`, same(d1, k1) && same(d3, k3));
+  // 5. the certificate of the count. The prime factors of 2^1092 - 1 must multiply back to it, and each must be prime: Miller-Rabin with
+  //    13 bases is certain below 3.3·10^24; a larger one comes with a Pocklington certificate (n - 1 split into primes, and a witness a)
+  const SW = 3317044064679887385961981n;
+  const cert = c => { const n = BigInt(c.n); if (c.mr13) return n < SW && isPrime(n);
+    const w = BigInt(c.a); let part = 1n;
+    for (const f of c.n_minus_1) { const q = BigInt(f.q); part *= q ** BigInt(f.e); if (BigInt(f.cert.n) !== q || !cert(f.cert) || gcd(pow(w, (n - 1n) / q, n) - 1n, n) !== 1n) return false; }
+    return part === n - 1n && pow(w, n - 1n, n) === 1n; };
+  const whole = D.fac.reduce((x, [p, e]) => x * p ** BigInt(e), 1n) === 2n ** 1092n - 1n, large = D.fac.filter(([p]) => p >= SW);
+  const proved = D.fac.every(([p]) => p < SW ? isPrime(p) : !!D.certs[p] && BigInt(D.certs[p].n) === p && cert(D.certs[p]));
+  await say(`The ${D.fac.length} different prime factors of 2¹⁰⁹² − 1 in the data ${whole ? 'multiply back to exactly that number' : 'do not multiply back to that number'}, and ${proved ? `each one is proved prime here, the ${large.length} largest by checking their certificates step by step` : 'not every one of them can be proved prime here'}.`, whole && proved);
+  await breathe();
+  // 6. the rule (proved in the notes): w, 1093w, 1093²w are all hens exactly when w is a product of at least two different primes of 2^1092 - 1,
+  //    not 1093, 7 or 13, that leaves remainder 1 when divided by 364 and by the order of 2 of each of its primes q (the smallest L with q | 2^L - 1)
+  const divs = [...Array(1092)].map((_, k) => k + 1).filter(k => 1092 % k === 0), at = new Map(divs.map((v, i) => [v, i])), G = (x, y) => y ? G(y, x % y) : x, lcm = (x, y) => x / G(x, y) * y;
+  const allowed = D.fac.map(([p]) => p).filter(q => q !== 1093n && 364n % q !== 0n).sort((x, y) => x < y ? -1 : 1), O = allowed.map(q => divs.find(L => pow(2n, BigInt(L), q) === 1n));
+  const ordOK = allowed.every((q, i) => O[i] === D.orders[q]);
+  // 1093 may sit twice in the last hen because 1093² divides 2^364 - 1 (1093 is a Wieferich prime); no other prime here is one, so w has no square factor
+  const wief = pow(2n, 364n, 1093n ** 2n) === 1n && D.fac.every(([p]) => p === 1093n || pow(2n, p - 1n, p * p) !== 1n);
+  const K = divs.length, LI = divs.map(x => divs.map(y => at.get(lcm(x, y)))), cell = (r, l, s) => (r * K + l) * 3 + s; let dp = new Float64Array(1092 * K * 3); dp[cell(1, 0, 0)] = 1;   // ways by (w mod 1092, lcm of orders, primes used: 0, 1, 2+)
+  for (const [i, q] of allowed.entries()) { const rq = Number(q % 1092n), lq = at.get(O[i]), nd = dp.slice();
+    for (let r = 0; r < 1092; r++) for (let l = 0; l < K; l++) for (let s = 0; s < 3; s++) { const v = dp[cell(r, l, s)]; if (v) nd[cell(r * rq % 1092, LI[l][lq], Math.min(2, s + 1))] += v; }
+    dp = nd; await breathe(); }
+  let total = 0; for (let r = 0; r < 1092; r++) for (let l = 0; l < K; l++) { const m = lcm(364, divs[l]); if (r % m === 1 % m) total += dp[cell(r, l, 2)]; }
+  await say(`It works out the order of 2 for the ${allowed.length} primes that may appear in w (${ordOK ? 'as in the data' : 'the data has other values'}), ${wief ? 'confirms that 1093 is a Wieferich prime and none of the others is' : 'but the Wieferich test fails'}, and counts every w that obeys the rule of the notes: ${F(total)} trios w, 1093w, 1093²w. The data says ${F(D.total)}.`, ordOK && wief && total === D.total);
+  // 7. the same rule lists every w up to 10^12; the data holds the w that a scan of the published list of hens found. Then every stored trio meets the test itself
+  const small = [], dfs = (j, w, L, k) => { if (k > 1 && w % lcm(364, L) === 1) small.push(w); for (let i = j; i < allowed.length && w * Number(allowed[i]) <= 1e12; i++) dfs(i + 1, w * Number(allowed[i]), lcm(L, O[i]), k + 1); };
+  dfs(0, 1, 1, 0); small.sort((x, y) => x - y);
+  const scan = D.geo.filter(g => g.u === 1093n).map(g => Number(g.hens[0])), bad = [];
+  for (const { hens: [x, y, z] } of D.geo) { if (isPrime(x) || ![x, y, z].every(passes)) bad.push(F(x)); await breathe(); }
+  await say(`The rule lists ${small.length} values of w up to 10¹²; a scan of the published list of hens found ${scan.length}${same(small, scan) ? ', the very same' : ', not the same'}. All ${D.geo.length} stored trios, with 1093 or 3511, pass the test here${bad.length ? `, except w = ${bad.join(', ')}` : ''}.`, same(small, scan) && !bad.length);
+  // 8. the largest trio: w is the product of all allowed primes but a few. It must obey the rule and pass the test, and no bigger product may obey the rule
+  const all = allowed.reduce((x, q) => x * q, 1n), omit = allowed.filter(q => D.largest % q !== 0n), cut = omit.reduce((x, q) => x * q, 1n), lw0 = c => D.largest * c;
+  const obeys = S => { let w = 1n, L = 1, k = 0; allowed.forEach((q, i) => { if (!S.includes(q)) { w *= q; L = lcm(L, O[i]); k++; } }); return k > 1 && w % BigInt(lcm(364, L)) === 1n; };   // S = the primes left out
+  let bigger = 0; const leave = (j, p, S) => { if (S.length && obeys(S)) bigger++; for (let i = j; i < allowed.length && p * allowed[i] < cut; i++) leave(i + 1, p * allowed[i], [...S, allowed[i]]); };   // every way to leave out less than `cut`
+  const fits = all === lw0(cut) && cut < 10n ** 12n; if (fits) { leave(0, 1n, []); if (obeys([])) bigger++; }   // the stored w must be such a product, leaving out only a little
+  const lw = D.largest, top3 = [lw, 1093n * lw, 1093n * 1093n * lw], digits = String(top3[2]).length; await breathe();
+  await say(fits ? `The largest trio: w is the product of all ${allowed.length} primes except ${omit.map(F).join(', ')}. ${obeys(omit) && top3.every(passes) ? 'It obeys the rule, all three numbers pass the test' : 'It fails the rule or the test'}, and the last one has ${digits} digits${digits === D.digits ? '' : ` (the data says ${D.digits})`}. ${bigger ? `${bigger} bigger products obey the rule too.` : 'Every bigger product of these primes breaks the rule.'}` : 'The largest w in the data is not a product of the primes of 2¹⁰⁹² − 1 that leaves out only a few.',
+    fits && obeys(omit) && !bigger && top3.every(passes) && digits === D.digits);
+  await say('Not proved here: the short argument in the notes that every trio with 1093 is built this way, and that no three hens in a row have equal gaps between 10,000,000 and 10¹². That rests on the published list of hens.');
 };
 }
