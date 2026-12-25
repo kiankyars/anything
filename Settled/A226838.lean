@@ -178,6 +178,42 @@ lemma recur (n : ℕ) : a (n + 1) = a n +
   rw [hsplit, sum_insert (by simp)]
   simp
 
+-- agreement with the OEIS data: 1, 1, 1, 1, 7, 31, 91, ... (proved from the definition, since `a` is not computable)
+lemma a0 : a 0 = 1 := by unfold a; rw [A0]; simp
+
+lemma a1 : a 1 = 1 := by
+  have h : (range (0 + 2)).filter (fun m => 2 ≤ m ∧ m ^ 2 ≤ 0 + 1) = ∅ := by decide
+  have := recur 0; rw [h, sum_empty, a0] at this; simpa using this
+
+lemma a2 : a 2 = 1 := by
+  have h : (range (1 + 2)).filter (fun m => 2 ≤ m ∧ m ^ 2 ≤ 1 + 1) = ∅ := by decide
+  have := recur 1; rw [h, sum_empty, a1] at this; simpa using this
+
+lemma a3 : a 3 = 1 := by
+  have h : (range (2 + 2)).filter (fun m => 2 ≤ m ∧ m ^ 2 ≤ 2 + 1) = ∅ := by decide
+  have := recur 2; rw [h, sum_empty, a2] at this; simpa using this
+
+lemma a4 : a 4 = 7 := by
+  have h : (range (3 + 2)).filter (fun m => 2 ≤ m ∧ m ^ 2 ≤ 3 + 1) = {2} := by decide
+  have := recur 3
+  rw [h, sum_singleton, a3] at this
+  norm_num [a0, Nat.descFactorial] at this
+  exact this
+
+lemma a5 : a 5 = 31 := by
+  have h : (range (4 + 2)).filter (fun m => 2 ≤ m ∧ m ^ 2 ≤ 4 + 1) = {2} := by decide
+  have := recur 4
+  rw [h, sum_singleton, a4] at this
+  norm_num [a1, Nat.descFactorial] at this
+  exact this
+
+lemma a6 : a 6 = 91 := by
+  have h : (range (5 + 2)).filter (fun m => 2 ≤ m ∧ m ^ 2 ≤ 5 + 1) = {2} := by decide
+  have := recur 5
+  rw [h, sum_singleton, a5] at this
+  norm_num [a2, Nat.descFactorial] at this
+  exact this
+
 /-- the conjecture: every a(n), n >= 0, is an integer that is congruent to 1 modulo 6 -/
 theorem conjecture : ∀ n : ℕ, ∃ z : ℤ, a n = z ∧ z ≡ 1 [ZMOD 6] := by
   intro n

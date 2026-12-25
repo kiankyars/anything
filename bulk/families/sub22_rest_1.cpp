@@ -1,3 +1,4 @@
+#include <filesystem>
 // sub22_rest_1: arrays with a rule on the values of the 2X2 subblocks (determinant, permanent, trace, sum, multiset,
 // number of distinct values, number of equal (anti)diagonal pairs, edge increases) or on how these values compare between
 // horizontally / vertically adjacent subblocks.   All models come from the wording of the name.
@@ -267,6 +268,6 @@ int main(int argc,char**argv){
   auto specs=loadSpecs(argc>1?argv[1]:"/dev/null");
   // the engine's report() needs the scaled terms, so runAll gets a copy of the specs file in which "1/c the number of" is multiplied out
   if(argc>=6){ map<string,string> nm; { ifstream f(argv[2]); string l; while(getline(f,l)){ auto t=l.find('\t'); nm[l.substr(0,t)]=l.substr(t+1); } }
-    static string tmp=string("/workdir/tm/fam/sub22_rest_1/scaled_")+to_string(getpid())+".txt"; { ofstream f(tmp); for(auto&x:specs){ Prob P; if(!nm.count(x.first)||!parseName(nm[x.first],P)) continue; Spec s=scale(x.second,P.factor); f<<s.id<<'|'<<s.offset<<'|'; for(size_t i=0;i<s.terms.size();i++) f<<(i?",":"")<<s.terms[i]; f<<'|'; for(size_t i=0;i<s.claims.size();i++){ auto&c=s.claims[i]; f<<(i?";":"")<<c.N<<':'; for(size_t j=0;j<c.c.size();j++) f<<(j?",":"")<<c.c[j]; if(!c.vals.empty()){ f<<'@'; for(size_t j=0;j<c.vals.size();j++) f<<(j?",":"")<<c.vals[j].first<<'='<<c.vals[j].second; } } f<<"\n"; } }
+    static string tmp=(filesystem::temp_directory_path()/"scaled_").string()+to_string(getpid())+".txt"; { ofstream f(tmp); for(auto&x:specs){ Prob P; if(!nm.count(x.first)||!parseName(nm[x.first],P)) continue; Spec s=scale(x.second,P.factor); f<<s.id<<'|'<<s.offset<<'|'; for(size_t i=0;i<s.terms.size();i++) f<<(i?",":"")<<s.terms[i]; f<<'|'; for(size_t i=0;i<s.claims.size();i++){ auto&c=s.claims[i]; f<<(i?";":"")<<c.N<<':'; for(size_t j=0;j<c.c.size();j++) f<<(j?",":"")<<c.c[j]; if(!c.vals.empty()){ f<<'@'; for(size_t j=0;j<c.vals.size();j++) f<<(j?",":"")<<c.vals[j].first<<'='<<c.vals[j].second; } } f<<"\n"; } }
     argv[1]=(char*)tmp.c_str(); int rc=runAll(argc,argv,"sub22_rest_1",[](const Spec&,const string&name,Automaton&A)->bool{ Prob P; if(!parseName(name,P)) return false; return modelOf(P,A); }); unlink(tmp.c_str()); return rc; }
   return runAll(argc,argv,"sub22_rest_1",[](const Spec&,const string&,Automaton&){return false;}); }

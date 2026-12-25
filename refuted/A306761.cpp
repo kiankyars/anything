@@ -1,0 +1,16 @@
+#include <cstdlib>
+#include <cstdio>
+#include <vector>
+#include <algorithm>
+using namespace std; typedef unsigned long long u64;
+static int ds(u64 n){int s=0;while(n){s+=n%10;n/=10;}return s;}
+vector<unsigned> P; u64 LIM; int W; u64 cnt=0; vector<u64> hits; unsigned f[16];
+void rec(int i0,int k,u64 v){
+ if(k==W){ cnt++; int s=ds(v); for(int i=0;i<W;i++) if(ds(v/f[i])!=s) return; hits.push_back(v); return; }
+ for(int i=i0;i<(int)P.size();i++){ // minimal completion
+   u64 t=v; bool ok=true; for(int j=0;j<W-k;j++){ if(i+j>=(int)P.size()){ok=false;break;} if(t>LIM/P[i+j]){ok=false;break;} t*=P[i+j]; }
+   if(!ok) break; f[k]=P[i];
+   for(u64 w=v*P[i]; w<=LIM; ){ rec(i+1,k+1,w); if(w>LIM/P[i])break; w*=P[i]; }
+ } }
+int main(int c,char**v){ int w=atoi(v[1]); LIM=strtoull(v[2],0,10); W=w; int B=atoi(v[3]); vector<char>s(B+1,0); for(int i=2;i<=B;i++){ if(!s[i]){P.push_back(i); for(long long j=(long long)i*i;j<=B;j+=i)s[j]=1;} }
+ rec(0,0,1); sort(hits.begin(),hits.end()); printf("omega=%d lim=%llu candidates=%llu hits=%zu\n",W,LIM,cnt,hits.size()); for(size_t i=0;i<hits.size()&&i<5;i++) printf("  %llu mod54=%llu\n",hits[i],hits[i]%54); }

@@ -33,12 +33,16 @@ def isFormB (k : ℕ) : Bool :=
       ((List.range q).all fun d => decide (d < 2) || q % d != 0) &&
       decide ((q ^ 2 - 1) / 2 ≤ k) && (k - (q ^ 2 - 1) / 2) % (q ^ 2 - q) == 0
 
--- All published terms are of the conjectured form.
-#guard [12, 16, 22, 24, 28, 32, 40, 46, 52, 58, 60, 64, 66, 70, 72, 76, 82, 84, 88, 92, 94, 100,
-  106, 108, 112, 118, 124, 130, 132, 136, 142, 144, 148, 150, 152, 154, 166, 170, 172].all isFormB
--- Between 5 and 172 the form gives, apart from the published terms, only numbers k for which
--- q^k + 2*k itself is prime (for example k = 10, 34: the exception made in the comment).
-#guard ((List.range 101).filter isFormB).length ≥ 22
+/-- The published terms up to 172. -/
+def data : List ℕ := [12, 16, 22, 24, 28, 32, 40, 46, 52, 58, 60, 64, 66, 70, 72, 76, 82, 84, 88, 92, 94,
+  100, 106, 108, 112, 118, 124, 130, 132, 136, 142, 144, 148, 150, 152, 154, 166, 170, 172]
+
+-- Up to 172 the form gives exactly the published terms and k = 4, 10, 34, 160. These four are not terms:
+-- there 3^k + 2*k is itself a prime, which is the exception made in the comment.
+#guard (List.range 173).filter isFormB = (data ++ [4, 10, 34, 160]).mergeSort
+#guard Nat.minFac (3 ^ 4 + 2 * 4) = 3 ^ 4 + 2 * 4
+#guard Nat.minFac (3 ^ 10 + 2 * 10) = 3 ^ 10 + 2 * 10
+#guard isFormB 320000 = false
 
 /-- Sophie Germain: `x^4 + 4*20^4` is never prime. -/
 theorem not_prime_quartic (x : ℕ) : ¬ Nat.Prime (x ^ 4 + 640000) := by

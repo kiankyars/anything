@@ -1,5 +1,57 @@
 # Settled
 
-Open conjectures and guessed formulas from the [On-Line Encyclopedia of Integer Sequences](https://oeis.org), settled by proof or by counterexample.
+The [On-Line Encyclopedia of Integer Sequences](https://oeis.org) (OEIS) prints many formulas that somebody guessed from the first few terms and nobody proved. This repository proves 29,322 of them, in 17,551 entries, for every n. It also settles 82 single conjectures one by one, and lists 558 printed lines that are wrong or need a correction.
 
-Work in progress. `bulk/` holds formulas marked "Empirical" in the OEIS that are proved here in bulk by an exact finite check; `Settled/` holds single conjectures with proofs checked by the Lean kernel.
+| What | How many | How it was checked | Where |
+|---|---|---|---|
+| Guessed formulas proved in bulk | 29,322 formulas in 17,551 entries | exact computer proof for every n, see below | [`bulk/proved.csv`](bulk/proved.csv), [`bulk/`](bulk) |
+| Single conjectures proved | 63 | proof accepted by the Lean kernel | [`RESULTS.md`](RESULTS.md), [`Settled/`](Settled) |
+| Single conjectures shown false | 19 | explicit counterexample, in Lean or a short program | [`RESULTS.md`](RESULTS.md), [`refuted/`](refuted) |
+| Statements proved on paper only | 24 | read and tested by a second agent, not in Lean | [end of `RESULTS.md`](RESULTS.md#settled-on-paper-only) |
+| Printed lines that need a correction | 558 in 520 entries | exact computation | [`ERRATA.md`](ERRATA.md), [`bulk/errata.csv`](bulk/errata.csv) |
+
+## A few of the results
+
+- **Bessel function J₀ ([A046960](https://oeis.org/A046960)), false.** The sequence lists whole numbers where J₀ is positive and smaller than at every term before. From some point on it moves in steps of 710, because 710 is almost exactly 113 full turns of a circle. The entry guesses that this goes on for ever. It stops at 25732, and the next term is 129725.
+- **Sums of non-divisors ([A231548](https://oeis.org/A231548)), false.** Add up the numbers below n that do not divide n. The entry guesses that this sum is never smaller for n than for n − 3. The first exception is n = 332640.
+- **A test for the next prime ([A317587](https://oeis.org/A317587)), false.** For a prime p, an odd value a(p) was expected to be the next prime. For p = 198139 the value is 198151 = 19 · 10429.
+- **Primes by XOR ([A295520](https://oeis.org/A295520)), true.** For each n take the least number whose bitwise XOR with n is prime. For every even n from 4 on, the value for n + 1 is exactly one less than the value for n. The proof uses Bertrand's postulate.
+
+## What to keep in mind
+
+- **No mathematician has reviewed this.** All of it was written and checked by AI agents (Claude) within about an hour on 25 December 2026. Nothing has been submitted to the OEIS.
+- **The method is not new.** It joins two textbook facts, credited below. What is new, as far as a short search could tell, is the scale. Most single conjectures are easy once somebody looks at them, and `RESULTS.md` gives the level of each one.
+- **Some formulas had a proof before.** In 744 of the 17,551 entries the entry itself, or a table it belongs to, already mentions a proof or a confirmation; `proved.csv` marks them. Proofs that the entry does not mention will have been missed. A separate project with 509 entries (Manji-Jung, 2026) was not compared.
+- **"Proved" is about single formulas, not whole entries.** An entry can hold further guesses that are still open.
+- For 5,240 sequences the entry gives only the order of the recurrence and puts the coefficients in a linked file. There the proof says that a recurrence of exactly that order holds. The coefficients were compared with the linked file for 26 of them; all agreed.
+- In 71 entries the recurrence is printed without a range and fails at the first few n; it is proved from the n given in the notes.
+
+## How the bulk proofs work
+
+Most of these sequences count grids or words with a local rule, for example "no two equal neighbours". Such objects can be built one row at a time while remembering only a bounded amount, so the count is a walk through a finite machine: a(n) = u·Mⁿ·v for a fixed matrix M.
+
+For a sequence of this kind a guessed recurrence is either true for every n or fails early. If it holds long enough (as many steps as the machine has states), it holds for ever. The program builds the machine from the sequence's name, checks it against every published term, and then does that finite check exactly. [`Settled/Method.lean`](Settled/Method.lean) contains a Lean proof that this kind of check is enough. The other families (hypergeometric sums, values of theta functions, cellular automata) use their own exact methods, described in [`bulk/README.md`](bulk/README.md).
+
+## How far it was checked
+
+- Every machine had to reproduce all published terms of its sequence before anything was proved with it.
+- The counting programs were run again from scratch after the review: 8,467 of 8,559 sequences were proved again. The others ran into the time limit, or are formulas for single residue classes that a separate script handles. In another 29 cross-checks, one per family, agents recomputed 1,049 sequences with programs of their own and found no wrong proof.
+- A sample of 116 sequences was also proved again by a separate Python program that shares no code with the engine: 114 came out proved, 2 undecided, none wrong.
+- One agent per family tried to break the results with programs of its own. Three more agents attacked the engine, its arithmetic and the reading of the formulas. They found no wrong proof among the recorded ones; the loopholes and wrong labels they did find were fixed, and the withdrawn claims are marked `WITHDRAWN` in the result files.
+- Every Lean file in `Settled/` compiles, uses only the three standard axioms, and contains no `sorry` or `native_decide`.
+
+## Check it yourself
+
+```
+lake exe cache get && lake build      # all Lean proofs (downloads Mathlib)
+bulk/verify.sh avoid_hv_1             # proves one family again, then re-proves a sample with a second program
+python3 refuted/A231548.py            # one counterexample
+```
+
+`bulk/verify.sh` without a name lists the families. It needs g++ 13 and Python 3.
+
+## Credit
+
+The conjectures belong to the people named in the entries; most of the bulk formulas are by R. H. Hardin, R. J. Mathar, Simon Plouffe and Colin Barker. The method combines the transfer-matrix method (R. P. Stanley, *Enumerative Combinatorics* 1, section 4.7) with the fact that identities between linear recurrent sequences follow from finitely many cases (D. Zeilberger, [arXiv:1107.3473](https://arxiv.org/abs/1107.3473); M. Kauers and P. Paule, *The Concrete Tetrahedron*, chapter 4). Others have settled conjectures of this kind before, among them Robert Israel, Andrew Howroyd, Sela Fried ([arXiv:2410.07237](https://arxiv.org/abs/2410.07237)) and S. B. Ekhad, M. Yang and D. Zeilberger ([arXiv:1707.04654](https://arxiv.org/abs/1707.04654)).
+
+Names, terms and quoted formulas come from the OEIS, © OEIS Foundation Inc., under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The files that quote them (`bulk/claims/`, `bulk/results/`, `RESULTS.md`, `ERRATA.md`, the CSV files) stay under that licence.
