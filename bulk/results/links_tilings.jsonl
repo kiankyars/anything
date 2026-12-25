@@ -285,6 +285,7 @@
 {"id":"A223435","family":"links_tilings","states_raw":144,"states":8,"terms_checked":16,"terms_matched":16,"claims":[{"claim":0,"order":8,"from":9,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
 {"id":"A223436","family":"links_tilings","states_raw":432,"states":16,"terms_checked":15,"terms_matched":15,"claims":[{"claim":0,"order":14,"from":15,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":3}],"status":"PROVED"}
 {"id":"A223437","family":"links_tilings","states_raw":1296,"states":44,"terms_checked":13,"terms_matched":13,"claims":[{"claim":0,"order":36,"from":37,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":5}],"status":"PROVED"}
+{"id":"A223438","family":"links_tilings","states_raw":3888,"states":103,"terms_checked":11,"terms_matched":11,"claims":[{"claim":0,"order":75,"from":76,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":10}],"status":"PROVED"}
 {"id":"A223442","family":"links_tilings","states_raw":15,"states":4,"terms_checked":28,"terms_matched":28,"claims":[{"claim":0,"order":4,"from":5,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
 {"id":"A223443","family":"links_tilings","states_raw":28,"states":3,"terms_checked":22,"terms_matched":22,"claims":[{"claim":0,"order":2,"from":4,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
 {"id":"A223444","family":"links_tilings","states_raw":66,"states":10,"terms_checked":19,"terms_matched":19,"claims":[{"claim":0,"order":10,"from":11,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
@@ -297,3 +298,66 @@
 {"id":"A223499","family":"links_tilings","states_raw":54,"states":4,"terms_checked":16,"terms_matched":16,"claims":[{"claim":0,"order":3,"from":4,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
 {"id":"A223500","family":"links_tilings","states_raw":162,"states":10,"terms_checked":15,"terms_matched":15,"claims":[{"claim":0,"order":7,"from":8,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
 {"id":"A223501","family":"links_tilings","states_raw":486,"states":24,"terms_checked":14,"terms_matched":14,"claims":[{"claim":0,"order":21,"from":22,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":4}],"status":"PROVED"}
+{"id":"A223502","family":"links_tilings","states_raw":1458,"states":70,"terms_checked":12,"terms_matched":12,"claims":[{"claim":0,"order":53,"from":54,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":8}],"status":"PROVED"}
+{"id":"A223505","family":"links_tilings","states_raw":31,"states":4,"terms_checked":20,"terms_matched":20,"claims":[{"claim":0,"order":3,"from":5,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A223506","family":"links_tilings","states_raw":131,"states":8,"terms_checked":17,"terms_matched":17,"claims":[{"claim":0,"order":7,"from":9,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A223507","family":"links_tilings","states_raw":591,"states":22,"terms_checked":15,"terms_matched":15,"claims":[{"claim":0,"order":21,"from":23,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":3}],"status":"PROVED"}
+{"id":"A223508","family":"links_tilings","states_raw":2771,"states":67,"terms_checked":14,"terms_matched":14,"claims":[{"claim":0,"order":60,"from":62,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":7}],"status":"PROVED"}
+{"id":"A223552","family":"links_tilings","states_raw":162,"states":3,"terms_checked":14,"terms_matched":14,"claims":[{"claim":0,"order":2,"from":3,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A223553","family":"links_tilings","states_raw":486,"states":6,"terms_checked":12,"terms_matched":12,"claims":[{"claim":0,"order":3,"from":5,"status":"PROVED","how":"defect vector is 0 after 2 steps","primes":2}],"status":"PROVED"}
+{"id":"A223554","family":"links_tilings","states_raw":1458,"states":15,"terms_checked":11,"terms_matched":11,"claims":[{"claim":0,"order":8,"from":10,"status":"PROVED","how":"defect vector is 0 after 2 steps","primes":3}],"status":"PROVED"}
+{"id":"A223555","family":"links_tilings","status":"TIMEOUT"}
+{"id":"A223557","family":"links_tilings","states_raw":31,"states":4,"terms_checked":20,"terms_matched":20,"claims":[{"claim":0,"order":2,"from":4,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A223558","family":"links_tilings","states_raw":161,"states":14,"terms_checked":16,"terms_matched":16,"claims":[{"claim":0,"order":4,"from":7,"status":"PROVED","how":"defect vector is 0 after 2 steps","primes":2}],"status":"PROVED"}
+{"id":"A223559","family":"links_tilings","states_raw":841,"states":64,"terms_checked":15,"terms_matched":15,"claims":[{"claim":0,"order":13,"from":17,"status":"PROVED","how":"defect vector is 0 after 3 steps","primes":3}],"status":"PROVED"}
+{"id":"A223560","family":"links_tilings","states_raw":4421,"states":314,"terms_checked":13,"terms_matched":13,"claims":[{"claim":0,"order":41,"from":46,"status":"PROVED","how":"defect vector is 0 after 4 steps","primes":6}],"status":"PROVED"}
+{"id":"A223594","family":"links_tilings","states_raw":144,"states":7,"terms_checked":16,"terms_matched":16,"claims":[{"claim":0,"order":7,"from":8,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A223595","family":"links_tilings","states_raw":432,"states":13,"terms_checked":15,"terms_matched":15,"claims":[{"claim":0,"order":9,"from":10,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
+{"id":"A223596","family":"links_tilings","states_raw":1296,"states":32,"terms_checked":13,"terms_matched":13,"claims":[{"claim":0,"order":29,"from":30,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":4}],"status":"PROVED"}
+{"id":"A223597","family":"links_tilings","states_raw":3888,"states":75,"terms_checked":12,"terms_matched":12,"claims":[{"claim":0,"order":55,"from":56,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":8}],"status":"PROVED"}
+{"id":"A223600","family":"links_tilings","states_raw":256,"states":6,"terms_checked":20,"terms_matched":20,"claims":[{"claim":0,"order":5,"from":7,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A223601","family":"links_tilings","states_raw":4096,"states":12,"terms_checked":17,"terms_matched":17,"claims":[{"claim":0,"order":11,"from":13,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":3}],"status":"PROVED"}
+{"id":"A223602","family":"links_tilings","states_raw":65536,"states":29,"terms_checked":15,"terms_matched":15,"claims":[{"claim":0,"order":28,"from":30,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":4}],"status":"PROVED"}
+{"id":"A223603","family":"links_tilings","status":"TIMEOUT"}
+{"id":"A223687","family":"links_tilings","states_raw":144,"states":4,"terms_checked":15,"terms_matched":15,"claims":[{"claim":0,"order":2,"from":3,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A223688","family":"links_tilings","states_raw":432,"states":6,"terms_checked":14,"terms_matched":14,"claims":[{"claim":0,"order":4,"from":5,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A223689","family":"links_tilings","states_raw":1296,"states":14,"terms_checked":13,"terms_matched":13,"claims":[{"claim":0,"order":7,"from":9,"status":"PROVED","how":"defect vector is 0 after 2 steps","primes":3}],"status":"PROVED"}
+{"id":"A223690","family":"links_tilings","states_raw":3888,"states":34,"terms_checked":11,"terms_matched":11,"claims":[{"claim":0,"order":17,"from":19,"status":"PROVED","how":"defect vector is 0 after 2 steps","primes":4}],"status":"PROVED"}
+{"id":"A223691","family":"links_tilings","status":"TIMEOUT"}
+{"id":"A223693","family":"links_tilings","states_raw":256,"states":8,"terms_checked":19,"terms_matched":19,"claims":[{"claim":0,"order":3,"from":5,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":2}],"status":"PROVED"}
+{"id":"A223694","family":"links_tilings","states_raw":4096,"states":27,"terms_checked":16,"terms_matched":16,"claims":[{"claim":0,"order":10,"from":13,"status":"PROVED","how":"defect vector is 0 after 2 steps","primes":3}],"status":"PROVED"}
+{"id":"A223695","family":"links_tilings","states_raw":65536,"states":107,"terms_checked":14,"terms_matched":14,"claims":[{"claim":0,"order":24,"from":28,"status":"PROVED","how":"defect vector is 0 after 3 steps","primes":4}],"status":"PROVED"}
+{"id":"A223696","family":"links_tilings","status":"TOO_BIG"}
+{"id":"A253112","family":"links_tilings","status":"NO_MODEL"}
+{"id":"A253113","family":"links_tilings","status":"NO_MODEL"}
+{"id":"A253114","family":"links_tilings","status":"NO_MODEL"}
+{"id":"A253115","family":"links_tilings","status":"NO_MODEL"}
+{"id":"A253116","family":"links_tilings","status":"NO_MODEL"}
+{"id":"A253117","family":"links_tilings","status":"NO_MODEL"}
+{"id":"A253335","family":"links_tilings","status":"NO_MODEL"}
+{"id":"A253336","family":"links_tilings","status":"NO_MODEL"}
+{"id":"A253337","family":"links_tilings","status":"NO_MODEL"}
+{"id":"A253338","family":"links_tilings","status":"NO_MODEL"}
+{"id":"A253339","family":"links_tilings","status":"NO_MODEL"}
+{"id":"A253340","family":"links_tilings","status":"NO_MODEL"}
+{"id":"A253417","family":"links_tilings","status":"NO_MODEL"}
+{"id":"A253418","family":"links_tilings","status":"NO_MODEL"}
+{"id":"A253419","family":"links_tilings","status":"NO_MODEL"}
+{"id":"A253420","family":"links_tilings","status":"NO_MODEL"}
+{"id":"A253421","family":"links_tilings","status":"NO_MODEL"}
+{"id":"A253422","family":"links_tilings","status":"NO_MODEL"}
+{"id":"A253423","family":"links_tilings","status":"NO_MODEL"}
+{"id":"A285880","family":"links_tilings","status":"NO_MODEL"}
+{"id":"A288028","family":"links_tilings","status":"NO_MODEL"}
+{"id":"A288030","family":"links_tilings","status":"NO_MODEL"}
+{"id":"A288031","family":"links_tilings","status":"NO_MODEL"}
+{"id":"A288527","family":"links_tilings","status":"NO_MODEL"}
+{"id":"A288637","family":"links_tilings","status":"NO_MODEL"}
+{"id":"A290377","family":"links_tilings","status":"NO_MODEL"}
+{"id":"A290381","family":"links_tilings","status":"NO_MODEL"}
+{"id":"A290510","family":"links_tilings","status":"NO_MODEL"}
+{"id":"A290511","family":"links_tilings","status":"NO_MODEL"}
+{"id":"A290591","family":"links_tilings","status":"NO_MODEL"}
+{"id":"A290708","family":"links_tilings","status":"NO_MODEL"}
+{"id":"A403005","family":"links_tilings","status":"NO_MODEL"}
+{"id":"A403066","family":"links_tilings","status":"NO_MODEL"}

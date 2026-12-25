@@ -12,6 +12,8 @@ for i in sorted(best):
     if r['st']=='PROVED':
         pre=txt[:txt.find(r['claim'][:25])]
         if re.search(r'a\(n',pre): susp.append((A,i,txt[:160],r['claim'][:80])); continue
+        N=r['start']-0
+        if r.get('deffail') and max(r['deffail'])>=r['top']-3 and not r.get('rec'): susp.append((A,i,'deffail',r['deffail'],r['top'])); continue
         nt='holds for all n >= %d'%(r['start'] if not r['fails'] else max(r['fails'])+1)
         if r['fails']: nt+=' (all terms used have index >= offset); it fails at n = %s'%(','.join(map(str,r['fails'][:12])))
         if r.get('deffail'): nt+='; the formula used as basis does not give the published value at n = %s, there the published value was used'%(','.join(map(str,r['deffail'])))

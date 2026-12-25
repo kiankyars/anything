@@ -10,7 +10,7 @@ def run(files,outf,openids=None):
             try: d=json.loads(l)
             except: continue
             if d['axis'] and d['rule'] not in axc: axc[d['rule']]=d
-            if d['diag'] and d['rule'] not in dgc: dgc[d['rule']]=d
+            if d['diag'] and 'cones' not in d and d['rule'] not in dgc: dgc[d['rule']]=d
     out=open(W+outf,'w')
     for a,r,t in json.load(open(W+'open.json')):
         if r=='other': continue
@@ -29,7 +29,7 @@ def run(files,outf,openids=None):
             if any(c['bg']): b=max(b+len(DB)-1,len(D)-1+len(DB)-2); D=pmul(D,DB)
             what='diagonal'
         else: continue
-        emit(out,e,seq,D,b,f'partial description with unknown cells (P={P}, K={K}, {d["known"]} of {d["of"]} classes determined, all classes of the {what} determined), proved by induction')
+        emit(out,e,seq,D,b,f'partial description with unknown cells (P={P}, K={K}, {d["known"]} of {d["of"]} classes determined, all classes of the {what} determined), proved by induction'+('; fan of 4 unimodular cones with the front x+4y=n, on the axis the coordinates are (x, n-x)' if 'cones' in d else ''))
     print(verify3.st)
 def run5():
     ent={}
@@ -47,4 +47,4 @@ def run5():
         if 'from the left edge' in name: D,b=fanseq(rays,P,K,lambda g:w**g[1]); seq=[int(s[::-1],w) for s in c['ax']]
         else: D,b=fanseq(rays,P,K,lambda g:w**(g[0]-g[1])); seq=[int(s,w) for s in c['ax']]
         emit(out,e,seq,D,b,f'partial description with unknown cells on the two cones split at x=n/2 (P={P}, K={K}, {d["known"]} of {d["of"]} classes determined, all classes of the x-axis determined), proved by induction')
-if __name__=='__main__': run5(); run(['abs.jsonl','abs2.jsonl'],'part4.jsonl')
+if __name__=='__main__': run5(); run(['abs.jsonl','abs2.jsonl'],'part4.jsonl'); run(['abs4.jsonl'],'part6.jsonl')

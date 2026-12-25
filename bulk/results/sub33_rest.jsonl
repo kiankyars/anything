@@ -69,7 +69,7 @@
 {"id":"A186879","family":"sub33_rest","status":"TIMEOUT"}
 {"id":"A186880","family":"sub33_rest","status":"TIMEOUT"}
 {"id":"A186954","family":"sub33_rest/trace_equal_some_neighbour","states_raw":3201,"states":20,"terms_checked":16,"terms_matched":16,"claims":[{"claim":0,"order":8,"from":9,"status":"PROVED","how":"defect vector is 0 after 2 steps","primes":2}],"status":"PROVED"}
-{"id":"A186955","family":"sub33_rest","status":"TIMEOUT"}
+{"id":"A186955","family":"sub33_rest/trace_equal_some_neighbour","states_raw":79668,"states":201,"terms_checked":15,"terms_matched":15,"claims":[{"claim":0,"order":52,"from":53,"status":"PROVED","how":"defect vector is 0 after 3 steps","primes":6}],"status":"PROVED"}
 {"id":"A187309","family":"sub33_rest/block_sum","states_raw":64,"states":8,"terms_checked":18,"terms_matched":18,"claims":[{"claim":0,"order":8,"from":9,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
 {"id":"A187310","family":"sub33_rest/block_sum","states_raw":256,"states":27,"terms_checked":15,"terms_matched":15,"claims":[{"claim":0,"order":25,"from":26,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":3}],"status":"PROVED"}
 {"id":"A187373","family":"sub33_rest/block_sum","states_raw":4096,"states":41,"terms_checked":14,"terms_matched":14,"claims":[{"claim":0,"order":40,"from":41,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":5}],"status":"PROVED"}
@@ -140,14 +140,14 @@
 {"id":"A204401","family":"sub33_rest/three_increasing_in_a_row","states_raw":729,"states":23,"terms_checked":15,"terms_matched":15,"claims":[{"claim":0,"order":10,"from":11,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
 {"id":"A204402","family":"sub33_rest/three_increasing_in_a_row","states_raw":6561,"states":84,"terms_checked":14,"terms_matched":14,"claims":[{"claim":0,"order":29,"from":33,"status":"PROVED","how":"defect vector is 0 after 5 steps","primes":4}],"status":"PROVED"}
 {"id":"A204403","family":"sub33_rest/three_increasing_in_a_row","states_raw":59049,"states":174,"terms_checked":14,"terms_matched":14,"claims":[{"claim":0,"order":46,"from":51,"status":"PROVED","how":"defect vector is 0 after 6 steps","primes":5}],"status":"PROVED"}
-{"id":"A204404","family":"sub33_rest","status":"TIMEOUT"}
+{"id":"A204404","family":"sub33_rest/three_increasing_in_a_row","method":"cell by cell, 6 steps per n","states_raw":171251,"states":1718,"terms_checked":13,"terms_matched":13,"claims":[{"claim":0,"order":58,"from":66,"status":"PROVED","how":"defect vector is 0 after 9 steps","primes":6}],"status":"PROVED"}
 {"id":"A204405","family":"sub33_rest","status":"TIMEOUT"}
 {"id":"A204406","family":"sub33_rest","status":"TIMEOUT"}
 {"id":"A204410","family":"sub33_rest/three_increasing_in_a_row","states_raw":729,"states":28,"terms_checked":16,"terms_matched":16,"claims":[{"claim":0,"order":14,"from":15,"status":"PROVED","how":"defect vector is 0 after 3 steps","primes":3}],"status":"PROVED"}
 {"id":"A204411","family":"sub33_rest/three_increasing_in_a_row","states_raw":6561,"states":68,"terms_checked":16,"terms_matched":16,"claims":[{"claim":0,"order":19,"from":23,"status":"PROVED","how":"defect vector is 0 after 5 steps","primes":3}],"status":"PROVED"}
 {"id":"A204412","family":"sub33_rest/three_increasing_in_a_row","states_raw":59049,"states":102,"terms_checked":16,"terms_matched":16,"claims":[{"claim":0,"order":8,"from":17,"status":"PROVED","how":"defect vector is 0 after 9 steps","primes":3}],"status":"PROVED"}
-{"id":"A204413","family":"sub33_rest","status":"TIMEOUT"}
-{"id":"A204414","family":"sub33_rest","status":"TIMEOUT"}
+{"id":"A204413","family":"sub33_rest/three_increasing_in_a_row","method":"cell by cell, 6 steps per n","states_raw":85861,"states":543,"terms_checked":15,"terms_matched":15,"claims":[{"claim":0,"order":3,"from":16,"status":"PROVED","how":"defect vector is 0 after 12 steps","primes":3}],"status":"PROVED"}
+{"id":"A204414","family":"sub33_rest/three_increasing_in_a_row","method":"cell by cell, 7 steps per n","states_raw":362246,"states":896,"terms_checked":15,"terms_matched":15,"claims":[{"claim":0,"order":3,"from":17,"status":"PROVED","how":"defect vector is 0 after 13 steps","primes":3}],"status":"PROVED"}
 {"id":"A204415","family":"sub33_rest","status":"TIMEOUT"}
 {"id":"A204416","family":"sub33_rest","status":"TIMEOUT"}
 {"id":"A204475","family":"sub33_rest/three_equal_in_a_row","states_raw":246,"states":35,"terms_checked":22,"terms_matched":22,"claims":[{"claim":0,"order":33,"from":34,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":3}],"status":"PROVED"}
@@ -167,7 +167,7 @@
 {"id":"A204494","family":"sub33_rest/three_increasing_in_a_row","states_raw":729,"states":21,"terms_checked":15,"terms_matched":15,"claims":[{"claim":0,"order":10,"from":11,"status":"PROVED","how":"defect vector is 0 after 0 steps","primes":2}],"status":"PROVED"}
 {"id":"A204495","family":"sub33_rest/three_increasing_in_a_row","states_raw":6561,"states":79,"terms_checked":14,"terms_matched":14,"claims":[{"claim":0,"order":29,"from":33,"status":"PROVED","how":"defect vector is 0 after 5 steps","primes":4}],"status":"PROVED"}
 {"id":"A204496","family":"sub33_rest/three_increasing_in_a_row","states_raw":59049,"states":156,"terms_checked":14,"terms_matched":14,"claims":[{"claim":0,"order":46,"from":51,"status":"PROVED","how":"defect vector is 0 after 6 steps","primes":5}],"status":"PROVED"}
-{"id":"A204497","family":"sub33_rest","status":"TIMEOUT"}
+{"id":"A204497","family":"sub33_rest/three_increasing_in_a_row","method":"cell by cell, 6 steps per n","states_raw":143667,"states":1653,"terms_checked":13,"terms_matched":13,"claims":[{"claim":0,"order":58,"from":66,"status":"PROVED","how":"defect vector is 0 after 9 steps","primes":6}],"status":"PROVED"}
 {"id":"A204498","family":"sub33_rest","status":"TIMEOUT"}
 {"id":"A204506","family":"sub33_rest/three_equal_in_a_row","states_raw":155,"states":34,"terms_checked":15,"terms_matched":15,"claims":[{"claim":0,"order":28,"from":29,"status":"PROVED","how":"defect vector is 0 after 2 steps","primes":3}],"status":"PROVED"}
 {"id":"A204507","family":"sub33_rest/three_equal_in_a_row","states_raw":1219,"states":127,"terms_checked":14,"terms_matched":14,"claims":[{"claim":0,"order":85,"from":87,"status":"PROVED","how":"defect vector is 0 after 2 steps","primes":8}],"status":"PROVED"}
@@ -177,7 +177,7 @@
 {"id":"A204600","family":"sub33_rest/three_increasing_in_a_row","states_raw":729,"states":34,"terms_checked":16,"terms_matched":16,"claims":[{"claim":0,"order":24,"from":25,"status":"PROVED","how":"defect vector is 0 after 1 steps","primes":3}],"status":"PROVED"}
 {"id":"A204601","family":"sub33_rest/three_increasing_in_a_row","states_raw":6561,"states":96,"terms_checked":16,"terms_matched":16,"claims":[{"claim":0,"order":30,"from":34,"status":"PROVED","how":"defect vector is 0 after 5 steps","primes":4}],"status":"PROVED"}
 {"id":"A204602","family":"sub33_rest/three_increasing_in_a_row","states_raw":59049,"states":136,"terms_checked":16,"terms_matched":16,"claims":[{"claim":0,"order":12,"from":21,"status":"PROVED","how":"defect vector is 0 after 9 steps","primes":3}],"status":"PROVED"}
-{"id":"A204603","family":"sub33_rest","status":"TIMEOUT"}
+{"id":"A204603","family":"sub33_rest/three_increasing_in_a_row","method":"cell by cell, 6 steps per n","states_raw":112213,"states":705,"terms_checked":16,"terms_matched":16,"claims":[{"claim":0,"order":6,"from":16,"status":"PROVED","how":"defect vector is 0 after 9 steps","primes":3}],"status":"PROVED"}
 {"id":"A204604","family":"sub33_rest","status":"TIMEOUT"}
 {"id":"A204605","family":"sub33_rest","status":"TIMEOUT"}
 {"id":"A204606","family":"sub33_rest","status":"TIMEOUT"}

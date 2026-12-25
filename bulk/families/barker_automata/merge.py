@@ -1,7 +1,7 @@
 import json,glob,os,collections
 W='/tmp/claude-0/s/009328173979/scratchpad/tm/fam/barker_automata/'; OUT='/tmp/claude-0/s/009328173979/scratchpad/out/mass/barker_automata.jsonl'
 rk={'PROVED':3,'FALSE':2,'OPEN':1}; best={}
-for f in ['part1.jsonl','part2.jsonl','part3.jsonl','part4.jsonl','part5.jsonl']:
+for f in ['part1.jsonl','part2.jsonl','part3.jsonl','part4.jsonl','part5.jsonl','part6.jsonl']:
     if not os.path.exists(W+f): continue
     for l in open(W+f):
         j=json.loads(l); a=j['id']
