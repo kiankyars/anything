@@ -78,8 +78,9 @@ is forced or limited. Counting the possible places of the side-steps gives the "
 - `complete.md` proves that there are no other dances, on any board. It walks from the edge to the middle: `src/complete/deep.cpp` does this for all
   sizes at once, with unknown numbers in place of fixed ones, and finds nothing outside the recipe except one stubborn beginning, which is then excluded
   by hand. `src/complete/shallow.cpp` counts the rest with a finite automaton. The last section of `complete.md` says who has checked what.
-- `src/complete/second/numbers.cpp` is one more complete search, written separately, with no limit and no recipe in it: every board from 3 x 3 to 100 x 100, in
-  8 minutes. Nothing is missing.
+- `src/complete/second/symbolic.cpp` repeats the big search with its own rules, its own order and a published library for the unknown numbers. Same result.
+- `src/complete/second/numbers.cpp` is one more complete search, written separately, with no limit and no recipe in it: every board from 3 x 3 to 110 x 110, in
+  4 minutes. Nothing is missing.
 - `verify.py` (plain Python, under a minute) repeats the complete search from scratch up to n = 10, and by a faster road for n = 11..19,
   so the first new numbers, **33 and 749**, come out there too. It also checks thousands of recipe dances (legal, all different, one ring,
   right number), tests the coin trick, and tries boards up to 101 x 101 with 200 ladies. (On a very busy machine it skips some and says so.)
@@ -93,13 +94,14 @@ g++ -O3 -march=native -o flips src/flips.cpp && ./flips 30 1 | python3 src/recog
 g++ -O3 -march=native -o corners src/corners.cpp && ./corners 5     # n=2..13 at once
 python3 src/make_data.py 50                                           # rebuilds data.json
 bash src/complete/run.sh                                              # the computer part of complete.md, three minutes
+bash src/complete/second/run.sh                                       # the two second programs, eight minutes
 ```
 
 ## Honest caveats
-- For n <= 100 the count rests on complete searches. For larger n it rests on the computer-assisted proof in `complete.md`: fifteen pages of lemmas and
-  a program of 1,100 lines. Other Claudes have checked it with programs of their own. No mathematician has read it yet.
+- For n <= 110 the count rests on complete searches. For larger n it rests on the computer-assisted proof in `complete.md`: fifteen pages of lemmas and
+  a program of 1,100 lines. Two referees and a second program confirm it. No mathematician has read it yet.
 - How sure is each number? For n = 5..18 a general solver and several searches agree. For n = 19..50 at least two programs without common code
   agree: `budget.cpp` and one or more of `rings.cpp`, `rings2.cpp`, `flips.cpp`. For n = 51..56 `budget.cpp` and
-  `numbers.cpp` agree, for n = 57..100 it is `numbers.cpp` alone. Every count equals the hand-proved lower bound exactly.
+  `numbers.cpp` agree, for n = 57..110 it is `numbers.cpp` alone (up to 100 in two versions). Every count equals the hand-proved lower bound exactly.
 - New means: not in the OEIS and not in the data set of October 2026, and I found no other publication. Not read: the printed texts of Gardner and Hayes, and the
   solution page of Ken Duisenberg's *Doubly Attacking Queens* puzzle (2000), which the OEIS links.

@@ -1,0 +1,123 @@
+Nmax 110, corner sets 31, most items in a state 16
+n 3 placements 20 with a queen of depth >= 3: 0
+n 4 placements 12 with a queen of depth >= 3: 0
+n 5 placements 8 = recipe, with a queen of depth >= 3: 0
+n 6 placements 8 with a queen of depth >= 3: 0
+n 7 placements 40 = recipe, with a queen of depth >= 3: 0
+n 8 placements 16 = recipe, with a queen of depth >= 3: 0
+n 9 placements 120 = recipe, with a queen of depth >= 3: 0
+n 10 placements 24 = recipe, with a queen of depth >= 3: 0
+n 11 placements 296 = recipe, with a queen of depth >= 3: 0
+n 12 placements 40 = recipe, with a queen of depth >= 3: 0
+n 13 placements 664 = recipe, with a queen of depth >= 3: 0
+n 14 placements 72 = recipe, with a queen of depth >= 3: 0
+n 15 placements 1416 = recipe, with a queen of depth >= 3: 0
+n 16 placements 136 = recipe, with a queen of depth >= 3: 0
+n 17 placements 2936 = recipe, with a queen of depth >= 3: 0
+n 18 placements 264 = recipe, with a queen of depth >= 3: 0
+n 19 placements 5992 = recipe, with a queen of depth >= 3: 0
+n 20 placements 520 = recipe, with a queen of depth >= 3: 0
+n 21 placements 12120 = recipe, with a queen of depth >= 3: 0
+n 22 placements 1032 = recipe, with a queen of depth >= 3: 0
+n 23 placements 24392 = recipe, with a queen of depth >= 3: 0
+n 24 placements 2056 = recipe, with a queen of depth >= 3: 0
+n 25 placements 48952 = recipe, with a queen of depth >= 3: 0
+n 26 placements 4104 = recipe, with a queen of depth >= 3: 0
+n 27 placements 98088 = recipe, with a queen of depth >= 3: 0
+n 28 placements 8200 = recipe, with a queen of depth >= 3: 0
+n 29 placements 196376 = recipe, with a queen of depth >= 3: 0
+n 30 placements 16392 = recipe, with a queen of depth >= 3: 0
+n 31 placements 392968 = recipe, with a queen of depth >= 3: 0
+n 32 placements 32776 = recipe, with a queen of depth >= 3: 0
+n 33 placements 786168 = recipe, with a queen of depth >= 3: 0
+n 34 placements 65544 = recipe, with a queen of depth >= 3: 0
+n 35 placements 1572584 = recipe, with a queen of depth >= 3: 0
+n 36 placements 131080 = recipe, with a queen of depth >= 3: 0
+n 37 placements 3145432 = recipe, with a queen of depth >= 3: 0
+n 38 placements 262152 = recipe, with a queen of depth >= 3: 0
+n 39 placements 6291144 = recipe, with a queen of depth >= 3: 0
+n 40 placements 524296 = recipe, with a queen of depth >= 3: 0
+n 41 placements 12582584 = recipe, with a queen of depth >= 3: 0
+n 42 placements 1048584 = recipe, with a queen of depth >= 3: 0
+n 43 placements 25165480 = recipe, with a queen of depth >= 3: 0
+n 44 placements 2097160 = recipe, with a queen of depth >= 3: 0
+n 45 placements 50331288 = recipe, with a queen of depth >= 3: 0
+n 46 placements 4194312 = recipe, with a queen of depth >= 3: 0
+n 47 placements 100662920 = recipe, with a queen of depth >= 3: 0
+n 48 placements 8388616 = recipe, with a queen of depth >= 3: 0
+n 49 placements 201326200 = recipe, with a queen of depth >= 3: 0
+n 50 placements 16777224 = recipe, with a queen of depth >= 3: 0
+n 51 placements 402652776 = recipe, with a queen of depth >= 3: 0
+n 52 placements 33554440 = recipe, with a queen of depth >= 3: 0
+n 53 placements 805305944 = recipe, with a queen of depth >= 3: 0
+n 54 placements 67108872 = recipe, with a queen of depth >= 3: 0
+n 55 placements 1610612296 = recipe, with a queen of depth >= 3: 0
+n 56 placements 134217736 = recipe, with a queen of depth >= 3: 0
+n 57 placements 3221225016 = recipe, with a queen of depth >= 3: 0
+n 58 placements 268435464 = recipe, with a queen of depth >= 3: 0
+n 59 placements 6442450472 = recipe, with a queen of depth >= 3: 0
+n 60 placements 536870920 = recipe, with a queen of depth >= 3: 0
+n 61 placements 12884901400 = recipe, with a queen of depth >= 3: 0
+n 62 placements 1073741832 = recipe, with a queen of depth >= 3: 0
+n 63 placements 25769803272 = recipe, with a queen of depth >= 3: 0
+n 64 placements 2147483656 = recipe, with a queen of depth >= 3: 0
+n 65 placements 51539607032 = recipe, with a queen of depth >= 3: 0
+n 66 placements 4294967304 = recipe, with a queen of depth >= 3: 0
+n 67 placements 103079214568 = recipe, with a queen of depth >= 3: 0
+n 68 placements 8589934600 = recipe, with a queen of depth >= 3: 0
+n 69 placements 206158429656 = recipe, with a queen of depth >= 3: 0
+n 70 placements 17179869192 = recipe, with a queen of depth >= 3: 0
+n 71 placements 412316859848 = recipe, with a queen of depth >= 3: 0
+n 72 placements 34359738376 = recipe, with a queen of depth >= 3: 0
+n 73 placements 824633720248 = recipe, with a queen of depth >= 3: 0
+n 74 placements 68719476744 = recipe, with a queen of depth >= 3: 0
+n 75 placements 1649267441064 = recipe, with a queen of depth >= 3: 0
+n 76 placements 137438953480 = recipe, with a queen of depth >= 3: 0
+n 77 placements 3298534882712 = recipe, with a queen of depth >= 3: 0
+n 78 placements 274877906952 = recipe, with a queen of depth >= 3: 0
+n 79 placements 6597069766024 = recipe, with a queen of depth >= 3: 0
+n 80 placements 549755813896 = recipe, with a queen of depth >= 3: 0
+n 81 placements 13194139532664 = recipe, with a queen of depth >= 3: 0
+n 82 placements 1099511627784 = recipe, with a queen of depth >= 3: 0
+n 83 placements 26388279065960 = recipe, with a queen of depth >= 3: 0
+n 84 placements 2199023255560 = recipe, with a queen of depth >= 3: 0
+n 85 placements 52776558132568 = recipe, with a queen of depth >= 3: 0
+n 86 placements 4398046511112 = recipe, with a queen of depth >= 3: 0
+n 87 placements 105553116265800 = recipe, with a queen of depth >= 3: 0
+n 88 placements 8796093022216 = recipe, with a queen of depth >= 3: 0
+n 89 placements 211106232532280 = recipe, with a queen of depth >= 3: 0
+n 90 placements 17592186044424 = recipe, with a queen of depth >= 3: 0
+n 91 placements 422212465065256 = recipe, with a queen of depth >= 3: 0
+n 92 placements 35184372088840 = recipe, with a queen of depth >= 3: 0
+n 93 placements 844424930131224 = recipe, with a queen of depth >= 3: 0
+n 94 placements 70368744177672 = recipe, with a queen of depth >= 3: 0
+n 95 placements 1688849860263176 = recipe, with a queen of depth >= 3: 0
+n 96 placements 140737488355336 = recipe, with a queen of depth >= 3: 0
+n 97 placements 3377699720527096 = recipe, with a queen of depth >= 3: 0
+n 98 placements 281474976710664 = recipe, with a queen of depth >= 3: 0
+n 99 placements 6755399441054952 = recipe, with a queen of depth >= 3: 0
+n 100 placements 562949953421320 = recipe, with a queen of depth >= 3: 0
+n 101 placements 13510798882110680 = recipe, with a queen of depth >= 3: 0
+n 102 placements 1125899906842632 = recipe, with a queen of depth >= 3: 0
+n 103 placements 27021597764222152 = recipe, with a queen of depth >= 3: 0
+n 104 placements 2251799813685256 = recipe, with a queen of depth >= 3: 0
+n 105 placements 54043195528445112 = recipe, with a queen of depth >= 3: 0
+n 106 placements 4503599627370504 = recipe, with a queen of depth >= 3: 0
+n 107 placements 108086391056891048 = recipe, with a queen of depth >= 3: 0
+n 108 placements 9007199254741000 = recipe, with a queen of depth >= 3: 0
+n 109 placements 216172782113782936 = recipe, with a queen of depth >= 3: 0
+n 110 placements 18014398509481992 = recipe, with a queen of depth >= 3: 0
+corner set 9: 20 start states, 10 stored
+FINISHED 0.0s stored 81 waiting 0 expanded 81 skipped 0 out 193 covered 83 widened 0+0 ends 29 Khits 0 | closings shallow 0 DEEP 0 (fractional only 0), label kinds 81, invariant bad 0
+corner set 7: 2 start states, 2 stored
+FINISHED 0.0s stored 13 waiting 0 expanded 13 skipped 0 out 48 covered 11 widened 0+0 ends 24 Khits 0 | closings shallow 0 DEEP 0 (fractional only 0), label kinds 13, invariant bad 0
+corner set 15: 0 start states, 0 stored
+FINISHED 0.0s stored 0 waiting 0 expanded 0 skipped 0 out 0 covered 0 widened 0+0 ends 0 Khits 0 | closings shallow 0 DEEP 0 (fractional only 0), label kinds 0, invariant bad 0
+corner set 0: 4 start states, 3 stored
+FINISHED 9.3s stored 20331 waiting 0 expanded 18364 skipped 1967 out 56896 covered 3544 widened 2118+0 ends 33021 Khits 0 | closings shallow 0 DEEP 0 (fractional only 0), label kinds 5301, invariant bad 0
+corner set 3: 6 start states, 4 stored
+FINISHED 32.6s stored 102711 waiting 0 expanded 92979 skipped 9732 out 255442 covered 12653 widened 6999+0 ends 140070 Khits 0 | closings shallow 6 DEEP 0 (fractional only 0), label kinds 25915, invariant bad 0
+corner set 1: 11 start states, 7 stored
+ALL PIECES FINISHED in 171s: searches tried 494, finished 494, OPEN 0, states stored 167457, closings shallow 3, DEEP 0, K hits 6, ends 244559, invariant bad 0
+   closing 420BBBZ|2B2B3B|0010|1020 even x2
+   closing 420BBBZ|2B2B|0110|1120 even x1

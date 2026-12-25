@@ -283,6 +283,8 @@ All in the folder `src/complete/`; C++17, no libraries. `bash src/complete/run.s
 - `scan.h`, `shallow.cpp`: the scan with integers and the automaton of section 4. `./shallow 2`, half a minute. Output: 144769 states, 121 of them can be completed, "count = 8*a(n) for x = 3 .. 131".
 - `deep.cpp` (1125 lines after automatic formatting): the symbolic search of section 5. `./deep`, about 2 minutes.
 - `open_case.cpp`: the list of the ways to the two open states. A second.
+- `second/`: two further programs that share nothing with these; section 10 says what they do. `bash src/complete/second/run.sh` repeats them (about 8 minutes;
+  `symbolic.cpp` needs the Parma Polyhedra Library, on Debian and Ubuntu `apt install libppl-dev`), and `run.log` there is what they printed.
 
 Tests.
 1. `shallow` gives the known numbers for n = 6, ..., 19 (8, 40, 16, 120, 24, 296, 40, 664, ...), and an earlier version of the scan without any limit for the depth gave the complete numbers 20, 12, 8, 8, 40 for n = 3, ..., 7.
@@ -307,9 +309,14 @@ The hand part: Lemmas 1-11 and 13-16, Theorem 12, and Theorem 1 and sections 3 a
 - A second referee treated the 293239 symbolic states that `deep.cpp` stores as a certificate and checked it for all values of the unknown numbers, with its own fractions,
   linear programs, symmetries and tests. It expanded every state again: each of the 851847 results lies in a stored state or needs no further search. Each of the 4.5
   million times that something was called impossible, it found the exact equation that proves it. The middle, too, was tested again: 9 closings, none with a deep queen.
-- What all these programs share is one function, `trans` in `core.h`, the rules for a single class. It was compared with two separately written versions of it
+- What the programs up to here share is one function, `trans` in `core.h`, the rules for a single class. It was compared with two separately written versions of it
   and with more than 46000 real loose dances. No difference.
+- Another Claude wrote the whole search with unknown numbers a second time, from the text of sections 1-5 and without looking at the first program (only for the last of
+  its 494 pieces did it look up how the first one makes a search end). The rules are computed from sample squares on a big board, and the unknown numbers are convex
+  polyhedra, handled by the Parma Polyhedra Library: `src/complete/second/symbolic.cpp`. All searches end, in about four minutes: 0, 0, 0, 0, 6 and 3 closings, none with
+  a deeper queen, and the only thing left over is the beginning K.
 - `src/complete/second/numbers.cpp`, written separately, scans all boards up to a given size at once with whole numbers, without the recipe and without any limit
-  for the depth. For every n from 3 to 100 it finds exactly the numbers of the main theorem (8 minutes).
+  for the depth. For every n from 3 to 110 it finds exactly the numbers of the main theorem and no deeper queen (4 minutes). With one queen fewer there are dances with deeper
+  queens, and there it finds them, as many as plain trial and error does (n = 7 and 8).
 - Section 7 has a second proof, written by somebody who had not seen it: [last-case.md](last-case.md). Another referee checked both, line by line, and
   looked for such dances directly: a search of its own finds none up to n = 70, a general solver that knows only the bare rules finds none up to n = 92.

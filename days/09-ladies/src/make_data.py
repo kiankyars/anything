@@ -81,7 +81,7 @@ def main(checked_to):
         formula=dict(odd="3*2^((n-3)/2) - n  for odd n>=5", even="2^((n-8)/2) + 1  for even n>=8"),
         exhaustively_checked_to=checked_to,
         found_by_two_programs_to=min(50, checked_to),
-        scanned_without_the_recipe_to=100,      # src/complete/second/numbers.cpp
+        scanned_without_the_recipe_to=110,      # src/complete/second/numbers.cpp
         proved_for_every_n="with the help of a computer, see complete.md",
         coordinates="[row, column], both counted from 0, row 0 is the top row",
         counts=counts,

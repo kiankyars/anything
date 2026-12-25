@@ -1,7 +1,10 @@
 // Independent whole-number scan for full dances (2n-2 queens on n x n, everybody sees exactly two others), class by class
 // from the edge to the middle, NO limit on the depth of the queens, all n <= Nmax in one go.
 //
-//   ./scan Nmax [corners]     corners = bit mask over occupied-corner numbers 0..4 to split the work (default 31 = all)
+//   g++ -O3 -march=native -std=c++17 -o numbers numbers.cpp
+//   ./numbers Nmax [corners]      corners = bit mask over occupied-corner numbers 0..4 to split the work (default 31 = all)
+//   Environment (tests): NOSYM no symmetry, NOR5 without rules R5-R7, LOOK=k depth of rule R7 (default 3, 1 is fastest), SLOWCLOSE try every m, NOTRIPLE see J below
+//   Output: for each n the number of full dances (all placements, turned and mirrored ones counted separately) and how many have a queen of depth >= 3.
 //
 // NOTATION. m = n-1, squares (r,c), 0 <= r,c <= m. For a queen: a <= b her distances to the nearest horizontal / vertical side in order,
 // depth d = a, position y = b. Class of a row/column = distance to its side. A diagonal has a corner distance s and a main distance l, s+l = m;
@@ -29,7 +32,7 @@
 //      fA or fB by one: up for an empty short/middle line or surplus on a long one, down for the opposite. At the very end (middle diagonals counted as short lines) fA = fB = g:
 //      every queen lies on one r-c line and on one r+c line. Count all A-lines and all B-lines, middle ones included as short ones, middle lines l = s = m/2:
 //      #(long r-c)+#(short or middle r-c) = 2m = #(long r+c)+#(short or middle r+c); subtract: fA(end) = #(long r-c)-#(short/mid r+c) = #(long r+c)-#(short/mid r-c) = fB(end).
-//      Sum: 2g = -2+Es-Xs+Xl-El with Es+El = e, Xs+Xl = e-2, so g = Xl-El. (No sign of g is assumed except g >= -2, which is trivial: g = Xl-El >= ... see allowed().)
+//      Sum: 2g = -2+Es-Xs+Xl-El with Es+El = e, Xs+Xl = e-2, so g = Xl-El. (Nothing is assumed about the sign of g.)
 //      allowed() asks if some choice of the future events is consistent with this.
 // (R3) If ed+EO = 4 and all four edge lines are O and nobody lands at class x (no member of V has s = x), class x is a mere coin: every short diagonal of class x is
 //      non-empty and can only carry edge queens of position x; each of these has two hands on her edge line, so is alone on her other three lines; so there are exactly four,
@@ -60,7 +63,7 @@ typedef uint64_t u64; typedef uint32_t u32; typedef uint16_t u16; typedef uint8_
 #define J 0
 #endif
 // J > 0 is only a test: it counts dances with 2n-2-J queens (each with exactly two hands). They have 4+3J empty lines (3N occupied ones) and, with e empty diagonals,
-// surplus e-2-2J on diagonals; everything else is the same. These dances do have deep queens, so brute force can check how the program treats those (test.sh).
+// surplus e-2-2J on diagonals; everything else is the same. These dances do have deep queens, so brute force can check how the program treats those (compile with -DJ=1, run with NOTRIPLE=1).
 static const int TE=4+3*J, XT=2+J, FM=2+2*J; // all empty lines; surplus on diagonals + empty rows and columns; bound for fA, fB
 static bool notriple=false;                  // test option: no diagonal with three or more queens
 // places: 0 T(d,y) 1 T'(d,m-y) 2 B(m-d,y) 3 B'(m-d,m-y) 4 L(y,d) 5 R(y,m-d) 6 L'(m-y,d) 7 R'(m-y,m-d)
@@ -190,7 +193,7 @@ static void closings(const Par&S,int x,u64 cnt){ int w=wcoins(S.e); int smin=100
   else { sort(cand,cand+nc); nc=unique(cand,cand+nc)-cand; for(int i=0;i<nc;i++)if(cand[i]>=mlo&&cand[i]<=mhi){nclose++;closeAt(S,cand[i],scale(cnt,w,(cand[i]-1)/2-x));} } }
 
 // ---------------------------------------------------------------- one class
-struct Ent{int P; int h[8]; int ns[4]; int ed0,X0; bool ok0; int r0[8];}; // ed0, X0, r0: what happens on the short diagonals if nobody lands
+struct Ent{int P; int h[8]; int ns[4]; int ed0,X0; bool ok0; int r0[8]; int cm,ne;}; // ed0, X0, r0: what happens on the short diagonals if nobody lands
  static vector<Ent>* ETAB[625];
 static const vector<Ent>& edges(const int*e){ int id=e[0]+5*e[1]+25*e[2]+125*e[3]; if(ETAB[id])return *ETAB[id]; auto*V=new vector<Ent>(); ETAB[id]=V;
   struct Op{int p0,p1,h0,h1,ns;}; vector<Op> op[4];
@@ -198,7 +201,7 @@ static const vector<Ent>& edges(const int*e){ int id=e[0]+5*e[1]+25*e[2]+125*e[3
     for(int z=1;z<4;z++){int q1=z&1,q2=z>>1; int A=a|q1,Bb=b|q2; if(A&&Bb)op[q].push_back({q1,q2,a+1,b+1,3}); else for(int more=0;more<2;more++)op[q].push_back({q1,q2,a+more,b+more,more?(A?1:2):4});} }
   for(auto&o0:op[0])for(auto&o1:op[1])for(auto&o2:op[2])for(auto&o3:op[3]){ const Op*o[4]={&o0,&o1,&o2,&o3}; Ent E; E.P=0; memset(E.h,0,sizeof E.h); for(int q=0;q<4;q++){ if(o[q]->p0){E.P|=1<<EP[q][0];E.h[EP[q][0]]=o[q]->h0;} if(o[q]->p1){E.P|=1<<EP[q][1];E.h[EP[q][1]]=o[q]->h1;} E.ns[q]=o[q]->ns; }
     bool ok=true; for(int p=0;p<8&&ok;p++)if(E.P>>p&1&&E.h[p]==2)for(int r=0;r<8;r++)if(r!=p&&(E.P>>r&1)&&(CO[r]==CO[p]||LT[r]==LT[p]||PK[r]==PK[p]))ok=false; // two hands on the edge line: alone elsewhere
-    if(!ok)continue; E.ed0=E.X0=0;E.ok0=true; int hs[4]; for(int k=0;k<4;k++){int n=(E.P>>CP[k][0]&1)+(E.P>>CP[k][1]&1); if(n==0)E.ed0++;else E.X0+=n-1; hs[k]=n>=2;} for(int p=0;p<8;p++){E.r0[p]=0; if(E.P>>p&1){E.r0[p]=2-E.h[p]-hs[CO[p]]; if(E.r0[p]<0)E.ok0=false;}} if(E.ed0>TE||E.X0>XT)continue; V->push_back(E); }
+    if(!ok)continue; E.ed0=E.X0=0;E.ok0=true;E.cm=0;E.ne=__builtin_popcount(E.P); for(int p=0;p<8;p++)if(E.P>>p&1)E.cm|=1<<CO[p]; int hs[4]; for(int k=0;k<4;k++){int n=(E.P>>CP[k][0]&1)+(E.P>>CP[k][1]&1); if(n==0)E.ed0++;else E.X0+=n-1; hs[k]=n>=2;} for(int p=0;p<8;p++){E.r0[p]=0; if(E.P>>p&1){E.r0[p]=2-E.h[p]-hs[CO[p]]; if(E.r0[p]<0)E.ok0=false;}} if(E.ed0>TE||E.X0>XT)continue; V->push_back(E); }
   return *V; }
 static Table NT; static long nexp=0,ngen=0;
 static bool deadN(const Par&S,int x){ // rule R4
@@ -219,7 +222,8 @@ struct Exp{ int level=0; bool found=false; const Par*S; int x; u64 cnt; int nla[
   struct Sv{const Ent*E; int ed,X; const int*r; int rr[8];}; vector<Sv> sv;
   void go(const Par&s,int xx,u64 c){ S=&s;x=xx;cnt=c;found=false; if(!level)nexp++; memset(nla,0,sizeof nla);nR=0; for(int i=0;i<s.nv;i++){ if(s.v[i].s==x){int k=s.v[i].c;lp[k][nla[k]++]=s.v[i].p;} else R[nR++]=i; }
     sv.clear(); if(nR==s.nv){ int a=TE-s.EO-s.ed,b=XT-s.EO-s.X; for(const Ent&E:edges(s.e))if(E.ed0<=a&&E.X0<=b&&E.ok0){sv.emplace_back();Sv&z=sv.back();z.E=&E;z.ed=s.ed+E.ed0;z.X=s.X+E.X0;z.r=E.r0;} if(!sv.empty())place(0); return; }
-    for(const Ent&E:edges(s.e)){ Sv z;z.E=&E;z.ed=s.ed;z.X=s.X;bool ok=true; int hs[4];
+    int lm=0,nl0=s.nv-nR; for(int k=0;k<4;k++)if(nla[k])lm|=1<<k; int fe=TE-s.EO-s.ed,fx=XT-s.EO-s.X;
+    for(const Ent&E:edges(s.e)){ int cov=__builtin_popcount(E.cm|lm); if(4-cov>fe||E.ne+nl0-cov>fx)continue; Sv z;z.E=&E;z.ed=s.ed;z.X=s.X;bool ok=true; int hs[4];
       for(int k=0;k<4&&ok;k++){int n=nla[k]+(E.P>>CP[k][0]&1)+(E.P>>CP[k][1]&1); if(n==0)z.ed++;else z.X+=n-1; hs[k]=n>=2; if(!promisesOK(n,nla[k],lp[k]))ok=false;}
       if(!ok||z.ed+s.EO>TE||z.X>XT-s.EO)continue; for(int p=0;p<8;p++)if(E.P>>p&1){z.rr[p]=2-E.h[p]-hs[CO[p]]; if(z.rr[p]<0)ok=false;} if(ok){z.r=nullptr;sv.push_back(z);} } for(Sv&z:sv)z.r=z.rr;
     if(!sv.empty())place(0); }
