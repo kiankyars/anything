@@ -2,7 +2,7 @@
 
 ![Four phone screens: the front page with its stitched cloth, Secret Santa for turtle doves, a magic star with 12 tips, and a snake that winds around a wreath](preview.png)
 
-A Christmas present: twelve verses, a star, and the lights on the tree. Behind each of the 14 doors is
+A Christmas present in 14 parts: twelve verses, a star, and the lights on the tree. In each of them is
 
 - **a small new piece of mathematics**, something that, as far as I could find out, nobody had written down before,
 - **something to play with**, made for a phone,
@@ -94,7 +94,7 @@ runs the checks of all 14 folders (Python 3, nothing to install, a few minutes).
 
 ## How it was made
 
-For each door one Claude looked for a question that is small, pretty and open, answered it, and wrote down the evidence. A second one, who did not trust the first, tried to break the result with
+For each part one Claude looked for a question that is small, pretty and open, answered it, and wrote down the evidence. A second one, who did not trust the first, tried to break the result with
 programs of its own. Others built the toys, and strangers with fresh eyes played with them and fixed what was confusing.
 
 ## What did not work
@@ -108,11 +108,11 @@ programs of its own. Others built the toys, and strangers with fresh eyes played
 
 ## The page
 
-`site/` is plain HTML, CSS and JavaScript without any library. `python3 site/build.py --pack` puts the texts in `site/pages/` and the data in `days/` together and writes `twelve-days.html`.
+`site/` is plain HTML, CSS and JavaScript without any library. `python3 site/build.py` puts the texts in `site/pages/` and the data in `days/` together and writes `twelve-days.html`.
 The cloth on the front page is itself a solution to a puzzle (one square of size 1, two of size 2, … twelve of size 12, together exactly 78 by 78), and every picture is stitched by the browser.
 
 ## Credits
 
 - The tune is the one everybody sings: Frederic Austin's arrangement of 1909 ([score](https://archive.org/details/austin_1909)), played here by the browser.
 - Typefaces: Jacquard 24 and Schibsted Grotesk, both under the SIL Open Font License (texts in `site/fonts/`).
-- The questions stand on the work of many people. Each door names them.
+- The questions stand on the work of many people. Each folder names them.

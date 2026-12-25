@@ -1,6 +1,6 @@
 # Eleven pipers piping: the longest snake on a doughnut
 
-Snake charmers are pipers, so this door is about snakes.
+Snake charmers are pipers, so this present is about snakes.
 
 **The question.** Take an n × n board and glue the left edge to the right edge and the top to the bottom, like a doughnut or
 a Christmas wreath. Lay a snake along the squares. It may bend, but it must never touch itself, not even side by side. How

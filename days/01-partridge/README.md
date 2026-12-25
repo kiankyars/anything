@@ -89,7 +89,7 @@ a half. So T is odd. Both cannot be true.
   are whole numbers, so searching whole numbers is enough. (For half turns, slide opposite rings by opposite amounts.)
 * On the wreath all squares could even lean at the same angle. That needs a right triangle with whole sides and long side T, so
   up to n = 8 only n = 4 and n = 5 are possible at all, and `verify.py` finds nothing there.
-* The web page of this door has one more program. It repeats the complete search for wreaths with 2 to 7 sizes on your phone, and
+* The web page of this present has one more program. It repeats the complete search for wreaths with 2 to 7 sizes on your phone, and
   for ribbons with 2 to 5 sizes.
 
 ## Reproduce

@@ -75,7 +75,7 @@ the simpler game with only one swap at a time there is just an
 
 **Reproduce.** `python3 verify.py` needs about 20 seconds of computing. With `--deep` it also recounts the five-part number for
 one family, and the ways home for 19 rows, in full. That needs about four minutes. All checks pass in both modes.
-The web page of this door also counts the five-part number again, in full, on your phone.
+The web page of this present also counts the five-part number again, in full, on your phone.
 The C++ programs in `src/` (`g++ -O3 -march=native`, some need AVX-512) say at the top how to run them.
 
 **Honest caveats.** These are exact computer counts, not formulas. "New" means: not in the OEIS on 25 December 2026, and

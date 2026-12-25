@@ -1,4 +1,4 @@
-// budget.cpp : another complete count for all boards 3 <= n <= 64, worked out separately from the other programs in this folder (it shares no code
+// budget.cpp : another complete count for all boards n >= 3, worked out separately from the other programs in this folder (it shares no code
 // with them) and WITHOUT the recipe, the flip lemma or the cover count. It counts ALL placements, turned and mirrored copies included.
 //
 // Facts used (proof.md, sections 1 and 6):
@@ -13,6 +13,7 @@
 //     queen, and the queens that still miss a hand. Boards with the same future are counted once, so the coin flips cost (almost) nothing.
 // (5) The pattern of occupied corners is fixed up to the 8 symmetries (6 cases with their weights).
 // usage: budget n [log2 of the number of memory entries, default 22]
+// for n > 64: g++ -O3 -march=native -DNMAX=128 -o budget128 budget.cpp && ulimit -s unlimited && ./budget128 66
 #include <algorithm>
 #include <cstdint>
 #include <cstdio>
@@ -21,7 +22,10 @@
 #include <vector>
 using namespace std;
 typedef uint8_t u8; typedef uint64_t u64; typedef unsigned __int128 u128;
-static const int NMAX = 64, SQ = NMAX * NMAX, LN = 6 * NMAX;
+#ifndef NMAX
+#define NMAX 64
+#endif
+static const int SQ = NMAX * NMAX, LN = 6 * NMAX;
 static const int DR[8] = {0, 1, 1, 1, 0, -1, -1, -1}, DC[8] = {1, 1, 0, -1, -1, -1, 0, 1}; // direction i+4 is opposite to direction i
 static int n, N, squares, lines, padded;                 // N = 2n-2 queens
 static int lineOf[SQ][4], kind[LN], level[LN], nearRim[LN];  // kind 0 row, 1 column, 2 difference, 3 sum; level = |d| or |a|
@@ -145,7 +149,7 @@ static u64 count(Board &b) {                             // number of ways to fi
 
 int main(int argc, char **argv) {
   n = argc > 1 ? atoi(argv[1]) : 9; int lg = argc > 2 ? atoi(argv[2]) : 22;
-  if (n < 3 || n > NMAX) { puts("3 <= n <= 64 please"); return 1; }
+  if (n < 3 || n > NMAX) { printf("3 <= n <= %d please\n", NMAX); return 1; }
   N = 2 * n - 2; squares = n * n; lines = 6 * n - 2; padded = (squares + 7) / 8 * 8; int m = n - 1;
   static Board start; vector<int> depth(squares);
   for (int r = 0; r < n; r++) for (int c = 0; c < n; c++) {
