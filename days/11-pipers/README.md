@@ -85,7 +85,11 @@ Every OEIS value came out again, except the 73. Brute force agrees for n = 3 to 
 three add one row at a time, the fourth sweeps along diagonals. At least three of them agree on every maximum in the table, except
 the open snake for n = 16, which only one has finished (159, the same as Szabo's value). A SAT solver, which uses none of their ideas, counted the longest open snakes
 again for n = 4 to 9, 11, 12 and 14. `python3 verify.py` (standard library, about 20 seconds of computing) re-checks every stored
-snake and recipe and does most of the table up to n = 14 again. The big searches are in `src/`.
+snake and recipe and does most of the table up to n = 14 again. The big searches are in `src/`. For example:
+
+    g++ -O3 -march=native -o snake_dp src/snake_dp.cpp
+    ./snake_dp 11 13 0     # the longest snakes on 11 by 11: 76 squares, 7744 of them
+    ./snake_dp 11 11 1     # the longest rings: 77 squares, 44 of them
 
 ## Honest caveats
 

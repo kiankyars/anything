@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """Assemble the site. Plain text in, plain HTML out:
    site/days.json + site/pages/*.html + days/*/data.json  ->  site/index.html, site/data/*.js
-   python3 site/build.py          rebuild
+   python3 site/build.py          rebuild, and write twelve-days.html, one self-contained file for offline use
    python3 site/build.py --text      only the page itself, leave site/data alone
-   python3 site/build.py --only 07   the page itself and the data of one present
-   python3 site/build.py --pack   also write twelve-days.html, one self-contained file for offline use"""
+   python3 site/build.py --only 07   the page itself and the data of one present"""
 import json, os, pathlib, re, sys, base64, html
 def write(path, text):  # never leaves a half-written file behind
     tmp = path.with_name(f'.{path.name}.{os.getpid()}'); tmp.write_text(text, 'utf8'); os.replace(tmp, path)
@@ -40,7 +39,7 @@ only = sys.argv[sys.argv.index('--only') + 1] if '--only' in sys.argv else None
 for d in allp:
     f = R / 'days' / d['folder'] / 'data.json'
     if f.exists() and '--text' not in sys.argv and only in (None, d['key']): write(S / 'data' / (d['key'] + '.js'), f'Data[{json.dumps(d["key"])}] = {json.dumps(json.loads(f.read_text("utf8")), separators=(",", ":"), ensure_ascii=False)};\n')
-if '--pack' in sys.argv:
+if '--text' not in sys.argv and not only:
     one = t
     for f in ('css/fonts.css', 'css/style.css'): one = one.replace(f'<link rel="stylesheet" href="{f}">', '<style>' + (S / f).read_text('utf8') + '</style>')
     lazy = {p: (S / p).read_text('utf8') for d in allp for p in (f'data/{d["key"]}.js', f'js/toys/{d["key"]}.js') if (S / p).exists()}

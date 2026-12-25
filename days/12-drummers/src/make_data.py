@@ -106,7 +106,7 @@ data = {
     "estimates": est,
     "examples": {
         "triplets_n5": {"k": 3, "n": 5, "source": "OEIS A261516", "voices": [[1, 3], [2, 9], [4, 6], [5, 2], [7, 1]]},
-        "quadruplets_n15": {"k": 4, "n": 15, "source": "Ekhad-Pudwell 2004 / OEIS A261517",
+        "quadruplets_n15": {"k": 4, "n": 15, "source": "Ekhad, Pudwell and Zeilberger 2004 / OEIS A261517",
                             "voices": [[16, 1], [2, 2], [11, 3], [18, 5], [15, 7], [6, 9], [1, 10], [14, 16], [8, 18], [12, 19],
                                        [4, 20], [9, 29], [5, 35], [7, 39], [3, 48]]}},
     "near_miss": {"n": 21, "note": "19 of 21 drummers placed, 10 beats empty (two in every class mod 5); n=21 has no tiling, so no rearrangement can finish it",

@@ -77,8 +77,10 @@ w, 1093w, 1093^2 w are all Poulet numbers **if and only if** w is a product of a
 
 ## Reproduce
 - `python3 verify.py` (standard library, 15-30 s): 31 checks, one PASS/FAIL line each.
-- `src/make_data.py`, then `src/extras.py`, rebuild `data.json`; `src/pocklington.py` makes the certificates;
-  `g++ -O3 -march=native src/pspgen.cpp -o pspgen; ./pspgen 100000000000` lists all Poulet numbers below 10^11.
+- `g++ -O3 -march=native src/pspgen.cpp -o pspgen; ./pspgen 100000000000` lists all Poulet numbers below 10^11.
+- `data.json` cannot be rebuilt from this folder alone. `src/make_data.py` needs the package sympy, the factors of 2^1092 - 1 and 2^3510 - 1 from
+  [factordb.com](http://factordb.com), the certificates that `src/pocklington.py` makes, and Pinch's list of Poulet numbers (`b001567.txt` in the OEIS).
+  `src/extras.py` also needs the sieve files named in its first lines.
 
 ## Honest caveats
 - The 7,834,968,050 count is a theorem plus a computation; verify.py checks every fact the short proof above uses.
@@ -86,7 +88,7 @@ w, 1093w, 1093^2 w are all Poulet numbers **if and only if** w is a product of a
   being complete. All 101,629 entries pass the Fermat test and are composite (I checked), the count matches A055550
   (whose table is credited to Feitsma and Galway's search to 2^64), and my own program reproduces the list exactly
   up to 10^11. verify.py itself re-derives Poulet numbers only below 3 x 10^6.
-- "Ratio 1093 or 3511" holds because no other Wieferich prime is below 6.7 x 10^15. A bigger Wieferich prime,
+- "Ratio 1093 or 3511" holds because no other Wieferich prime is below 6.7 x 10^15 (PrimeGrid has since searched up to 2^64 without finding one). A bigger Wieferich prime,
   if one exists, could give trios above 4.4 x 10^31 with a new ratio. The 1093 count is not affected.
 - The ratio-3511 total is conditional: 10 factors of 2^3510 - 1 (25 to 146 digits) are only probable primes.
   The "259 below 2^64" does not need them, only all prime factors of 2^3510 - 1 below 2.2 x 10^11. Two different

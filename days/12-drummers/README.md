@@ -12,7 +12,7 @@ exactly once. This is a *perfect rhythmic tiling* with quintuplets.
 
 What was known:
 - Triplets (3 beats each) work for many n: OEIS [A261516](https://oeis.org/A261516).
-- Quadruplets (4 beats each) first work at 60 beats with 15 drummers, found in 2004 by S. B. Ekhad and L. Pudwell
+- Quadruplets (4 beats each) first work at 60 beats with 15 drummers, found in 2004 by S. B. Ekhad, L. Pudwell and D. Zeilberger
   and by readers of *Pour la Science*: OEIS [A261517](https://oeis.org/A261517).
 - Quintuplets: J.-P. Davalan's [web pages](https://jeux-et-mathematiques.davalan.fr/rythm/index.html) (2002-2014) say that
   Davalan's computer searches found none on the line for n = 2 to 27.

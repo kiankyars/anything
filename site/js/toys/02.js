@@ -279,7 +279,7 @@ Checks['02'] = async (data, say, kit) => {
   // the seven numbers of each kind that were known before: OEIS A367537 and A367538, Jeremy F. Alm, 2023
   const OLD = [[0, 2, 48, 2652, 251328, 34213080, 6362490816], [0, 0, 32, 1200, 126720, 17862400, 3403153920]];
   const old = OLD.every((o, k) => o.every((v, i) => fair.get(i + 1)?.[k] === BigInt(v))), agree = ok => ok ? 'The list says the same.' : 'The list says something else.', row = (list, j) => list.map(f => fmt(f[j])).join(', ').replace(/, (?=[\d,]+$)/, ' and ');
-  await say(`Behind this door is a list of fair draws for 1 to ${top} couples, with two rules and with three. It ${old ? 'holds' : 'does not hold'} the ${OLD[0].length + OLD[1].length} numbers known before (A367537 and A367538).`, old);
+  await say(`With this present comes a list of fair draws for 1 to ${top} couples, with two rules and with three. It ${old ? 'holds' : 'does not hold'} the ${OLD[0].length + OLD[1].length} numbers known before (A367537 and A367538).`, old);
 
   // every single draw for 2 to 5 couples
   const found = []; for (let n = 2; n <= 5; n++) found.push([n, ...await tryAll(couples(n), breathe)]);
@@ -307,12 +307,12 @@ Checks['02'] = async (data, say, kit) => {
     if (BigInt(two) !== a[n][s] || (s && !(row?.[2] === BigInt(two) && row[3] === BigInt(three)))) small = false; }
   const table = mixed.every(([n, s, two]) => two === a[n][s]);
   a.forEach((line, n) => line.forEach((v, s) => { if (!n && !s) return; parties++; if (v && (n !== worst || s) && v * fact(w[0]) <= w[1][0] * fact(2 * n + s)) none = false; }));
-  await say(`Couples and single guests: tried every draw for every mix of 3 to 8 people, then went on one guest at a time, up to ${size} people. ${small && table ? '' : 'The numbers stored behind this door say something else. '}Where a fair draw exists, none of the ${fmt(parties)} mixes has worse luck than ${worst} couples.`, small && table && none);
+  await say(`Couples and single guests: tried every draw for every mix of 3 to 8 people, then went on one guest at a time, up to ${size} people. ${small && table ? '' : 'The numbers stored with this present say something else. '}Where a fair draw exists, none of the ${fmt(parties)} mixes has worse luck than ${worst} couples.`, small && table && none);
 
   // is the hat in the game itself honest? every fair draw should turn up about equally often
   const mate = couples(3), box = new Map(), each = 500, kinds = found[1][2]; for (let i = 0; i < each * kinds; i++) { let h; do h = shuffle(6); while (faults(h, mate, 2).length); const k = h.join(); box.set(k, (box.get(k) || 0) + 1); if (i % 500 === 0) await breathe(); }
   const v = [...box.values()], odd = v.reduce((t, x) => t + (x - each) ** 2 / each, 0), honest = box.size === kinds && odd < kinds + 6 * Math.sqrt(2 * kinds);  // chi-square: about `kinds` when all is well
   await say(`The hat of this game made ${fmt(each * kinds)} fair draws for 3 couples. ${honest ? 'All' : box.size + ' of'} ${kinds} possible ones turned up, ${Math.min(...v)} to ${Math.max(...v)} times each, with ${each} expected. ${honest ? 'It plays fair.' : 'That is not fair.'}`, honest);
-  await say('Not checked here: that the steps to one more couple and to one more guest are right for every size of party. That needs a proof, and it is in the notes to this door.');
+  await say('Not checked here: that the steps to one more couple and to one more guest are right for every size of party. That needs a proof, and it is in the folder of this present, days/02-doves.');
 };
 }

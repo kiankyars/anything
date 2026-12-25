@@ -80,7 +80,7 @@ With two computer programs that work in quite different ways. Both try *everythi
     geng -c -q 13 16:16 | ./networks 5                   # program 1: "2179949 networks read, ... 0 work"
     g++ -O3 -march=native -o referee src/referee.cpp
     for p in 0 1 2 3 4 5 6; do geng -c -q -d2 $((13-p)) $((16-p)):$((16-p)); done | ./referee 13    # "... 0 work"
-(`geng` and `shortg` belong to the free package [nauty](https://pallini.di.uniroma1.it). Each line takes a minute or two.)
+(`geng` and `shortg` belong to the free package [nauty](https://pallini.di.uniroma1.it). In Debian and Ubuntu they are called `nauty-geng` and `nauty-shortg`. Each line takes a minute or two.)
 
 ## Honest caveats
 - "New" means: not in the OEIS on 25 December 2026, and I found no earlier publication. I could read the 1999 preprint and

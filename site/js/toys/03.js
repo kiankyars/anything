@@ -169,7 +169,7 @@ Toys['03'] = (root, data, kit) => {
   // ---- is your number a hen? ----
   const box = el('input', { type: 'text', id: 'hen03', inputmode: 'numeric', autocomplete: 'off', enterkeyhint: 'go', placeholder: 'for example 561', maxlength: 26, style: 'flex:1 1 9em;width:auto' });
   const test = async () => {
-    const my = ++job, raw = box.value.replace(/[\s,.'_]/g, ''); stop(); if (mode) setMode(0, true);
+    const my = ++job, typed = box.value.trim(), raw = /^\d{1,3}([\s,.'’_]\d{3})+$/.test(typed) ? typed.replace(/\D/g, '') : typed; stop(); if (mode) setMode(0, true);
     if (!/^\d{1,18}$/.test(raw)) { out.replaceChildren(raw ? 'Whole numbers up to 18 digits, please.' : 'Type a number first.'); return; }
     const n = BigInt(raw), two = el('span', {}, '2', el('sup', {}, fmt(n)), '\u00a0−\u00a02');
     if (n < 2n) { out.replaceChildren(`${n} is too small to be prime or a hen. Try a bigger number.`); return; }
@@ -286,6 +286,6 @@ Checks['03'] = async (data, say, kit) => {
   const lw = D.largest, top3 = [lw, 1093n * lw, 1093n * 1093n * lw], digits = String(top3[2]).length; await breathe();
   await say(fits ? `The largest trio: w is the product of all ${allowed.length} primes the rule allows, except ${omit.map(F).join(', ')}. ${obeys(omit) && top3.every(passes) ? 'It obeys the rule, all three numbers pass the test' : 'It fails the rule or the test'}, and the last one has ${digits} digits${digits === D.digits ? '' : ` (the data says ${D.digits})`}. ${bigger ? `${bigger} bigger products obey the rule too.` : 'Every bigger product of these primes breaks the rule.'}` : 'The largest w in the data is not a product of these primes that leaves out only a few.',
     fits && obeys(omit) && !bigger && top3.every(passes) && digits === D.digits);
-  await say('Not proved here: the rule itself, which has a short proof in the notes to this door, and that no three hens in a row have equal gaps between 10,000,000 and a million million, which rests on the published list of hens.');
+  await say('Not proved here: the rule itself, which has a short proof in the folder of this present, days/03-hens, and that no three hens in a row have equal gaps between 10,000,000 and a million million, which rests on the published list of hens.');
 };
 }

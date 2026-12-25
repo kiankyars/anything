@@ -265,7 +265,7 @@ def half_turn_wreath(n):
             if cor & ~s1: return 0                                            # a corner that nothing fits
             for rank, z in enumerate((s1 & ~s2, s2 & ~s3, s3)):
                 if z and (best is None or rank < best[0]): best = (rank, i, z & -z)
-        room, small = free.bit_count(), 0
+        room, small = bin(free).count('1'), 0
         for k in range(1, n+1):                                               # cells out of reach for k-squares must be filled by smaller ones
             if not c[k]: continue
             o, have = fits[k], 1
@@ -274,7 +274,7 @@ def half_turn_wreath(n):
             have = 1
             while have < k:
                 t = min(have, k-have); o |= shift(o, 0, t); have += t
-            if room-o.bit_count() > small: return 0
+            if room-bin(o).count('1') > small: return 0
             small += 2*c[k]*k*k
         total = 0
         if best:

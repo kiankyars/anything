@@ -228,7 +228,7 @@ Checks['10'] = async (data, print, kit) => {
   // 5. the hall that others left open. To see that the search does find tours where there are some, count them in two halls and compare with the stored numbers.
   const none = await count(2, 18), known = data.join_the_dance.filter(d => d.n < 3), seen = []; for (const d of known) seen.push(await count(d.n, d.columns)); const same = known.every((d, i) => d.closed_tours === seen[i] && seen[i] > 0);
   await say(none ? 'There is a tour in 5 by 18.' : !same ? 'The search does not find the stored numbers of tours.' : `Tried every way through 5 by 18: no tour. The same search finds ${list(known.map((d, i) => `${seen[i]} tours in ${d.rows} by ${d.columns}`))}.`, !none && same);
-  await say(`Not checked here: that 1 + 2 + … + 2n is too short after n = ${top}. For that there is a proof, in the folder of this door.${left.map(([n, open]) => ` For n = ${n} the lengths ${list(open)} are not tried here either; verify.py in the same folder rules them out.`).join('')}`);
+  await say(`Not checked here: that 1 + 2 + … + 2n is too short after n = ${top}. For that there is a proof, in the folder of this present, days/10-lords.${left.map(([n, open]) => ` For n = ${n} the lengths ${list(open)} are not tried here either; verify.py in the same folder rules them out.`).join('')}`);
   await say(`Not proved, here or anywhere: that the next even length goes on working after n = ${top}.`);
 };
 }

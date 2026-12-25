@@ -128,7 +128,7 @@ Toys['05'] = (root, data, kit) => {
   const away = k => { const far = home(new Set(piece.slice(1, k + 1))); return 1 + Math.min(...NEXT[piece[k]].map(v => far[v])); };  // steps home from row k
   const words = () => { const n = piece.length - 1, count = `**${fmt(loops[n] || 0)}**`, off = `**${n} rows**, ${n === 120 ? 'every order once. No piece can be longer.' : `off the chart: my count ends at ${last} rows.`}`;
     if (peal?.all) return end < 3 ? '“Look to! Treble’s going. She’s gone!” The treble is bell 1, the smallest.' : equal && end >= 24 ? `Part **${Math.min(5, 1 + (end / 24 | 0))}** of 5: the same 24 changes, but the bells have swapped roles.`
-      : equal ? `Part **1** of 5. ${title ? `Ringers call this ring **${title}**.` : 'This ring has no name in the ringers’ library.'}` : 'Watch the gold tile below: it shows how the bells cross next.';
+      : equal ? `Part **1** of 5. ${title ? `Ringers call this pattern **${title}**.` : 'This pattern has no name in the ringers’ library.'}` : 'Watch the gold tile below: it shows how the bells cross next.';
     if (end < n) return `Stopped at row **${end}** of ${n}. Ring again, or ${end ? 'find your own way home' : 'tap a tile to go your own way'}.`;
     if (closed() && peal) return 'Here comes **12345** again …';
     if (closed() && own) return `${best && n > best ? 'New record!' : 'That’s all!'} ${n > last ? off : `One of ${n < 4 ? 'only ' : ''}${count} pieces with ${n} rows.${n > 22 ? '' : ` Can you reach ${n < 10 ? 10 : n < 20 ? 20 : 30}?`}`}`;
@@ -225,7 +225,7 @@ Checks['05'] = async (data, say, kit) => {
         for (let d = 0; d < 5; d++) { let a = 0; for (let e = from + 7 * d; e < from + 7 * d + 7; e++) a += y[into[e]]; sum += a * (b - B[d]); } }   // the names must have turned: so leave out equal turns
       y.fill(0); });
     return 2 * sum; };                                                       // each pair of halves was seen once, and can be rung in either direction
-  await say('Now every ring on this map is counted, from nothing. That takes a few seconds …');
+  await say('Now every pattern on this map is counted, from nothing. That takes a few seconds …');
   let one = 0; try { one = await everyRing(maps[groups.findIndex(g => NAME[g] === '24153')]); } catch (e) { if (!(e instanceof RangeError)) throw e; }   // it needs 210 MB for a moment
   const total = maps.length * one, right = total === +five.total;
   if (!one) await say(`This device does not have enough free memory to count all ${fmt(five.total)} ways.`);
@@ -234,7 +234,7 @@ Checks['05'] = async (data, say, kit) => {
   // 4. the rings in our file, and the old wish: no bell in one place for more than two rows running. So a place left alone by one change must not be left alone by the next
   const five5 = w => [...w, ...w, ...w, ...w, ...w], polite = five.rule_abiding_patterns.map(changes), stored = [...polite, ...named.map(r => changes(r.block)), ...five.random_examples.map(changes)]; let true5 = true;
   for (const w of stored) { true5 &&= w.length === 24 && fair(rowsOf(five5(w)), 120); await rest(); }
-  await say(`${stored.length} rings are stored in the file of this present, ${named.length} of them with the names that ringers gave them. Each one was rung five times. ${true5 ? 'It gives all 120 rows, none twice, and ends at 12345.' : 'Not all of them give all 120 rows!'}`, true5);
+  await say(`${stored.length} patterns are stored in the file of this present, ${named.length} of them with the names that ringers gave them. Each one was rung five times. ${true5 ? 'It gives all 120 rows, none twice, and ends at 12345.' : 'Not all of them give all 120 rows!'}`, true5);
   const alone = WAYS.map(w => [0, 1, 2, 3, 4].filter(p => !w.some(k => p === k || p === k + 1))), after = alone.map(a => all.slice(0, 7).filter(d => !alone[d].some(p => a.includes(p))));
   const forms = w => [w, [...w].reverse()].flatMap(v => v.map((_, i) => [...v.slice(i), ...v.slice(0, i)].join('')));   // the 48 ways to ring a pattern: start anywhere, in either direction
   const starts = new Set(polite.flatMap(forms)), flipped = w => w.map(c => [3, 2, 1, 0, 6, 5, 4][c]), smith = new Set(polite.map(w => [...forms(w), ...forms(flipped(w))].sort()[0])).size;   // mirror images counted once

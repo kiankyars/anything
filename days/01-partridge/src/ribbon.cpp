@@ -1,6 +1,7 @@
 // Counts partridge tilings of the ribbon (Moebius band): a T x T sheet whose left edge is glued to its right edge with a half twist.
 // Works on the unrolled double cover: a tube of circumference 2T where every square (x,y,k) has a partner (x+T, T-y-k, k).
 // h[x] = filled height from below; the partner fills column x+T from above, so column x is free for h[x] <= y < T-h[x+T].
+// g++ -O3 -march=native -o ribbon ribbon.cpp && ./ribbon 6 20 0      (prints total=0 after a second or two)
 // Generic test mode: ribbon n log2table print T c1 c2 ... cn  (own sheet size and stock)
 #include <cstdio>
 #include <cstdlib>

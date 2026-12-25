@@ -22,9 +22,10 @@ with cf.ThreadPoolExecutor(max(1, min(4, os.cpu_count() or 1))) as pool:
     for p, r, sec in pool.map(run, jobs):
         lines = r.stdout.splitlines()
         ok, no = sum(l.startswith('PASS') for l in lines), sum(l.startswith('FAIL') for l in lines)
+        less = sum(l.startswith('(skipping') for l in lines)
         good = r.returncode == 0 and ok > 0 and no == 0
         bad += not good
-        print(f"{'ok ' if good else 'BAD'}  {p.parent.name:<14} {ok:3d} checks passed, {no} failed, {sec:5.1f} s")
+        print(f"{'ok ' if good else 'BAD'}  {p.parent.name:<14} {ok:3d} checks passed, {no} failed, {sec:5.1f} s{f'   (slow machine: {less} long parts left out)' if less else ''}")
         if not good:
             print('\n'.join('       ' + l for l in (lines + r.stderr.splitlines())[-12:]))
 print(f"\n{len(jobs) - bad} of {len(jobs)} presents check out." if jobs else 'nothing to check')

@@ -82,6 +82,7 @@ cd src; for f in *.cpp; do g++ -O3 -march=native -o ${f%.cpp} $f; done
 ./second_opinion 26      # the later checks: also ./third_opinion 28, ./signed_outline 20 and ./half_slice 54
 ```
 
+`src/results/` holds the outputs of these programs. `src/build_data.py` says how each file was made and turns them into `data.json`.
 The programs for perfect snowflakes print P, `brute` prints everything, the others print F. The table above shows (F + P)/2.
 The random snowflakes in `data.json` are fair draws: every pattern was equally likely (mirror images count as two patterns).
 

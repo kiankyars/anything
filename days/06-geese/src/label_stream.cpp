@@ -50,7 +50,7 @@ struct Acc{ static const int H=1<<14; int n=0; vector<int> slot; vector<u64> lab
 static Acc acc[2];
 struct Runs{ int n; int col[64],len[64],start[64]; bool wrap; };
 static void getRuns(u64 C,int T,Runs&r){ r.n=0; int i=0; while(i<T){ int c=(C>>i)&1; int j=i; while(j<T && (int)((C>>j)&1)==c) j++; r.col[r.n]=c; r.len[r.n]=j-i; r.start[r.n]=i; r.n++; i=j; } r.wrap = r.n>1 && r.col[0]==r.col[r.n-1]; }
-// minimal number of new cells needed to bridge each empty run (see text in README): g+1, corrected at the kink, seam and corner
+// minimal number of new cells needed to bridge each empty run: g+1, corrected at the kink, seam and corner
 static void gapCosts(u64 C,int T,int j,const Runs&r,int*cost){ // j = number of cells of the new ring already placed (j==T: ring complete)
   for(int i=0;i<r.n;i++){ cost[i]=0; if(r.col[i]) continue; if(r.wrap && i==r.n-1) continue; 
     int g=r.len[i], a=r.start[i]-1, b=r.start[i]+r.len[i]; // occupied neighbours at bits a (cyclic) and b

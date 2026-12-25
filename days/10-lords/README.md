@@ -7,7 +7,7 @@ squares wide (nothing narrower can ever work). How long must the hall be before 
 **What was known.** George Jelliss raised the question, guessed 6n+4 and proved it for n = 1, 2, 3. Donald Knuth's
 [Leaper Graphs](https://arxiv.org/abs/math/9411240) (1994) showed that the answer soon grows faster: at least n^2+5n+2 for odd n and n^2+6n+4 for even
 n, once n > 3. I found no better bound for all n. Knuth's entry [A152138](https://oeis.org/A152138) in the OEIS, the encyclopedia of number sequences,
-has eleven values: 10, 16, 22, 46, 56, 92, 106, 138, 172, 212, 254, due to E. Bergholt (1918), Jelliss, Knuth, and Michael Juenger, who reached n = 11
+has eleven values: 10, 16, 22, 46, 56, 92, 106, 138, 172, 212, 254, due to E. Bergholt (1918), Jelliss, Knuth, and Michael Jünger, who reached n = 11
 in 2010 with a travelling-salesman program. G. L. Chia and S.-H. Ong [settled halls 5 wide in 2005](https://doi.org/10.1016/j.dam.2004.11.008), all
 except 5 x 18, which a [paper of July 2026](https://doi.org/10.3390/math14142601) by N. N. Mohd Yusof, S. H. Ong and K. B. Wong still sets aside. Ong's
 thesis of 2001 and the paper of 2005 also exclude a whole family of lengths: 2(kn+l) with 1 <= k <= l <= n never works, whatever the width.

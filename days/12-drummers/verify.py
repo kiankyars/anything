@@ -100,7 +100,7 @@ ok = all(((5 * n - 1) // 4) // 5 == (n - 1) // 4 for n in range(1, 20001))
 ok &= all(((5 * n - 1) // 4) // 5 < 5 for n in range(2, 21)) and ((5 * 21 - 1) // 4) // 5 == 5
 report(ok, "k=5: exactly floor((n-1)/4) multiples of 5 fit below L, fewer than 5 for n<=20, so u=0 and the tempo set is forced")
 
-# ---- 3. the checker itself on published tilings (OEIS A261516 n=5 example, Ekhad-Pudwell 60-beat quadruplets)
+# ---- 3. the checker itself on published tilings (OEIS A261516 n=5 example, Ekhad, Pudwell and Zeilberger 60-beat quadruplets)
 ex = data["examples"]
 report(is_tiling(3, 5, [tuple(v) for v in ex["triplets_n5"]["voices"]]), "checker accepts the published 15-beat triplet tiling")
 report(is_tiling(4, 15, [tuple(v) for v in ex["quadruplets_n15"]["voices"]]), "checker accepts the published 60-beat quadruplet tiling")

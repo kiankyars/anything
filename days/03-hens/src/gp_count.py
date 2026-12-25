@@ -1,5 +1,5 @@
 # Count the trios (w, 1093w, 1093^2 w) of Poulet numbers by meet-in-the-middle over the prime factors of
-# 2^1092-1, and check the rule against genuine Fermat tests.  (fac1092.py-style DP is the other method.)
+# 2^1092-1, and check the rule against genuine Fermat tests.  (gp_dp.py is the other method.)
 # usage: python3 gp_count.py f1092.json
 import json, math, numpy as np, sympy, itertools
 import sys

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """hex_table.py HMAX : smallest hexagon islands with 1..HMAX lakes: smallest size and number of placements, all boxes, nothing assumed.
-Box rule (proved in README): 4n = 8h - 2 + 2(triples) + (coast) + (lake edges - 6h), coast >= 2(w1+w2+w3)  =>  w1+w2+w3 <= 2n-4h+1."""
+Box rule (proof: first lines of second_opinion_hex.cpp): 4n = 8h - 2 + 2(triples) + (coast) + (lake edges - 6h), coast >= 2(w1+w2+w3)  =>  w1+w2+w3 <= 2n-4h+1."""
 import json,math,os,subprocess,sys
 D=os.path.dirname(os.path.abspath(__file__))+'/..'; CF=D+'/hexboxes.jsonl'; cache={}
 if os.path.exists(CF):

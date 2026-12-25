@@ -22,7 +22,7 @@ a perfect player ever needs for a solvable n x n pattern: OEIS [A353071](https:/
   contributor who signs as csjune: [a proof checked by computer](https://github.com/lefttosolve2/open-math-agents/pull/202610)
   (in the language Lean, sent on 6 December, accepted on 21 December; [statement](https://lefttosolve.com/p/oeis-a353071)).
   So a(24) = 375, a(29) = 443, a(34) = 763, a(35) = 721, a(44) = 1287, a(49) = 1397 and a(50) = 1344.
-  I had proved part of this by hand, four days too late, and found the other proof only in a last search.
+  I had proved part of this by hand, almost three weeks too late, and found the other proof only in a last search.
 
 ## What is new
 1. **a(19) = 197 is wrong.** The 19 x 19 board has nullity 16, so every solvable puzzle has
@@ -85,6 +85,7 @@ shows that the formula is right or one too low. The computer-checked proof shows
     g++ -O3 -march=native -o ls2 ls2.cpp; ./ls2 types19.txt 540 7 12 > run19.txt
     python3 certify.py 19 run19.txt; python3 peel.py 300 19
     python3 hybrid.py 23 300 16 5; python3 make_data.py  # hybrid.py uses OR-tools for speed
+    # 540 and 300 are seconds; smaller numbers work too
     # (repeat the ls2 + certify.py pair for each size to get every cert<n>.json; make_data.py writes src/data.json)
 
 ## Honest caveats

@@ -61,7 +61,7 @@ const draw = now => {
   for (const p of pulses) { const q = (now - p.t0) / p.ms; if (q >= 0) drawPulse(g, p, q); }
   frame = stop || pulses.length ? requestAnimationFrame(draw) : 0;
 };
-const end = () => { if (stop) stop(); stop = null; unsewn = new Set(); paint(); sing.textContent = 'Play the song'; words.hidden = true; caption.hidden = false; };
+const end = () => { if (stop) stop(); stop = null; unsewn = new Set(); paint(); sing.textContent = 'Play the song'; words.hidden = true; caption.hidden = false; caption.parentElement.style.minHeight = ''; };
 const cue = c => {
   words.textContent = c.words;
   const mine = tiles.filter(t => t[2] === c.gift).sort((a, b) => a[0] + a[1] - b[0] - b[1]), now = performance.now(), ms = c.seconds * 1000, fresh = c.gift === c.verse;
@@ -72,7 +72,7 @@ sing.addEventListener('click', () => {
   if (stop) { end(); return; }
   raise(null);
   stop = Song.play(cue, end); if (!stop) return;
-  unsewn = new Set(tiles); paint(); caption.hidden = true; words.hidden = false; words.textContent = ''; sing.textContent = 'Stop';
+  unsewn = new Set(tiles); paint(); caption.parentElement.style.minHeight = caption.parentElement.offsetHeight + 'px'; caption.hidden = true; words.hidden = false; words.textContent = ''; sing.textContent = 'Stop';
 });
 document.addEventListener('visibilitychange', () => { if (document.hidden && stop) end(); });
 window.Sampler = { paint, raise, drawMotif, leave: () => { if (stop) end(); }, get lift() { return lift; } };

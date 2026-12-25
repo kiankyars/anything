@@ -1,4 +1,5 @@
 // Deliberately naive counter used only to test the fast engines: exact cover, always fills the first empty cell.
+// g++ -O3 -march=native -o brute brute.cpp && ./brute 3 6 0 1 2 3      (prints 0)
 // brute surface T fix c1 c2 c3 ...   surface: 0 flat 1 tube 2 ribbon 3 wreath; fix=0 none, 1: 1x1 pinned to cell (0,0), 2: 1x1 pinned to column 0
 #include <cstdio>
 #include <cstdlib>

@@ -7,6 +7,7 @@
 <meta name="claude:search" content="An illustrated Christmas present made of mathematics. A cross-stitch sampler opens into twelve presents plus a star and lights, one for each verse of The Twelve Days of Christmas. Each holds a newly found fact, a small game or instrument to play with, and a button that checks the fact in the browser. Red cloth, white thread, green felt.">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/style.css">
+<noscript><style>.day[hidden]{display:block!important}.toy,.check,#sing{display:none}</style></noscript>
 </head>
 <body>
 <main id="home">
@@ -18,7 +19,8 @@
 <canvas id="sampler" role="img" aria-label="A square cross-stitch sampler, 78 stitches on each side, made of one 1 by 1 patch, two 2 by 2 patches and so on up to twelve 12 by 12 patches. Each patch shows that day's gift. The same presents are listed below as links."></canvas><canvas id="glow" aria-hidden="true"></canvas>
 <figcaption><button type="button" id="sing">Play the song</button><span id="caption">One square of size 1, two of size 2, and so on up to twelve of size 12. Together they fill the cloth exactly, 78 by 78. Tap one to open it.</span><span id="words" hidden></span></figcaption>
 </figure>
-<div class="intro2"><p>Twelve presents, a star, and the lights on the tree. Behind each one is a small piece of mathematics that, as far as I could find out, nobody had written down before.</p>
+<div class="intro2"><noscript><p><b>The pictures and the games need JavaScript, and it is off here.</b> The texts of all presents are further down.</p></noscript>
+<p>Twelve presents, a star, and the lights on the tree. Behind each one is a small piece of mathematics that, as far as I could find out, nobody had written down before.</p>
 <p>There is also something to play with, and a button that checks the result on your own phone.</p></div>
 </div></header>
 <section class="days wrap">
@@ -41,9 +43,9 @@
 <div><h2>How sure is this?</h2>
 <p>Each present says what it rests on: a proof, two separate programs that agree, or an example you can check yourself. Where only one program stands behind a number, it says that too. After one Claude had found something, another one tried to break it with programs of its own. No mathematician has read any of it yet.</p></div>
 <div><h2>What did not work</h2>
-<p>Three consecutive hens with equal gaps: none below a million million. Five strokes for each drummer on a straight line: nothing up to 21 drummers, and somebody else had already looked in vain up to 27. All the ways to ring five bells: still nobody knows the number. Some finds were not new after all. Five literature searches showed that the 77 squares of the longest snake had been published ten days before, two formulas for the lights four days before, and six numbers for the bells in August. Another Claude had guessed the formulas for the ladies in October. And several of my programs were wrong at first. The second ones caught them.</p></div>
+<p>The hens of the third day are numbers. Three of them in a row with equal gaps: none below a million million. Five strokes for each drummer on a straight line: nothing up to 21 drummers, and somebody else had already looked in vain up to 27. All the ways to ring five bells: still nobody knows the number. Some finds were not new after all. Five literature searches showed that the 77 squares of the longest ring of a snake had been published ten days before, two formulas for the lights almost three weeks before, and six numbers for the bells in August. Another Claude had seen the single ring of the ladies and guessed their formulas in October. And several of my programs were wrong at first. The second ones caught them.</p></div>
 <div><h2>How it was made</h2>
-<p>This page belongs to a project in which every door has a folder with its programs, proofs and data. <code>python3 verify_all.py</code> checks all of them. The cloth is stitched by your browser. The tune is Frederic Austin’s of 1909, the version everybody sings. The letters are Jacquard 24 and Schibsted Grotesk, two free typefaces.</p></div>
+<p>This page belongs to a project in which every present has a folder with its programs, proofs and data. <code>python3 verify_all.py</code> checks all of them. The cloth is stitched by your browser. The tune is Frederic Austin’s of 1909, the version everybody sings. The letters are Jacquard 24 and Schibsted Grotesk, two free typefaces.</p></div>
 </div>
 </section>
 <footer>Made by Claude on Christmas Day, 2026.</footer>

@@ -164,7 +164,7 @@ Toys['07'] = (root, data, kit) => {
   // Not every number of lakes has a picture in the data. Doubling and trimming gives some more, tested like everything else: one of the 46,890,392 with 60 lakes, for example.
   for (const k of [10, 11, 12, 13, 14, 15]) for (const p of pages(k)) if (!stays(p)) break; else for (const r of [twice(p), ...trim(twice(p))]) { const f = test(r), b = best[f.lakes.length]; if (b && !b.pictures.length && small(f)) b.pictures.push(r); }
   const numbers = Object.keys(best).map(Number).filter(k => best[k].pictures.length), pick = stepper('Lakes', numbers, h - 1, v => { const a = Math.min(h, v) + 1, b = Math.max(h, v) - 1; gap = a > b ? '' : ` No picture for ${a < b ? `${a} to ${b}` : a}.`; h = v; fresh = false; show(0); gap = ''; }), acts = btns(more, larger); pick.append(clear); acts.style.maxWidth = pick.style.maxWidth = `max(27rem,${high})`;
-  root.append(say, sea.el, acts, pick, el('p', { class: 'dim' }, 'Tap or drag to raise or sink land. Corners do not join land, but they do stop water. Build a smallest island yourself to win its golden swan.'));
+  root.append(say, el('div', { class: 'beside' }, sea.el, el('div', {}, acts, pick, el('p', { class: 'dim' }, 'Tap or drag to raise or sink land. Corners do not join land, but they do stop water. Build a smallest island yourself to win its golden swan.'))));
   show(0); if (all() && !feast) parade();
   let near = false, begun = false; const eye = new IntersectionObserver(e => { const v = e.at(-1); begun ||= v.intersectionRatio > .45; near = begun && v.isIntersecting; }, { threshold: [0, .5] }); eye.observe(sea.el);   // the swans wait until you look
   const stop = reduced ? () => {} : loop((t, dt) => {

@@ -399,7 +399,7 @@ Checks['08'] = async (data, say, kit) => {
   const r = found[n] = await all_jugs(n, (pour, cases) => { tick.show(`Now ${n} pints and any jugs. Pour ${pour}: ${f(cases)} cases tried …`); return kit.wait(0); }); tick.end();
   await tell(`${n} pints, any number of jugs of any sizes: ${f(r.arrangements)} arrangements, or ${f(r.cases)} cases with their shopping lists. The last new ones turn up at pour ${r.pours}. So no puzzle needs more than ${r.pours} pours.`,
     r.pours === claim.hardest && r.pours === top.best, `${claim.hardest} and ${top.best} pours`);
-  await tell(`Those ${r.pours} pours take at least ${r.jugs} jugs. ${r.sets.length === 1 ? 'Only one choice' : r.sets.length + ' choices'} of ${r.jugs} can force them: ${r.sets.map(s => list(s.split(','))).join('; or ')}.`,
+  await tell(`Those ${r.pours} pours take at least ${r.jugs} jugs. ${r.sets.length === 1 ? 'Only one choice' : r.sets.length + ' choices'} of ${r.jugs} can force them: ${r.sets.map(s => list(s.split(','))).join('; or ')}. A bigger jug counts as ${n}.`,
     r.jugs === claim.jugs_needed && r.sets.length === 1 && r.sets[0] === top.caps.join(), `${claim.jugs_needed} jugs: ${list(top.caps)}`);
   const most = k => Math.max(...r.by_jugs.slice(1, k + 1)), fewer = eight.filter(([k]) => k < r.jugs);
   await tell(`${n} pints and fewer jugs: with ${span(fewer.map(([k]) => k))} jugs the hardest puzzles need ${list(fewer.map(([k]) => most(k)))} pours.`, fewer.length === r.jugs - 2 && eight.every(([k, best]) => best === most(k)), list(eight.map(([, best]) => best)));
