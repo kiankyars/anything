@@ -78,6 +78,7 @@ sup,sub{line-height:0;font-size:.72em}
 .fact p+p{margin-top:12px}.fact a{color:inherit}
 .terms{line-height:1.9;overflow-wrap:anywhere}
 .nb{white-space:nowrap}
+.cut{display:grid;justify-items:center;gap:10px;margin-block:22px;text-align:center}.cut svg{width:min(100%,300px)}
 .terms b{background:var(--gold);color:#2b1117;font-weight:700;padding:.12em .38em;margin-inline:.06em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;font-size:16px;width:100%}
