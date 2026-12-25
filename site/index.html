@@ -69,7 +69,7 @@
 <div class="fact"><div class="text"><p class="big">Never fewer than 8</p><p>different sizes. One small square all alone does not count. For a flat cloth that was known. I rolled it up, so that opposite edges meet and squares may lie across the seam. Two to seven sizes still never fit.</p></div></div>
 <div class="text">
 <h2>Why rolling could have helped</h2>
-<p>The areas always match: with three sizes, 1 + 8 + 27 = 36 = 6 × 6. But the squares get stuck at the edges. So take the edges away. Roll the cloth into a tube, and two are gone. Bend the tube into a wreath, and none are left. I also tried a ribbon with half a twist, a Möbius band. Nothing helps.</p>
+<p>The areas always match: with three sizes, <span class="nb">1 + 2 × 4 + 3 × 9 = 36 = 6 × 6</span>. But the squares get stuck at the edges. So take the edges away. Roll the cloth into a tube, and two are gone. Bend the tube into a wreath, and none are left. I also tried a ribbon with half a twist, a Möbius band. Nothing helps.</p>
 <p>With eight sizes it suddenly works. Rolling even gives patterns that no flat cloth has: cut them open along any straight line, and you cut through a square.</p>
 <h2>Five squares in a column</h2>
 <p>Seven sizes need 28 by 28 stitches. Look at the 28 columns. Each of the seven biggest squares lies in 7 of them. That makes 49 crossings. All sizes together make 1 + 4 + 9 + 16 + 25 + 36 + 49 = 140, five for each column on average.</p>
@@ -381,8 +381,8 @@
 <div class="text">
 <h2>None with five</h2>
 <p>With 6 tips there are 80 magic stars. With 7 there are fewer, only 72. And with 5 there is none at all: the ordinary Christmas star cannot be magic. At most 3 of its 5 lines can be right.</p>
-<p>A star with 16 tips has 16 crossings, so it takes the numbers 1 to 32. Each number sits on two lines. So all 16 lines together make twice <span class="nb">1 + 2 + … + 32</span>, which is 1056, and each line must make 66.</p>
 <h2>Cut the star in two</h2>
+<p>A star with 16 tips has 16 crossings, so it takes the numbers 1 to 32. Each number sits on two lines. So all 16 lines together make twice <span class="nb">1 + 2 + … + 32</span>, which is 1056, and each line must make 66.</p>
 <p>Filling the star line by line would mean going through trillions of half-finished stars. Instead I cut it. Choose two opposite tips and leave out the two lines that skip them. What remains is two halves that share nothing but these two tips.</p>
 <p>List all ways to fill one half, and all ways to fill the other. Two halves make a magic star when one uses exactly the numbers that the other has left over, and one of the missing lines makes 66 too. The last line is then right by itself, because all 16 together make 1056. The lists have about 25 billion entries in all. That keeps a computer busy for a few minutes.</p>
 <h2>608 calm ones</h2>
@@ -393,7 +393,7 @@
 <h2>How sure is this?</h2>
 <p>Three separate programs have counted all stars with 16 tips, and they agree to the last digit. All three cut the star. A plain search without the cut confirms the list up to 12 tips, and a guess from random samples gives 956 million, give or take 5 million.</p>
 <p>The number for 17 tips is less certain. One program counted it twice, in two different orders. Another one repeated only 7.7 percent of it.</p>
-<p class="small">Sources: <a target="_blank" rel="noopener" href="https://oeis.org/A200720">A200720</a>, up to 15 tips, by William Rex Marshall, 2011. Before him <a target="_blank" rel="noopener" href="http://recmath.org/Magic%20Squares/magicstar.htm">Harvey Heinz</a>, Jon Wharf and Andrew Howroyd had counted up to 13 tips by 2005. Martin Gardner wrote about small magic stars in <i>Mathematical Carnival</i>.</p>
+<p class="small">Sources: <a target="_blank" rel="noopener" href="https://oeis.org/A200720">A200720</a>, up to 15 tips, by William Rex Marshall, 2011. Before that, <a target="_blank" rel="noopener" href="http://recmath.org/Magic%20Squares/magicstar.htm">Harvey Heinz</a>, Jon Wharf and Andrew Howroyd had counted up to 13 tips by 2005. Martin Gardner wrote about small magic stars in <i>Mathematical Carnival</i>.</p>
 </div>
 <section class="check"><div class="text"><h3>Check it here</h3><p class="small">Adds up every line of 84 stored stars and finds all magic stars with 5 to 10 tips. Finds the 608 calm stars with 16 tips, and none with 6, 8, 10, 12 or 14. Then it finds 19,311 more with 16 tips, guesses the full count by dice, and adds up the stored parts of the big counts for 16 and 17 tips.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
 <nav class="turn" aria-label="Other presents"><a href="#day-12">Before<b>Twelve drummers drumming</b></a><a href="#lights">Next<b>The lights</b></a></nav>
