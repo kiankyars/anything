@@ -1,0 +1,54 @@
+class 1: 8104 states
+class 2: 76752 states
+automaton: 144769 states, 121 of them can be completed
+n=6: 8   n=7: 40
+n=8: 16   n=9: 120
+n=10: 24   n=11: 296
+n=12: 40   n=13: 664
+n=14: 72   n=15: 1416
+n=16: 136   n=17: 2936
+n=18: 264   n=19: 5992
+count = 8*a(n) for x = 3 .. 131 (129 consecutive classes; the recurrence has order at most 124)
+two opposite corners: FINISHED, 20 start states, 1 searches, 80 symbolic states stored, closings found 0, with a deep queen 0, 0.0 s
+three corners: FINISHED, 2 start states, 1 searches, 13 symbolic states stored, closings found 0, with a deep queen 0, 0.0 s
+four corners: FINISHED, 0 start states, 1 searches, 0 symbolic states stored, closings found 0, with a deep queen 0, 0.0 s
+    two corners on one side: 30 s, states stored 92748, waiting 6438
+two corners on one side: FINISHED, 6 start states, 1 searches, 103466 symbolic states stored, closings found 6, with a deep queen 0, 33.5 s
+no corner: FINISHED, 4 start states, 1 searches, 21807 symbolic states stored, closings found 0, with a deep queen 0, 10.8 s
+  replaced by its 111 results: x=+1 ed=3 X=0 border F S S FS | row[+1]:S col[+1]:FS | U | V BL[+1] | need
+    one corner, state 338: 30 s, states stored 34878, waiting 1361
+  replaced by its 6 results: x=+2 ed=4 X=0 border F FS FS FS | row-[+1]:F col-[+1]:FS row[+2]:E row-[+2]:S col[+2]:S col-[+2]:E | U D+[0] S-[0] | V | need
+  replaced by its 3 results: x=+2 ed=4 X=1 border F FS FS FS | row-[+1]:F col-[+1]:FS row[+2]:E row-[+2]:S col[+2]:S col-[+2]:E | U D+[0] S-*[0] S-*[0] | V | need
+  OPEN: x=+1a ed=4 X=0 border FS FS FS FS | row[+1]:FS col[+1]:FS row[+2]:E row-[+2]:F col[+2]:F col-[+2]:E row[+3]:FS | U S+[+1] | V TL[+1] | need (-3+1a)
+  OPEN: x=+3 ed=4 X=1 border FS FS FS FS | row[+1]:FS col[+1]:FS row[+2]:E row-[+2]:F col[+2]:F col-[+2]:E row[+3]:FS | U S+*[+1] S+*[+1] | V TL[+1] | need
+  2 open states
+one corner: FINISHED, 11 start states, 705 searches, 167859 symbolic states stored, closings found 3, with a deep queen 0, 87.1 s
+all searches finished, no queen of depth >= 3 outside the open states
+start
+ class 1: edge (0,x) (m,m-x) (x,m) (m-x,0) ; balls (x,m-x) d=1
+    x=+1 ed=3 X=0 border F S FS F | row-[+1]:F col-[+1]:FS | U | V TR[+1] | need
+ class 2: edge (m,x) (m-x,m) ; balls
+    x=+2 ed=4 X=0 border F FS FS FS | row-[+1]:F col-[+1]:FS row[+2]:E row-[+2]:S col[+2]:S col-[+2]:E | U D+[0] S-[0] | V | need
+ class 3: edge (m,x) (0,m-x) (x,0) (m-x,m) ; balls (m-d,m-x) d=1
+    x=+3 ed=4 X=0 border FS FS FS FS | row-[+1]:FS col-[+1]:FS row[+2]:E row-[+2]:S col[+2]:S col-[+2]:E col-[+3]:FS | U S-[+1] | V BR[+1] | need
+start
+ class 1: edge (0,x) (m,m-x) (x,m) (m-x,0) ; balls (x,m-x) d=1
+    x=+1 ed=3 X=0 border F S FS F | row-[+1]:F col-[+1]:FS | U | V TR[+1] | need
+ class 2: edge (m,x) (m-x,m) ; balls
+    x=+2 ed=4 X=1 border F FS FS FS | row-[+1]:F col-[+1]:FS row[+2]:E row-[+2]:S col[+2]:S col-[+2]:E | U D+[0] S-*[0] S-*[0] | V | need
+ class 3: edge (m,x) (0,m-x) (x,0) (m-x,m) ; balls (m-d,m-x) d=1
+    x=+3 ed=4 X=1 border FS FS FS FS | row-[+1]:FS col-[+1]:FS row[+2]:E row-[+2]:S col[+2]:S col-[+2]:E col-[+3]:FS | U S-*[+1] S-*[+1] | V BR[+1] | need
+start
+ class 1: edge (m,x) (0,m-x) (x,0) (m-x,m) ; balls (m-x,x) d=1
+    x=+1 ed=3 X=0 border FS F F S | row-[+1]:FS col-[+1]:F | U | V BL[+1] | need
+ class 2: edge (m,m-x) (x,m) ; balls
+    x=+2 ed=4 X=0 border FS FS F FS | row-[+1]:FS col-[+1]:F row[+2]:S row-[+2]:E col[+2]:E col-[+2]:S | U D-[0] S-[0] | V | need
+ class 3: edge (0,x) (m,m-x) (x,m) (m-x,0) ; balls (m-x,m-d) d=1
+    x=+3 ed=4 X=0 border FS FS FS FS | row-[+1]:FS col-[+1]:FS row[+2]:S row-[+2]:E col[+2]:E col-[+2]:S row-[+3]:FS | U S-[+1] | V BR[+1] | need
+start
+ class 1: edge (m,x) (0,m-x) (x,0) (m-x,m) ; balls (m-x,x) d=1
+    x=+1 ed=3 X=0 border FS F F S | row-[+1]:FS col-[+1]:F | U | V BL[+1] | need
+ class 2: edge (m,m-x) (x,m) ; balls
+    x=+2 ed=4 X=1 border FS FS F FS | row-[+1]:FS col-[+1]:F row[+2]:S row-[+2]:E col[+2]:E col-[+2]:S | U D-[0] S-*[0] S-*[0] | V | need
+ class 3: edge (0,x) (m,m-x) (x,m) (m-x,0) ; balls (m-x,m-d) d=1
+    x=+3 ed=4 X=1 border FS FS FS FS | row-[+1]:FS col-[+1]:FS row[+2]:S row-[+2]:E col[+2]:E col-[+2]:S row-[+3]:FS | U S-*[+1] S-*[+1] | V BR[+1] | need

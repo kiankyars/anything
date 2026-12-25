@@ -3,8 +3,8 @@
 What is proved here for **every** board size: the maximum 2n-2, two facts about all full dances, that the recipe always works
 (so the formulas, first guessed in a [data set of October 2026](https://doi.org/10.5281/zenodo.23323364) that also proves one odd family,
 are lower bounds for every n), and the "flip lemma" that makes complete searches on big boards possible.
-That the recipe misses nothing is *not* proved here for every n; it was checked by complete computer search for n <= 50, by two programs that
-rest on different lemmas (sections 5 and 6).
+That the recipe misses nothing is proved in [complete.md](complete.md), with the help of a computer. For n <= 50 it was also checked by complete search, by two
+programs that rest on different lemmas (sections 5 and 6).
 
 **Notation.** m = n-1. Squares are (r, c) with 0 <= r, c <= m, row 0 on top. The lines are the rows, the columns, the *sum* diagonals
 r+c = 0..2m and the *difference* diagonals r-c = -m..m: 6n-2 lines. A line with t >= 1 queens has exactly t-1 handholds on it.

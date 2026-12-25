@@ -179,6 +179,6 @@ Checks['09'] = async (data, say, kit) => {
     else if (n > facts.known) await say(`${by(n)}: ${fmt(facts.count(n))} full dances, exactly those of the recipe. None is missing.`, true);
     else if (some && n === 12) await say(`Searched every floor from ${by(3)} to ${by(12)} from scratch: ${some.join(', ')} full dances. None is missing.`, true);
     else if (some && n === facts.known) await say(`${by(13)} to ${by(n)}: ${some.slice(10).join(', ')}. None is missing. On 25 December 2026 the encyclopedia stopped here.`, true); }
-  await say(`Not checked here: that the recipe misses nothing from ${by(n)} on. On a larger computer complete searches showed it up to ${by(facts.top)}, ${facts.two < facts.top ? `up to ${by(facts.two)} with two different programs` : 'with two different programs'}. Proved by hand, not here: that no more ladies fit, and the counting rules that let the search skip hopeless tries.`);
+  await say(`Not checked here: that the recipe misses nothing from ${by(n)} on. That is proved for every floor, with a program that needs three minutes on a larger computer, and up to ${by(100)} another program has searched every floor. Also proved, but not here: that no more ladies fit, and the counting rules that let the search skip hopeless tries.`);
 };
 }

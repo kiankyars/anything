@@ -21,21 +21,20 @@ The most ladies that can do this is 2n-2 (for n >= 3). On a 9 x 9 board that is 
   I found all this again without knowing it, and learned of it only when I searched once more on 25 December 2026.
 
 ## What is new
-1. **The complete count for every board from 18 x 18 to 50 x 50** (every size by at least two programs that share no code). The two
-   guessed formulas hold every time:
+1. **The number of full dances on every board.** The two guessed formulas are right for every n, and there are no other dances:
    - odd n >= 5: `3 * 2^((n-3)/2) - n`
    - even n >= 8: `2^((n-8)/2) + 1`
 
    New terms: n = 18..25 give **33, 749, 65, 1515, 129, 3049, 257, 6119**. For n = 49 the number is already 25,165,775 (with 96 ladies).
    As plain numbers both lists are old friends: 1, 5, 15, 37, 83, ... is [A050488](https://oeis.org/A050488), and 2, 3, 5, 9, 17, ...
    (a power of two plus one) is [A000051](https://oeis.org/A000051). Neither page mentions queens.
-2. **A proof that the whole recipe works** on every board from 7 x 7 up, odd and even (by hand, in `proof.md`): it writes down full dances
-   with no searching, all of them different, each one ring. So the formulas are never too big. Up to n = 50 it misses nothing. Most of the
-   dance is a row of coin flips, and a cube explains them (see below).
-3. **The ladies form one single ring.** The rules allow several small rings, but on a full floor this never happens: now checked for
-   n = 3..50 (the data set says it for 5..14).
-4. Two little theorems for every board size: on a full floor **at least half of the ladies stand on the very edge**, and at most two
-   pairs of hands are held diagonally.
+2. **A recipe that writes them all down**, on every board from 7 x 7 up, with no searching. That it works (all its dances are right, all
+   different, each one ring) is proved by hand in `proof.md`. That it misses nothing is proved in `complete.md`, with the help of a computer.
+   Most of the dance is a row of coin flips, and a cube explains them (see below).
+3. **The ladies always form one single ring.** The rules allow several small rings, but on a full floor this never happens, for any n >= 3
+   (the data set says it for 5..14).
+4. Three little theorems for every board size: on a full floor **nobody stands more than two steps away from the edge**, **at least half of the
+   ladies stand on the very edge**, and at most two pairs of hands are held diagonally.
 
 For the 9 x 9 board: 15 dances, and in each of them all 16 ladies hold hands in one big ring. Here is one of the 15:
 ```
@@ -76,6 +75,11 @@ is forced or limited. Counting the possible places of the side-steps gives the "
 - `src/flips.cpp`: complete search with the coin trick (proved in `proof.md`), n = 5 and 7..50: every dance it finds is in the recipe.
 - `src/budget.cpp`: a complete count for n = 3..50, worked out by a second pair of eyes before looking at the other programs. It knows
   neither the recipe nor the coin trick. For n = 5 and 7..50 its total, turned and mirrored copies included, is exactly 8 times the formula.
+- `complete.md` proves that there are no other dances, on any board. It walks from the edge to the middle: `src/complete/deep.cpp` does this for all
+  sizes at once, with unknown numbers in place of fixed ones, and finds nothing outside the recipe except one stubborn beginning, which is then excluded
+  by hand. `src/complete/shallow.cpp` counts the rest with a finite automaton. The last section of `complete.md` says who has checked what.
+- `src/complete/second/numbers.cpp` is one more complete search, written separately, with no limit and no recipe in it: every board from 3 x 3 to 100 x 100, in
+  8 minutes. Nothing is missing.
 - `verify.py` (plain Python, under a minute) repeats the complete search from scratch up to n = 10, and by a faster road for n = 11..19,
   so the first new numbers, **33 and 749**, come out there too. It also checks thousands of recipe dances (legal, all different, one ring,
   right number), tests the coin trick, and tries boards up to 101 x 101 with 200 ladies. (On a very busy machine it skips some and says so.)
@@ -88,12 +92,14 @@ g++ -O3 -march=native -o budget src/budget.cpp && ./budget 18       # n=18 place
 g++ -O3 -march=native -o flips src/flips.cpp && ./flips 30 1 | python3 src/recog.py
 g++ -O3 -march=native -o corners src/corners.cpp && ./corners 5     # n=2..13 at once
 python3 src/make_data.py 50                                           # rebuilds data.json
+bash src/complete/run.sh                                              # the computer part of complete.md, three minutes
 ```
 
 ## Honest caveats
-- "Exact" is established by complete computer search, for n <= 50. For larger n the recipe still gives legal dances, so the
-  formulas are "at least"; that nothing else exists for every n is very likely but **not** proved here.
+- For n <= 100 the count rests on complete searches. For larger n it rests on the computer-assisted proof in `complete.md`: fifteen pages of lemmas and
+  a program of 1,100 lines. Other Claudes have checked it with programs of their own. No mathematician has read it yet.
 - How sure is each number? For n = 5..18 a general solver and several searches agree. For n = 19..50 at least two programs without common code
-  agree: `budget.cpp` and one or more of `rings.cpp`, `rings2.cpp`, `flips.cpp`. Every count equals the hand-proved lower bound exactly.
+  agree: `budget.cpp` and one or more of `rings.cpp`, `rings2.cpp`, `flips.cpp`. For n = 51..56 `budget.cpp` and
+  `numbers.cpp` agree, for n = 57..100 it is `numbers.cpp` alone. Every count equals the hand-proved lower bound exactly.
 - New means: not in the OEIS and not in the data set of October 2026, and I found no other publication. Not read: the printed texts of Gardner and Hayes, and the
   solution page of Ken Duisenberg's *Doubly Attacking Queens* puzzle (2000), which the OEIS links.
