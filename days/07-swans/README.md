@@ -36,10 +36,11 @@ Turned and mirrored copies count as one. For seven swans you need 25 squares, an
    | 59-64 | 891; 46,890,392; 5,319,574; 373,967; 10,817; 482 |
 
 2. **A second endless family with exactly one winner: 11, 47, 191, 767, ... lakes** (3 x 4^k - 1). Each comes from the one before by
-   doubling: move square (a,b) to (2a,2b), put a lake on every square with two odd coordinates, fill the rest with land. This is
-   proved for all k, not just computed: `src/proof_second_family.txt` (one page, by hand).
-3. Up to 64 lakes, the smallest island is one of a kind for 1, 5, 11, 21 and 47 lakes and for no other number. Whether the two families are
-   the only cases for ever, I do not know.
+   doubling: count rows and columns from 0, move square (a,b) to (2a,2b), put a lake on every square with two odd coordinates, fill the
+   rest with land. This is proved for all k, not just computed: `src/proof_second_family.txt` (one page, by hand).
+3. Up to 64 lakes, the smallest island is one of a kind for 1, 5, 11, 21 and 47 lakes and for no other number. Further out comes at least one
+   more family: **107, 431, 1,727, ... lakes** (27 x 4^k - 1). The same proof leads each of these back to a smallest island with 26 lakes that
+   misses exactly three separate corners of its box. A computer count finds just one of those. Whether there are more families, I do not know.
 4. **Bonus, seven swans on hexagon tiles:** there the smallest island with seven lakes has 24 tiles and is one of a kind, a honeycomb flower that
    looks the same from every side. A full computer search says so, and so does a proof by hand: `src/proof_seven_hexagons.txt`.
 
@@ -61,19 +62,22 @@ All published values come out: the sizes, the eight counts, and the proven 1 for
 | `swan_dual.cpp` | follows the water, never the land: lakes that touch at corners, plus the sea, must form a tree | all 1-64 lakes |
 | `euler_dp.cpp` | counts all shapes, wasteful ones too, with Euler's formula only | 1-21 lakes |
 | `sat_sym.py` | a logic solver finds islands one at a time until none is left | 1-26 and 47 lakes; every mirror and turn count used for 1-64 lakes |
-| `swan_gen.cpp`, `shape_check.cpp` | writes out every island, then flood-fills it: one piece, right numbers, no repeats | 1-51, 53-55 lakes (3,661,900 pictures) |
-| `verify.py` | separate Python code, builds the islands from nothing | 1-21, 32, 39, 47 lakes (22-26 with `verify.py 26`) |
+| `swan_gen.cpp`, `shape_check.cpp` | writes out every island, then flood-fills it: one piece, right numbers, no repeats | 1-51, 53-55 lakes (3,661,900 pictures: turned and mirrored copies in the same box are all drawn) |
+| `verify.py` | separate Python code, builds the islands from nothing | 1-21, 26, 32, 39, 47 lakes (all of 1-26 with `verify.py 26`) |
+| `second_opinion.py` | written by a second checker before reading any of the code above; follows land and water at once, straight from the rules | all 1-64 lakes: sizes, every box, every mirror and turn count |
 
 ## Reproduce
 `python3 verify.py` (plain Python, about 10 seconds of computing). It also checks for 1-59 lakes that nothing smaller exists.
 Everything else: `bash src/reproduce.sh /some/empty/folder 24` (needs g++ and the python-sat package; 24 means boxes up to
-width + length = 24, which gives 39 lakes; 30 gives all 64).
+width + length = 24, which gives 39 lakes; 30 gives all 64). The second opinion: `python3 src/second_opinion.py` (needs g++; 1-43 lakes in
+about 10 seconds of computing; with the number 15 behind it, all 64 in a few minutes).
 
 ## Honest caveats
-- The counts are exact computer counts, not hand proofs. All programs and both proofs were written by one author in one day.
-  The programs use different ideas on purpose, but no human expert has checked them or the proofs yet.
+- The counts are exact computer counts, not hand proofs. The main programs and both proofs were written by one author in one day. A second
+  checker wrote `second_opinion.py` and went through both proofs line by line. No human expert has checked any of it yet.
 - The rule "two lakes may touch at a corner" matters. If lakes must not touch, it is a different puzzle (OEIS A319879).
-- The doubling step is Malen and Roldán's own "expansion". New here is the second family it unlocks, with a full proof.
+- The doubling step is Malen and Roldán's own "expansion", and that smallest islands with 11, 47, 191, ... lakes exist, with 35, 119, 431, ...
+  squares, follows from their Theorems 3 and 4. New here is that there is only one of each, with a full proof.
 - Hexagon tiles: that seven lakes need 24 tiles was already noted, without proof, by Luca Petrone in OEIS A121149 (2017). I have not
   seen "exactly one" written down, but it is close to known facts about honeycombs. For other numbers of lakes, one program gives
   1, 1, 1, 1, 1, 3, 1, 1, 4 different smallest islands for 1 to 9 lakes.

@@ -14,12 +14,13 @@
    "9": 22680,
    "10": 32000
   },
-  "counts_checked": "n<=9: xcyc.cpp here + two team programs (loop.cpp, bloop); n=10: two team programs (loopb, bloopn)",
-  "counts_T_one_program": {
+  "counts_checked": "n<=12: loop.cpp and referee.cpp (written separately); n<=9 also xcyc.cpp, n<=11 also a second researcher's program",
+  "counts_T_more": {
    "11": 282040,
    "12": 579840,
-   "program": "team program loopb; not yet confirmed by a second program"
+   "programs": "loop.cpp and referee.cpp (n=11 also a second researcher's program)"
   },
+  "rule_note": "the rule about n and 2n matters twice for n<=12: without it n=2 has one loop (steps 2 and 4: 0 2 4 6 8 and 1 5 9 3 7) and n=12 has 592 more up to turning",
   "nodes": {
    "1": 2,
    "2": 12,
@@ -805,7 +806,7 @@
    "note": "found by the team program beats.cpp; every drummer plays five strokes evenly spaced in time within one round"
   },
   "within_one_round_none": {
-   "none_for_n": "2..19 (2..18 by two team programs, ring.cpp and rdlxc2; 19 by beats.cpp, one program so far); n=20 open",
+   "none_for_n": "2..19 (referee.cpp and a second researcher's dancing links for every n; also xcyc.cpp n<=19, beats.cpp n=19, verify.py n<=14); n=20 open",
    "rule": "same loops, but every drummer must finish inside one round: 4d < 5n",
    "n_max_checked_here": 16,
    "nodes_all_steps": {
@@ -838,11 +839,11 @@
     "15": 1316371,
     "16": 676968
    },
-   "checked_by_second_team_program_up_to": 18
+   "checked_by_second_team_program_up_to": 19
   }
  },
  "rule": "split the beats 1..5n among n drummers; each plays 5 evenly spaced beats a, a+d, ..., a+4d; all tempos d different; every beat played exactly once",
- "status": "no explicit quintuplet tiling of the line is known; exhaustive search finds none for n<=21 (n<=20: four programs agree; n=21: two programs)",
+ "status": "no explicit quintuplet tiling of the line is known; J.-P. Davalan's web pages report none for n=2..27; the searches here confirm it for n<=21",
  "smallest_possible_n_at_least": 22,
  "lemma": {
   "statement": "the largest usable tempo L=floor((5n-1)/4) is exactly the n-th number that is not a multiple of 5",
@@ -2246,12 +2247,12 @@
   "10": 640,
   "11": 5128,
   "12": 9664,
-  "note": "T(n)/(5n); n<=10 by at least two programs, 11 and 12 by one (loop.cpp)"
+  "note": "T(n)/(5n); every number by at least two programs"
  },
  "counts_more": {
   "11": 282040,
   "12": 579840,
-  "note": "one program so far"
+  "note": "loop.cpp and referee.cpp agree"
  },
  "loops12": [
   [
@@ -2856,5 +2857,5 @@
   ]
  ],
  "line_none_up_to": 21,
- "line_none_up_to_note": "n<=20: four programs; n=21: two programs (u=1: xc.cpp 5,789,456 nodes and the second researcher's lcount3c 21,707,361 nodes)"
+ "line_none_up_to_note": "our own searches (at least three programs for every n); not new: J.-P. Davalan's web pages report none for n=2..27"
 }

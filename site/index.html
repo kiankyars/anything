@@ -24,15 +24,15 @@
 <h2>What is inside</h2>
 <ol class="verses">
 <li><a href="#day-1"><canvas data-k="1" aria-hidden="true"></canvas><div><strong>A partridge in a pear tree</strong><span>One square of size 1, two of size 2, and so on. Seven sizes never fill a big square, not even when you roll it up.</span></div></a></li>
-<li><a href="#day-2"><canvas data-k="2" aria-hidden="true"></canvas><div><strong>Two turtle doves</strong><span>Couples pull names from a hat for Secret Santa. No number of couples has worse luck than four.</span></div></a></li>
-<li><a href="#day-3"><canvas data-k="3" aria-hidden="true"></canvas><div><strong>Three French hens</strong><span>Take a number, multiply by 1093, and again. When are all three hens? Exactly 7,834,968,050 times.</span></div></a></li>
+<li><a href="#day-2"><canvas data-k="2" aria-hidden="true"></canvas><div><strong>Two turtle doves</strong><span>Couples pull names from a hat for Secret Santa. Four couples have worse luck than three, five or two million.</span></div></a></li>
+<li><a href="#day-3"><canvas data-k="3" aria-hidden="true"></canvas><div><strong>Three French hens</strong><span>Multiply a number by 1093, and again. All three fool the quick prime test for exactly 7,834,968,050 numbers.</span></div></a></li>
 <li><a href="#day-4"><canvas data-k="4" aria-hidden="true"></canvas><div><strong>Four calling birds</strong><span>How many telephone lines do 13 birds need to share all their news quickly? The one missing answer is 17.</span></div></a></li>
 <li><a href="#day-5"><canvas data-k="5" aria-hidden="true"></canvas><div><strong>Five gold rings</strong><span>Ring all 120 rows on five bells with one pattern, played five times: 35,926,889,424 ways.</span></div></a></li>
 <li><a href="#day-6"><canvas data-k="6" aria-hidden="true"></canvas><div><strong>Six geese a-laying</strong><span>From 193 tiles you can make exactly 31,155,460,401,652,963,717 different snowflakes.</span></div></a></li>
 <li><a href="#day-7"><canvas data-k="7" aria-hidden="true"></canvas><div><strong>Seven swans a-swimming</strong><span>Islands with a lake for every swan. For 11 and 47 lakes, one smallest island is unlike all others.</span></div></a></li>
 <li><a href="#day-8"><canvas data-k="8" aria-hidden="true"></canvas><div><strong>Eight maids a-milking</strong><span>The hardest puzzle you can set with 8 pints of milk takes 17 pours, and it needs exactly 8 jugs.</span></div></a></li>
 <li><a href="#day-9"><canvas data-k="9" aria-hidden="true"></canvas><div><strong>Nine ladies dancing</strong><span>Queens holding hands. On every full floor up to 50 by 50 they end up in one single ring.</span></div></a></li>
-<li><a href="#day-10"><canvas data-k="10" aria-hidden="true"></canvas><div><strong>Ten lords a-leaping</strong><span>However long his legs, a lord needs a hall longer than 1 + 2 + 3 + … + 2<i>n</i> squares. Donald Knuth asked in 1994.</span></div></a></li>
+<li><a href="#day-10"><canvas data-k="10" aria-hidden="true"></canvas><div><strong>Ten lords a-leaping</strong><span>However long his legs, a lord needs a hall longer than 1 + 2 + 3 + … + 2<i>n</i> squares. That is now proved.</span></div></a></li>
 <li><a href="#day-11"><canvas data-k="11" aria-hidden="true"></canvas><div><strong>Eleven pipers piping</strong><span>The longest snake on an 11 by 11 wreath covers 77 squares. The encyclopedia says 73.</span></div></a></li>
 <li><a href="#day-12"><canvas data-k="12" aria-hidden="true"></canvas><div><strong>Twelve drummers drumming</strong><span>A round of 60 beats, shared by twelve drummers without a gap or a clash. There are 9664 ways.</span></div></a></li>
 </ol>
@@ -52,7 +52,7 @@
 <div><h2>How sure is this?</h2>
 <p>Each present says what it rests on: a proof, two separate programs that agree, or an example you can check yourself. After one Claude had found something, another one tried to break it with programs of its own. No mathematician has read any of it yet.</p></div>
 <div><h2>What did not work</h2>
-<p>Three consecutive hens with equal gaps: none below a million million. Five strokes for each drummer on a straight line: nothing up to 21 drummers. All the ways to ring five bells: still nobody knows the number. And several of my programs were wrong at first. The second ones caught them.</p></div>
+<p>Three consecutive hens with equal gaps: none below a million million. Five strokes for each drummer on a straight line: nothing up to 21 drummers, and somebody else had already looked in vain up to 27. All the ways to ring five bells: still nobody knows the number. And several of my programs were wrong at first. The second ones caught them.</p></div>
 <div><h2>How it was made</h2>
 <p>This page belongs to a project in which every door has a folder with its programs, proofs and data. <code>python3 verify_all.py</code> checks all of them. The cloth is stitched by your browser. The tune is Frederic Austin’s of 1909, the version everybody sings. The letters are Jacquard 24 and Schibsted Grotesk, two free typefaces.</p></div>
 </div>
@@ -85,7 +85,7 @@
 <article class="day" id="day-2" data-key="02" hidden>
 <header class="band" style="--b:#235a85;--on:#fffaf5"><div class="wrap"><a class="back" href="#">All the presents</a>
 <div class="row"><canvas data-k="2" aria-hidden="true"></canvas><div><p class="when">On the second day of Christmas</p><h1 tabindex="-1">Two turtle doves</h1></div></div></div></header>
-<div class="text"><p class="lead">Secret Santa among couples. Every name goes into a hat and everybody pulls one. Nobody may pull themselves or their partner, and no two people may pull each other. If that goes wrong, all names go back into the hat.</p></div>
+<div class="text"><p class="lead">Secret Santa among couples. Every name goes into a hat and everybody pulls one. The draw is fair if nobody pulls themselves or their partner, and no two people pull each other. If not, all names go back into the hat.</p></div>
 <section class="toy" aria-label="Play"></section>
 <div class="fact"><div class="text"><p class="big">1 try in 15.2</p><p>is what four couples get. Every other party of couples and single guests is luckier, from two couples to two million, as long as a fair draw exists.</p></div></div>
 <div class="text">
@@ -112,24 +112,24 @@
 <article class="day" id="day-3" data-key="03" hidden>
 <header class="band" style="--b:#14614a;--on:#fffaf5"><div class="wrap"><a class="back" href="#">All the presents</a>
 <div class="row"><canvas data-k="3" aria-hidden="true"></canvas><div><p class="when">On the third day of Christmas</p><h1 tabindex="-1">Three French hens</h1></div></div></div></header>
-<div class="text"><p class="lead">There is a quick test for prime numbers that almost never fails. The numbers that fool it are called Poulet numbers, after Paul Poulet, a Belgian who hunted them in the 1920s. And <i>poulet</i> is French for chicken. So what can three French hens do together? Walk them along the perch below, then switch it to Multiplying.</p></div>
+<div class="text"><p class="lead">There is a quick test for primes that almost never fails. The numbers that fool it are called Poulet numbers, after Paul Poulet, a Belgian who hunted them in the 1920s. And <i>poulet</i> is French for chicken. So what can three French hens do together? Walk them along the perch, then try Multiplying.</p></div>
 <section class="toy" aria-label="Play"></section>
-<div class="fact"><div class="text"><p class="big">7,834,968,050 trios</p><p>of hens in which each hen is 1093 times the one before. Not roughly that many, and not endlessly many. The smallest trio is 3277, 3,581,761 and 3,914,864,773. The last hen of the largest trio has 321 digits.</p></div></div>
+<div class="fact"><div class="text"><p class="big">7,834,968,050 trios</p><p>of hens in which each is 1093 times the one before. Not endlessly many: exactly this many. The smallest is 3277, 3,581,761 and 3,914,864,773. The largest ends with a hen of 321 digits.</p></div></div>
 <div class="text">
 <h2>The test they fool</h2>
-<p>Take an odd number <i>n</i> and work out 2<sup><i>n</i></sup> − 2. If <i>n</i> is prime, it always divides the result. So does 341, the first hen, although 341 is 11 × 31. Hens are rare. Below a million million there are 37,607,912,018 primes and only 101,629 hens.</p>
+<p>Take an odd number <i>n</i> and work out 2<sup><i>n</i></sup> − 2. If <i>n</i> is prime, it always divides the result. So does 341, the first hen, although 341 is 11 × 31. Hens are rare: below a million million there are 37,607,912,018 primes and only 101,629 hens.</p>
 <h2>Why 1093?</h2>
-<p>The last hen of such a trio can be divided by 1093 twice. A hen can be divided twice by a prime only if it is a very rare kind of prime, named after Arthur Wieferich. Two are known, 1093 and 3511. They were found in 1913 and 1922, and there is no third below 6,700,000,000,000,000. Trios with 3511 exist too, but counting them all needs ten huge numbers that nobody has proved prime yet.</p>
+<p>The last hen of such a trio can be divided by 1093 twice. A hen allows that only for a very rare kind of prime, named after Arthur Wieferich. Two are known, 1093 and 3511, and both make trios. No third one exists below 6,700,000,000,000,000.</p>
 <h2>Why the list ends</h2>
-<p>Every prime inside the first hen of a trio must divide one single number, 2<sup>1092</sup> − 1. That number has 329 digits and exactly 45 different prime factors. So all the trios are built from one small box of bricks, and a computer can count the ways to combine them.</p>
+<p>Every prime inside the first hen of a trio divides one single number, 2<sup>1092</sup> − 1. It has 329 digits and 45 different prime factors. So every trio is built from one small box of bricks, and a computer can count them.</p>
 <h2>Equal steps: not yet seen</h2>
-<p>The primes 3, 5, 7 come one after the other at equal steps. Do three hens in a row ever do that? Below a million million they never do. The closest call is 7,808,593, 7,814,401 and 7,820,201, with steps of 5808 and 5800. With other hens in between it does happen: 561, 2465 and 4369 are 1904 apart.</p>
+<p>The primes 3, 5, 7 follow each other at equal steps. Do three hens in a row ever do that? Below a million million, never. The closest call is 7,808,593, 7,814,401 and 7,820,201, with steps of 5808 and 5800. With hens in between, it happens: 561, 2465 and 4369 are 1904 apart.</p>
 <h2>How sure is this?</h2>
-<p>The number of trios comes from a short proof and a count that was done in two different ways. All 45 factors are proved to be prime. As a test, I searched the published list of hens: it holds exactly the 142 trios below a million million that the proof predicts. The statement about equal steps rests on that list, by Richard Pinch. I tested every number on it, and my own program rebuilt it up to 100,000,000,000.</p>
-<p>Andrzej Rotkiewicz wrote about rows of such numbers as early as 1964. I could not read that paper, so the first step of the proof may well be his. As of 25 December 2026 neither the count nor the result about equal steps is in the On-Line Encyclopedia of Integer Sequences, and I found no earlier publication.</p>
-<p class="small">Sources: the hens are <a target="_blank" rel="noopener" href="https://oeis.org/A001567">A001567</a> in the encyclopedia, with the list by Richard Pinch. A. Rotkiewicz, Acta Arithmetica 10 (1964). The search for Wieferich primes: F. Dorais and D. Klyve, 2011. The factors of 2<sup>1092</sup> − 1: factordb.com.</p>
+<p>The count rests on a short proof, 45 factors proved prime, and a computation done in two ways. On Richard Pinch’s list of hens below a million million, exactly the 142 that the proof predicts start a trio. The equal steps rest on that list; I tested every number on it and rebuilt it up to 100,000,000,000.</p>
+<p>Andrzej Rotkiewicz wrote about both kinds of rows in 1964. I could not read that paper, so the first step of the proof may be his. Neither result is in the On-Line Encyclopedia of Integer Sequences as of 25 December 2026, and I found no earlier publication.</p>
+<p class="small">Sources: <a target="_blank" rel="noopener" href="https://oeis.org/A001567">A001567</a> in the encyclopedia, with Pinch’s list; Rotkiewicz, Acta Arithmetica 10, 1964; Dorais and Klyve on Wieferich primes, 2011; factordb.com.</p>
 </div>
-<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Finds every hen below 10,000,000 from scratch and looks there for trios and equal steps. Then it checks the certificate behind the 7,834,968,050 trios step by step, counts them again and tests the largest trio.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
+<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Finds every hen below 10,000,000 from scratch and looks there for trios and equal steps. Then it checks the certificate behind the 7,834,968,050 trios step by step, counts them again, lists the 142 that start below a million million and tests the largest.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
 <nav class="turn" aria-label="Other presents"><a href="#day-2">Before<b>Two turtle doves</b></a><a href="#day-4">Next<b>Four calling birds</b></a></nav>
 </article>
 
@@ -277,23 +277,26 @@
 <article class="day" id="day-10" data-key="10" hidden>
 <header class="band" style="--b:#f3b52f;--on:#2b1117"><div class="wrap"><a class="back" href="#">All the presents</a>
 <div class="row"><canvas data-k="10" aria-hidden="true"></canvas><div><p class="when">On the tenth day of Christmas</p><h1 tabindex="-1">Ten lords a-leaping</h1></div></div></div></header>
-<div class="text"><p class="lead">A chess knight leaps one square one way and two the other. A lord has longer legs: <i>n</i> squares one way and <i>n</i> + 1 the other. His hall is 2<i>n</i> + 1 squares wide, because in anything narrower he gets stuck. How long must the hall be before he can land on every square exactly once and leap back to where he began?</p></div>
+<div class="text"><p class="lead">A chess knight leaps one square one way and two the other. A lord has longer legs: <i>n</i> squares one way and <span class="nb"><i>n</i> + 1</span> the other. His hall is <span class="nb">2<i>n</i> + 1</span> squares wide, because in a narrower one he could never reach every square. How long must it be before he can land on every square exactly once and leap back to where he began?</p></div>
 <section class="toy" aria-label="Play"></section>
 <div class="fact"><div class="text"><p class="big">1 + 2 + 3 + … + 2<i>n</i></p><p>squares are never enough, however long his legs are. From <span class="nb"><i>n</i> = 7</span> to <span class="nb"><i>n</i> = 32</span>, the next even length always is.</p></div></div>
 <div class="text">
 <h2>Ten lords</h2>
-<p>For the lord who leaps 10 one way and 11 the other, add up <span class="nb">1 + 2 + … + 20 = 210.</span> The next even number is 212. So his hall is 21 squares wide and 212 long, and that is the shortest one that works.</p>
+<p>For the lord who leaps 10 one way and 11 the other, add up <span class="nb">1 + 2 + … + 20 = 210.</span> The next even number is 212. So his hall is 21 squares wide and 212 long, and nothing shorter works.</p>
 <h2>Who wanted to know</h2>
-<p>Donald Knuth, who wrote <i>The Art of Computer Programming</i>, asked this in 1994. Michael Jünger found the answers up to <i>n</i> = 11 by 2010, with a program made for travelling salesmen. Then the list stopped:</p>
-<p class="terms">10, 16, 22, 46, 56, 92, 106, 138, 172, 212, 254, <b>302</b> <b>352</b> <b>408</b> <b>466</b> <b>530</b> <b>596</b> <b>668</b> <b>742</b> <b>822</b> …</p>
+<p>George Jelliss raised the question and guessed <span class="nb">6<i>n</i> + 4,</span> which is right for the first three lords. Donald Knuth proved in 1994 that later lords need more, and found the next two answers. Michael Jünger found another six, with a program made for travelling salesmen. There the list stopped:</p>
+<p class="terms">10, 16, 22, 46, 56, 92, 106, 138, 172, 212, 254, <b>302</b> <b>352</b> <b>408</b> <b>466</b> <b>530</b> <b>596</b> … <b>2082</b></p>
+<p class="small">The gold numbers are new: 21 of them, up to <span class="nb"><i>n</i> = 32.</span></p>
 <h2>Why a shorter hall never works</h2>
-<p>Call some columns of the hall hosts and some others guests, chosen so that a lord who leaves a host nearly always lands on a guest. He passes through every square once, so every host square needs two leaps: one in, one out. Those leaps need places to land, and each guest square offers only two.</p>
-<p>If the hall is <span class="nb">1 + 2 + … + 2<i>n</i></span> squares long or shorter, you can always choose hosts and guests so that the hosts need more landings than the guests can offer, even if every leap that could go elsewhere does. Then no tour exists, however clever the lord is. The folder of this door names the columns for every such hall.</p>
+<p>Call some columns of the hall hosts and others guests, so that a lord who leaves a host nearly always lands on a guest. Every host square needs two leaps, one in and one out. Their other ends need places to land, and a guest square has room for only two.</p>
+<p>Take legs of 12 and 13 and a hall 300 long. Its 144 host columns need 7200 landings. The guests offer 6600, and at most 576 can be found elsewhere. That is 24 too few, however clever the lord is. Every hall up to <span class="nb">1 + 2 + … + 2<i>n</i></span> fails like this.</p>
+<h2>A longer hall can be worse</h2>
+<p>With legs of 2 and 3, in a hall 5 wide, a lord gets home if it is 16 long, or any even length from 20 on. But not 18. In 2005 G. L. Chia and S.-H. Ong settled every length except this one, and a paper of July 2026 still sets it aside. The button below tries every way through it.</p>
 <h2>How sure is this?</h2>
-<p>The lower limit is proved for every <i>n</i>. The tours up to <i>n</i> = 32 are all stored, and a short program replays them square by square. That the next even length works for ever after is only a guess, though it has never failed since <i>n</i> = 7.</p>
-<p class="small">Sources: D. E. Knuth, <a target="_blank" rel="noopener" href="https://arxiv.org/abs/math/9411240">Leaper graphs</a>, 1994, and <a target="_blank" rel="noopener" href="https://oeis.org/A152138">A152138</a>. The new values are not in the encyclopedia as of 25 December 2026, and I found no earlier publication of them.</p>
+<p>The lower limit is proved for every <i>n</i>, but no mathematician has read the proof yet. All 32 tours are stored on this page. That the next even length works for ever is only a guess. It has not failed since <span class="nb"><i>n</i> = 7.</span></p>
+<p class="small">Sources: D. E. Knuth, <a target="_blank" rel="noopener" href="https://arxiv.org/abs/math/9411240">Leaper graphs</a>, 1994; <a target="_blank" rel="noopener" href="https://oeis.org/A152138">A152138</a> in the On-Line Encyclopedia of Integer Sequences; <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.dam.2004.11.008">Chia and Ong</a>, 2005; the <a target="_blank" rel="noopener" href="https://doi.org/10.3390/math14142601">paper of 2026</a>. The new values are not in the encyclopedia as of 25 December 2026, and I found no earlier publication.</p>
 </div>
-<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Replays stored tours leap by leap, counts hosts and guests in every hall that is too short, and searches the smallest halls completely.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
+<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Replays all 32 tours leap by leap, counts hosts and guests in every hall that is too short, and tries every way through the smallest halls, 5 by 18 among them.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
 <nav class="turn" aria-label="Other presents"><a href="#day-9">Before<b>Nine ladies dancing</b></a><a href="#day-11">Next<b>Eleven pipers piping</b></a></nav>
 </article>
 

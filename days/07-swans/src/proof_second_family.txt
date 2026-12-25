@@ -68,3 +68,11 @@ Words. Square (r,c): row r, column c, counted from 0. A square of the bounding b
    Four pictures, all turned copies of one another. Hence exactly one smallest island for every k >= 1.                          QED
 
 (For 2 lakes the argument in 5 needs N odd, and indeed there are three more smallest islands with 2 lakes.)
+
+REMARK (a third family: 107, 431, 1727, ... = 27*4^k - 1 lakes, k >= 1). Steps 2 to 7 use only that N is odd, N >= 7 and 3n = (N-1)^2 - 3.
+So for every such N the number of different smallest islands with n lakes equals the number of perfect islands that fill an M x M box, M = (N+1)/2,
+except for three separate corners. Take N = 9*2^k + 1, so n = 27*4^k - 1. Halving k times ends at the 10 x 10 box. There the computer finds
+three different smallest islands (26 lakes, 71 squares), and in only one of them are the 3 sea squares three separate corners; in the other two
+they are a domino and a corner. So there is exactly one smallest island with 27*4^k - 1 lakes. Unlike the theorem, this uses a computer count
+(verify.py repeats it). The next even seed is not one of a kind: the 16 x 16 box (74 lakes) has 312 different islands with three separate
+corners (two programs agree), so 299, 1199, 4799, ... = 75*4^k - 1 lakes have exactly 312 smallest islands each.

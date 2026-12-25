@@ -161,6 +161,44 @@ def unlucky(n, sample):
     return out
 
 
+def pack(words, first):
+    """The long tours in few bytes (arithmetic coding). At each leap the lord has at most eight squares to choose from; walls and used
+    squares take most of them away. The choice is guessed from the free ones and from his last leaps, and only the surprise is stored.
+    The web page unpacks this with the same guesses (function `unpack` in site/js/toys/10.js) and then replays every tour."""
+    p, c, out = [.5] * 1064960, [0] * 1064960, bytearray()     # for each situation: how likely is the answer 1, and how often was it seen
+    lo, hi = 0, 2 ** 32 - 1
+    for n, word in enumerate(words, first):
+        M, mv = 2 * n + 1, v.leaps(n)
+        N = len(word) // M
+        seen, x, y, h = bytearray(M * N), 0, 0, 0
+        for ch in word:
+            letter = ord(ch) - 97
+            free = sum(1 << i for i, (a, b) in enumerate(mv) if 0 <= x + a < M and 0 <= y + b < N and not seen[(x + a) * N + y + b])
+            left, node = free, 1
+            for half in (4, 2, 1):                             # halve the eight letters three times; ask only where both halves are possible
+                low, high, b = left & (1 << half) - 1, left >> half, letter // half % 2
+                if low and high:
+                    i, j = (free * 8 + h % 8) * 8 + node, 16384 + (free * 512 + h) * 8 + node
+                    s, t = c[i] + .3, c[j] * c[j] * 4 + .02
+                    q = (p[i] * s + p[j] * t) / (s + t)
+                    mid = lo + int((hi - lo) * min(.9995, max(.0005, q)))
+                    if b:
+                        hi = mid
+                    else:
+                        lo = mid + 1
+                    while lo >> 24 == hi >> 24:
+                        out.append(hi >> 24)
+                        lo, hi = (lo & 0xffffff) << 8, (hi & 0xffffff) << 8 | 255
+                    for k in (i, j):
+                        p[k] += (b - p[k]) / (c[k] + 1.6)
+                        c[k] += c[k] < 60
+                left, node = high if b else low, 2 * node + b
+            a, b = mv[letter]
+            x, y, h = x + a, y + b, (h * 8 + letter) % 512
+            seen[x * N + y] = 1
+    return base64.b64encode(bytes(out + hi.to_bytes(4, "big"))).decode()
+
+
 def main():
     T = json.load(open(os.path.join(D, "tours.json")))
     words = [""] + bz2.decompress(base64.b64decode(T["bz2"])).decode().split()
@@ -196,7 +234,9 @@ def main():
             "letters": {chr(97 + i): ["%s%s" % ("+" if a > 0 else "-", "n" if abs(a) == 1 else "(n+1)") for a in d]
                         for i, d in enumerate(v.leaps(1))},
             "letters_note": "each letter is one leap: [change of row, change of column]; start at row 0, column 0",
-            "table": table, "tours": show, "which_lengths_work": which,
+            "table": table, "tours": show, "packed_tours": {"first_n": 13, "last_n": top, "base64": pack(words[13:], 13),
+                                                            "note": "the tours for the longer legs, packed by src/make_data.py, unpacked by site/js/toys/10.js"},
+            "which_lengths_work": which,
             "which_lengths_note": "even lengths only (an odd number of squares can never work); too_few_seats lists ranges of lengths",
             "tours_by_length": more, "too_narrow": obs, "unlucky_lengths": [unlucky(2, True), unlucky(3, False)],
             "join_the_dance": [puzzle(1, 10, 6, 5, 2), puzzle(2, 16, 8, 8, 5), puzzle(3, 22, 6, 7, 4)]}

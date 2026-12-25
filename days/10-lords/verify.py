@@ -325,8 +325,8 @@ def main():
         n = int(k)
         some = ", ".join(map(str, info["lengths_that_work_below"]))
         report(complete_answer(n, info, proof["tile"][k], proof["tour"][k], proof["rings"][k]),
-               "complete answer %2d wide: closed tours exactly for length %severy even length from %d on"
-               % (2 * n + 1, some + ", and " if some else "", info["every_even_length_from"]))
+               "complete answer %2d wide: closed tours exactly for %severy even length from %d on"
+               % (2 * n + 1, "length " + some + ", and " if some else "", info["every_even_length_from"]))
 
     print("new values:", ", ".join("a(%d)=%d" % (n, tours[n][0]) for n in sorted(new)))
     print("%.1f s of computing, %.1f s on the clock" % (CPU(), time.time() - T0))

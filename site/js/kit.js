@@ -52,8 +52,9 @@ const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Mat
 let ctx = null;
 const sound = () => {
   const A = window.AudioContext || window.webkitAudioContext; if (!A) return null;
-  if (!ctx) { ctx = new A(); const c = ctx.createDynamicsCompressor(); c.connect(ctx.destination); ctx.out = c; }
-  if (ctx.state === 'suspended') ctx.resume();
+  // on an iPhone the ring switch would mute this; whoever taps a sound button wants to hear it
+  if (!ctx) { try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* older phones */ } ctx = new A(); const c = ctx.createDynamicsCompressor(); c.connect(ctx.destination); ctx.out = c; }
+  if (ctx.state !== 'running') ctx.resume();                    // also after a phone call ('interrupted')
   const tone = (f, t, dur, gain, type = 'sine') => { const o = ctx.createOscillator(), a = ctx.createGain(); o.type = type; o.frequency.value = f; a.gain.setValueAtTime(0, t); a.gain.linearRampToValueAtTime(gain, t + .004); a.gain.exponentialRampToValueAtTime(.0001, t + dur); o.connect(a).connect(ctx.out); o.start(t); o.stop(t + dur + .05); return o; };
   return { ctx, get now() { return ctx.currentTime; },
     bell: (f, t = ctx.currentTime, gain = .22) => { for (const [r, a, d] of [[.5, .5, 2.6], [1, 1, 2], [1.19, .5, 1.5], [1.5, .3, 1.2], [2, .55, 1], [2.52, .22, .7], [3.01, .16, .5], [4.1, .1, .35]]) tone(f * r, t, d, gain * a * .5); },

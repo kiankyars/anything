@@ -12,7 +12,7 @@ OFFSET: 1,2
 
 COMMENTS:
 - Holes are edge-connected finite pockets of empty cells; two holes may touch at a corner. Malen and Roldan call these polyominoes crystallized.
-- a(n) = 1 for n = (4^k-1)/3 (Malen and Roldan, Theorem 9) and for n = 3*4^k-1 (A198693, k >= 1). For n <= 64 there are no other n with a(n) = 1.
+- a(n) = 1 for n = (4^k-1)/3 (Malen and Roldan, Theorem 9), for n = 3*4^k-1 (A198693, k >= 1) and for n = 27*4^k-1 (107, 431, 1727, ..., k >= 1). For n <= 64 there are no other n with a(n) = 1.
 - If a polyomino with n holes has m cells and a W X L bounding box then m >= W + L - 1 + 2*n.
 
 LINKS:

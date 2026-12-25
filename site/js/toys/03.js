@@ -90,7 +90,7 @@ Toys['03'] = (root, data, kit) => {
     if (spriteKey !== s + '/' + d) { spriteKey = s + '/' + d; sprites = COATS.map(c => Stitch.sprite(HEN, s * d, c)); sprites.egg = Stitch.sprite(EGG, s * d, { W: C.white }); sprites.gold = Stitch.sprite(EGG, s * d, { W: C.gold }); }
     for (let x = 0; x < w; x += s) Stitch.stitch(g, x, feet, s, Stitch.THREAD.N);      // the perch
     const X = u => M + (u - F.lo) / ((F.hi - F.lo) || 1) * (w - 2 * M), gold = F.gaps && F.even;
-    // the two gaps, under the perch, in the colours of the bars below
+    // the two gaps, under the perch, in the same hues as the bars below
     if (F.trio) { const [a, b, c] = F.trio.map(X), y = feet + s + 7; g.globalAlpha = 1 - (F.fade || 0); g.lineWidth = 4; g.lineCap = 'butt';
       for (const [p, q, col] of [[a, b, gold ? C.gold : C.blue], [b, c, gold ? C.gold : C.orange]]) { g.strokeStyle = col; g.beginPath(); g.moveTo(p + 1, y); g.lineTo(q - 1, y); g.moveTo(p + 1, y - 5); g.lineTo(p + 1, y + 5); g.moveTo(q - 1, y - 5); g.lineTo(q - 1, y + 5); g.stroke(); }
       g.globalAlpha = 1; }
@@ -246,7 +246,8 @@ Checks['03'] = async (data, say, kit) => {
   // 4. trios w, uw, u²w the slow way, with no rule at all: for which hens w below 10^7 are 1093w and 1093²w (or 3511w and 3511²w) hens too?
   const direct = u => found.filter(w => passes(BigInt(w) * u) && passes(BigInt(w) * u * u)), listed = u => D.geo.filter(g => g.u === u && g.hens[0] < 10000000n).map(g => Number(g.hens[0]));
   const d1 = direct(1093n), d3 = direct(3511n), k1 = listed(1093n), k3 = listed(3511n);
-  await say(`Testing each of these hens w: for ${d1.length} of them, 1093w and 1093²w are hens too (${first(d1)}, …), and for ${d3.length} with 3511. The data lists ${k1.length} and ${k3.length}.`, same(d1, k1) && same(d3, k3));
+  const none = k => k || 'none';
+  await say(`Testing each of these hens w: for ${d1.length} of them, 1093w and 1093²w are hens too (${first(d1)}, …), and for ${none(d3.length)} with 3511. The data lists ${k1.length} and ${none(k3.length)}.`, same(d1, k1) && same(d3, k3));
   // 5. the certificate of the count. The prime factors of 2^1092 - 1 must multiply back to it, and each must be prime: Miller-Rabin with
   //    13 bases is certain below 3.3·10^24; a larger one comes with a Pocklington certificate (n - 1 split into primes, and a witness a)
   const SW = 3317044064679887385961981n;

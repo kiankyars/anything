@@ -52,6 +52,10 @@ fam=[seed.split('/')]
 for _ in range(3): fam.append(expand(fam[-1]))
 kr=['###/#o#/##.'.split('/')]
 for _ in range(3): kr.append(expand(kr[-1]))
+def corners(t): # square box in which the sea is exactly three separate corner squares
+    g=t.split('/'); m=len(g)-1; s=[(r,c) for r,x in enumerate(g) for c,ch in enumerate(x) if ch=='.']
+    return len(g[0])==m+1 and len(s)==3 and all(r in (0,m) and c in (0,m) for r,c in s)
+third=[t for t in islands.get(26,[]) if corners(t)]
 out=dict(
  title='Seven swans a-swimming: smallest islands with n lakes',
  grid='square', symbols={'#':'land','o':'lake','.':'sea'},
@@ -60,7 +64,9 @@ out=dict(
  table_columns=dict(lakes='n',squares='smallest possible number of land squares',islands='number of different smallest islands',fixed='number when turned and mirrored copies are counted separately',new='true if the count was not in the literature we found',boxes='[width, length, sea squares in the box, islands in this box, unchanged by left-right mirror, by top-bottom mirror, by half turn, by one diagonal mirror, by a quarter turn]'),
  table=table, unique=[n for n in sorted(FIN) if FIN[n]['free']==1],
  islands={str(k):v for k,v in islands.items()}, samples={str(k):v for k,v in samples.items()},
- family=dict(seed=seed,note='doubling: square (a,b) moves to (2a,2b); squares with both coordinates odd become lakes; the rest is land. Lakes 2 -> 11 -> 47 -> 191 -> 767 ...',lakes=[3*4**k-1 for k in range(4)],pictures=['/'.join(g) for g in fam],older_family=dict(lakes=[(4**k-1)//3 for k in range(1,5)],pictures=['/'.join(g) for g in kr])))
+ family=dict(seed=seed,note='doubling (rows and columns counted from 0): square (a,b) moves to (2a,2b); squares with both coordinates odd become lakes; the rest is land. Lakes 2 -> 11 -> 47 -> 191 -> 767 ...',lakes=[3*4**k-1 for k in range(4)],pictures=['/'.join(g) for g in fam],older_family=dict(lakes=[(4**k-1)//3 for k in range(1,5)],pictures=['/'.join(g) for g in kr])))
+if third: out['family']['third_family']=dict(seed=third[0],lakes=[107,431,1727],pictures=['/'.join(expand(third[0].split('/')))],
+  note='of the three smallest islands with 26 lakes only this one has its sea in three separate corners; doubling it gives the only smallest island with 107, 431, 1727, ... = 27*4^k-1 lakes')
 if os.path.exists(D+'/hex_free.json'): out['hexagons']=hexagons()
 json.dump(out,open(sys.argv[1],'w'),separators=(',',':'))
 print('islands lists',{k:len(v) for k,v in islands.items()}); print('samples',{k:len(v) for k,v in samples.items()}); print('bytes',os.path.getsize(sys.argv[1]),'unique',out['unique'])

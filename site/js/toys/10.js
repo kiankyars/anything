@@ -1,9 +1,25 @@
 // Ten lords a-leaping: a lord leaps n squares one way and n + 1 the other, and pulls a coloured thread through the cloth behind him.
 {
-// The only place that knows the layout of data.json. halls[n] = { n, rows, cols, short: longest hall that counting rules out, fresh: a new value, word: his leaps }
-const read = data => Object.fromEntries(data.table.map(t => [t.n, { n: t.n, rows: t.rows, cols: t.columns, short: t.triangle_2n, fresh: !t.known_before, word: data.tours[t.n]?.moves }]));
+// The only place that knows the layout of data.json. halls[n] = { n, rows, cols, short: longest hall that counting rules out, fresh: a new value, word: his leaps, as letters }
+const read = data => { const far = unpack(data); return Object.fromEntries(data.table.map(t => [t.n, { n: t.n, rows: t.rows, cols: t.columns, short: t.triangle_2n, fresh: !t.known_before, get word() { return data.tours[t.n]?.moves ?? far(t.n); } }])); };
 // the eight leaps [rows, columns], in the order of the letters a to h
 const leaps = n => [[n, n + 1], [n, -n - 1], [-n, n + 1], [-n, -n - 1], [n + 1, n], [n + 1, -n], [-n - 1, n], [-n - 1, -n]];
+// The tours for the longest legs, a million leaps, are stored in 50 KB: his next leap is guessed from the squares that are still free and from his last leaps, and only the surprises are
+// kept (arithmetic coding, the twin of pack() in src/make_data.py). They are unpacked when somebody asks. A mistake in here cannot fool the check below: it replays every tour square by square.
+const unpack = data => {
+  const words = {}; let next = data.packed_tours.first_n, text = null, pos = 4, lo = 0, hi = 2 ** 32 - 1, x = 0, p, c;
+  const bit = (i, j) => { const s = c[i] + .3, t = c[j] * c[j] * 4 + .02, q = (p[i] * s + p[j] * t) / (s + t), mid = lo + Math.floor((hi - lo) * Math.min(.9995, Math.max(.0005, q))), b = x <= mid ? 1 : 0;
+    if (b) hi = mid; else lo = mid + 1;
+    while (lo >>> 24 === hi >>> 24) { lo = lo << 8 >>> 0; hi = (hi << 8 | 255) >>> 0; x = (x << 8 | text.charCodeAt(pos++)) >>> 0; }
+    for (const k of [i, j]) { p[k] += (b - p[k]) / (c[k] + 1.6); if (c[k] < 60) c[k]++; } return b; };
+  return n => { if (!text) { text = atob(data.packed_tours.base64); for (let i = 0; i < 4; i++) x = x * 256 + text.charCodeAt(i); p = new Float64Array(1064960).fill(.5); c = new Uint8Array(1064960); }
+    for (; next <= n; next++) { const { rows, columns: cols } = data.table[next - 1], m = leaps(next), seen = new Uint8Array(rows * cols), word = []; let r = 0, k = 0, h = 0;
+      while (word.length < rows * cols) { let free = 0, node = 1, letter = 0; for (let i = 0; i < 8; i++) { const y = r + m[i][0], z = k + m[i][1]; if (y >= 0 && y < rows && z >= 0 && z < cols && !seen[y * cols + z]) free |= 1 << i; }
+        if (!free) break; let left = free; for (const half of [4, 2, 1]) { const low = left & (1 << half) - 1, high = left >> half, b = low && high ? bit((free * 8 + h % 8) * 8 + node, 16384 + (free * 512 + h) * 8 + node) : high ? 1 : 0; left = b ? high : low; node = node * 2 + b; letter = letter * 2 + b; }
+        r += m[letter][0]; k += m[letter][1]; h = (h * 8 + letter) % 512; seen[r * cols + k] = 1; word.push('abcdefgh'[letter]); }
+      words[next] = word.join(''); }
+    return words[n]; };
+};
 // squares are numbered row by row; near() lists the squares one leap away
 const near = (n, cols, q) => { const r = q / cols | 0, c = q % cols, out = []; for (const [dr, dc] of leaps(n)) { const y = r + dr, x = c + dc; if (y >= 0 && y <= 2 * n && x >= 0 && x < cols) out.push(y * cols + x); } return out; };
 const walk = h => { const m = leaps(h.n), p = [0]; let r = 0, c = 0; for (const a of h.word) { const [dr, dc] = m[a.charCodeAt(0) - 97]; r += dr; c += dc; p.push(r * h.cols + c); } return p; };
@@ -25,7 +41,7 @@ const tours = function* (n, cols) {
 };
 
 Toys['10'] = (root, data, kit) => {
-  const { C, el, button, btns, stepper, choice, slider, canvas, loop, sound, fmt, reduced } = kit, T = Stitch.THREAD, halls = read(data), sizes = Object.keys(halls).map(Number).filter(n => halls[n].word);
+  const { C, el, button, btns, stepper, choice, slider, canvas, loop, sound, fmt, reduced } = kit, T = Stitch.THREAD, halls = read(data), sizes = Object.keys(halls).map(Number);
   const spools = [T.B, T.G, T.L, T.R, T.O, T.Y].map(c => [Stitch.shade(c, .5), c, Stitch.shade(c, 1.35)]);
   // the lord of the sampler, with a white seam around him so that he stands out on any thread
   const px = 12, lord = el('canvas', { width: 12 * px, height: 12 * px }), pen = lord.getContext('2d'); pen.fillStyle = C.white;
@@ -61,7 +77,7 @@ Toys['10'] = (root, data, kit) => {
     if (!h) return; if (view.w !== w || view.hh !== hh || view.h !== h) { view = { ...measure(w, hh), h }; big = null; }
     const v = view, d = Math.min(3, devicePixelRatio || 1);
     if (!big) { big = sheet(linen[0], v.u, Math.min(d, Math.sqrt(6e6 / total()) / v.u, 8e3 / h.cols / v.u)); small = v.all ? null : sheet(linen[1], v.su, d); sewn = 0; if (you) for (const q of path) { const [x, y] = spot(q, v.u); big.g.fillStyle = 'rgba(140,195,164,.55)'; big.g.fillRect(x - v.u / 2, y - v.u / 2, v.u, v.u); } }
-    for (let i = 0; i < 900 && sewn < at; i++) sew(sewn++);
+    for (let i = 0; i < 1500 && sewn < at; i++) sew(sewn++);
     cam = Math.max(0, Math.min(most(), cam));
     // the close-up
     g.save(); g.beginPath(); g.rect(0, 0, w, v.cloth); g.clip(); g.fillStyle = C.white; g.fillRect(0, 0, w, v.cloth);
@@ -96,7 +112,7 @@ Toys['10'] = (root, data, kit) => {
     const moving = you ? at < path.length - 1 : going; if (moving) { step(dt); idle = 0; dirty = true; }
     if (party > 0 && !reduced) { party -= dt; dirty = true; }
     if (!moving && party <= 0 && !reduced) { if (idle > 0) { idle -= dt * 1.7; dirty = true; } else if (t % 2.6 < dt) idle = 1; }
-    if (tour >= 0 && party <= 0 && !free) { const T = Math.max(8, most() / 55); tour += dt / T; if (tour >= 1) tour = -1; }          // once along the finished cloth and back
+    if (tour >= 0 && party <= 0 && !free) { const T = Math.min(70, Math.max(8, most() / 55)); tour += dt / T; if (tour >= 1) tour = -1; }          // once along the finished cloth and back
     if (!free) { const p = where(), to = Math.max(0, Math.min(most(), rush ? 0 : tour > 0 ? most() * (.5 - .5 * Math.cos(tour * 2 * Math.PI)) : p.x + cam - view.w / 2)), gap = to - cam; if (reduced ? Math.abs(gap) > view.w * .3 : Math.abs(gap) > .4) { cam = reduced ? to : cam + gap * (1 - Math.exp(-dt * (you ? 6 : 2.8))); dirty = true; } }
     if (free && moving && !hold && (away += dt) > 2.5) free = false;                                  // after a look around, back to him
     if (sewn < at) dirty = true;
@@ -152,7 +168,7 @@ Toys['10'] = (root, data, kit) => {
   return () => { stop(); eye.disconnect(); pic.stop(); going = false; };
 };
 
-// Why a short hall fails: two sets of columns, hosts and guests, such that the hosts need more landings than there can be. The choice of columns is explained in the README of this door.
+// Why a short hall fails: two sets of columns, hosts and guests, such that the hosts need more landings than there can be. The README of this door explains the choice (proof A).
 const crowded = (n, N) => N <= n * (2 * n + 1) || N > 2 * n * (n + 1) && N <= (n + 1) * (2 * n + 1);
 const hosts = (n, N, mark) => { const s = n + 1, put = (p, q) => { mark[p * s + q * n] = (p + q) % 2 ? 2 : 1; }; let k = 1; while (N > 2 * s * k + k) k++;   // 1 = host, 2 = guest
   if (k <= n && N <= 2 * s * k - k || k === s) { const c = Math.max(0, N - (2 * k - 1) * s); for (let i = 0; i < k; i++) for (let j = 0; j < k; j++) { mark[c + 2 * s * i + j] = 1; if (i < k - 1) mark[c + s + 2 * s * i + j] = 2; } return; }
@@ -160,30 +176,38 @@ const hosts = (n, N, mark) => { const s = n + 1, put = (p, q) => { mark[p * s + 
   for (let p = t; p < 2 * k + j - t; p++) for (let q = 1 - j; q <= 0; q++) put(p, q); for (let p = 2 * k + j - t; p < t; p++) for (let q = 1; q < 1 - j; q++) put(p, q); };
 
 Checks['10'] = async (data, say, kit) => {
-  const { fmt, wait } = kit, halls = Object.values(read(data)), told = halls.filter(h => h.word), list = a => a.length > 2 ? a.slice(0, -1).join(', ') + ' and ' + a.at(-1) : a.join(' and ');
+  const { fmt, wait } = kit, halls = Object.values(read(data)), top = halls.at(-1).n, list = a => a.length > 2 ? a.slice(0, -1).join(', ') + ' and ' + a.at(-1) : a.join(' and ');
+  const span = a => { const runs = []; for (const n of a) runs.length && runs.at(-1)[1] === n - 1 ? runs.at(-1)[1] = n : runs.push([n, n]); return list(runs.map(([p, q]) => q > p ? `${p} to ${q}` : p)); };   // 3, 5, 7, 8, 9 is "3, 5 and 7 to 9"
   let clock = performance.now(); const breathe = async () => { if (performance.now() - clock > 60) { await wait(0); clock = performance.now(); } };
+  const count = async (n, cols) => { let k = 0; for (const t of tours(n, cols)) { if (t) k++; await breathe(); } return k; };
+
   // 1. replay every stored tour: inside the hall, every square once, home at the end
-  const broken = [], fine = new Set(); let leapsMade = 0;
-  for (const h of told) { const m = leaps(h.n), seen = new Uint8Array(h.rows * h.cols); let r = 0, c = 0, ok = h.rows === 2 * h.n + 1 && h.word.length === h.rows * h.cols;
-    for (const a of h.word) { const [dr, dc] = m[a.charCodeAt(0) - 97] || [NaN, NaN]; r += dr; c += dc; leapsMade++; if (!(r >= 0 && r < h.rows && c >= 0 && c < h.cols) || seen[r * h.cols + c]) { ok = false; break; } seen[r * h.cols + c] = 1; }
-    ok && r === 0 && c === 0 ? fine.add(h.n) : broken.push(h.n); await breathe(); }
-  const long = told.at(-1); await say(broken.length ? `The stored tour for n = ${list(broken)} is not a tour.` : `Replayed ${told.length} tours, n = ${told[0].n} to ${long.n}, ${fmt(leapsMade)} leaps in all. Each one lands on every square exactly once and ends at home. The longest hall is ${long.rows} by ${long.cols}.`, !broken.length);
-  // 2. count hosts and guests in every hall that is 1 + 2 + ... + 2n long or shorter, and in the second band of lengths that this rules out
-  let counted = 0, wrong = null; const top = halls.at(-1).n;
+  const broken = []; let leapsMade = 0, longest = halls[0];
+  for (const h of halls) { const m = leaps(h.n), seen = new Uint8Array(h.rows * h.cols), word = h.word || ''; let r = 0, c = 0, ok = h.rows === 2 * h.n + 1 && word.length === h.rows * h.cols;
+    for (let i = 0; ok && i < word.length; i++) { const [dr, dc] = m[word.charCodeAt(i) - 97] || [NaN, NaN]; r += dr; c += dc; ok = r >= 0 && r < h.rows && c >= 0 && c < h.cols && !seen[r * h.cols + c]; if (ok) { seen[r * h.cols + c] = 1; leapsMade++; } }
+    if (!ok || r !== 0 || c !== 0) broken.push(h.n); if (h.cols > longest.cols) longest = h; await breathe(); }
+  await say(broken.length ? `The stored tour for n = ${span(broken)} is not a tour.` : `Replayed ${halls.length} tours, one for each n from ${halls[0].n} to ${top}: ${fmt(leapsMade)} leaps. Each tour lands on every square of its hall exactly once and ends at home. The longest hall is ${longest.rows} by ${longest.cols}.`, !broken.length);
+
+  // 2. count hosts and guests in every hall that is 1 + 2 + ... + 2n long or shorter, and in a second band of lengths that fails for the same reason
+  let counted = 0, wrong = null, example = '';
   for (const { n, short } of halls) { let sum = 0; for (let i = 1; i <= 2 * n; i++) sum += i; if (sum !== short) wrong ||= [n, short];
     const joined = d => { let c = 0; for (let r = 0; r <= 2 * n; r++) for (const [dr, dc] of leaps(n)) if (dc === d && r + dr >= 0 && r + dr <= 2 * n) c++; return c; }, a = joined(n), b = joined(n + 1), m = n + 1;   // leaps between two columns that are n or n + 1 apart
     for (let N = 1; N <= (n + 1) * (2 * n + 1); N++) { if (!crowded(n, N)) continue; const mark = new Uint8Array(N); hosts(n, N, mark); let host = 0, guest = 0, away = 0;
       for (let y = 0; y < N; y++) if (mark[y] === 2) guest++; else if (mark[y]) { host++; if (y >= n && mark[y - n] !== 2) away += a; if (y + n < N && mark[y + n] !== 2) away += a; if (y >= m && mark[y - m] !== 2) away += b; if (y + m < N && mark[y + m] !== 2) away += b; }   // leaps that may go elsewhere
-      const ends = 2 * (2 * n + 1); if (ends * host <= ends * guest + away) wrong ||= [n, N]; counted++; if (counted % 50 === 0) await breathe(); } }
-  await say(wrong ? `The count of hosts and guests fails for n = ${wrong[0]}, length ${wrong[1]}.` : `Counted hosts and guests in ${fmt(counted)} halls, for n = 1 to ${top}: every length up to 1 + 2 + … + 2n, and some more. Each time the hosts need more landings than there are, so no tour exists.`, !wrong);
-  // 3. the few shorter halls that the count leaves open: try everything. An odd length has an odd number of squares, and every leap changes the colour of the square.
-  const proved = [], open = [], none = []; let bad = null, unsure = 0;
-  for (const h of told) { let sure = fine.has(h.n) && !wrong; for (let N = 2; N < h.cols; N += 2) if (!crowded(h.n, N)) { if (h.n > 4) { open.push(N); unsure = h.n; sure = false; continue; } let any = false; for (const t of tours(h.n, N)) { if (t) { any = true; break; } await breathe(); } if (any) { bad = [h.rows, N]; sure = false; } else none.push(`${h.rows} by ${N}`); } if (sure) proved.push(h); await breathe(); }
-  let ways = 0; for (const t of tours(1, 10)) { if (t) ways++; await breathe(); }
-  await say(bad ? `There is a tour on the shorter hall ${bad[0]} by ${bad[1]}.` : `Tried everything on ${list(none)}: no tour. On 3 by 10 there are ${ways}.`, !bad && ways > 0);
-  await say(wrong || broken.length || bad ? 'Something above went wrong, so these halls are not proved to be the shortest.' : `An odd length never works: every leap goes from a light square to a dark one or back, so the number of squares must be even. Together this proves the shortest halls for n = ${list(proved.map(h => h.n))}: ${list(proved.map(h => h.cols))}.`, !wrong && !broken.length && !bad);
-  const rest = halls.filter(h => !h.word), odd = rest.find(h => h.cols !== 2 * Math.floor(h.short / 2) + 2), span = rest.length ? `n = ${rest[0].n} to ${rest.at(-1).n}` : '';
-  if (rest.length) await say(odd ? `For n = ${odd.n} the listed length ${odd.cols} is not the first even number after 1 + 2 + … + 2n.` : `For ${span} the listed lengths, ${fmt(rest[0].cols)} to ${fmt(rest.at(-1).cols)}, are the first even numbers after 1 + 2 + … + 2n, and the count rules out everything shorter.`, !odd && !wrong);
-  await say(`Not checked here: ${rest.length ? `the tours for ${span}, which are in the folder of this door; ` : ''}${open.length ? `for n = ${unsure} the lengths ${list(open)}, which the old list already rules out; ` : ''}and that it goes on like this for ever, which is a guess.`);
+      const need = 2 * (2 * n + 1) * host, room = 2 * (2 * n + 1) * guest + away; if (need <= room) wrong ||= [n, N]; if (n === 12 && N === short) example = ` In 25 by ${N}, for example, they need ${need} and there are at most ${room}.`; counted++; if (counted % 50 === 0) await breathe(); } }
+  await say(wrong ? `The count of hosts and guests fails for n = ${wrong[0]}, length ${wrong[1]}.` : `Counted hosts and guests in ${fmt(counted)} halls: every length up to 1 + 2 + … + 2n, for n = 1 to ${top}, and some more. Each time the hosts need more landings than there are, so there is no tour.${example}`, !wrong);
+
+  // 3. an odd length has an odd number of squares, and every leap changes the colour of the square: so the next even number is the first chance
+  const next = halls.filter(h => h.cols === 2 * Math.floor(h.short / 2) + 2), fresh = halls.filter(h => h.fresh), sound = !broken.length && !wrong;
+  await say(!sound ? 'Something above went wrong, so these halls are not proved to be the shortest.' : fresh.some(h => !next.includes(h)) ? 'One of the new lengths is not the next even number.' : `An odd length never works, because every leap goes from a light square to a dark one or back. So the next even number is the first chance, and for n = ${span(next.map(h => h.n))} the tour fits exactly there. That proves all ${fresh.length} new answers: ${list(fresh.map(h => h.cols))}.`, sound && fresh.every(h => next.includes(h)));
+
+  // 4. the other small halls: here the count leaves a few even lengths open. Up to n = 4 a phone can try everything.
+  const tried = [], settled = [], left = []; let found = null;
+  for (const h of halls.filter(h => !next.includes(h))) { const open = []; for (let N = 2; N < h.cols; N += 2) if (!crowded(h.n, N)) open.push(N); if (h.n > 4) { left.push([h.n, open]); continue; } for (const N of open) { if (await count(h.n, N)) found ||= [h.rows, N]; tried.push(`${h.rows} by ${N}`); } settled.push(h.n); }
+  await say(found ? `There is a tour in the shorter hall ${found[0]} by ${found[1]}.` : `Tried every way through ${list(tried)}, which the count leaves open: no tour. So the halls for n = ${list(settled)} are the shortest too.`, !found && sound);
+  // 5. the hall that others left open. To see that the search does find tours where there are some, count them in two halls and compare with the stored numbers.
+  const none = await count(2, 18), known = data.join_the_dance.filter(d => d.n < 3), seen = []; for (const d of known) seen.push(await count(d.n, d.columns)); const same = known.every((d, i) => d.closed_tours === seen[i] && seen[i] > 0);
+  await say(none ? 'There is a tour in 5 by 18.' : !same ? 'The search does not find the stored numbers of tours.' : `Tried every way through 5 by 18: no tour. The same search finds ${list(known.map((d, i) => `${seen[i]} tours in ${d.rows} by ${d.columns}`))}.`, !none && same);
+  await say(`Not proved, here or anywhere: that the next even length goes on working after n = ${top}.${left.map(([n, open]) => ` For n = ${n} the lengths ${list(open)} are not tried here; verify.py in the folder of this door rules them out.`).join('')}`);
 };
 }

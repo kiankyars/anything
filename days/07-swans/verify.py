@@ -2,7 +2,7 @@
 """Checks for "Seven swans a-swimming: smallest islands with n lakes".  Python 3 standard library only.
 
     python3 verify.py            about 10 seconds of computing; rebuilds from nothing every smallest island
-                                 with up to 21 lakes, and with 32, 39 and 47
+                                 with up to 21 lakes, and with 26, 32, 39 and 47
     python3 verify.py 26         the same up to 26 lakes; about 15 seconds of computing
 
 An island is a set of unit squares joined edge to edge. A lake is a pocket of water that cannot reach the open sea by
@@ -264,6 +264,13 @@ def double(rows):
             for r in range(m)]
 
 
+def three_corners(rows):
+    """is the box a square, and is the sea inside it exactly three of its four corner squares?"""
+    m = len(rows) - 1
+    sea = [(r, c) for r, row in enumerate(rows) for c, ch in enumerate(row) if ch == "."]
+    return len(rows[0]) == m + 1 and len(sea) == 3 and all(r in (0, m) and c in (0, m) for r, c in sea)
+
+
 def hexagon_islands():
     """the bonus: islands of hexagon tiles, drawn on a slanted grid; checks pieces, tiles, lakes and that no two are alike"""
     six = ((1, 0), (-1, 0), (0, 1), (0, -1), (1, -1), (-1, 1))
@@ -367,10 +374,11 @@ def main():
         report(good, f"{n:2d} lakes: smallest islands have {s} squares; built all {fixed} placements = {len(forms)} different island"
                + ("s" if len(forms) > 1 else ""))
 
-    for n in (32, 39, 47):  # only a few squares of sea to spare, so these are quick; 47 is the second member of the new family
+    for n in (26, 32, 39, 47):  # only a few squares of sea to spare, so these are quick; 47 is the second member of the new family
         if n not in built:
             got = rebuild_one(n)
-            good = got is not None and got[0] == TABLE[n]["fixed"] and got[1] == set(DATA["islands"][str(n)])
+            good = got is not None and (got[0], len(got[1])) == (TABLE[n]["fixed"], TABLE[n]["islands"]) \
+                and got[1] == set(DATA["islands"][str(n)])
             report(good, f"{n:2d} lakes: nothing below {TABLE[n]['squares']} squares fits; built all {TABLE[n]['fixed']} placements = "
                    f"{TABLE[n]['islands']} different island" + ("s" if TABLE[n]["islands"] > 1 else ""))
 
@@ -409,6 +417,18 @@ def main():
         good = good and all((W - 1) * (S - W - 1) < 3 * n for S in range(6, 2 * N) for W in range(3, S // 2 + 1))
         sizes.append((n, s))
     report(good, f"doubling family (lakes, squares) {sizes}: real islands, and the area rule allows nothing smaller")
+
+    seeds = [pic for pic in DATA["islands"]["26"] if three_corners(pic.split("/"))]
+    rows, sizes, good = seeds[0].split("/"), [], seeds == [DATA["family"]["third_family"]["seed"]]
+    good = good and DATA["family"]["third_family"]["pictures"] == ["/".join(double(rows))]
+    for k in range(1, 4):  # 107, 431, 1727 lakes
+        rows = double(rows)
+        N, (s, n) = len(rows), survey(rows)
+        good = good and N == 9 * 2 ** k + 1 and n == 27 * 4 ** k - 1 and s == 2 * N - 1 + 2 * n and three_corners(rows)
+        good = good and all((W - 1) * (S - W - 1) < 3 * n for S in range(6, 2 * N) for W in range(3, S // 2 + 1))
+        sizes.append((n, s))
+    report(good, f"third family (lakes, squares) {sizes}: only one island with 26 lakes has its sea in three separate corners; "
+           "its doubles are real islands, and the area rule allows nothing smaller")
     print("ALL CHECKS PASSED" if not BAD else f"{BAD} CHECK(S) FAILED")
     sys.exit(1 if BAD else 0)
 

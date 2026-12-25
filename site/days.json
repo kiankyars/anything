@@ -1,15 +1,15 @@
 {
  "days": [
   {"id":"day-1","key":"01","k":1,"folder":"01-partridge","cloth":"Y","when":"On the first day of Christmas","title":"A partridge in a pear tree","fact":"One square of size 1, two of size 2, and so on. Seven sizes never fill a big square, not even when you roll it up."},
-  {"id":"day-2","key":"02","k":2,"folder":"02-doves","cloth":"B","when":"On the second day of Christmas","title":"Two turtle doves","fact":"Couples pull names from a hat for Secret Santa. No number of couples has worse luck than four."},
-  {"id":"day-3","key":"03","k":3,"folder":"03-hens","cloth":"G","when":"On the third day of Christmas","title":"Three French hens","fact":"Take a number, multiply by 1093, and again. When are all three hens? Exactly 7,834,968,050 times."},
+  {"id":"day-2","key":"02","k":2,"folder":"02-doves","cloth":"B","when":"On the second day of Christmas","title":"Two turtle doves","fact":"Couples pull names from a hat for Secret Santa. Four couples have worse luck than three, five or two million."},
+  {"id":"day-3","key":"03","k":3,"folder":"03-hens","cloth":"G","when":"On the third day of Christmas","title":"Three French hens","fact":"Multiply a number by 1093, and again. All three fool the quick prime test for exactly 7,834,968,050 numbers."},
   {"id":"day-4","key":"04","k":4,"folder":"04-calling","cloth":"I","when":"On the fourth day of Christmas","title":"Four calling birds","fact":"How many telephone lines do 13 birds need to share all their news quickly? The one missing answer is 17."},
   {"id":"day-5","key":"05","k":5,"folder":"05-rings","cloth":"R","when":"On the fifth day of Christmas","title":"Five gold rings","fact":"Ring all 120 rows on five bells with one pattern, played five times: 35,926,889,424 ways."},
   {"id":"day-6","key":"06","k":6,"folder":"06-geese","cloth":"G","when":"On the sixth day of Christmas","title":"Six geese a-laying","fact":"From 193 tiles you can make exactly 31,155,460,401,652,963,717 different snowflakes."},
   {"id":"day-7","key":"07","k":7,"folder":"07-swans","cloth":"B","when":"On the seventh day of Christmas","title":"Seven swans a-swimming","fact":"Islands with a lake for every swan. For 11 and 47 lakes, one smallest island is unlike all others."},
   {"id":"day-8","key":"08","k":8,"folder":"08-maids","cloth":"I","when":"On the eighth day of Christmas","title":"Eight maids a-milking","fact":"The hardest puzzle you can set with 8 pints of milk takes 17 pours, and it needs exactly 8 jugs."},
   {"id":"day-9","key":"09","k":9,"folder":"09-ladies","cloth":"D","when":"On the ninth day of Christmas","title":"Nine ladies dancing","fact":"Queens holding hands. On every full floor up to 50 by 50 they end up in one single ring."},
-  {"id":"day-10","key":"10","k":10,"folder":"10-lords","cloth":"Y","when":"On the tenth day of Christmas","title":"Ten lords a-leaping","fact":"However long his legs, a lord needs a hall longer than 1 + 2 + 3 + … + 2<i>n</i> squares. Donald Knuth asked in 1994."},
+  {"id":"day-10","key":"10","k":10,"folder":"10-lords","cloth":"Y","when":"On the tenth day of Christmas","title":"Ten lords a-leaping","fact":"However long his legs, a lord needs a hall longer than 1 + 2 + 3 + … + 2<i>n</i> squares. That is now proved."},
   {"id":"day-11","key":"11","k":11,"folder":"11-pipers","cloth":"G","when":"On the eleventh day of Christmas","title":"Eleven pipers piping","fact":"The longest snake on an 11 by 11 wreath covers 77 squares. The encyclopedia says 73."},
   {"id":"day-12","key":"12","k":12,"folder":"12-drummers","cloth":"R","when":"On the twelfth day of Christmas","title":"Twelve drummers drumming","fact":"A round of 60 beats, shared by twelve drummers without a gap or a clash. There are 9664 ways."}
  ],
