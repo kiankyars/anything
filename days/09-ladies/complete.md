@@ -226,7 +226,7 @@ All other searches (705 in number) are finished, without a DEEP closing. `open_c
     (m,2), (m-2,m);
     (m,3), (0,m-3), (3,0), (m-3,m), (m-1,m-3).
 
-(The two open states differ only in the number, one or two, of queens further inside on the diagonal r+c = m-2. The program stores the first one in a widened form, "x = a, a >= 3". But one of its remembered rows has class 3 and is new, and a new row has the class at which it arises. So a dance is in this state exactly after class 3. Besides, section 7 holds word for word with any x0 >= 3 in place of 3 and x0+1 in place of 4.)
+(In `run.log` the open states are printed for the mirror image of K at r+c = m; FS means status BO, and a star means a hand on that diagonal. The two open states differ only in the number, one or two, of queens further inside on the diagonal r+c = m-2. The program stores the first one in a widened form, "x = a, a >= 3". But one of its remembered rows has class 3 and is new, and a new row has the class at which it arises. So a dance is in this state exactly after class 3. Besides, section 7 holds word for word with any x0 >= 3 in place of 3 and x0+1 in place of 4.)
 
 **Theorem B.** Let n >= 6. If a full dance on the n x n board has a queen with distance >= 3 from the edge, then n >= 10, exactly one corner is occupied, and, after turning or mirroring the board, its state after class 3 is one of the two open states; in particular its queens in the four 4 x 4 corner blocks are exactly the queens of K.
 *Proof.* Theorem 12 for the sets of corners none, two opposite, two on one side, three, four; Theorem 12 and Lemma 13 for one corner. A dance through one of the open states has classes 1, 2, 3 as listed; so x' >= 3. If x' = 3, the middle follows at once; `tryClose` has tested this when the open states were made, and there was no DEEP closing. []
@@ -255,7 +255,7 @@ Suppose a queen has two long diagonals. She lands beyond the middle, at the dist
 *Proof.* Let M = m/2 = x'+1 >= 5.
 *The middle.* The four middle diagonals are not empty. They carry only balls that land at M and edge queens on the squares (0,M), (m,M), (M,0), (M,m), and those are alone on their middle row or column and on their two middle diagonals (h2). Any two of these four squares share the middle row, the middle column or a middle diagonal. So at most one of them is occupied.
 If none is occupied, at least four balls land at M, one on each middle diagonal. By Lemma 4 (a) these are all balls, U is empty at x'. But then no queen stands on the middle row (a queen there with depth >= 1 has two balls in U): it is empty, a contradiction.
-So exactly one is occupied, by symmetry (0,M). (From here on we use only (h1), (h2), Lemma 4 (a), Lemma 14 and that just one ball lands at class 4; all this is symmetric.) She is alone on column M. The diagonals BR and BL of class M carry landing balls. The middle row carries a queen q, not on an edge and not in the centre; let d be her depth, 1 <= d < M. She has two balls in U, one in system A and one in system B, both started at class M-d.
+So exactly one is occupied, by symmetry (0,M). (From here on we use only (h1), (h2), Lemma 4 (a), Lemma 14 and that just one ball lands at class 4; all this is symmetric.) She is alone on column M. The diagonals BR and BL of class M carry landing balls. The middle row carries a queen q, not on an edge and not in the centre (the centre lies on column M, where (0,M) is alone); let d be her depth, 1 <= d < M. She has two balls in U, one in system A and one in system B, both started at class M-d.
 With the landing balls (BR is in A, BL in B) and Lemma 4 (a) we know all balls after class x': U consists of the two balls of q, and V of two balls that land at M, one at BR and one at BL.
 Let t be the last event before M. The balls that start at t (Lemma 14 (b)) are never placed (Lemma 14 (a)), so they belong to U at the end; so t = M-d. After t nothing happens until M. So the following is true for s = t:
 
@@ -311,4 +311,5 @@ The hand part: Lemmas 1-11 and 13-16, Theorem 12, and Theorem 1 and sections 3 a
   and with more than 46000 real loose dances. No difference.
 - `src/complete/second/numbers.cpp`, written separately, scans all boards up to a given size at once with whole numbers, without the recipe and without any limit
   for the depth. For every n from 3 to 100 it finds exactly the numbers of the main theorem (8 minutes).
-- Section 7 has a second proof, written by somebody who had not seen it: [last-case.md](last-case.md).
+- Section 7 has a second proof, written by somebody who had not seen it: [last-case.md](last-case.md). Another referee checked both, line by line, and
+  looked for such dances directly: a search of its own finds none up to n = 70, a general solver that knows only the bare rules finds none up to n = 92.
