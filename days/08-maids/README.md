@@ -22,6 +22,8 @@ More that seems to be new:
   1, 3, 5, 7, 9, 11, 14, 17, 20, 24 pours. The fewest jugs that can do this: 2, 4, 5, 6, 5, 6, 6, 8, 8, 9.
 * **Measuring one amount is much easier.** If you only want *some* jug to hold exactly t pints, then 7 pours are always
   enough with 8 pints of milk, whatever the jugs (if it can be done at all). For 1 to 10 pints: 0, 1, 1, 3, 5, 5, 7, 7, 9, 9.
+  From 4 pints on that is the largest odd number up to n. That many can always be forced (n odd: use 2-pint jugs and ask
+  for n-1; n even: use one big jug and a 1-pint jug and ask for n/2). That it is always enough I know only up to 10 pints.
 * **Four jugs.** In 1556 Tartaglia shared 24 pints into 8 + 8 + 8 with jugs for 5, 11 and 13. The best way takes 6 pours.
   The hardest 24-pint puzzle with four jugs takes 40 (jugs 24, 13, 13, 11; goal 3, 5, 5, 11). From 41 to 90 pints the
   four-jug record is always 2n-7 pours (n odd) or 2n-9 (n even). That is only an observation. More tables: `data.json`.

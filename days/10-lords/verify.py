@@ -237,7 +237,7 @@ def complete_answer(n, info, tile, tours, rings):
 
 
 # ---------------------------------------------------------------- 5. twice a square is always unlucky: N = 2(n+1)^2
-def twice_a_square(n):
+def twice_a_square(n, show=False):
     """The explicit rings and weights from README.md.  Returns (number of rings, most leaps that can leave rings)."""
     M, N = 2 * n + 1, 2 * (n + 1) ** 2
     w, inside = [], []
@@ -264,25 +264,28 @@ def twice_a_square(n):
                             nb[b].append(a)
     if any(len(nb[a]) != 2 for a in range(M * N) if inside[a]):
         return None
-    name, rings = [0] * (M * N), 0
+    name, rings, walks = [0] * (M * N), 0, []
     for a in range(M * N):
         if inside[a] and not name[a]:
             rings += 1
             b = a
+            walks.append([])
             while b is not None:                 # walk once around the ring
                 name[b] = rings
+                walks[-1].append((b // N, b % N))
                 b = next((c for c in nb[b] if not name[c]), None)
     most = 2 * sum(w)
     for a, b in pairs:
         leaves = 0 if name[a] == name[b] else (name[a] > 0) + (name[b] > 0)
         most += max(0, leaves - w[a] - w[b])
-    return rings, most
+    return walks if show else (rings, most)
 
 
 def main():
     known = {1: 10, 2: 16, 3: 22, 4: 46, 5: 56, 6: 92, 7: 106, 8: 138, 9: 172, 10: 212, 11: 254}
-    data = json.load(open(os.path.join(HERE, "tours.json")))["tours"]
-    tours = {int(k): (v["columns"], bz2.decompress(base64.b64decode(v["bz2"])).decode()) for k, v in data.items()}
+    data = json.load(open(os.path.join(HERE, "tours.json")))
+    words = bz2.decompress(base64.b64decode(data["bz2"])).decode().split()
+    tours = {n + 1: (data["columns"][n], w) for n, w in enumerate(words)}
     top = max(tours)
 
     ok = all(closed_tour(n, N, w) for n, (N, w) in tours.items())
@@ -309,9 +312,9 @@ def main():
     report(ok and top_checked >= min(top, 12), "forbidden widths: hosts outnumber seats on all %d boards with N <= n(2n+1)"
            " or 2n(n+1) < N <= (n+1)(2n+1), n = 1..%d" % (checked, top_checked))
 
-    small = {1: [2, 4, 6, 8], 2: [12, 14], 4: [38, 40]}
+    small = {1: [2, 4, 6, 8], 2: [12, 14, 18], 4: [38, 40]}
     ok = not any(exact(n, N) for n in small for N in small[n]) and exact(1, 10) and exact(2, 16)
-    report(ok, "exact search from scratch: no tour on 3x2..3x8, 5x12, 5x14, 9x38, 9x40 (so a(1),a(2),a(4) = 10,16,46)")
+    report(ok, "exact search that uses no theory: no tour on 3x2..3x8, 5x12, 5x14, 5x18, 9x38, 9x40; tours on 3x10, 5x16")
 
     report(all(twice_a_square(n) == (2 * n + 1, 4 * n) for n in range(1, 17)),
            "length 2(n+1)^2 = 8, 18, 32, ...: 2n+1 rings need 4n+2 leaps out, at most 4n can leave (counted, n <= 16)")

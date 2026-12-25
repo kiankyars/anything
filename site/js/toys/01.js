@@ -19,23 +19,22 @@ const inspect = (tiles, twist = false) => { const n = max(...tiles.map(q => q[2]
 // The only two places that read data.json. First the results of the long searches; a sentence whose number is missing is left out.
 const facts = ({ results: r = {}, tube8_min_sliced: slices }) => ({ slices, few: r.smallest_n_above_1?.wreath, found: r.solutions_for_n_2_to_7?.wreath || [], tried: r.n7_search_positions?.wreath });
 // Then the patterns: wherever a list of [x, y, size] stands in the data, it is one. Smallest first, true wreaths before tubes before flat squares.
-const lists = (d, out = []) => { const n = Array.isArray(d) && d.length > 9 && d.every(q => Array.isArray(q) && q.length === 3 && q.every(Number.isInteger)) ? max(...d.map(q => q[2])) : 0; if (n > 4 && n < 25 && d.length > side(n) / 2 && d.length < side(n) * 2) out.push(d); else if (d && typeof d === 'object') Object.values(d).forEach(v => lists(v, out)); return out; };
+const lists = (d, out = []) => { const n = Array.isArray(d) && d.length > 9 && d.every(q => Array.isArray(q) && q.length === 3 && q.every(Number.isInteger)) ? max(...d.map(q => q[2])) : 0; if (n > 4 && n < 13 && d.length > side(n) / 2 && d.length < side(n) * 2) out.push(d); else if (d && typeof d === 'object') Object.values(d).forEach(v => lists(v, out)); return out; };
 const read = d => { const all = lists(d).map(l => inspect(l)).filter(t => t.good), kind = t => t.n + '/' + t.cuts, has = new Set(all.map(kind)), ours = OURS.map(s => inspect(s.split(' ').map(q => q.split(',').map(Number)))).filter(t => !has.has(kind(t)));
   return [...all, ...ours].sort((a, b) => a.n - b.n || a.cuts - b.cuts).map((t, id) => { const [x0, y0] = t.lines.map(l => max(0, l.indexOf(0))); return { id, n: t.n, cuts: t.cuts, flat: t.cuts === 2, tiles: t.tiles.map(([x, y, k]) => [mod(x - x0, t.T), mod(y - y0, t.T), k]) }; }); };
 
 const blank = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
-// one k x k patch with its seam, s pixels to a stitch; beyond the twelfth day: plain cloth
-const patch = (k, s) => { const c = blank(k * s, k * s), g = c.getContext('2d'); if (k <= 12) Stitch.patch(g, k, 0, 0, s); else for (let i = 0; i < k * k; i++) Stitch.stitch(g, (i % k) * s, floor(i / k) * s, s, Stitch.THREAD[k % 2 ? 'R' : 'G']);
-  g.strokeStyle = SEAM; g.lineWidth = max(2, s * .24); g.strokeRect(0, 0, k * s, k * s); return c; };
+// one k x k patch with its seam, s pixels to a stitch
+const patch = (k, s) => { const c = blank(k * s, k * s), g = c.getContext('2d'); Stitch.patch(g, k, 0, 0, s); g.strokeStyle = SEAM; g.lineWidth = max(2, s * .24); g.strokeRect(0, 0, k * s, k * s); return c; };
 // a sheet of side T that repeats for ever, slid by (ox, oy): where a patch shows (one to four places)
 const places = ([x, y, k], T, ox, oy) => { const X = mod(x - ox, T), Y = mod(y - oy, T), out = []; for (const a of X + k > T ? [X, X - T] : [X]) for (const b of Y + k > T ? [Y, Y - T] : [Y]) out.push([a, b]); return out; };
 
 Toys['01'] = (root, data, kit) => {
   const { C, el, button, btns, stepper, canvas, loop, reduced } = kit, all = read(data), { few } = facts(data), sizes = [...new Set(all.map(t => t.n))].sort((a, b) => a - b), rnd = Math.random;
   let t = all[0], T = side(t.n), ox = 0, oy = 0, vx = 0, vy = 0;             // the tiling; how far it is slid, in stitches; how fast
-  let fam = 0, age = 9, up = 0, goal = 0, from = [0, 0], clock = 0, joy = 9;  // lit family; 0 flat .. 1 wreath
+  let fam = 0, age = 9, up = 0, goal = 0, from = [0, 0], clock = 0, joy = 9;  // lit family, since when; 0 flat .. 1 wreath, where it is going; where the edges were; seconds since a success
   let sheet = null, sewn = 0, skins = [], own = [], hold = null, job = null, knot = [0, 0, 0], level = 3, stop = null, later = null, seen = true, fresh = true;
-  let settle = 0, cut = [], least = 0, told = 0, mid = [0, 0];                          // glide to a multiple of this; patches cut by each line; the fewest that the edges can cut
+  let settle = 0, cut = [], least = 0, told = 0, mid = [0, 0];                // glide to a multiple of this; patches cut by each line; the fewest the edges can cut; the number shown; middle of the ripple
   const say = el('p', { class: 'say', 'aria-live': 'polite' }), help = el('p', { class: 'dim' }), bow = Stitch.sprite(BOW, 10);
 
   /* ---------- cloth ---------- */
@@ -43,7 +42,7 @@ Toys['01'] = (root, data, kit) => {
   const light = (g, s, x0, y0, count) => { if (!fam) return; const one = t.tiles.findIndex(q => q[2] === 1), [top, low, left, right] = around(one);
     const lit = fam > 1 ? t.tiles.filter(q => q[2] === fam) : [one, top, right, low, left].map(i => t.tiles[i]); g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '700 15px "Schibsted Grotesk", sans-serif';
     for (const q of t.tiles) { const k = q[2], i = lit.indexOf(q) + 1, on = i && (!count || age > i * (fam > 1 ? .13 : .3)); for (const [x, y] of places(q, T, x0, y0)) if (!on) { g.fillStyle = 'rgba(10,53,41,.8)'; g.fillRect(x * s, y * s, k * s, k * s); }
-      else { g.strokeStyle = GOLD; g.lineWidth = max(2.5, s * .3); g.strokeRect(x * s, y * s, k * s, k * s); if (count && fam > 2) { g.fillStyle = GOLD; g.fillRect(x * s, y * s, 22, 21); g.fillStyle = '#231a24'; g.fillText(i, x * s + 11, y * s + 11.5); } } }
+      else { g.strokeStyle = GOLD; g.lineWidth = max(2.5, s * .3); g.strokeRect(x * s, y * s, k * s, k * s); if (count && fam > 1 && k * s > 25) { g.fillStyle = GOLD; g.fillRect(x * s, y * s, 22, 21); g.fillStyle = '#231a24'; g.fillText(i, x * s + 11, y * s + 11.5); } } }
     if (fam === 1) for (const [x, y] of places(lit[0], T, x0, y0)) { g.fillStyle = C.red; g.fillRect(x * s, y * s, s, s); g.strokeStyle = C.white; g.lineWidth = max(2, s * .2); g.strokeRect(x * s, y * s, s, s); } };
   // cloth for the wreath: five strengths of light, a margin all round, and gold running stitches where the edges are sewn together
   const NV = 60, NU = 28, dye = () => { const s = max(8, round(600 / T)), m = ceil(T / NU) + 1, one = blank(T * s, T * s), g = one.getContext('2d'); g.drawImage(sheet, 0, 0, T * s, T * s); light(g, s, 0, 0);
@@ -97,14 +96,14 @@ Toys['01'] = (root, data, kit) => {
     const u = w / T; g.save(); g.beginPath(); g.rect(0, 0, w, w); g.clip(); for (const x of [-mod(ox, T), T - mod(ox, T)]) for (const y of [-mod(oy, T), T - mod(oy, T)]) if (x < T && y < T) g.drawImage(sheet, x * u, y * u, w, w);
     light(g, u, ox, oy, true);
     if (!job && !fam) { g.strokeStyle = GOLD; g.lineWidth = 3; g.setLineDash([u * .8, u * .8]); for (const q of t.tiles) if (places(q, T, round(ox), round(oy)).length > 1) for (const [x, y] of places(q, T, ox, oy)) g.strokeRect(x * u + 2, y * u + 2, q[2] * u - 4, q[2] * u - 4); g.setLineDash([]); }
-    if (joy < 3) for (const q of t.tiles) for (const [x, y] of places(q, T, ox, oy)) { const f = joy * 1.1 - hypot(x + q[2] / 2 - mid[0], y + q[2] / 2 - mid[1]) / T; if (f > 0 && f < 1) { g.strokeStyle = GOLD; g.globalAlpha = sin(PI * f); g.lineWidth = 4; g.strokeRect(x * u, y * u, q[2] * u, q[2] * u); g.globalAlpha = 1; } }
+    if (joy < 3) for (const q of t.tiles) for (const [x, y] of places(q, T, ox, oy)) { const f = reduced ? .5 : joy * 1.1 - hypot(x + q[2] / 2 - mid[0], y + q[2] / 2 - mid[1]) / T; if (f > 0 && f < 1) { g.strokeStyle = GOLD; g.globalAlpha = sin(PI * f); g.lineWidth = 4; g.strokeRect(x * u, y * u, q[2] * u, q[2] * u); g.globalAlpha = 1; } }
     g.restore(); if (!job) return;
     for (const q of job.all) { const [x, y] = q.home; g.fillStyle = C.deep; g.fillRect(x * u, y * u, q.k * u, q.k * u); }
     g.fillStyle = 'rgba(255,250,245,.34)'; for (const c of job.free) g.fillRect((c % T + .5) * u - 1, (floor(c / T) + .5) * u - 1, 2, 2);
     const p = sheet.p, draw = q => { const s = q.k * u * q.px[2]; p[q.k] ||= patch(q.k, ceil(sheet.width / T)); g.drawImage(p[q.k], q.px[0] - s / 2, q.px[1] - s / 2, s, s); if (q === job.sel || q === job.held) { g.strokeStyle = GOLD; g.lineWidth = 3; g.strokeRect(q.px[0] - s / 2 - 2, q.px[1] - s / 2 - 2, s + 4, s + 4); } };
     for (const q of job.all) if (q !== job.held) draw(q);
     if (job.held) { if (job.snap) { g.strokeStyle = GOLD; g.lineWidth = 3; g.strokeRect(job.snap[0] * u, job.snap[1] * u, job.held.k * u, job.held.k * u); } draw(job.held); }
-  }, 'A square of stitched patches, one of side 1, two of side 2, three of side 3 and so on');
+  }, 'Stitched patches, one of side 1, two of side 2, three of side 3 and so on, as a square cloth or rolled up into a wreath');
 
   /* ---------- time ---------- */
   const run = () => { let dt = 0; stop ||= loop((_, step) => { dt = seen ? dt + step : 0; if (!seen || up === 1 && goal && !hold && age > 2 && abs(vx) < 2 && dt < .03) return; // a calm wreath needs only 30 pictures a second
@@ -138,7 +137,7 @@ Toys['01'] = (root, data, kit) => {
   const tell = () => { let a, b = '';
     if (job) { const m = job.all.length, got = job.all.filter(q => q.at).length; a = job.shown ? 'That is how they were.' : job.won ? job.own ? 'Every stitch is covered, and in your own way: it was different before!' : 'Every stitch is covered again. Well sewn!' : got ? `${Cap(got)} of ${WORD[m]} in place.` : `${Cap(m)} patches are out. Can you fit them back into the hole?`; b = live() ? 'Drag a patch into the hole, or tap it and then tap the place. Tap a patch in the hole to take it out again.' : `Ready for another hole, with ${WORD[level]} patches?`; }
     else if (fam === 1) { a = 'One partridge, a single stitch. The four patches around it turn like a pinwheel.'; b = 'They do so in every pattern. In a mirror the pinwheel turns the other way, so no pattern is its own mirror image.'; }
-    else if (fam) { const k = fam, s = side(k); a = `${Cap(k)} ${GIFT[k] || 'patches'}, ${by(k)} stitches each: ${kit.fmt(k ** 3)}. With all the smaller ones: ${kit.fmt(s * s)}\u00a0= ${by(s)}.`; b = 'Tap the same patch again to bring the others back.'; }
+    else if (fam) { const k = fam, s = side(k); a = `${Cap(k)} ${GIFT[k]}, ${by(k)} stitches each: ${kit.fmt(k ** 3)}. With all the smaller ones: ${kit.fmt(s * s)}\u00a0= ${by(s)}.`; b = 'Tap the same patch again to bring the others back.'; }
     else if (goal) { a = fresh ? `One patch of ${by(1)}, two of ${by(2)}, up to ${WORD[t.n]} of ${by(t.n)}. Drag the wreath sideways!` : 'Now it has no edges. Drag it sideways: the pattern runs round and round.'; b = fresh || !few ? 'The gold thread shows where the edges of the flat cloth were sewn together. Tap a patch to count its family.' : `Even without edges, 2 to ${few - 1} sizes never fit. You need\u00a0${few}. The gold thread shows where the edges were.`; }
     else { const c = told = cuts(); b = (least ? `It can never be none: this pattern fits only when ${t.cuts ? 'two of ' : ''}its edges are joined. ` : 'Tap a patch to count its family. ') + 'Can you find the single stitch? Tap it!';
       a = c > least ? `Laid flat, the edges cut through ${c} patches. Drag it: can you get down to ${least || 'none'}?` : c ? `Only ${c} patches are cut: the fewest possible in this pattern.${joy < 3 ? ' Well found!' : ''}` : `One patch of ${by(1)}, two of ${by(2)}, up to ${WORD[t.n]} of ${by(t.n)}: no gaps, no overlaps.`; }
@@ -155,7 +154,7 @@ Toys['01'] = (root, data, kit) => {
   const otherBtn = button('', () => job.won || job.shown ? curl() : takeOut(level)), main = btns(rollBtn, outBtn), game = btns(showBtn, otherBtn, button('Stop', quit, 'alt'));
   const size = stepper('Sizes', sizes, sizes.indexOf(t.n), v => open(all.find(q => q.n === v)), v => '1 to ' + v); size.append(nextBtn);
   root.append(say, E, main, game, size, help); say.style.minHeight = '2.9em';
-  const io = new IntersectionObserver(e => { seen = e[0].isIntersecting; }); io.observe(E);
+  const io = new IntersectionObserver(e => { seen = e.at(-1).intersectionRatio > .29; }, { threshold: .3 }); io.observe(E); // out of sight, nothing moves
   goal = 1; up = reduced ? 1 : -.25; open(t); run(); // the square cloth lies there for a moment, then it rolls itself up
   return () => { stop?.(); io.disconnect(); pic.stop(); };
 };

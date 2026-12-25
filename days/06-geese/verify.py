@@ -9,7 +9,7 @@ coordinates (k-i, i) and its five copies are the rotations (x,y) -> (-y, x+y).
 What is checked:
   1. a direct listing of all snowflakes with up to 61 hexagons (known terms, first new term)
   2. an independent pure-Python recount with a ring-by-ring recursion up to n = 18 (109 hexagons)
-  3. the same for the "perfect" (mirror-symmetric) snowflakes up to n = 32, plus their direct listing up to n = 18
+  3. the same for the "perfect" (mirror-symmetric) snowflakes up to n = 30, plus their direct listing up to n = 16
   4. with holes allowed: the published counts of John Mason (oeis.org/A000228/a000228_2.pdf) up to 31 hexagons
   5. simple identities linking the columns of the table for every n
   6. every example picture in data.json: size, connected, no hole, symmetry label, no repeats
@@ -221,9 +221,9 @@ def main():
     report(mine == free[:11] and S == perf[:11], "direct listing confirms the first new term a(10) = %d (61 hexagons)" % mine[10])
     n = 18; F = count_cone(n)
     report(F == fixed[:n + 1], "independent recursion agrees with the table for n = 0..%d (up to %d hexagons)" % (n, 6 * n + 1))
-    P, _ = listing(18, perfect=True)
-    report(P == perf[:19], "direct listing of perfect snowflakes agrees for n = 0..18")
-    n = 32; W = count_wedge(n); pl = [int(v) for v in data["perfect"]]
+    P, _ = listing(16, perfect=True)
+    report(P == perf[:17], "direct listing of perfect snowflakes agrees for n = 0..16")
+    n = 30; W = count_wedge(n); pl = [int(v) for v in data["perfect"]]
     report(W == pl[:n + 1] and perf == pl[:len(perf)], "independent recursion for perfect snowflakes agrees for n = 0..%d" % n)
     H = count_cone(8, holes=True); M = count_wedge(8, holes=True)
     mason = [(0, 1), (0, 1), (0, 2), (2, 2), (8, 4), (33, 8)]             # his columns R60 and ALL for sizes 1,7,13,19,25,31

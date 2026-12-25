@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""verify.py -- independent check of "Eight maids a-milking" (Python standard library only, about half a minute).
+"""verify.py -- independent check of "Eight maids a-milking" (Python standard library only, about 35 s of computing).
 
 1. every puzzle in data.json: the listed pours are legal, reach the goal, and no shorter way exists;
 2. eight pints with 3, 4 and 5 jugs: every choice of jug sizes, one plain search each;
@@ -118,6 +118,13 @@ def main():
             m = min(s[i], caps[j] - s[j]); ok &= i != j and m > 0; s[i] -= m; s[j] += m
         ok &= s == p["goal"] and len(p["solution"]) == p["best"] == dist(caps)[tidy(p["goal"], caps)]
         check(ok, "%s: jugs %s, goal %s: %d pours, none shorter" % (p.get("name", "%d pints" % p["pints"]), caps, p["goal"], p["best"]))
+    easy = [min(d for s, d in dist(a["capacities"]).items() if a["amount"] in s) == a["pours"] for a in DATA["hardest_single_amount"]]
+    check(all(easy), "hardest single amount for 1..10 pints: each listed example needs the listed pours")
+    forced = []
+    for n in range(4, 31):
+        caps, t = ((n,) + (2,) * ((n + 1) // 2), n - 1) if n % 2 else ((n, n, 1), n // 2)
+        forced.append(min(d for s, d in distances(caps).items() if t in s) == n - 1 + n % 2)
+    check(all(forced), "4..30 pints: one amount that needs n pours (n odd, 2-pint jugs) or n-1 pours (n even, a big jug and a 1-pint jug)")
     big = [max(distances((8,) + (8,) * j + (3, 2)).values()) for j in range(5, 9)]
     check(big == [17] * 4, "jugs 8 + (five to eight 8s) + 3 + 2: hardest arrangement 17 each time (more than eight 8s can never all hold milk)")
 

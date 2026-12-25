@@ -148,7 +148,7 @@ Toys['10'] = (root, data, kit) => {
   pic.el.addEventListener('pointerup', e => { const was = hold; hold = null; if (was && !was.low && !was.moved) tap(...pic.at(e)); });
   for (const name of ['pointercancel', 'pointerleave']) pic.el.addEventListener(name, () => { hold = null; });
 
-  root.append(say, pic.el, watchRow, youRow, mode, watchSize, youSize, tempo, dim); hall(4, .6); while (at < total() && path[at] % h.cols > 6) at++; cam = 0;   // begin in the middle of the work, near the heart
+  root.append(mode, say, pic.el, watchRow, youRow, watchSize, youSize, tempo, dim); hall(4, .6); while (at < total() && path[at] % h.cols > 6) at++; cam = 0;   // begin in the middle of the work, near the heart
   return () => { stop(); eye.disconnect(); pic.stop(); going = false; };
 };
 

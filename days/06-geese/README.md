@@ -7,9 +7,8 @@ exclamation in winter" ([source](https://wordhistories.net/2026/05/14/old-woman-
 
 Put one hexagon tile on the table. Add more tiles around it, always six at a time, so that the pattern looks the same
 after a sixth of a turn. No loose pieces, no holes. Turning a snowflake or flipping it over does not make a new one.
+The centre plus n sixes makes 6n+1 tiles, so the possible sizes are 1, 7, 13, 19, 25, ...
 **How many different snowflakes can you make with a given number of tiles?**
-
-The centre plus n sixes is 6n+1 tiles, so the possible sizes are 1, 7, 13, 19, 25, ...
 
 ## What was known
 
@@ -64,22 +63,22 @@ All sizes are in `data.json`. Rows from 61 tiles on are new. Some things we like
 * The cross-checks did catch a bug: the first program's "minimum number of tiles" was once too large by one. It is fixed.
 * For perfect snowflakes two programs agree up to 325 tiles. The values from there to 433 tiles come from one program.
 
-`verify.py` repeats the listing up to 61 tiles, recounts all snowflakes up to 109 tiles and the perfect ones up to 193
-tiles with its own code, and checks every example picture. It needs only Python and about 10 seconds.
+`verify.py` repeats the listing up to 61 tiles, recounts all snowflakes up to 109 tiles and the perfect ones up to 181
+tiles with its own code, and checks every example picture. It needs only Python and about 7 seconds.
 
 ## Reproduce
 
 ```
 python3 verify.py
-cd src
-g++ -O3 -march=native -o strand_fast  strand_fast.cpp  && ./strand_fast 28 0 1   # up to 169 tiles, seconds
-g++ -O3 -march=native -o label_stream label_stream.cpp && ./label_stream 28 0    # the same, second program
-g++ -O3 -march=native -o cone_tm      cone_tm.cpp      && ./cone_tm wedge 40     # perfect snowflakes
-g++ -O3 -march=native -o brute        brute.cpp        && ./brute 12             # direct listing
+cd src; for f in *.cpp; do g++ -O3 -march=native -o ${f%.cpp} $f; done
+./strand_fast 28 0 1     # up to 169 tiles in seconds; with 40 instead of 28 up to 241 tiles (5 minutes, 1 GB)
+./label_stream 28 0      # the same with the second program
+./cone_tm wedge 40       # perfect snowflakes, and ./wedge_labels 40 is the second program for them
+./brute 12               # direct listing
 ```
 
-For 241 tiles use `strand_fast 40 0 1` (5 minutes, 1 GB). The random snowflakes in `data.json` are fair draws: every
-pattern of that size, mirror images counted separately, had the same chance.
+The random snowflakes in `data.json` are fair draws: every pattern of that size, mirror images counted separately, had
+the same chance.
 
 ## Honest caveats
 

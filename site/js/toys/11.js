@@ -14,7 +14,7 @@ Toys['11'] = (root, data, kit) => {
   let shown = 0, speed = 0, m = 1, goal = 1, spin = .4, roll = 0, flow = 0, clock = 0, win = 9, bump = null, tongue = 0, music = false, note = 0, noteAt = 0, dirty = true, seen = true, met = false;
   const say = el('p', { class: 'say', 'aria-live': 'polite', style: 'min-height:2.9em' }), help = el('p', { class: 'dim', style: 'min-height:2.9em' });
   const tones = (hex, lo, hi, k = 12) => Array.from({ length: k }, (_, i) => shade(hex, lo + (hi - lo) * i / (k - 1)));
-  const FIR = tones(C.light, .5, 1.5), FIR2 = tones('#23805f', .5, 1.45), INSIDE = tones(C.deep, .7, 1.3), RED = tones(THREAD.R, .55, 1.25, 6), CREAM = tones(C.white, .62, 1, 6), GOLD = tones(C.gold, .6, 1.12, 6), EDGE = '#4a0716';
+  const FIR = tones(C.light, .42, 1.12), NEEDLE = tones('#2f9a74', .42, 1.16), INSIDE = tones(C.deep, .7, 1.3), RED = tones(THREAD.R, .55, 1.25, 6), CREAM = tones(C.white, .62, 1, 6), GOLD = tones(C.gold, .6, 1.12, 6), EDGE = '#4a0716';
 
   // ---- the snake as a curve: place s = 0 is the middle of its first square, s = i the middle of square i. X, Y never jump: they run on beyond the edges.
   let X = [], Y = [], turnsX = 0, turnsY = 0;
@@ -23,9 +23,9 @@ Toys['11'] = (root, data, kit) => {
   const mid = (A, turn, i) => { const len = path.length; if (ring) return A[mod(i, len)] + Math.floor(i / len) * turn; return i < 0 ? 2 * A[0] - (A[1] ?? A[0]) : i >= len ? 2 * A[len - 1] - (A[len - 2] ?? A[len - 1]) : A[i]; };
   const curve = (A, turn, s) => { const i = Math.round(s), t = s - i + .5, c = mid(A, turn, i), p = (mid(A, turn, i - 1) + c) / 2, q = (mid(A, turn, i + 1) + c) / 2; return (1 - t) * (1 - t) * p + 2 * t * (1 - t) * c + t * t * q; };
   const at = s => [curve(X, turnsX, s), curve(Y, turnsY, s)], length = () => ring ? path.length : Math.max(0, path.length - 1);
-  // cut the body into short pieces with their colour band and thickness; f(x0, y0, x1, y1, band, thickness, distance from the tail)
+  // cut the body into short pieces; f(three points in a row, colour band, thickness, distance from the tail)
   const pieces = f => { const end = Math.min(shown, length()), closed = ring && shown >= length(), base = closed ? flow : 0, d = n > 14 ? .5 : .25; if (path.length && end <= 0) return;
-    let [x, y] = at(base); for (let s = 0; s < end - 1e-6; s += d) { const e = Math.min(end, s + d), [u, v] = at(base + e); f(x, y, u, v, Math.floor(s * 2 + .01) & 1, Math.min(1, .4 + s * .45), s); x = u; y = v; } };
+    let p = at(base); for (let s = 0; s < end - 1e-6; s += d) { const e = Math.min(end, s + d), q = at(base + e); f([p, at(base + (s + e) / 2), q], Math.floor(s * 2 + .01) & 1, Math.min(1, .4 + s * .45), s); p = q; } };
   const golden = s => { const b = B[n][ring ? 'ring' : 'snake']; return path.length >= b.best && !example && s > length() - win * path.length / .9; };
   const headAt = () => { const e = ring && shown >= length() ? flow : Math.min(shown, length()), [x, y] = at(e), [u, v] = path.length > 1 ? at(e - .2) : [x - 1, y]; return [x, y, x - u, y - v]; };
 
@@ -37,40 +37,47 @@ Toys['11'] = (root, data, kit) => {
   // ---- the flat board, with a strip of the neighbouring squares beyond every edge
   const RIM = .72, free = q => !path.includes(q), touching = q => near(n, q).filter(p => !free(p));
   const kind = q => { const t = touching(q), head = path[path.length - 1], tail = path[0]; if (!t.length) return 0; if (t.length === 1 && (t[0] === head || t[0] === tail)) return 1; return t.length === 2 && path.length > 2 && t.includes(head) && t.includes(tail) ? 2 : 3; }; // 0 far away, 1 next step, 2 closes the ring, 3 would touch
-  const flat = (g, w) => { const u = w / (n + 2 * RIM), o = RIM * u, own = !example && !ring && path.length; g.fillStyle = C.deep; g.fillRect(0, 0, w, w); g.save(); g.beginPath(); g.rect(0, 0, w, w); g.clip(); g.lineCap = 'round';
+  const flat = (g, w) => { const u = w / (n + 2 * RIM), o = RIM * u, own = !example && !ring && path.length; g.fillStyle = C.deep; g.fillRect(0, 0, w, w); g.save(); g.beginPath(); g.rect(0, 0, w, w); g.clip(); g.lineCap = g.lineJoin = 'round';
     for (let r = -1; r <= n; r++) for (let c = -1; c <= n; c++) { const out = r < 0 || c < 0 || r === n || c === n, q = mod(r, n) * n + mod(c, n), k = own && free(q) ? kind(q) : 0, x = o + c * u, y = o + r * u;
       g.fillStyle = out ? '#0d3f31' : k === 3 ? '#124a3a' : C.light; g.fillRect(x + .5, y + .5, u - 1, u - 1);
       if (k === 3) { const a = u * .13; g.strokeStyle = out ? 'rgba(255,250,245,.2)' : 'rgba(255,250,245,.42)'; g.lineWidth = Math.max(1.2, u * .05); g.beginPath(); g.moveTo(x + u / 2 - a, y + u / 2 - a); g.lineTo(x + u / 2 + a, y + u / 2 + a); g.moveTo(x + u / 2 + a, y + u / 2 - a); g.lineTo(x + u / 2 - a, y + u / 2 + a); g.stroke(); }
       if (k === 1 || k === 2) { g.fillStyle = k === 2 ? C.gold : C.white; g.globalAlpha = out ? .55 : 1; g.beginPath(); g.arc(x + u / 2, y + u / 2, u * (k === 2 ? .2 : .13), 0, TAU); g.fill(); g.globalAlpha = 1; } }
     if (bump) for (const q of bump.touch) { g.strokeStyle = C.gold; g.lineWidth = Math.max(2, u * .09); g.strokeRect(o + (q % n) * u + 2, o + (q / n | 0) * u + 2, u - 4, u - 4); }
-    const all = [], put = (x0, y0, x1, y1, band, thick, s) => { const mx = (x0 + x1) / 2, my = (y0 + y1) / 2, bx = Math.floor(mx / n) * n, by = Math.floor(my / n) * n; for (const dx of [0, -n, n]) for (const dy of [0, -n, n]) { const x = mx - bx + dx, y = my - by + dy; if (x > -RIM - .3 && x < n + RIM + .3 && y > -RIM - .3 && y < n + RIM + .3) all.push([o + (x0 - bx + dx) * u, o + (y0 - by + dy) * u, o + (x1 - bx + dx) * u, o + (y1 - by + dy) * u, band, thick, s, dx || dy]); } };
-    pieces(put); const line = ([x0, y0, x1, y1], c, t) => { g.strokeStyle = c; g.lineWidth = t; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); };
-    for (const p of all) line(p, EDGE, u * .66 * p[5]);
-    for (const p of all) { const k = p[7] ? 1 : 4; g.lineCap = 'butt'; const l = Math.hypot(p[2] - p[0], p[3] - p[1]) || 1, e = .6 / l, ex = (p[2] - p[0]) * e, ey = (p[3] - p[1]) * e; line([p[0] - ex, p[1] - ey, p[2] + ex, p[3] + ey], p[4] ? CREAM[p[7] ? 1 : 5] : golden(p[6]) ? GOLD[k] : RED[k], u * .52 * p[5]); }
-    if (n < 15) for (const p of all) if (!p[7]) line([p[0] - u * .1, p[1] - u * .1, p[2] - u * .1, p[3] - u * .1], 'rgba(255,255,255,.3)', u * .09 * p[5]);
+    const all = []; pieces((P, band, thick, s) => { const bx = Math.floor(P[1][0] / n) * n, by = Math.floor(P[1][1] / n) * n; for (const dx of [0, -n, n]) for (const dy of [0, -n, n]) { const x = P[1][0] - bx + dx, y = P[1][1] - by + dy;
+      if (x > -RIM - .3 && x < n + RIM + .3 && y > -RIM - .3 && y < n + RIM + .3) all.push({ P: P.map(([X, Y]) => [o + (X - bx + dx) * u, o + (Y - by + dy) * u]), band, thick, s, ghost: dx || dy }); } });
+    const line = ([p, q, r], c, t, cap = 'round', e = 0, d = 0) => { const k = e / (Math.hypot(r[0] - p[0], r[1] - p[1]) || 1), ex = (r[0] - p[0]) * k, ey = (r[1] - p[1]) * k; g.strokeStyle = c; g.lineWidth = t; g.lineCap = cap; g.beginPath(); g.moveTo(p[0] - ex - d, p[1] - ey - d); g.lineTo(q[0] - d, q[1] - d); g.lineTo(r[0] + ex - d, r[1] + ey - d); g.stroke(); };
+    for (const p of all) line(p.P, EDGE, u * .66 * p.thick);
+    for (const p of all) line(p.P, p.band ? CREAM[p.ghost ? 1 : 5] : (golden(p.s) ? GOLD : RED)[p.ghost ? 1 : 4], u * .52 * p.thick, 'butt', .7);
+    if (n < 15) for (const p of all) if (!p.ghost) line(p.P, 'rgba(255,255,255,.3)', u * .09 * p.thick, 'butt', 0, u * .1);
     if (path.length) { const [x, y, dx, dy] = headAt(), hx = mod(x, n), hy = mod(y, n); for (const ax of [0, -n, n]) for (const ay of [0, -n, n]) if (hx + ax > -1.2 && hx + ax < n + 1.2 && hy + ay > -1.2 && hy + ay < n + 1.2) { g.globalAlpha = ax || ay ? .5 : 1; drawHead(g, o + (hx + ax) * u, o + (hy + ay) * u, Math.atan2(dy, dx), u * .46, golden(length()), ring); } g.globalAlpha = 1; }
     g.restore(); g.strokeStyle = 'rgba(255,250,245,.55)'; g.lineWidth = 1.5; g.setLineDash([5, 5]); g.strokeRect(o, o, n * u, n * u); g.setLineDash([]); };
 
+  // fir needles: where each one starts in its little patch, where it points, how high, how light
+  const dice = kit.rng(11), NEEDLES = Array.from({ length: 97 }, () => [.2 + .6 * dice(), .2 + .6 * dice(), dice() - .5, dice() * 1.5 - .75, .5 + dice(), Math.floor(dice() * 5) - 1]);
+
   // ---- the same board in space: rolled up into a tube, then bent into a ring
   const wreath = (g, w, h) => { const a = Math.max(.001, ease(clamp(m / .58))), b = Math.max(.001, ease(clamp((m - .36) / .64))), lean = ease(m), side = w * n / (n + 2 * RIM), D = 2.7 * w;
-    const rho = mix(side, TAU * w * .148, a) / TAU / a, R = mix(side, TAU * w * .302, b) / TAU / b, ma = Math.sin(Math.PI * a) / (Math.PI * a), mb = Math.sin(Math.PI * b) / (Math.PI * b), tilt = lean * (.72 + (reduced ? 0 : .13 * Math.sin(clock * .5))), yaw = lean * (reduced ? .15 : .2 * Math.sin(clock * .37));
+    const rho = mix(side, TAU * w * .148, a) / TAU / a, R = mix(side, TAU * w * .302, b) / TAU / b, ma = Math.sin(Math.PI * a) / (Math.PI * a), mb = Math.sin(Math.PI * b) / (Math.PI * b), tilt = lean * (.62 + (reduced ? 0 : .12 * Math.sin(clock * .5))), yaw = lean * (reduced ? .15 : .2 * Math.sin(clock * .37));
     const q0 = rho * ma * Math.sin(roll), z0 = rho * ma * Math.cos(roll), x0 = R * mb * Math.sin(spin), y0 = R * mb * Math.cos(spin), ct = Math.cos(tilt), st = Math.sin(tilt), cy = Math.cos(yaw), sy = Math.sin(yaw);
     // place (x, y) of the board, lifted by up -> [across, down, towards us, magnification, how much the surface faces us, light]
     const spot = (x, y, up) => { const A = TAU * a * (y / n - .5) + roll, F = TAU * b * (x / n - .5) + spin, sa = Math.sin(A), ca = Math.cos(A), sf = Math.sin(F), cf = Math.cos(F), q = (rho + up) * sa - q0, z = (rho + up) * ca - z0, px = (R + q) * sf - x0, py = (R + q) * cf - y0;
       const v = py * st + z * ct, k = D / (D - (v * cy - px * sy)), nx = sa * sf, ny = sa * cf, nv = ny * st + ca * ct, nz = nv * cy - nx * sy, nX = nx * cy + nv * sy, nY = ny * ct - ca * st;
       return [w / 2 + (px * cy + v * sy) * k, h / 2 + (py * ct - z * st) * k, v * cy - px * sy, k, nz, Math.max(0, -.42 * nX - .62 * nY + .66 * nz)]; };
-    const cut = Math.max(1, Math.ceil(30 / n)), N = n * cut, V = [], keys = [], items = [];
+    const cut = Math.max(1, Math.ceil(30 / n)), N = n * cut, V = [], keys = [], items = []; g.lineJoin = 'round';
     for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) V.push(spot(i / cut, j / cut, 0));
     const add = (z, f) => { keys.push(Math.round((z + w) * 8) * 65536 + items.length); items.push(f); };
     for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const p = V[j * (N + 1) + i], q = V[j * (N + 1) + i + 1], r = V[(j + 1) * (N + 1) + i + 1], s = V[(j + 1) * (N + 1) + i], front = (r[0] - p[0]) * (s[1] - q[1]) - (s[0] - q[0]) * (r[1] - p[1]) > 0; if (!front && m > .999) continue;
-      add((p[2] + r[2]) / 2, () => { const cx = (p[0] + r[0]) / 2, cy = (p[1] + r[1]) / 2, l = Math.min(11, (p[5] + r[5]) * 5.8 + ((i + j) & 1) * .9 | 0); g.fillStyle = front ? FIR[l] : INSIDE[l]; g.beginPath();
+      const l = Math.min(11, (p[5] + r[5]) * 5.6 + ((i + j) & 1) * .8 | 0);
+      add((p[2] + r[2]) / 2, () => { const cx = (p[0] + r[0]) / 2, cy = (p[1] + r[1]) / 2; g.fillStyle = front ? FIR[l] : INSIDE[l]; g.beginPath();
         for (const c of [p, q, r, s]) g.lineTo(c[0] + (c[0] > cx ? .5 : -.5), c[1] + (c[1] > cy ? .5 : -.5)); g.fill();
-        if (front) { g.strokeStyle = C.deep; g.lineWidth = 1.1; g.beginPath(); if (i % cut === 0) { g.moveTo(p[0], p[1]); g.lineTo(s[0], s[1]); } if (j % cut === 0) { g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); } g.stroke(); } }); }
+        if (front) { g.strokeStyle = C.deep; g.lineWidth = 1.2; g.beginPath(); if (i % cut === 0) { g.moveTo(p[0], p[1]); g.lineTo(s[0], s[1]); } if (j % cut === 0) { g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); } g.stroke(); } });
+      if (front && lean > .5) for (let t = 0; t < 2; t++) { const [ax, ay, bx, by, up, tone] = NEEDLES[(j * 31 + i * 7 + t * 53) % 97], c = spot((i + ax) / cut, (j + ay) / cut, 0), e = spot((i + ax + bx) / cut, (j + ay + by) / cut, up * w * .035 * (lean - .5) * 2);
+        add((c[2] + e[2]) / 2 + 3, () => { g.strokeStyle = NEEDLE[Math.max(0, Math.min(11, l + tone))]; g.lineWidth = w * .0052 * c[3]; g.lineCap = 'round'; g.beginPath(); g.moveTo(c[0], c[1]); g.lineTo(e[0], e[1]); g.stroke(); }); } }
     const fat = .56 * mix(side, TAU * w * .148, a) / n, gap = fat * 1.8;
-    pieces((x0, y0, x1, y1, band, thick, s) => { const bx = Math.floor((x0 + x1) / 2 / n) * n, by = Math.floor((y0 + y1) / 2 / n) * n, p = spot(x0 - bx, y0 - by, fat * .45), q = spot(x1 - bx, y1 - by, fat * .45), nz = (p[4] + q[4]) / 2, z = (p[2] + q[2]) / 2; if (nz < -.3) return;
-      const t = fat * thick * (p[3] + q[3]) / 2, l = Math.min(5, (p[5] + q[5]) * 3 + .6 | 0), stroke = (c, wide, cap, dx = 0, dy = 0) => { g.strokeStyle = c; g.lineWidth = wide; g.lineCap = cap; g.beginPath(); g.moveTo(p[0] + dx, p[1] + dy); g.lineTo(q[0] + dx, q[1] + dy); g.stroke(); };
-      add(z + nz * gap * .55, () => stroke(EDGE, t * 1.28, 'round')); add(z + nz * gap, () => stroke(band ? CREAM[l] : golden(s) ? GOLD[l] : RED[l], t, n > 14 ? 'round' : 'butt')); if (n < 15) add(z + nz * gap * 1.3, () => stroke('rgba(255,255,255,.34)', t * .2, 'butt', -t * .16, -t * .2)); });
-    if (path.length) { const [x, y, dx, dy] = headAt(), bx = Math.floor(x / n) * n, by = Math.floor(y / n) * n, l = Math.hypot(dx, dy) || 1, p = spot(x - bx, y - by, fat * .6), q = spot(x - bx + dx / l * .1, y - by + dy / l * .1, fat * .6); if (p[4] > -.25) add(p[2] + p[4] * gap * 1.9, () => drawHead(g, p[0], p[1], Math.atan2(q[1] - p[1], q[0] - p[0]), fat * .86 * p[3], golden(length()), ring)); }
+    pieces((P, band, thick, s) => { const bx = Math.floor(P[1][0] / n) * n, by = Math.floor(P[1][1] / n) * n, [p, o, q] = P.map(([x, y]) => spot(x - bx, y - by, fat * .5)), nz = o[4], z = o[2] + nz * gap; if (nz < -.32) return;
+      const t = fat * thick * o[3], l = Math.min(5, o[5] * 6 + .8 | 0), far = Math.abs(q[2] - p[2]), stroke = (c, wide, cap, d = 0) => { g.strokeStyle = c; g.lineWidth = wide; g.lineCap = cap; g.beginPath(); g.moveTo(p[0] - d, p[1] - d); g.lineTo(o[0] - d, o[1] - d); g.lineTo(q[0] - d, q[1] - d); g.stroke(); };
+      add(z, () => stroke(EDGE, t * 1.26, 'round')); add(z + far + fat * .55, () => stroke(band ? CREAM[l] : golden(s) ? GOLD[l] : RED[l], t, n > 14 ? 'round' : 'butt')); if (n < 15) add(z + far + fat * .8, () => stroke('rgba(255,255,255,.32)', t * .18, 'butt', t * .17)); });
+    if (path.length) { const [x, y, dx, dy] = headAt(), bx = Math.floor(x / n) * n, by = Math.floor(y / n) * n, l = Math.hypot(dx, dy) || 1, p = spot(x - bx, y - by, fat * .6), q = spot(x - bx + dx / l * .1, y - by + dy / l * .1, fat * .6); if (p[4] > -.25) add(p[2] + p[4] * gap + fat * 2.2, () => drawHead(g, p[0], p[1], Math.atan2(q[1] - p[1], q[0] - p[0]), fat * .86 * p[3], golden(length()), ring)); }
     const order = Float64Array.from(keys).sort(); for (const k of order) items[k % 65536](); };
   const picture = canvas(1, (g, w, h) => m > 0 ? wreath(g, w, h) : flat(g, w), 'The board with the snake');
 
@@ -85,7 +92,7 @@ Toys['11'] = (root, data, kit) => {
       : long >= s.best ? [best, long > s.best ? '! That is longer than any snake found so far.' : s.sure ? '! That is the longest possible. You charmed it.' : '! As long as the longest found so far.']
       : ring ? ['It bites its own tail: a ring of ', best, '. ', limit]
       : stuck ? [best, ', and stuck. ', limit, ' Drag back and try another way.'] : [best, ' long. ', limit]));
-    help.textContent = music ? 'Now charm a snake and listen. No sound? Check the silent switch.' : goal ? 'Drag to turn the wreath. Tap it to roll it out and draw your own snake.' : 'Opposite edges are joined: leave on the right and you come back on the left. A square with a cross would touch the snake.';
+    help.textContent = music ? 'Now charm a snake and listen. No sound? Check the silent switch.' : goal ? 'Drag to turn the wreath. Tap it to roll it out and draw your own snake.' : 'Go out on the right and you come back on the left. A crossed square would touch the snake.';
     undo.disabled = !past.length; charmRing.disabled = !b.ring.path.length; dirty = true; };
   const pipe = (s, half, t, dur, gain = .06) => { const c = s.ctx, f = 440 * 2 ** (half / 12), a = c.createGain(), wob = c.createOscillator(), deep = c.createGain(); a.connect(c.out); a.gain.setValueAtTime(0, t); a.gain.linearRampToValueAtTime(gain, t + .025); a.gain.setValueAtTime(gain, t + Math.max(.03, dur - .03)); a.gain.linearRampToValueAtTime(0, t + dur + .04);
     wob.frequency.value = 5.4; deep.gain.value = f * .007; wob.connect(deep); wob.start(t); wob.stop(t + dur + .06); for (const [k, v, type] of [[1, 1, 'triangle'], [2, .28, 'sine'], [3, .1, 'sine']]) { const o = c.createOscillator(), e = c.createGain(); o.type = type; o.frequency.value = f * k; e.gain.value = v; deep.connect(o.frequency); o.connect(e).connect(a); o.start(t); o.stop(t + dur + .06); } };
@@ -119,7 +126,8 @@ Toys['11'] = (root, data, kit) => {
   const view = choice(['Flat', 'Wreath'], 1, i => turn(i)), undo = button('Undo', () => { const p = past.pop(); if (!p) return; set(p.path, p.ring, p.example); shown = length(); win = 9; update(); }, 'alt');
   view.append(undo, button('Clear', () => { if (path.length) keep(); set([]); shown = 0; win = 9; turn(0); }, 'alt'));
   const charmRing = button('Charm a ring', () => charm('ring')), tune = button('Music', () => { music = !music; tune.setAttribute('aria-pressed', music); if (music) { const s = sound(); if (s) [0, 7, 12].forEach((h, i) => pipe(s, h, s.now + .03 + i * .12, .12)); } update(); }, 'alt'); tune.setAttribute('aria-pressed', 'false');
-  root.append(say, picture.el, view, btns(button('Charm a snake', () => charm('snake'), 'gold'), charmRing, tune), stepper('Board', sizes, sizes.indexOf(n), v => { n = v; past = []; set(B[n].snake.path, false, 'snake'); shown = length(); win = 9; update(); }, v => v + ' × ' + v), help);
+  const size = stepper('Board', sizes, sizes.indexOf(n), v => { n = v; past = []; set(B[n].snake.path, false, 'snake'); shown = length(); win = 9; update(); }, v => v + ' × ' + v); size.append(tune);
+  root.append(say, picture.el, view, btns(button('Charm a snake', () => charm('snake'), 'gold'), charmRing), size, help);
 
   // ---- time
   const eye = new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; dirty = true; if (seen && !met && !reduced && e[e.length - 1].intersectionRatio > .6) { met = true; if (example === 'snake' && shown >= length()) charm('snake'); } }, { threshold: [0, .62] }); eye.observe(picture.el);
@@ -136,5 +144,39 @@ Toys['11'] = (root, data, kit) => {
   return () => { stop(); eye.disconnect(); picture.stop(); };
 };
 
-Checks['11'] = async (data, say, kit) => { await say('The check is being written.'); };
+// ---- the check
+// A snake is right when every square of it touches the square before and the square after, and no other square of the snake.
+const right = (n, cells, ring) => { const k = cells.length, at = new Map(cells.map(([r, c], i) => [r * n + c, i])); if (at.size !== k || !cells.every(p => p.length === 2 && p.every(v => Number.isInteger(v) && v >= 0 && v < n))) return false;
+  return [...at].every(([q, i]) => { const want = ring ? [mod(i - 1, k), mod(i + 1, k)] : [i - 1, i + 1].filter(j => j >= 0 && j < k), got = near(n, q).filter(p => at.has(p)).map(p => at.get(p)); return got.length === want.length && want.every(j => got.includes(j)); }); };
+// Is there a snake (or ring) of k or more squares? A complete search that tries every way to grow from a tail on square 0; all squares are alike, so that is enough. The first step goes right
+// and the first turn goes down, because the other cases are mirror images. It gives up a branch only for this reason: count the sides between snake squares and empty squares in two ways and you find
+// that a snake of k squares leaves exactly 2n² - 3k - 1 pairs of empty squares side by side, a ring 2n² - 3k. Once more pairs than that are certain to stay empty, the branch is dead.
+const hunt = async (n, k, ring, rest) => { const all = n * n, spare = 2 * all - 3 * k - (ring ? 0 : 1); if (spare < 0) return { found: false, steps: 0 };
+  const side = new Int16Array(all * 4), is = new Uint8Array(all), path = [0, 1], tried = new Uint8Array(all + 2), pairs = [0, 0, 0], marks = [0, 0, 0], gone = []; // is: 0 open, 1 snake, 2 certain to stay empty
+  for (let q = 0; q < all; q++) near(n, q).forEach((p, i) => { side[q * 4 + i] = p; }); is[0] = is[1] = 1; let len = 2, steps = 0, clock = performance.now();
+  const shut = q => { let more = 0; for (let i = q * 4; i < q * 4 + 4; i++) { const p = side[i]; if (!is[p]) { is[p] = 2; gone.push(p); for (let j = p * 4; j < p * 4 + 4; j++) if (is[side[j]] === 2) more++; } } return more; };
+  if (!ring) pairs[2] = shut(0); marks[2] = gone.length;
+  for (;;) { if (!(++steps & 8191) && performance.now() - clock > 40) { await rest(); clock = performance.now(); }
+    const head = path[len - 1], i = tried[len]++;
+    if (i > 3) { if (len === 2) return { found: false, steps }; len--; is[path[len]] = 0; while (gone.length > marks[len]) is[gone.pop()] = 0; continue; }
+    if (i === 3 && head === len - 1 && len <= n) continue; // still on the first straight line: going up is the mirror image of going down
+    const q = side[head * 4 + i]; if (is[q]) continue; let bites = false, touches = false;
+    for (let j = q * 4; j < q * 4 + 4; j++) { const p = side[j]; if (is[p] === 1 && p !== head) { if (ring && p === 0 && len > 2) bites = true; else touches = true; } }
+    if (touches) continue; if (bites || !ring && len + 1 >= k) { if (len + 1 >= k) return { found: true, steps }; continue; }
+    is[q] = 1; const now = pairs[len] + shut(head); if (now > spare) { is[q] = 0; while (gone.length > marks[len]) is[gone.pop()] = 0; continue; }
+    path[len] = q; len++; pairs[len] = now; marks[len] = gone.length; tried[len] = 0; } };
+
+Checks['11'] = async (data, say, kit) => {
+  const { fmt, wait } = kit, B = read(data); let ok = true, count = 0, squares = 0; const sizes = Object.keys(B).map(Number);
+  for (const n of sizes) for (const [key, what] of [['open', 'snake'], ['closed', 'ring']]) { const cells = data.snakes[key][n]; if (!cells) continue; count++; squares += cells.length; ok &&= right(n, cells, what === 'ring') && cells.length === B[n][what].best; }
+  await say(`Walked along all ${count} stored snakes and rings, from ${sizes[0]} × ${sizes[0]} to ${sizes[sizes.length - 1]} × ${sizes[sizes.length - 1]}, ${fmt(squares)} squares in all. Every square touches the one before and the one after and nothing else, also across the edges, and the lengths are the ones in the table.`, ok);
+  let last = 0, fine = true; for (let n = 5; n <= 101; n += 3) { const cells = []; for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (mod(c - 2 * r, n) % 3) cells.push(r * n + c); // the rule: each row is the row above, moved two squares
+    const set = new Set(cells), two = cells.every(q => near(n, q).filter(p => set.has(p)).length === 2); let long = 1, from = cells[0], q = near(n, from).find(p => set.has(p)); while (two && q !== cells[0]) { [from, q] = [q, near(n, q).find(p => set.has(p) && p !== from)]; long++; }
+    fine &&= two && long === cells.length && long === n * (2 * n - 1) / 3 && (!B[n] || B[n].ring.best === long); last = n; await wait(0); }
+  await say(`The rule for 5, 8, 11, …: each row is the row above, moved two squares to the right. Built all these boards up to ${last} × ${last}: always one single ring of n(2n − 1)/3 squares.`, fine);
+  const line = async (list, what) => { const t = []; let good = true, steps = 0; for (const n of list) { const r = await hunt(n, B[n][what].best + 1, what === 'ring', () => wait(0)); steps += r.steps; good &&= !r.found; t.push(B[n][what].best); } return { t, good, steps }; };
+  const old = [3, 4, 5, 6, 7, 8, 9], a = await line(old, 'snake'); await say(`Complete search, 3 × 3 to 9 × 9: no snake is longer than ${a.t.join(', ')} squares. ${fmt(a.steps)} steps.`, a.good);
+  const s = await line([11], 'snake'); await say(`Complete search, 11 × 11: no snake with a head and a tail has more than ${s.t[0]} squares. ${fmt(s.steps)} steps.`, s.good);
+  const r = await line([11], 'ring'); await say(`Complete search, 11 × 11: no ring has more than ${r.t[0]} squares, and the stored ring has exactly that many. ${fmt(r.steps)} steps.`, r.good);
+};
 }

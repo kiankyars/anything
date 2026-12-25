@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds data.json (for the web page) from tours.json. Also makes the 'join the dance' puzzles:
+"""Builds data.json (for the web page) from tours.json and halls.json. Also makes the 'join the dance' puzzles:
 small boards where every lord already has two partners but the dance is split into loops; swapping the used and
 unused leaps around a ring keeps everybody at two partners and merges or splits loops."""
 import base64, bz2, collections, json, os, sys
@@ -130,17 +130,45 @@ def puzzle(n, N, Lmax, want_loops, want_dist):
             "ways_to_pair_everybody": len(Fs), "closed_tours": L.count(1)}
 
 
+def circles(V, E, F, N):
+    """the loops of a pairing, each as an ordered list of squares"""
+    nb = [[] for _ in range(V)]
+    for i in F:
+        a, b = E[i]; nb[a].append(b); nb[b].append(a)
+    seen, out = [0] * V, []
+    for u in range(V):
+        if not seen[u]:
+            p = -1; out.append([])
+            while not seen[u]:
+                seen[u] = 1; out[-1].append([u // N, u % N])
+                w = nb[u][0] if nb[u][0] != p else nb[u][1]
+                p, u = u, w
+    return out
+
+
+def unlucky(n, sample):
+    """the 2n+1 rings on the hall of length 2(n+1)^2, and (small hall only) a pairing with just two loops"""
+    N = 2 * (n + 1) ** 2
+    walks = v.twice_a_square(n, show=True); count, most = v.twice_a_square(n)
+    out = {"n": n, "leaper": [n, n + 1], "rows": 2 * n + 1, "columns": N, "rings": [[list(c) for c in w] for w in walks],
+           "leaps_out_needed": 2 * count, "leaps_out_at_most": most}
+    if sample:
+        V, E = graph(n, N); Fs = factors(V, E); L = [loops(V, E, f) for f in Fs]
+        k = L.index(min(L)); sets = [set(map(tuple, w)) for w in walks]
+        cyc = circles(V, E, Fs[k], N)
+        shut = [i for i, r in enumerate(sets) if any(set(map(tuple, c)) == r for c in cyc)]
+        out.update({"ways_to_pair_everybody": len(Fs), "fewest_loops": min(L), "example_pairing": cyc, "closed_ring_in_example": shut})
+    return out
+
+
 def main():
-    T = json.load(open(os.path.join(D, "tours.json")))["tours"]
-    top = max(map(int, T))
-    table = [{"n": n, "leaper": [n, n + 1], "rows": 2 * n + 1, "columns": T[str(n)]["columns"],
-              "squares": (2 * n + 1) * T[str(n)]["columns"], "triangle_2n": n * (2 * n + 1),
-              "known_before": n <= 11} for n in range(1, top + 1)]
-    show = {}
-    for n in range(1, 15):
-        t = T[str(n)]
-        show[str(n)] = {"rows": 2 * n + 1, "columns": t["columns"], "start": [0, 0],
-                        "moves": bz2.decompress(base64.b64decode(t["bz2"])).decode()}
+    T = json.load(open(os.path.join(D, "tours.json")))
+    words = [""] + bz2.decompress(base64.b64decode(T["bz2"])).decode().split()
+    cols = [0] + T["columns"]
+    top = len(cols) - 1
+    table = [{"n": n, "leaper": [n, n + 1], "rows": 2 * n + 1, "columns": cols[n], "squares": (2 * n + 1) * cols[n],
+              "triangle_2n": n * (2 * n + 1), "known_before": n <= 11} for n in range(1, top + 1)]
+    show = {str(n): {"rows": 2 * n + 1, "columns": cols[n], "start": [0, 0], "moves": words[n]} for n in range(1, 13)}
     obs = []
     for n, N in ((1, 3), (3, 18), (3, 20), (4, 34), (4, 36), (5, 54), (12, 300)):
         H, G = v.hosts_and_guests(n, N)
@@ -149,16 +177,28 @@ def main():
         obs.append({"n": n, "rows": 2 * n + 1, "columns": N, "host_columns": sorted(H), "guest_columns": sorted(G),
                     "leap_ends_needed": need, "guest_seats": seats, "leaps_to_other_columns_at_most": leak,
                     "short_by": need - seats - leak})
+    hall = json.load(open(os.path.join(D, "halls.json")))
+    proof = json.loads(bz2.decompress(base64.b64decode(hall["bz2"])))
+    which = []
+    for k, h in hall["halls"].items():
+        n = int(k)
+        which.append({"n": n, "leaper": [n, n + 1], "rows": 2 * n + 1, "works": h["lengths_that_work_below"],
+                      "works_from": h["every_even_length_from"], "pairs_but_no_tour": h["pairings_but_no_tour"],
+                      "too_few_seats": [[1, n * (2 * n + 1)], [2 * n * (n + 1) + 1, (n + 1) * (2 * n + 1)]]})
+    more = {str(n): {N: w for N, w in proof["tour"][str(n)].items() if int(N) <= m} for n, m in ((1, 16), (2, 30), (3, 44), (4, 56))}
     data = {"door": 10, "title": "Ten lords a-leaping",
             "one_line": "A lord who leaps %d one way and %d the other can only dance through a whole hall %d squares wide and get home "
                         "if the hall is longer than 1+2+...+%d = %d." % (12, 13, 25, 24, 300),
             "formula": {"smallest_columns": "for n = 3, 5 and 7..%d: the smallest even number above 1+2+...+2n = n(2n+1)" % top,
                         "lower_bound": "proved for every n >= 1", "equality_checked_up_to_n": top,
-                        "exceptions": {"1": 10, "2": 16, "4": 46, "6": 92}},
+                        "exceptions": {"1": 10, "2": 16, "4": 46, "6": 92},
+                        "always_fails": "length 2(n+1)^2 (twice a square), proved for every n >= 1"},
             "letters": {chr(97 + i): ["%s%s" % ("+" if a > 0 else "-", "n" if abs(a) == 1 else "(n+1)") for a in d]
                         for i, d in enumerate(v.leaps(1))},
             "letters_note": "each letter is one leap: [change of row, change of column]; start at row 0, column 0",
-            "table": table, "tours": show, "too_narrow": obs,
+            "table": table, "tours": show, "which_lengths_work": which,
+            "which_lengths_note": "even lengths only (an odd number of squares can never work); too_few_seats lists ranges of lengths",
+            "tours_by_length": more, "too_narrow": obs, "unlucky_lengths": [unlucky(2, True), unlucky(3, False)],
             "join_the_dance": [puzzle(1, 10, 6, 5, 2), puzzle(2, 16, 8, 8, 5), puzzle(3, 22, 6, 7, 4)]}
     s = json.dumps(data, separators=(",", ":"))
     open(os.path.join(D, "data.json"), "w").write(s)
