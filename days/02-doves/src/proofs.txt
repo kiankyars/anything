@@ -1,0 +1,131 @@
+PROOFS for "Secret Santa for couples"  (plain text; every finite check mentioned here is run by ../verify.py)
+
+NOTATION.  n couples and s single guests, N = 2n+s people.  A draw is a permutation g of the people ("x gives to g(x)").
+x' is the partner of x.  Rules: (i) g(x) is neither x nor x';  (ii) no swaps: g(g(x)) != x;  (iii) no mirror couples:
+never both g(x)=y and g(x')=y' for two different couples {x,x'}, {y,y'}.
+a(n,s) = number of draws obeying (i),(ii);  b(n,s) = number obeying (i),(ii),(iii).  A367537(n)=a(n,0), A367538(n)=b(n,0).
+!m = number of permutations of m things with no fixed point.  fall(x,k) = x(x-1)...(x-k+1).
+P(n,s) = a(n,s)/N!,  Q(n,s) = b(n,s)/N!  (the chance that a blind draw is legal).
+
+1. THE "GLUE" FORMULA
+Take p ordinary people and q "glued pairs" (two people x>x' holding hands: whoever gives to the pair gives to x, and x'
+gives for the pair).  Let W(p,q) be the number of permutations of these p+q things in which nothing is fixed and no two
+ordinary people swap.  Swapped pairs are disjoint, so inclusion-exclusion over them gives
+     W(p,q) = sum_i (-1)^i  p!/(2^i i! (p-2i)!)  !(p+q-2i).
+Now start with all draws having no fixed point and no swap, and remove those in which somebody gives to their partner.
+A couple cannot use both x->x' and x'->x (that is a swap), so choose j couples and a direction in each: C(n,j) 2^j ways.
+Gluing the chosen arrows is a bijection onto permutations of N-2j ordinary people and j glued pairs; "no fixed person, no
+swap of persons" becomes "nothing fixed (a fixed pair would be a swap) and no two ordinary people swap".  Hence
+     a(n,s) = sum_j (-2)^j C(n,j) W(N-2j, j).                                                                      (F1)
+
+2. GENERATING FUNCTION, RULES (i)+(ii)
+Let He_m(u) be the Hermite polynomials (sum He_m(u) z^m/m! = exp(uz - z^2/2)) and let L be the linear map u^m -> !m, that is
+L[f(u)] = integral_0^oo e^-t f(t-1) dt.  Then W(p,q) = L[u^q He_p(u)].  Write U for a symbol with U^m -> He_m(u); (F1) reads
+     a(n,s) = L[ (U^2 - 2u)^n U^s ].                                                                                (F2)
+Refined form (needed in section 3).  Before L is applied, (U^2-2u)^n U^s with u = t-1 is exactly the signed sum over all sets
+S of bad things of the kinds x->x, x->x', swap, namely sum (-1)^|S| t^(number of people whose arrow S leaves open).
+Reason: a person outside all swaps contributes t-1 = u (left open, or x->x).  Choosing disjoint pairs with weight -1 each and u
+for everybody else adds up to He_m(u), which is what U^m stands for.  For a couple, U^2 contains "both outside swaps" as u^2 and
+"paired with each other" as -1; the true weight of a couple outside all swaps is t^2-4t+2 = (u^2-1) - 2u, hence U^2-2u.
+L sends t^m to m!, the number of ways to complete the open arrows, so (F2) is also plain inclusion-exclusion.
+With the classical sum_k He_{2k}(u) x^k/k! = (1+2x)^(-1/2) exp(x u^2/(1+2x)) this gives, as formal power series in x,
+     A(x) = sum a(n,0) x^n/n! = (1+2x)^(-1/2) integral_0^oo exp(-t + x(t-1)^2/(1+2x) - 2x(t-1)) dt.
+Collect powers of t and use integral exp(-Qt+pt^2) dt = F(p/Q^2)/Q with F(y) = sum_k (2k)!/k! y^k:
+     A(x) = sqrt(1+2x)/(1+6x+4x^2) * exp(2x + x/(1+2x)) * F( x(1+2x)/(1+6x+4x^2)^2 ).
+
+3. RULE (iii)
+Do inclusion-exclusion over all four kinds of bad things: x->x, x->x', swaps {x->y, y->x}, mirrors {x->y, x'->y'}.  A set
+of bad things demanding r different arrows (that fit in one permutation) contributes (-1)^(size) (N-r)!, and
+(N-r)! = integral e^-t t^(N-r) dt.  A mirror uses both "out" slots of one couple and both "in" slots of another, so a couple
+touched by a mirror has no room for other bad things except (a) further mirrors and (b) swaps lying on top of the mirror,
+between the same two couples.  Untouched couples and singles behave as in section 2 (refined form).  Touched couples form
+separate clusters; t again counts the arrows left open:
+  * chains c1 -> c2 -> ... -> cr of mirrors, r>=2, 2 ways and sign -1 per link:   sum_r (-2)^(r-1) t^2 x^r = -2t^2x^2/(1+2x)
+  * closed rings of r>=2 mirrors:                                    sum_r (-2x)^r/r = 2x - log(1+2x)
+  * overlaps.  For two couples and one of the 2 ways to match them, the arrows x->y, y->x, x'->y', y'->x' carry two swaps
+    and two mirrors, overlapping in a ring of four.  One swap + one mirror: 3 arrows, sign +, 4 choices: 2*4*t*x^2/2 = 4t x^2.
+    Three or all four of them: 4 arrows, sign 4*(-1)+1 = -3: 2*(-3)*x^2/2 = -3x^2.  (Two swaps, or two mirrors, are already
+    counted as separate swaps / as a ring of length 2.)
+So sum_k K_k(t) x^k/k! = exp(2x - 3x^2 + 4t x^2 - 2t^2x^2/(1+2x))/(1+2x) and, with t = u+1,
+     b(n,s) = sum_k C(n,k) L[ K_k(u+1) (U^2-2u)^(n-k) U^s ].                                                        (F3)
+Collecting powers of t as before,
+     B(x) = sum b(n,0) x^n/n! = exp(4x - 3x^2 + x/(1+2x)) / (sqrt(1+2x)(1+6x-8x^3)) * F( x(1-4x^2)/(1+6x-8x^3)^2 ).
+
+4. FAST RECURRENCES
+(2k+2)!/(k+1)! = (4k+2)(2k)!/k! means 4y^2 F' = (1-2y)F - 1.  Differentiating A and B and simplifying (polynomial identities,
+checked exactly by verify.py) gives
+     4x^2 A' = (1-2x-12x^2-16x^3)(A - E1),                      E1 = (1+2x)^(-3/2) exp(2x + x/(1+2x)),
+     4x^2(1-4x^2)^2 B' = R(x) B - (1-6x-12x^2+16x^3-96x^5) E2,  E2 = (1+2x)^(-1/2) exp(4x - 3x^2 + x/(1+2x)),
+     R = 1-2x-32x^2-64x^3+48x^4+64x^5-448x^6-384x^7+768x^8.
+Compare coefficients of x^n/n!, divide by (2n)!, write O_k = (2n-1)(2n-3)...(2n-2k+1), P(n)=P(n,0), Q(n)=Q(n,0):
+     P(n) = P(n-1) + 3P(n-2)/O_2 + 2P(n-3)/O_3 - h(n)/(2n)!                                                         (R1)
+     Q(n) = Q(n-1) + 8Q(n-2)/O_2 - (4n-20)Q(n-3)/O_3 - 3Q(n-4)/O_4 + (2n-12)Q(n-5)/O_5 + 7Q(n-6)/O_6 + 3Q(n-7)/O_7
+            - 3Q(n-8)/O_8 + k(n)/(2n)!                                                                              (R2)
+(terms with negative index are 0).  h and k are coefficients of explicit functions; replacing every coefficient by its
+absolute value and putting x = 1/4 gives |h(n)| <= 2^1.5*2.5*e*4^n n! < 20*4^n n!  and
+|k(n)| <= 2^0.5*3.59375*e^1.6875*4^n n! < 28*4^n n!.  Against (2n)! these are super-exponentially small.
+
+5. COUPLES ONLY: FOUR IS THE UNLUCKIEST, AND THEN IT ONLY GETS BETTER
+Claim: P(4)<P(5)<P(6)<... and Q(4)<Q(5)<...   Exact fractions settle n<=13.  Let n>=14 and assume the claim up to n-1.
+(R1): P(n)-P(n-1) >= 3P(4)/O_2 - 20*4^n n!/(2n)! > 0.   (R2): (4n-20)/(2n-5) < 2 and Q(n-3),Q(n-4),Q(n-8) <= Q(n-2), so
+Q(n)-Q(n-1) >= Q(n-2)/O_2 * (8 - 2 - 1) - 28*4^n n!/(2n)! >= 5Q(4)/O_2 - 28*4^n n!/(2n)! > 0.  Both inequalities hold at n=13,
+and going from n to n+1 multiplies (2n)!/(4^n n! O_2) by (2n-3)/2 > 1.  Since P(2)=1/12, P(3)=1/15 > P(4)=221/3360 and
+Q(3)=2/45 > Q(4)=5/168, four couples is the unique minimum among n with a legal draw.  (P(1)=Q(1)=Q(2)=0.)
+
+6. COUPLES AND SINGLES: FOUR COUPLES AND NOBODY ELSE IS STILL THE UNLUCKIEST
+Let c be the count a or b.  Add one single guest z to a party (n,s) with N = 2n+s people.  Legal draws of the new party
+include these three disjoint families:
+  1. z cut into an arrow x->y of a legal draw of the old party (x->z->y): N*c(n,s) of them, always legal.
+  2. a 3-ring x->z->y->x with x,y not partners, and a legal draw of the other N-2 people.  Both single: s(s-1) c(n,s-2);
+     one single: 4ns c(n-1,s) (the partner left behind counts as single); from two couples: 4n(n-1) times at least
+     c(n-1,s) (let x' and y' play a couple: that forbids more than necessary).
+  3. x->z->x' for a couple, 2n directions.  Shrink x,z,x' to one single guest: at least 2n c(n-1,s+1) of them.
+If every party used here has chance >= m, then c(n,s+1) >= m [ N*N! + (N(N-1)-2n)(N-2)! + 2n(N-1)! ]
+= m [ (N+1)! + 2n(N-2)(N-2)! ] >= m (N+1)!, strictly if n>=1.  So a new party is never worse than the worst of the smaller
+parties used (sizes N, N-1, N-2).  Take m = P(4) (or Q(4)).  All parties with 4,5,6 people (rules i-ii) or 6,7,8 people
+(rules i-iii) have chance >= m, equality only for four couples (finite check); couples-only parties are covered by section 5;
+all others follow by induction on size.  With singles only (n=0) the same step with m=1/5 keeps the chance >= 1/5.
+Smaller parties have chance 0 or > m.  So: among all parties of couples and singles that have a legal draw at all, four couples
+has the smallest chance, 221/3360 (rules i-ii) and 5/168 (rules i-iii), and it is the only one with that chance.
+(For rules i-ii the three families can be counted exactly:
+ a(n,s+1) = (n+s)a(n,s) + s(s-1)a(n,s-2) + 4ns a(n-1,s) + 4n(n-1)a(n-2,s+2) + n a(n-1,s+2).)
+
+7. THE LIMIT
+Theorem. If the party grows so that the share 2n/N of guests coming as couples tends to c, then
+     P -> exp(-3/2 - c),     Q -> exp(-3/2 - c - c^2/2).     Couples only (c=1): e^(-5/2) and e^(-3).
+Proof. (1) W(p,q)/(p+q)!: its i-th term is at most 1/(2^i i!) in size and, for fixed q and p->oo, tends to (-1)^i e^-1/(2^i i!).
+By dominated convergence W(p,q)/(p+q)! -> e^-1 e^(-1/2) = e^(-3/2).
+(2) In (F1) divided by N!, the j-th term is (-1)^j/j! * 2^j fall(n,j)/fall(N,j) * W(N-2j,j)/(N-j)!.  Both factors lie in [0,1] and
+tend to c^j and e^(-3/2).  Dominated convergence again: P -> e^(-3/2) sum (-c)^j/j! = e^(-3/2-c).
+(3) b(n,s) = sum over sets M of mirrors of (-1)^|M| * #(draws obeying (i),(ii) that contain M).  With |M|=m there are at most
+fall(n,m)^2 2^m/m! usable sets (each couple gives at most one mirror and receives at most one) and at most (N-2m)! draws for each.
+Since 2(n-i)^2 <= (2n-2i)(2n-2i-1), the m-th term divided by N! is at most 1/m!.  For fixed m, all but a fraction O(1/n) of the sets
+use 2m different couples; for those, glue the 2m arrows: 2m glued pairs, n-2m couples and s singles remain, with exactly the rules
+of section 1, so step (2) applies and the share of legal ones among (N-2m)! tends to e^(-3/2-c).  Hence the m-th term tends to
+(-c^2/2)^m/m! * e^(-3/2-c), and Q -> e^(-3/2-c) e^(-c^2/2).  QED
+Speed: (R1),(R2) give P(n) = e^(-5/2)(1 - 3/(4n) - 7/(32n^2) + ...) and Q(n) = e^(-3)(1 - 3/(2n) - 1/(4n^2) + ...).
+
+8. THE QUESTION IN OEIS A322750 (AND A322751)
+A322750 counts the draws obeying (i),(ii) in which the couples are "all linked": no group of k couples, 0<k<n, gives only among
+itself.  A draw that is not all linked has such a group, so these are at most sum_k C(n,k)(2k)!(2n-2k)! draws; divided by (2n)! that is
+sum_{k=1..n-1} C(n,k)/C(2n,2k) <= sum_{k=1..n-1} 1/C(n,k) -> 0, because C(2n,2k) >= C(n,k)^2.  So the fraction asked for in A322750 has
+the same limit as P(n): e^(-5/2) = 0.0820849986...  With swaps allowed (A322751) the same argument and Penrice's 1991 theorem
+give e^(-2) = 0.1353352832...  Splitting a draw into its linked groups also gives A(x) = exp( sum A322750(n) x^n/n! ).
+Four couples is the unluckiest size for A322750 too: the chance is 11/168 = 1 in 15.27 for n=4, 1/12 for n=2, 1/15 for n=3.
+For n>=5 a draw that is not all linked has a closed group of k <= n/2 couples, so the all-linked chance is at least
+P(n) - sum_{2<=k<=n/2} P(k)P(n-k) C(n,k)/C(2n,2k) >= P(5) - (1/12)^2 * (n-2)/2 * 1/C(n,2) >= P(5) - 1/960 > 0.068 > 11/168
+(P(1)=0, all P(k) <= 1/12, and C(n,k)/C(2n,2k) <= 1/C(n,k) <= 1/C(n,2)).
+
+9. BONUS: HOUSEHOLDS OF ANY SIZE (rules: nobody draws inside their own household, no swaps)
+In a household of k people let m members take part in swaps with other households and let the other k-m use arrows inside the
+household.  With t = u+1 the signed sums are  l_r(t) = sum_q (-1)^q q! C(r,q)^2 t^(r-q)  (non-attacking rooks on an r x r board) and
+h_m(y) = sum_j m!/(2^j j! (m-2j)!) y^(m-2j) with y = U-u.  (y marks "is in a swap"; y^m alone would also pair members of the same
+household, with weight -1 per pair, and h_m takes these pairs out again.)  A household contributes V_k = sum_m C(k,m) h_m(U-u) l_{k-m}(u+1):
+     V_1 = U,  V_2 = U^2-2u,  V_3 = U^3-6uU+6u+4,  V_4 = U^4-12uU^2+24uU+16U+12u^2-24u-18, ...
+and the number of legal draws is L[ product of the V_k ] with U^m -> He_m(u), u^m -> !m.  formula.py checks this against brute force
+for all 66 ways to split up to 8 people into households.
+
+10. WITHOUT THE HELPER SEQUENCE
+The coefficients e(n) of E1 satisfy e(n+1) = -4n e(n) - 2n(2n-3) e(n-1) + 8n(n-1) e(n-2).  Eliminating them from (R1) gives a linear
+recurrence of order 6 with polynomial coefficients for A367537 alone (written out in verify.py, function order6; eliminate.py derives
+it).  The same elimination gives one of order 8+4 = 12 for A367538; it is too long to be useful.

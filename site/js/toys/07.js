@@ -1,0 +1,207 @@
+// Seven swans a-swimming: every swan wants a lake of its own. What is the smallest island with n lakes, and how many are there?
+{
+// The only place that knows the layout of data.json. read(data)[7] = { n: squares, different: islands, fixed: islands if turned and flipped copies count too }
+const read = data => data.smallest;
+
+/* ---------- islands ---------- */
+const SIDES = [[0, -1, 0, 0], [1, 0, 1, 0], [0, 1, 1, 1], [-1, 0, 0, 1]];   // top, right, bottom, left of a square: the way out, and the corner where the side starts
+// Flood the picture: pieces of land and lakes, as lists of squares. Land and water both spread along edges, never through a corner.
+const flood = (N, land) => {
+  const mark = new Int16Array(N * N).fill(-1), pieces = [], lakes = [];
+  for (let s = 0; s < N * N; s++) if (mark[s] < 0) { const all = [s]; let open = false; mark[s] = s;
+    for (const q of all) for (const [dx, dy] of SIDES) { const x = q % N + dx, y = (q / N | 0) + dy, p = y * N + x;
+      if (x < 0 || y < 0 || x >= N || y >= N) open = true; else if (mark[p] < 0 && !land[p] === !land[s]) { mark[p] = s; all.push(p); } }
+    if (land[s]) pieces.push(all); else if (!open) lakes.push(all); }
+  pieces.sort((a, b) => b.length - a.length); return { pieces, lakes, mark, squares: pieces.reduce((a, p) => a + p.length, 0) };
+};
+// Every island in a box of w x l squares that leaves `sea` squares of the box to the sea and wastes nothing, or exactly `waste` (the check explains this).
+// The box is filled square by square. c remembers the last square of each column: 0 sea, no land yet; 1 sea under land; 2 lake; 3, 4, ... land, equal numbers are joined.
+function* build(w, l, sea, waste = 0) {
+  const dead = Array.from({ length: w * l }, () => new Set()), tidy = c => { let k = 3, out = ''; const name = {}; for (const v of c) out += v < 3 ? v : name[v] ??= k++; return out; };
+  const walk = function* (at, box, c, met, sea, waste) {
+    if (at === w * l) { if (!sea && !waste && /^[13]*3[13]*$/.test(c)) yield box.match(new RegExp(`.{${w}}`, 'g')); return; }
+    const key = c + met + sea + '.' + waste; if (dead[at].has(key)) return;
+    const x = at % w, up = +c[x], left = x ? +c[x - 1] : 0, end = x === w - 1, put = (row, v) => tidy(row.slice(0, x) + v + row.slice(x + 1)); let some = false;
+    const land = (up === 1) + (left < 2 && met) + (up > 2 && up === left), pond = (up === 2) + (left === 2), alone = up > 2 && c.indexOf(up) === c.lastIndexOf(up);
+    if (land <= waste) for (const r of walk(at + 1, box + '#', put(up > 2 && left > 2 ? c.replaceAll(left, up) : c, up > 2 ? up : left > 2 ? left : 9), !end, sea, waste - land)) { some = true; yield r; }
+    if (!alone && up > 1 && left > 1 && !end && at < w * l - w && pond <= waste) for (const r of walk(at + 1, box + 'o', put(c, 2), met, sea, waste - pond)) { some = true; yield r; }
+    if (!alone && sea && up !== 2 && left !== 2 && (met || !end)) for (const r of walk(at + 1, box + '.', put(c, up ? 1 : 0), met && !end, sea - 1, waste)) { some = true; yield r; }
+    if (!some) dead[at].add(key);
+  };
+  yield* walk(0, '', '0'.repeat(w), false, sea, waste);
+}
+const turn = r => [...r[0]].map((_, x) => r.map(row => row[x]).reverse().join('')), eight = r => { const out = []; for (let k = 0; k < 4; k++) { out.push(r, r.map(s => [...s].reverse().join(''))); r = turn(r); } return out.map(v => v.join('/').replaceAll('o', '.')); };
+const name = r => eight(r).sort()[0];                                       // the same for all turned and flipped copies
+// The different smallest islands with h lakes, the most symmetric first. Computed here, in short slices, and remembered.
+const known = {}, smallest = (h, n) => known[h] ||= (async () => {
+  const found = new Map(), T = n + 1 - 2 * h; let t = performance.now();
+  for (let w = T >> 1; w > 2; w--) { const sea = (w - 1) * (T - w - 1) - 3 * h; if (sea > 0) for (const r of build(w, T - w, sea)) {
+    const k = name(r); if (!found.has(k)) found.set(k, r); if (found.size > 250) break; if (performance.now() > t + 8) { await Kit.wait(0); t = performance.now(); } } }
+  return [...found.values()].map(r => [new Set(eight(r)).size, r]).sort((a, b) => a[0] - b[0]).map(v => v[1]);
+})();
+const won = {}, displayed = new Set();                                      // golden swans: won[lakes] = names of the islands you built; and the islands you have been shown
+
+/* ---------- needlework ---------- */
+// The shores as closed loops of corners [x, y, side before, side after, kind], land on the right hand. Kind: 1 outer corner, -1 inner corner, 0 two squares that touch only here
+const shores = (N, land) => {
+  const at = (x, y) => x >= 0 && y >= 0 && x < N && y < N && land[y * N + x], done = new Set(), loops = [];
+  for (let q = 0; q < N * N; q++) if (land[q]) for (let s = 0; s < 4; s++) {
+    let x = q % N, y = q / N | 0, d = s; const loop = [];
+    while (!at(x + SIDES[d][0], y + SIDES[d][1]) && !done.has((y * N + x) * 4 + d)) { done.add((y * N + x) * 4 + d);
+      const e = (d + 1) % 4, [ox, oy] = SIDES[d], [ax, ay, cx, cy] = SIDES[e], beyond = at(x + ax + ox, y + ay + oy), X = x + cx, Y = y + cy;
+      if (!at(x + ax, y + ay)) { loop.push([X, Y, d, e, beyond ? 0 : 1]); d = e; } else { x += ax; y += ay; if (beyond) { x += ox; y += oy; loop.push([X, Y, d, (d + 3) % 4, -1]); d = (d + 3) % 4; } } }
+    if (loop.length) loops.push([q, loop]); }
+  return loops;
+};
+const line = (loop, inset, outer, inner) => {                               // -> [Path2D, length], rounded, moved `inset` into the land
+  const p = new Path2D(), c = loop.map(([X, Y, d, e, k]) => [X - inset * (SIDES[d][0] + SIDES[e][0]), Y - inset * (SIDES[d][1] + SIDES[e][1]), k > 0 ? outer : k < 0 ? inner : 0]);
+  const mid = i => { const a = c[i % c.length], b = c[(i + 1) % c.length]; return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; }; let long = 0;
+  p.moveTo(...mid(c.length - 1)); c.forEach(([x, y, r], i) => { const b = c[(i + 1) % c.length]; p.arcTo(x, y, ...mid(i), r); long += Math.abs(x - b[0]) + Math.abs(y - b[1]) - r * .43; }); p.closePath(); return [p, long];
+};
+const SWAN = ['..WW.....', '.OWWW....', '....W....', '...WW....', '..WW..WW.', '.WWWWWWWW', '.WWWWWWW.', '..WWWWW..'],
+  UP = ['......W...', '.....WW...', '....WWW...', '....WWW...', 'OWWWWWWWW.', '....WWWWWW', '..........', '..........'], DOWN = ['..........', '..........', '..........', '..........', 'OWWWWWWWW.', '....WWWWWW', '.....WWW..', '......WW..'],
+  WAVE = ['I..II..I', '.II..II.'], BACK = ['.II..II.', 'I..II..I'];
+
+Toys['07'] = (root, data, kit) => {
+  const { C, el, button, btns, stepper, canvas, loop, reduced, fmt } = kit, { THREAD, sprite, shade } = Stitch, best = read(data), hem = w => Math.max(54, w * .12);
+  const art = [{}, { W: THREAD.Y }].map(swap => [SWAN, UP, DOWN].map(m => sprite(m, 12, swap))), waves = [WAVE, BACK].map(m => sprite(m, 8));
+  let N = 9, land = new Uint8Array(81), shown = land.slice(), seen = flood(N, land), h = 7, nr = 0, by = 'us', own = false, fresh = true, live = true;
+  let swans = [], rings = [], flips = [], stale = true, clock = 0, idle = 0; const ground = document.createElement('canvas');
+  const say = el('p', { class: 'say', 'aria-live': 'polite', style: 'min-height:clamp(1.45em,(560px - 100vw)*999,2.9em)' });
+  const mid = q => [q % N + .5, (q / N | 0) + .5], many = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`, unit = w => w / (N + .5), sharp = () => Math.min(3, devicePixelRatio || 1);
+
+  const paintGround = w => {                                                // sea, lakes, land and stitches, one unit = one square; repainted only when the land changes
+    const s = unit(w) * sharp(), g = ground.getContext('2d'), now = flood(N, shown), main = new Set(now.pieces[0]), loops = shores(N, shown), thread = now.pieces.length === 1 && best[now.lakes.length]?.n === now.squares ? THREAD.Y : C.white;
+    ground.width = ground.height = Math.round(w * sharp()); stale = false; g.fillStyle = C.blue; g.fillRect(0, 0, ground.width, ground.height); g.setTransform(s, 0, 0, s, s * .25, s * .25);
+    g.fillStyle = 'rgba(255,250,245,.55)'; for (let y = 0; y <= N; y++) for (let x = 0; x <= N; x++) { g.fillRect(x - .07, y - .015, .14, .03); g.fillRect(x - .015, y - .07, .03, .14); }
+    g.fillStyle = THREAD.B; for (const l of now.lakes) for (const q of l) g.fillRect(q % N - .01, (q / N | 0) - .01, 1.02, 1.02);
+    const felt = new Path2D(), loose = new Path2D(); for (const [q, c] of loops) (main.has(q) ? felt : loose).addPath(line(c, 0, .2, .2)[0]);
+    g.save(); g.translate(0, .09); g.fillStyle = C.deep; g.fill(felt); g.fill(loose); g.restore(); g.fillStyle = C.light; g.fill(felt); g.fillStyle = shade(THREAD.L, .8); g.fill(loose);
+    g.strokeStyle = 'rgba(10,53,41,.55)'; g.lineWidth = .035; g.beginPath();
+    for (let q = 0; q < N * N; q++) if (shown[q]) { const x = q % N, y = q / N | 0; if (x < N - 1 && shown[q + 1]) { g.moveTo(x + 1, y + .2); g.lineTo(x + 1, y + .8); } if (y < N - 1 && shown[q + N]) { g.moveTo(x + .2, y + 1); g.lineTo(x + .8, y + 1); } } g.stroke();
+    g.lineCap = 'round'; g.strokeStyle = thread; g.lineWidth = .065; for (const [q, c] of loops) if (main.has(q)) { const [p, long] = line(c, .13, .12, .3), k = long / Math.max(4, Math.round(long / .29)); g.setLineDash([k * .5, k * .5]); g.stroke(p); }
+    g.setLineDash([]); g.lineWidth = .07; const cross = new Path2D(), ring = new Path2D();                       // corners: a stitch holds the water, a ring marks two pieces that only touch
+    for (const [q, c] of loops) for (const [x, y, d, e, kind] of c) if (!kind) { const other = (d === 0 || d === 3 ? y - 1 : y) * N + (d < 2 ? x : x - 1); if (now.mark[other] === now.mark[q]) { cross.moveTo(x - .1, y - .1); cross.lineTo(x + .1, y + .1); cross.moveTo(x + .1, y - .1); cross.lineTo(x - .1, y + .1); } else { ring.moveTo(x + .15, y); ring.arc(x, y, .15, 0, 7); } }
+    g.stroke(cross); g.strokeStyle = THREAD.O; g.stroke(ring);
+  };
+  const sea = canvas(w => w + hem(w), (g, w) => {
+    const u = unit(w), put = (a, x, y, k, right) => { g.save(); g.translate(x, y); if (right) g.scale(-1, 1); g.drawImage(a, -a.width / 24 * k, -a.height / 24 * k, a.width / 12 * k, a.height / 12 * k); g.restore(); };
+    if (stale || ground.width !== Math.round(w * sharp())) paintGround(w); g.drawImage(ground, 0, 0, w, w);
+    const z = hem(w) / 54; g.font = `500 ${12 * z}px Schibsted Grotesk, sans-serif`; g.textAlign = 'center';       // the hem: seven golden swans to win
+    for (let k = 1; k < 8; k++) { const x = (k - .5) * w / 7, f = won[k] && !swans.some(s => s.prize === k); g.globalAlpha = f ? 1 : .3; put(art[f ? 1 : 0][0], x, w + 22 * z + (f && !reduced ? Math.sin(clock * 2 + k) * z : 0), 3.2 * z); g.globalAlpha = 1; g.fillStyle = f ? C.white : C.dim; g.fillText(f ? `${won[k].size} of ${best[k].different}` : many(k, 'lake'), x, w + 51 * z); }
+    g.translate(u * .25, u * .25);
+    for (let q = 0; q < N * N; q++) if (q * 7919 % 13 < 2 && q % N && q % N < N - 1 && !shown[q - 1] && !shown[q] && !shown[q + 1]) { const [x, y] = mid(q); g.drawImage(waves[(clock * 1.3 + q) & 1], (x - .36) * u, (y - .09) * u, u * .72, u * .18); }
+    for (const r of rings) { g.strokeStyle = C.white; g.globalAlpha = 1 - r.t; g.lineWidth = u * .06; g.setLineDash([u * .12, u * .1]); g.beginPath(); g.arc(r.x * u, r.y * u, u * (.1 + .36 * r.t), 0, 7); g.stroke(); } g.globalAlpha = 1; g.setLineDash([]);
+    for (const s of [...swans].sort((a, b) => a.y - b.y)) { const air = s.air && s.t < 1, high = air ? Math.sin(Math.PI * Math.max(0, s.t)) : 0;
+      put(art[s.gold ? 1 : 0][air ? 1 + (Math.floor(clock * 8 + s.seed * 9) & 1) : 0], s.x * u, (s.y - .04 - high * .5 + (air || reduced ? 0 : Math.sin(clock * 2.2 + s.seed * 6) * .025)) * u, u * (air ? .1 + .02 * high : .093), s.right); }
+  }, 'Open water with an island. Tap a square to raise or sink land.');
+
+  /* ---------- swans ---------- */
+  const go = (s, x, y, air, time, wait = 0) => { Object.assign(s, { ax: s.x, ay: s.y, bx: x, by: y, t: reduced ? 1 : -wait / time, air, time }); if (Math.abs(x - s.x) > .1) s.right = x > s.x; if (reduced) { s.x = x; s.y = y; } };
+  const fly = (s, x, y, wait) => go(s, x, y, true, Math.min(1.1, .45 + Math.hypot(x - s.x, y - s.y) * .05), wait);
+  const settle = () => {                                                    // every lake gets a swan; a swan without a lake looks for another one or flies away
+    const need = new Set(seen.lakes), idle = []; let k = 0;
+    for (const s of swans) if (!s.gold) { const l = !s.gone && [...need].find(l => l.includes(s.home)); if (l) { need.delete(l); s.lake = l; } else idle.push(s); }
+    for (const l of need) { const c = l.map(mid), avg = i => c.reduce((a, p) => a + p[i], 0) / l.length, X = avg(0), Y = avg(1), far = c.map(([x, y]) => Math.hypot(x - X, y - Y)), i = far.indexOf(Math.min(...far)), [x, y] = c[i];
+      let s = idle.sort((a, b) => Math.hypot(b.x - x, b.y - y) - Math.hypot(a.x - x, a.y - y)).pop(); if (!s) { s = { x: x + (x > N / 2 ? 1 : -1) * N * .7, y: y - N * .55, seed: Math.random() }; swans.push(s); }
+      Object.assign(s, { gone: false, lake: l, home: l[i], next: 0 }); fly(s, x, y, k++ * .12); }
+    for (const s of idle) if (!s.gone) { Object.assign(s, { gone: true, home: -1 }); fly(s, s.x + (s.x > N / 2 ? 1 : -1) * N * .7, s.y - N * .7); }
+    if (reduced) swans = swans.filter(s => !s.gone);
+  };
+
+  /* ---------- the game ---------- */
+  const tell = (...words) => say.replaceChildren(...words), bold = t => el('b', {}, t), touching = () => shores(N, land).some(([, c]) => c.some(v => !v[4]));
+  const report = prize => {
+    const k = seen.lakes.length, n = seen.squares, b = best[k], p = seen.pieces.length, next = best[k + 1], lakes = many(k, 'lake');
+    if (!n) tell('Open water. Drag a finger to raise land. Close a ring and a swan will come.');
+    else if (by === 'us') tell(...(fresh ? [bold(`${many(k, 'swan')} on ${lakes}, and only ${n} squares of land. `), 'Tap a square of land!'] : [bold(`${lakes} with ${n} squares. `), 'Nobody can do it with fewer. ', b.different === 1 ? 'The only such island.' : `Island ${nr % b.different + 1} of ${fmt(b.different)}.`]));
+    else if (p > 1) tell(`${k ? lakes + ', but ' : ''}${p} pieces of land. `, touching() ? 'A corner is not enough to join them.' : 'Join them edge to edge to make one island.');
+    else if (!k) tell(`${many(n, 'square')} of land, no lake yet. Close a ring and a swan will come.`);
+    else if (n !== b?.n) tell(`${lakes} with ${n} squares. `, !b ? '' : n === b.n + 1 ? `Only one too many: the best is ${b.n}.` : `The best is ${b.n}.`);
+    else if (prize === 'first') tell(bold('A golden swan! '), `${n} squares is the least for ${lakes}. `, next ? `Now ${k + 1} lakes with ${next.n}?` : '');
+    else tell(bold(`${lakes} with ${n} squares: as small as can be! `), prize ? won[k].size < b.different ? `You found ${won[k].size} of the ${fmt(b.different)} islands.` : b.different === 1 ? 'The only such island.' : `You found all ${b.different} islands!` : own || brush >= 0 ? '' : 'Can you build one from open water?');
+  };
+  const update = () => { seen = flood(N, land); settle(); stale = true; if (!seen.squares) own = true; report(); if (reduced) sea.redraw(); };
+  const reward = () => {                                                    // when the finger lifts: is this one of the smallest islands, and did you build it yourself?
+    const k = seen.lakes.length, q = [...land.keys()].filter(q => land[q]); if (by !== 'you' || seen.pieces.length !== 1 || best[k]?.n !== q.length) return;
+    const xs = q.map(q => q % N), rows = []; for (let y = q[0] / N | 0; y <= (q.at(-1) / N | 0); y++) rows.push([...land.slice(y * N + Math.min(...xs), y * N + Math.max(...xs) + 1)].map(v => v ? '#' : '.').join(''));
+    const id = name(rows), first = !won[k]; if (!own && displayed.has(id)) return; (won[k] ||= new Set()).add(id); report(first ? 'first' : 'more');
+    if (reduced) { sea.redraw(); return; } swans.forEach((s, i) => { if (!s.gone && s.t >= 1) go(s, ...mid(s.home), true, .6, i * .07); });
+    if (first && k < 8) { const s = { ...swans.find(s => !s.gone && !s.gold), gold: true, gone: true, prize: k, seed: 0 }, u = unit(sea.w); go(s, (k - .5) * sea.w / 7 / u - .25, (sea.w + 22 * hem(sea.w) / 54) / u - .25, true, 1.5, .3); swans.push(s); }
+  };
+  const parade = () => { for (let i = 0; i < 7; i++) { const s = { x: -1.5 - Math.abs(i - 3) * .9, y: N / 2 + (i - 3) * N / 8, gold: true, gone: true, seed: i / 5 }; go(s, N * 1.7, s.y - 1, true, 4); swans.push(s); } tell(bold('Seven golden swans! '), 'You solved 1 to 7 lakes. Merry Christmas!'); };
+  const finish = () => { shown.set(land); flips = []; };
+  const size = M => { if (M === N) return; const d = (M - N) / 2; swans.forEach(s => { for (const k of ['x', 'y', 'ax', 'ay', 'bx', 'by']) s[k] += d; s.home = -1; }); N = M; land = new Uint8Array(N * N); shown = new Uint8Array(N * N); flips = []; stale = true; };
+  const show = async i => {                                                 // step through the smallest islands; after the last one they come back turned
+    const want = h, list = await smallest(h, best[h].n); if (!live || want !== h) return; nr = i; by = 'us'; own = false; let r = list[i % list.length]; for (let k = i / list.length | 0; k-- > 0;) r = turn(r);
+    displayed.add(name(r)); finish(); size(h < 10 ? 9 : h < 18 ? 11 : 13); const X = N - r[0].length >> 1, Y = N - r.length >> 1; land.fill(0); r.forEach((row, y) => [...row].forEach((c, x) => { land[(Y + y) * N + X + x] = +(c === '#'); }));
+    flips = [...land.keys()].filter(q => land[q] !== shown[q]).sort((a, b) => a % N + (a / N | 0) - b % N - (b / N | 0)); if (reduced) finish(); update(); label(); if (best[h + 1]) smallest(h + 1, best[h + 1].n);
+  };
+
+  /* ---------- painting with a finger: the first square decides, raise or sink ---------- */
+  let brush = -1, from = null, X = 0, Y = 0;                                // X, Y: the square under the finger; it changes only when the finger is clearly in the next one
+  const spot = e => sea.at(e).map(v => Math.max(0, Math.min(N - .01, v / unit(sea.w) - .25)));
+  const dab = (x, y) => { const q = y * N + x; if (land[q] === brush) return false; land[q] = shown[q] = brush; by = 'you'; rings.push({ x: x + .5, y: y + .5, t: 0 }); return true; };
+  Object.assign(sea.el.style, { touchAction: 'none', cursor: 'pointer', maxWidth: 'max(300px,calc(100svh - 150px))', marginInline: 'auto' });
+  sea.el.addEventListener('pointerdown', e => { if (!e.isPrimary || e.button) return; const [x, y] = sea.at(e); fresh = false;
+    if (y > sea.w) { const k = Math.min(7, 1 + (x / sea.w * 7 | 0)), b = best[k]; tell(bold(`${many(k, 'lake')}: `), `the best is ${b.n} squares. `, won[k] ? `You found ${won[k].size} of ${b.different}.` : 'Build it and win the golden swan.'); return; }
+    finish(); from = spot(e); [X, Y] = from.map(Math.floor); brush = land[Y * N + X] ? 0 : 1; dab(X, Y); update(); label(); sea.el.setPointerCapture(e.pointerId); });
+  sea.el.addEventListener('pointermove', e => { if (brush < 0 || !e.isPrimary) return; const to = spot(e), n = Math.ceil(Math.hypot(to[0] - from[0], to[1] - from[1]) / .1); let any = false;
+    for (let i = 1; i <= n; i++) { const [x, y] = [0, 1].map(k => from[k] + (to[k] - from[k]) * i / n), next = (v, c) => v > c + 1.14 ? c + 1 : v < c - .14 ? c - 1 : c, x2 = next(x, X), y2 = next(y, Y);
+      if (brush && x2 !== X && y2 !== Y && !land[Y * N + x2] && !land[y2 * N + X]) any = (Math.abs(x - X - .5) > Math.abs(y - Y - .5) ? dab(x2, Y) : dab(X, y2)) || any;   // a stroke of land never breaks at a corner
+      if (x2 !== X || y2 !== Y) { X = x2; Y = y2; any = dab(X, Y) || any; } } from = to; if (any) update(); });
+  for (const t of ['pointerup', 'pointercancel']) sea.el.addEventListener(t, e => { if (brush >= 0 && e.isPrimary) { brush = -1; reward(); } });
+
+  const more = button('', () => { fresh = false; show(by === 'us' ? nr + 1 : nr); }, 'gold'); more.style.cssText = 'flex:1;max-width:17rem';
+  const clear = button('Clear', () => { fresh = false; finish(); land.fill(0); flips = [...shown.keys()].filter(q => shown[q]); by = 'you'; if (reduced) finish(); update(); label(); }, 'alt');
+  const label = () => { more.textContent = by !== 'us' ? `Smallest with ${many(h, 'lake')}` : best[h].different > 1 ? `Another with ${many(h, 'lake')}` : 'Turn it around'; };
+  root.append(say, sea.el, btns(more, clear), stepper('Lakes', Object.keys(best).map(Number).filter(k => k < 22), h - 1, v => { h = v; fresh = false; show(0); }),
+    el('p', { class: 'dim' }, 'Drag to raise or sink land. Corners do not join land, but they do stop water. Build a smallest island yourself to win its golden swan.'));
+  label(); show(0);
+  let near = true; const eye = new IntersectionObserver(e => { near = e.at(-1).isIntersecting; }); eye.observe(sea.el);
+  const stop = reduced ? () => {} : loop((t, dt) => {
+    if (!near) return; clock += dt; let busy = rings.length || flips.length;
+    if (flips.length) { for (const q of flips.splice(0, Math.max(1, Math.ceil(N * N * dt / .5)))) shown[q] = land[q]; stale = true; }
+    for (const r of rings) r.t += dt / .55; rings = rings.filter(r => r.t < 1);
+    for (const s of [...swans]) if (s.t < 1) { busy = true; s.t = s.t < 0 ? Math.min(0, s.t + dt / s.time) : s.t + dt / s.time; const k = Math.max(0, Math.min(1, s.t)), e = s.gold || !s.air ? k * k * (3 - 2 * k) : s.gone ? k * k : 1 - (1 - k) ** 2; s.x = s.ax + (s.bx - s.ax) * e; s.y = s.ay + (s.by - s.ay) * e;
+        if (s.t >= 1 && s.air && (!s.gone || s.prize)) { rings.push({ x: s.x, y: s.y, t: 0 }); if (s.prize && [1, 2, 3, 4, 5, 6, 7].every(k => won[k])) parade(); } }
+      else if (!s.gone && clock > s.next) { const from = mid(s.home), close = s.lake.filter(q => { const [x, y] = mid(q); return Math.abs(x - from[0]) + Math.abs(y - from[1]) === 1; }); if (s.next && close.length) { s.home = close[Math.random() * close.length | 0]; go(s, ...mid(s.home), false, 1.7); } else if (s.next) s.right = !s.right; s.next = clock + 2 + Math.random() * 5; }
+    swans = swans.filter(s => !(s.gone && s.t >= 1)); idle += dt; if (busy || idle > .08) { idle = 0; sea.redraw(); }
+  });
+  return () => { live = false; stop(); eye.disconnect(); sea.stop(); };
+};
+
+Checks['07'] = async (data, say, kit) => {
+  const best = read(data), last = Math.max(...Object.keys(best).map(Number)), { fmt, wait } = kit, begin = performance.now(); let t = begin;
+  const rest = async () => { if (performance.now() > t + 40) { await wait(0); t = performance.now(); } }, list = a => a.join(', ');
+
+  // 1. No theory: grow every island square by square. An island of n squares with j joined sides and p grid points has 1 + 3n - j - p lakes (Euler).
+  const M = 14, W = 2 * M + 3, PARTS = 60, taken = new Uint8Array(W * (M + 2)), land = taken.slice(), used = new Uint8Array((W + 1) * (M + 3)), count = Array.from({ length: M + 1 }, () => []), first = W + M + 1, open = [first];
+  let part = 0, turnOf = 0, drawn = 0; for (let q = 0; q <= first; q++) taken[q] = 1; for (let y = 0; y < M + 2; y++) taken[y * W] = taken[y * W + W - 1] = 1;   // the first square is the leftmost one of the top row
+  const grow = (i, n, joins, points) => {
+    if (n === 7 && turnOf++ % PARTS !== part) return;                       // the work is cut into parts so that the page stays awake
+    const q = open[i], a = q + (q / W | 0), four = [a, a + 1, a + W + 1, a + W + 2], size = open.length; joins += land[q - 1] + land[q + 1] + land[q - W] + land[q + W]; for (const p of four) if (!used[p]++) points++;
+    if (n > 6 || !part) { const h = 1 + 3 * n - joins - points; count[n][h] = (count[n][h] || 0) + 1; drawn++; }
+    if (n < M) { land[q] = 1; for (const p of [q - 1, q + 1, q - W, q + W]) if (!taken[p]) { taken[p] = 1; open.push(p); } for (let k = i + 1; k < open.length; k++) grow(k, n + 1, joins, points); while (open.length > size) taken[open.pop()] = 0; land[q] = 0; }
+    for (const p of four) used[p]--; };
+  for (; part < PARTS; part++) { turnOf = 0; grow(0, 1, 0, 0); await wait(0); }
+  const few = [1, 2, 3].map(h => { const n = count.findIndex(c => c[h]); return [h, n, count[n]?.[h]]; });
+  await say(`No theory, only patience: this device drew every island of up to ${M} squares, ${fmt(drawn)} of them, turned and flipped copies included. The first lake comes at ${few[0][1]} squares (${few[0][2]} islands), two lakes at ${few[1][1]} (${few[1][2]}), three at ${few[2][1]} (${few[2][2]}). The table says the same.`, few.every(([h, n, c]) => best[h].n === n && best[h].fixed === c));
+
+  // 2. A little theory. n squares have 4n sides. At least n - 1 pairs of squares are joined, the coast of an island that fills a box of w x l is at least 2(w + l) long, and each of h lakes has at least 4 sides.
+  //    So 4n >= 2(n - 1) + 2(w + l) + 4h, that is n >= w + l - 1 + 2h. Whatever is above that is waste: a ring of joined squares, a dent in the coast, or a lake of two squares.
+  const m = best[7].n - 1, S = m + 1 - 14, a = S >> 1, b = S - a;
+  await say(`Why 7 lakes need ${m + 1} squares: count the sides of the squares, and an island with 7 lakes in a box of w by l squares needs at least w + l + 13. So ${m} squares would mean w + l is ${S} or less, a box of at most ${a} by ${b} = ${a * b} squares. But ${m} squares of land and 7 lakes need ${m + 7}.`, a * b < m + 7);
+  const every = async (h, n) => {                                           // all islands of n squares with h lakes: every box that is possible, with or without one waste
+    const all = []; let fixed = 0, bad = 0; for (let waste = 0, T = n + 1 - 2 * h; waste < T; waste++) for (let w = 3; 2 * w <= T - waste; w++) { const l = T - waste - w, room = w * l - n - h; if (room < 0) continue; if (waste > 1) throw new Error('this box is too roomy for the short search');
+      for (const sea of waste ? [room, room - 1] : [room]) if (sea >= 0) for (const r of build(w, l, sea, waste)) { const N = Math.max(w, l), land = new Uint8Array(N * N); r.forEach((row, y) => [...row].forEach((c, x) => { land[y * N + x] = +(c === '#'); })); const f = flood(N, land); await rest();
+        if (f.lakes.length === h && f.squares === n && f.pieces.length === 1) { all.push(name(r)); fixed += w === l ? 1 : 2; } else if (!waste) bad++; } } return [new Set(all).size, fixed, all.length, bad]; };
+  const twice = [[1, 8], [2, 12]], again = []; for (const [h, n] of twice) again.push((await every(h, n))[1]);
+  await say(`The search that uses this theory is tested against the patient one, on islands with one square too many: ${list(twice.map(([h, n], i) => `${again[i]} with ${n} squares and ${h} ${h > 1 ? 'lakes' : 'lake'}`))}. Both agree.`, twice.every(([h, n], i) => again[i] === count[n][h]));
+  let h = 1, islands = 0, bad = 0, wrong = ''; const kinds = []; for (; h <= last && performance.now() < begin + 8000 && !wrong; h++) { const { n, different, fixed } = best[h], less = await every(h, n - 1), now = await every(h, n); islands += now[2]; bad += now[3]; kinds.push(now[0]);
+    if (less[1] || now[0] !== different || now[1] !== fixed) wrong = `${h} lakes: the table says ${different} islands of ${n} squares, the search finds ${now[0]}${less[1] ? ' and even smaller ones' : ''}.`; }
+  await say(wrong || `Complete search for 1 to ${h - 1} lakes: no island is smaller than the table says, and the different smallest islands number ${list(kinds)}. The table says the same.`, !wrong);
+  await say(`${fmt(islands - bad)} of the ${fmt(islands)} islands found passed the flood test: one piece of land, the right number of squares, the right number of lakes.`, islands > 0 && !bad);
+  if (h <= last) await say(`Not checked here: the table goes on to ${last} lakes. Those numbers come from a longer program.`);
+};
+}

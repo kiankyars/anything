@@ -9,7 +9,7 @@ D = json.loads((S / 'days.json').read_text('utf8'))
 days, trim = D['days'], D['tree']
 allp = days + trim
 esc = html.escape
-dark = {'W': ('#fffaf5', '#2b1117'), 'Y': ('#f3b52f', '#2b1117'), 'I': ('#cde6ef', '#17303c'), 'R': ('#a30f27', '#fffaf5'), 'D': ('#7f0d22', '#fffaf5'), 'G': ('#14614a', '#fffaf5'), 'B': ('#235a85', '#fffaf5')}
+dark = {'W': ('#fffaf5', '#2b1117'), 'Y': ('#f3b52f', '#2b1117'), 'I': ('#cde6ef', '#17303c'), 'R': ('#a30f27', '#fffaf5'), 'D': ('#7f0d22', '#fffaf5'), 'G': ('#14614a', '#fffaf5'), 'B': ('#235a85', '#fffaf5'), 'K': ('#231a24', '#fffaf5')}
 def pic(d): return f'<canvas data-k="{d["k"]}" aria-hidden="true"></canvas>' if 'k' in d else f'<canvas data-scene="{d["id"]}" aria-hidden="true"></canvas>'
 def verse(d): return f'<li><a href="#{d["id"]}">{pic(d)}<div><strong>{esc(d["title"])}</strong><span>{d["fact"]}</span></div></a></li>'
 def page(i, d):

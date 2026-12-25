@@ -15,7 +15,7 @@ const MOTIF = {
   7: { bg: 'B', px: ['..WW...', '.OWW...', '...W...', '..WW.W.', '.WWWWWW', '.WWWWW.', 'I.I.I.I'] },
   8: { bg: 'I', px: ['.Y....Y.', 'KWWWWWWK', '.WKWWKW.', '.WWWWKK.', '.PPPPPP.', '.PKPPKP.', '.PPPPPP.', '..RYYR..'] },
   9: { bg: 'D', px: ['...NNN...', '...NPN...', 'P...P...P', '.P.WWW.P.', '..PWWWP..', '...YYY...', '..WWWWW..', '.WWWWWWW.', 'WWWWWWWWW'] },
-  10: { bg: 'W', px: ['....RR....', '....PP....', '.P..PP..P.', '..GGGGGG..', '...GGGG...', '...YYYY...', '...GGGG...', '..GG..GGG.', 'KKG.....GK', 'K........K'] },
+  10: { bg: 'W', px: ['....RR....', 'P..RRRR..P', '.G..PP..G.', '..GGGGGG..', '...GGGG...', '...YYYY...', '...GGGG...', '.GGG..GGG.', 'KG......GK', 'K........K'] },
   11: { bg: 'G', px: ['...........', 'YYOOYYOOYY.', 'YYOOYYOOYY.', 'RRRRRRRRRR.', 'YYOOYYOOYY.', 'YYOOYYOOYY.', 'YYOOYYOO...', 'YYOOYY..WWW', 'YYOO....W..', 'YY.....WW..', '.......WW..'] },
   12: { bg: 'R', px: ['............', '.Y........Y.', '..Y......Y..', '...Y.WW.Y...', '..WWWWWWWW..', '.WWWWWWWWWW.', '.YYYYYYYYYY.', '.GWGGWWGGWG.', '.GGWWGGWWGG.', '.GWGGWWGGWG.', '.YYYYYYYYYY.', '..YYYYYYYY..'] },
 };

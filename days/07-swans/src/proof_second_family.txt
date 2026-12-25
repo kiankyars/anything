@@ -1,0 +1,69 @@
+THEOREM. For every k >= 1 there is exactly one smallest island with 3*4^k - 1 lakes (11, 47, 191, 767, ... lakes), up to
+turning and mirroring. It has 2N - 1 + 2(3*4^k - 1) squares and fills an N x N box, N = 3*2^k + 1, except for three corner squares.
+(The older family, exactly one for 1, 5, 21, 85, ... = (4^k-1)/3 lakes, is Theorem 9 of Malen & Roldan 2020. The doubling step
+below is their "expansion"; the point here is that the same idea settles a second family, and the proof is written out in full.)
+
+Words. Square (r,c): row r, column c, counted from 0. A square of the bounding box is land, lake or sea. Side-neighbours share an edge.
+
+1. THE BUDGET. Let an island have s squares, n lakes, bounding box W x L. Count the 4s edges of its squares: 4s = 2b + p, where b =
+   touching pairs and p = edges next to water. The island is connected, so b >= s-1. Each lake uses >= 4 edges. Each of the W columns
+   and L rows of the box has >= 2 edges on the open sea (its first and its last land edge). So 4s >= 2(s-1) + 4n + 2(W+L), that is
+        s >= W + L - 1 + 2n,
+   with equality exactly when (a) land has no closed loop, (b) every lake is a single square, (c) in each row and column of the box
+   the sea squares lie only at the two ends. Call such an island PERFECT. In a perfect island:
+     (F1) no 2x2 block is all land;   (F2) a lake square has land on all four sides;   (F3) land has no closed loop.
+   Sea squares in the box = WL - s - (area of lakes) <= (W-1)(L-1) - 3n, with equality for perfect islands. So 3n <= (W-1)(L-1).
+
+2. SIZE. Let n = 3*4^k - 1, N = 3*2^k + 1 (odd, >= 7), so 3n = (N-1)^2 - 3. If W + L <= 2N-1 then (W-1)(L-1) <= (N-2)(N-1) =
+   (N-1)^2 - (N-1) < 3n, impossible. So W + L >= 2N and s >= 2N - 1 + 2n. If s equals this bound, then W + L = 2N and the island is
+   perfect, and with W-1 = N-1-d, L-1 = N-1+d we need d^2 <= 3: the box is N x N with 3 sea squares, or (N-1) x (N+1) with 2.
+
+3. SHAPE OF THE SEA. By (c) a sea square reaches the end of its row and of its column through sea, so 2 or 3 sea squares can only sit in
+   box corners as: a corner square alone; a corner with one neighbour (domino); a corner with the next two in line; or a corner
+   with both its neighbours (an L). Call a corner of the box full if its corner square is land.
+   ALTERNATION. If two neighbouring squares of the rim are land, the two squares just inside them are not both land (F1) and not both
+   lakes (F2). So along a stretch of land rim the squares just inside alternate land, lake, land, lake ...
+   FULL CORNER. The square diagonally inside a full corner is a lake (else F1 fails at the corner).
+
+4. THE (N-1) x (N+1) BOX IS IMPOSSIBLE (both sides even, 2 sea squares).
+   - Two single corners missing: all four sides alternate over an even number of inside squares, so the four inside corner squares
+     alternate around the box: two opposite ones are land. Their box corners must be missing (F1), so these are the two missing ones. But
+     there the rim is joined through the inside corner square, so the whole rim is a closed loop of land. Contradiction (F3).
+   - A domino at one corner: a side that avoids this corner has full corners at both ends, hence lakes at both ends of its inside
+     row; but this row alternates and has even length. Contradiction.
+
+5. THE N x N BOX: THE 3 SEA SQUARES ARE THREE DIFFERENT CORNERS (N odd, so inside rows have odd length N-2).
+   - Line (0,0),(0,1),(0,2): (1,1) lies under the sea, so it is not a lake (F2), so it is land. Column 1 alternates along the land
+     column 0 from (1,1) to (N-2,1), an odd number of squares, so (N-2,1) is land too. But corner (N-1,0) is full. Contradiction.
+   - L (0,0),(0,1),(1,0): (1,1) touches the sea, so it is land. (N-2,1) is a lake (full corner) and (2,1)..(N-2,1) are an even number of
+     alternating squares, so (2,1) is land; likewise (1,2). Now the rim closes through (2,0),(2,1),(1,1),(1,2),(0,2). Contradiction (F3).
+   - Domino (0,0),(0,1) and another single corner: again (1,1) is land and so is (N-2,1), so the other missing corner is (N-1,0). The two
+     right-hand corners are full, so (N-2,N-2) is a lake. But row N-2 alternates from (N-2,1) = land over an odd number of squares,
+     so (N-2,N-2) is land. Contradiction. (Mirrored cases are the same.)
+
+6. PARITY. So the rim is land except three corners. All corners have even coordinates (N-1 is even).
+   (i) Every square with r+c odd is land. Suppose not; take a lake with r+c odd and all lakes reachable from it by diagonal steps between
+       lakes. All have r+c odd, so none lies diagonally next to a missing corner. All side-neighbours are land (F2), and all other diagonal
+       neighbours are land by the choice of the cluster. So one can walk on land once around the whole cluster, always stepping through
+       shared edges. A closed walk on land without loops only retraces its steps and cannot go around anything. Contradiction (F3).
+   (ii) Every square with r and c both odd is a lake. Suppose (r,c) is land. By (i) its four side-neighbours are land, so by F1 its four
+       diagonal neighbours are water. If (r,c) were next to the rim, say c = N-2, then (r-1,N-1) and (r+1,N-1) would both have to be
+       missing corners, impossible as N > 3. From (r,c) land can only continue through (r,c+-1) or (r+-1,c), whose other two
+       side-neighbours are water, to another land square with both coordinates odd. The same holds there, so this piece of land never
+       reaches the rim. Contradiction, as land is connected.
+
+7. HALVING. Keep only the squares with both coordinates even: (2a,2b) -> (a,b). This gives an M x M picture, M = (N+1)/2, with the same three
+   corners missing. By 6, a square with r+c odd links two neighbouring kept squares and nothing else. So the big land is connected and
+   without loops exactly when (1) no two neighbouring kept squares are both water and (2) the kept land is connected and without loops,
+   that is, exactly when the small picture is a perfect island. Halving and doubling are inverse to each other. So the N x N box and the
+   M x M box have equally many perfect islands with three single corners missing. Halve k times: N = 3*2^k+1 -> ... -> 7 -> 4.
+
+8. THE SEED. In the 4 x 4 box with three corners missing the inside is 2 x 2: next to the full corner is a lake, its two neighbours are land,
+   and the fourth square is a lake too (else F1 fails at it). So there is one picture for each choice of the full corner:
+        # # # .
+        # o # #
+        # # o #
+        . # # .      (11 squares, 2 lakes)
+   Four pictures, all turned copies of one another. Hence exactly one smallest island for every k >= 1.                          QED
+
+(For 2 lakes the argument in 5 needs N odd, and indeed there are three more smallest islands with 2 lakes.)
