@@ -35,7 +35,8 @@ in 2011 and marked "more terms wanted". Martin Gardner wrote about the small one
   crossings next to them. Howroyd found in 2005 that such pairs of star types can be turned into each other, line by line.
   So this much spikier star has exactly 956,536,024 fillings as well.
 * **The calm ones.** 16 is the smallest number of points for which the tips can hold just the middle numbers (here 9 to 24).
-  Exactly **608** of the 16-pointed stars do that. Their inner ring then goes small, large, small, large, ...
+  Exactly **608** of the 16-pointed stars do that (plain search, `src/calm.cpp`). Their inner ring then goes small, large,
+  small, large, ...
 
 ## How it was found
 

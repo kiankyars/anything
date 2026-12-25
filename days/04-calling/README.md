@@ -1,4 +1,4 @@
-# Day 4 - Four calling birds: the missing number was 13
+# Day 4 - Four calling birds: how many telephone lines for thirteen?
 
 **Thirteen birds need exactly 17 telephone lines. That is one line fewer than twelve birds need.**
 
@@ -22,15 +22,15 @@ Four calling birds need 2 rounds and 4 lines: a square. Thirteen birds need 5 ro
   that gap: 0, 1, 2, 4, 5, 6, 7, 12, 9, 13, 11, 18.
 
 ## What is new
-**The answer for 13 birds is 17.** With 17 lines it works. With 16 lines it cannot be done, whatever the network and
-whatever the timetable. The best that 16 lines can do is a near miss: 168 of the 169 facts arrive, and one bird never
-hears one other bird's news.
+**The answer for 13 birds is 17.** With 17 lines, 5 rounds are enough. With 16 lines, 5 rounds are never enough, whatever
+the network and whatever the timetable. The best that 16 lines can do is a near miss. There are 13 x 13 = 169 facts to
+deliver (every bird should know every piece of news), and 168 of them arrive: one bird misses one other bird's news.
 
 A pretty way to do it with 17: put 8 birds on the corners of a cube (12 lines) and give 5 of them one shy friend each
 (5 lines). Round 1: the shy birds tell their friends. Rounds 2, 3, 4: the cube calls along its three directions.
-Round 5: the shy birds hear everything. (Why fewer lines than for 12 birds? An odd flock gets an extra round, and the
-extra time saves lines.) In all there are exactly 294 really
-different networks with 17 lines.
+Round 5: the shy birds hear everything. In all there are exactly 294 really different networks with 17 lines.
+
+Why fewer lines than for 12 birds? An odd flock gets an extra round, and the extra time saves lines.
 
 | birds | 11 | 12 | 13 | 14 | 15 | 16 |
 |---|---|---|---|---|---|---|
@@ -46,10 +46,12 @@ With two computer programs that work in quite different ways. Both try *everythi
    16 lines. All 64 fail.
 
 ## How it was checked
-- Both programs find the published values for 5 to 12 birds, and for 14.
+- Both programs find the published values for 5 to 12 birds, and for 14. (For 12 and 14 birds program 1 skips the networks
+  that simple counting rules out.)
 - Both count the *different* best networks for 5 to 11 birds and get the same: 2, 1, 1, 2, 6, 4, 1.
   For 14 birds both find exactly one, as Labahn proved. (It is the famous Heawood graph.)
-- For 13 birds both list the networks with 17 lines. The two lists are the same 294 networks.
+- For 13 birds both listed the networks with 17 lines. The two lists are the same 294 networks. (For this count program 1
+  ran in an earlier form, built into `geng`.)
 - A counting formula of Pólya says how many networks there are with 13 birds and 16 lines: 2,179,949. So none was skipped.
 - `verify.py` is a third program, in plain Python. It replays all the networks given here, redoes the small cases and
   shows from scratch that 14 lines are not enough for 13 birds. With `--full` it also compiles program 2 and repeats the

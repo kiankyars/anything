@@ -13,7 +13,7 @@ This is only a draft. Nothing has been sent to the OEIS. Please check it, replac
     Equivalently, a(n) counts, up to the 2*n rotations and reflections, the labelings of the edges of the circulant graph
     C_n(1,2) with the numbers 1..2*n, each used once, such that the sum of the labels is the same at every vertex.
     For n > 5 not divisible by 3, a(n) is also the number of normal magic stars of type {n/k} with k = floor((n+2)/3)
-    (Howroyd, 2005, see link).
+    (this follows from a pairing rule for star types found by A. Howroyd, 2005, see link).
 
 **LINKS** (new):
 

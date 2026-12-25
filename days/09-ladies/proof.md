@@ -2,7 +2,7 @@
 
 What is proved here for **every** board size: the maximum 2n-2, two facts about all full dances, that the recipe always works
 (so the formulas are lower bounds for every n), and the "flip lemma" that makes complete searches on big boards possible.
-That the recipe misses nothing is *not* proved here for every n; it was checked by complete computer search for n <= 48.
+That the recipe misses nothing is *not* proved here for every n; it was checked by complete computer search for n <= 50.
 
 **Notation.** m = n-1. Squares are (r, c) with 0 <= r, c <= m, row 0 on top. The lines are the rows, the columns, the *sum* diagonals
 r+c = 0..2m and the *difference* diagonals r-c = -m..m: 6n-2 lines. A line with t >= 1 queens has exactly t-1 handholds on it.
@@ -104,14 +104,15 @@ a side line the outermost queens, which decide who has a neighbour to the left a
 Read a board row by row: such a flip moves the first changed queen to the left. So after finitely many flips from B to A every full dance becomes a *normal* one, in which no B can be flipped any more
 (for the five parts: whole board, s = m, and the four corner parts with s = m-1). Flips can be undone, and they never touch a corner square of the board.
 
-**The recipe is closed under flips.** A flip needs at least three queens on each of the four side lines. In 3a rows 1, m-1 and columns 1, m-1 hold one queen each, so only the whole board is possible; row 0 ends at column m-3, so
+**The recipe is closed under flips.** A flip, in either direction, needs at least three queens on each of the four side lines. In 3a rows 1, m-1 and columns 1, m-1 hold one queen each, so only the whole board is possible; row 0 ends at column m-3, so
 x >= 4, and the flip changes one coin. In 3b row m holds two queens and columns 1, m-1 one, so no flip is possible. In type I row m-1 and column 1 hold one queen and row 0 ends at p-1 < m/2; what is left is the
 part with rows 1..m, columns 0..m-1, where column m-1 starts in row q+1, so x > q: again one coin. In type II row m-1 and column m-1 hold one queen, row 0 ends at p; what is left is
 rows 1..m, columns 1..m, where column 1 ends in row m-q, so x > q: one coin. []
 
-So: **if all normal full dances of an n x n board belong to the recipe (up to turning and flipping the board), then all full dances do.** Flips also leave the outermost queens of every border line in place, so of two mirror images it is
-enough to look at one. The program `src/flips.cpp` lists all normal full dances in this way. There are very few: k^2 with k = (n-3)/2 for odd n (one for each type and each p, q) and 2 for even n (3a with all coins "heads", and 3b); and in practice
-the number of cases the program has to try grows only like a power of n. It found that every normal full dance is in the recipe for all n <= 48.
+Turning or mirroring the board permutes the five parts and at most exchanges the letters A and B, so the recipe together with all its turned and mirrored copies is closed under flips in both directions.
+So: **if all normal full dances of an n x n board belong to the recipe (up to turning and mirroring the board), then all full dances do.** Flips never touch the corners and leave the outermost queens of every border line
+in place, so it is enough to look at one of each kind of corner pattern, and at one of two mirror images. The program `src/flips.cpp` lists all normal full dances in this way. There are very few: k^2 with k = (n-3)/2 for odd n (one for each type and each p, q) and 2 for even n (3a with all coins "heads", and 3b); and in practice
+the number of cases the program has to try grows only like a power of n. It found that every normal full dance is in the recipe for all n <= 50.
 
 **Cover count.** To stop hopeless cases early the search also uses the following identity. For 0 <= K < m/2 call the 4(K+1) diagonals at distance <= K from a
 corner *short*, and the 4K+2 diagonals at distance <= K from the two main ones *long*. Let E_s, E_l be the numbers of empty short and long diagonals, and X_s, X_l the numbers of handholds on
@@ -124,4 +125,4 @@ Then the number of marks is E_s + X_l - E_l - X_s - 2, so it is never more than 
 A plan, **not** a proof. There are at most four empty lines and at most two handholds on diagonals. So on a big board there is a long stretch of distances x where none of them occurs. If one can
 show that in such a stretch the four walls are straight, then the coins there are free, all of them can be set to "heads", and one of them can be cut out of the board (two rows, two columns, four queens).
 That would turn a full dance for n into one for n-2, and the searches above would be the start of an induction. The open point is to exclude strange walls (for example two wavy walls next to each other)
-in long stretches. Up to n = 48 they do not occur.
+in long stretches. Up to n = 50 they do not occur.

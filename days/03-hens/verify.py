@@ -58,7 +58,8 @@ def pocklington(c):
     for f in c["n_minus_1"]:
         q, e = int(f["q"]), f["e"]
         F *= q ** e
-        ok = ok and pocklington(f["cert"]) and math.gcd(pow(a, (n - 1) // q, n) - 1, n) == 1
+        # the sub-certificate must be about this very q (otherwise it would prove some other number prime)
+        ok = ok and int(f["cert"]["n"]) == q and pocklington(f["cert"]) and math.gcd(pow(a, (n - 1) // q, n) - 1, n) == 1
     return ok and F == n - 1 and pow(a, n - 1, n) == 1
 
 
@@ -76,7 +77,7 @@ for p, e in F1:
     if p < SW13:
         allprime &= mr13(p)
     else:
-        allprime &= str(p) in certs and pocklington(certs[str(p)])
+        allprime &= str(p) in certs and int(certs[str(p)]["n"]) == p and pocklington(certs[str(p)])
 check("all 45 factors are proven prime (deterministic Miller-Rabin, or Pocklington certificate for the 3 largest)", allprime)
 
 A1 = [int(q) for q in R1["allowed_primes"]]
@@ -197,7 +198,7 @@ def dfs(i, w, l, k, lim):
         dfs(j + 1, w * A1[j], math.lcm(l, L1[A1[j]]), k + 1, lim)
 dfs(0, 1, 1, 0, 10 ** 12)
 W.sort()
-check(f"the {len(W)} values of w <= 10^12 built from the primes equal the list found among published Poulet numbers", W == R1["w_up_to_1e12"] and len(W) == 142)
+check(f"the {len(W)} values of w <= 10^12 built from the primes equal the stored list (data.json) found by scanning the published Poulet numbers", W == R1["w_up_to_1e12"] and len(W) == 142)
 check("each of these 142 trios (w, 1093w, 1093^2 w) passes the Fermat test", all(fermat(w) and fermat(1093 * w) and fermat(1093 ** 2 * w) for w in W))
 check("smallest trio is 3277, 3581761, 3914864773", R1["smallest"] == [3277, 3581761, 3914864773] and W[0] == 3277)
 
@@ -326,8 +327,8 @@ for e_str, hits in TD["divisors_found"].items():
     Phi = cyclo2(e)
     ok &= [q for q in candidates(e, 10 ** 8) if Phi % q == 0 and mr13(q)] == [q for q in ctrl if q < 10 ** 8]
     agree &= ctrl == [q for q in B64["primes_found_by_search"][e_str] if q < TD["control_bound"]]
-check("trial division: no q below 2.2*10^11 of the right form divides the ten probable primes (redone here below 10^8)", ok)
-check("two different searches agree (sieve over orders, trial division control run), so no prime is missing: exactly 41", agree)
+check("trial division: no q below 2.2*10^11 of the right form divides the ten probable primes (stored C++ result; redone here below 10^8)", ok)
+check("two different searches agree (stored results of the sieve over orders and of the trial-division control run), so no prime is missing: exactly 41", agree)
 
 # ---------------------------------------------------------------- 9. small Poulet numbers by brute force
 LIM = 3 * 10 ** 6

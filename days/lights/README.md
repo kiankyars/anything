@@ -32,55 +32,47 @@ a perfect player ever needs for a solvable n x n pattern: OEIS [A353071](https:/
    is already in Boyles' paper). a(29) is 443 or 444. Also 521 <= a(33) <= 538, and upper
    bounds a(30) <= 441, a(32) <= 503, a(39) <= 746. The other n <= 41 have nullity 0, so a(n) = n^2.
 4. **The conjectured formulas in A353071, proved for the board sizes they name:**
-   if n = 5k - 1 has nullity 4, then a(n) = 17k^2 - 10k; and
-   if n = 12k - 1 has nullity 6, then a(n) = 88k^2 - 24k + 1.
-   If n = 10k - 1 or 17k - 1 has nullity 8, or n = 30k - 1 has nullity 10, the conjectured formula
-   is proved to be a lower bound, and the true value is at most 1 more.
-   (The other half of each conjecture, that these nullities occur only at these sizes, is not
-   addressed here.)
+   if n = 5k - 1 has nullity 4, then a(n) = 17k^2 - 10k; if n = 12k - 1 has nullity 6, then
+   a(n) = 88k^2 - 24k + 1. If n = 10k - 1 or 17k - 1 has nullity 8, or n = 30k - 1 has nullity
+   10, the conjectured formula is a proved lower bound and the truth is at most 1 more. (The other
+   half of each conjecture, that these nullities occur only at these sizes, is not addressed.)
 
 ## How it was found
-- The solutions of a puzzle are one solution plus any quiet pattern. So a(n) is the
-  *covering radius* of the code K of quiet patterns: the farthest any press set can be from K.
+- The solutions of a puzzle are one solution plus any quiet pattern, so a(n) is the *covering
+  radius* of the code K of quiet patterns: the farthest any press set can be from K.
 - Give each cell its "type": the list of quiet patterns (from a fixed basis) that press it.
-  Cells of the same type always move together, so only the number of pressed cells of each type
-  matters.
-- **Lower bounds (hard puzzles):** a tabu search over press sets. Each candidate is scored by the
-  fewest presses over all 2^k solutions at once, using a fast update of all 2^k distances
-  (`src/ls2.cpp`). Any press set x gives the puzzle "the lamps lit by x", and checking all its
-  2^k solutions certifies a lower bound.
+  Cells of one type always move together; only the number of pressed cells per type matters.
+- **Lower bounds (hard puzzles):** tabu search over press sets, scoring each by its fewest presses
+  over all 2^k solutions at once (`src/ls2.cpp`). A press set x gives the puzzle "the lamps lit
+  by x"; checking all its 2^k solutions certifies a lower bound.
 - **Upper bounds:** split lemma: for any set S of cells, the covering radius of K is at most
   (covering radius of K seen on S) + (covering radius of the quiet patterns that are off on S,
-  seen on the other cells). Proof: first fix the cells of S with some quiet pattern, then fix the
-  rest with quiet patterns that do not disturb S. "Peeling" applies this layer by layer along a
-  chain of subspaces W_1 < W_2 < ... of the type space: layer i holds the cells whose type is in
-  W_i but not in W_(i-1). The quiet patterns that are off on all earlier layers press either all
-  of layer i or none of it, so a layer of M_i cells costs at most floor(M_i/2), and
-  a(n) <= z + (sum of floor(M_i/2)), where z counts cells that no quiet pattern touches.
-  The best chain for 19 x 19 gives 174 (`src/peel.py`), and no chain can do better (see the
-  caveats). For 23 x 23, splitting off a 14-cell
-  block first and solving it exactly by brute force, then peeling the rest, gives 265
-  (`src/hybrid.py`).
+  seen on the other cells). Proof: first fix S with some quiet pattern, then fix the rest with
+  quiet patterns that do not disturb S. "Peeling" applies this along a chain of subspaces
+  W_1 < W_2 < ... of the type space, one layer at a time (layer i: the cells whose type is in W_i
+  but not in W_(i-1)). The quiet patterns that are off on all earlier layers press all of layer i
+  or none of it, so a layer of M_i cells costs floor(M_i/2): a(n) <= z + (sum of floor(M_i/2)),
+  where z counts cells that no quiet pattern touches. The best chain for 19 x 19 gives 174
+  (`src/peel.py`); no chain can do better (see caveats). For 23 x 23, splitting off a 14-cell
+  block, solving it exactly by brute force and peeling the rest gives 265 (`src/hybrid.py`).
 - **Proof of the formulas:** by Boyles' tiling theorem, the quiet patterns of these boards are
   copies of the 4 x 4 (11 x 11, 9 x 9, 16 x 16, 29 x 29) ones, reflected into k x k blocks. So
-  the type counts are k^2 times those of the small board, and k is odd (for even k the same
-  theorem would also plant the quiet patterns of the 9 x 9, 23 x 23, 19 x 19, 33 x 33 or
-  59 x 59 board, whose nullity is larger: 8, 14, 16, 16, 22). For nullity 6 every type count is
-  even: press half of every type and every untouched cell, and every solution has exactly the
-  average size, so averaging is exact. The
-  same one-line argument re-proves Boyles' nullity-2 theorem. Otherwise, peeling along the small
-  board's chain gives the upper bound, and the small board's hardest pattern, transplanted type
-  by type (same surplus of pressed over unpressed cells in every type, possible as k is odd),
-  gives the lower bound. These agree for nullity 4 and differ by 1 for nullity 8 and 10.
+  the type counts are k^2 times those of the small board, and k is odd (for even k the theorem
+  would also plant the quiet patterns of the 9 x 9, 23 x 23, 19 x 19, 33 x 33 or 59 x 59 board,
+  of nullity 8, 14, 16, 16, 22). For nullity 6 every type count is even: press half of every
+  type and every untouched cell; then every solution has exactly the average size, so averaging
+  is exact. The same one-line argument re-proves Boyles' nullity-2 theorem. Otherwise, peeling
+  along the small board's chain gives the upper bound, and the small board's hardest pattern,
+  transplanted type by type (same surplus of pressed over unpressed cells in each type, which
+  needs k odd), gives the lower bound. These agree for nullity 4 and differ by 1 for 8 and 10.
 
 ## How it was checked
 - `verify.py` (standard library, a few seconds) recomputes every kernel by Gaussian elimination.
   It walks through all 2^k solutions of every stored hard puzzle, recomputes every peeling bound
   from the stored chain, re-solves the 14-cell block of the 23 x 23 bound by brute force, checks
   the table against the OEIS values, and tests the split lemma on 300 random small codes.
-- It also confirms that one tempting shortcut is false: "two identical columns add exactly 1 to
-  a covering radius" fails for the [7,4] Hamming code, a classic error-correcting code (it adds 2).
-  Nothing here relies on it.
+- A tempting shortcut is false, and nothing here relies on it: "two identical columns add exactly
+  1 to a covering radius" fails for the [7,4] Hamming code, a classic error-correcting code (+2).
 
 ## Reproduce
     python3 verify.py                                     # checks everything in data.json
@@ -88,12 +80,14 @@ a perfect player ever needs for a solvable n x n pattern: OEIS [A353071](https:/
     g++ -O3 -march=native -o ls2 ls2.cpp; ./ls2 types19.txt 540 7 12 > run19.txt
     python3 certify.py 19 run19.txt; python3 peel.py 300 19
     python3 hybrid.py 23 300 16 5; python3 make_data.py  # hybrid.py uses OR-tools for speed
+    # (repeat the ls2 + certify.py pair for each size to get every cert<n>.json; make_data.py writes src/data.json)
 
 ## Honest caveats
 - a(19) and a(23) are **not** settled: the truth may be anywhere in [164, 174] and [261, 265].
   The lower bounds come from a heuristic search. Each one is a checked example, but harder puzzles
-  may exist. The upper bounds are proofs.
+  may exist. The upper bounds are proofs. Peeling alone can never beat 174 for 19 x 19: counting
+  type sizes mod 2 shows that at most 14 of its layers can have an odd number of cells.
 - Our own tools give 37..38 for 9 x 9 and 124..125 for 16 x 16. The exact values 37 and 124
   are Boyles' and fit both ranges; we did not re-prove them. Peeling cannot close these gaps:
-  the parity of the type counts caps the number of odd layers (at 6 for these boards).
+  the same parity count caps the number of odd layers at 6 for these boards.
 - Novelty: not in the OEIS as of 25 Dec 2026, and I found no earlier publication (OEIS, arXiv, web).

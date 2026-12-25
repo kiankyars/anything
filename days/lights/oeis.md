@@ -6,7 +6,9 @@ decides to submit it (contributor shown as _Your Name_).
 ## Proposed change to the data
 
 a(19) = 197 is impossible (see the first comment), and a(19) is not yet known exactly, so the
-data would stop at a(18). The known later values move into comments.
+data would stop at a(18). The known later values move into comments. The values a(9) = 37 and
+a(16) = 124 are kept as they are, but note that the work here only proves 37 <= a(9) <= 38 and
+124 <= a(16) <= 125; they were not independently re-derived.
 
     %S A353071 1,4,9,7,15,36,49,64,37,100,65,144,169,123,225,124,199,324
 

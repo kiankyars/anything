@@ -80,5 +80,5 @@ EXTENSIONS
 * n == 2 (mod 3): proved by hand for every size (README.md, src/proofs.txt), and confirmed by complete searches up to n = 17.
 * All inequalities "a(n) >= ..." are proved by explicit constructions (src/proofs.txt).
 * The other terms come from complete searches:
-* Both search programs agree on all rings for n = 3 to 18, and on the open snakes for n = 3 to 15 and 17.
-* One search program so far: the open snakes for n = 16 and 18.
+* Both search programs agree on all rings for n = 3 to 18, and on all open snakes for n = 3 to 18 except n = 16.
+* One search program so far: the open snake for n = 16.

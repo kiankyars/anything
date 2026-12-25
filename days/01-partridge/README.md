@@ -28,8 +28,8 @@ Gluing removes walls, so the squares get more freedom. Is 8 still the smallest n
 
 1. **Rolling does not help.** On the tube, on the twisted ribbon and on the wreath, sizes 1 to n never fit for n = 2, ..., 7.
    Since a flat solution stays a solution when you glue the edges, the smallest number is exactly **8** on all four sheets.
-2. **But with 8 sizes, rolling gives brand-new solutions.** `data.json` holds one for the tube. Wherever you try to cut that
-   tube open in a straight line, you slice at least 3 squares, so it can never be unrolled into a flat solution.
+2. **But with 8 sizes, rolling gives brand-new solutions.** `data.json` holds one for the tube. Wherever you cut that tube
+   open, straight from end to end, you slice at least 3 squares. So it can never be unrolled into a flat solution.
 3. **No solution is ever symmetric**, for any n from 2 up, on the flat box, the tube or the wreath: no mirror, no turn and no
    slide leaves it looking the same. (For the flat box this is Danila P.'s result. The tube and the wreath are new.)
 
@@ -55,7 +55,7 @@ there a small computer search finds none with a half turn. A quarter turn done t
 * `src/skyline.cpp` builds a solution upwards, always filling the narrowest gap, and remembers positions it has already solved.
 * `src/corners.cpp` starts from the pinwheel around the 1x1 and always works on the corner with the fewest choices.
 * `src/ribbon.cpp` does the ribbon on its unrolled double copy. `src/brute.cpp` is a naive counter with no clever ideas at all.
-* Known values first: the flat box gives 0 for n = 2 to 7, as published. (The long count for n = 8 was not finished.)
+* Known values first: the flat box gives 0 for n = 2 to 7 and 18656 = 8 x 2332 for n = 8, exactly as published.
 * All fast programs were also tested on 16 x 16 and 18 x 18 sheets that *do* have solutions; they agree with the naive counter.
 * The pinwheel shows up in every one of 1903 solutions we listed for n = 8 (flat box and tube).
 * On glued sheets squares could sit at fractional positions. But a whole ring of squares can always be slid until its positions
@@ -84,7 +84,7 @@ g++ -O3 -march=native -DN=7 -DMODE=3 -DSTRONG=14 -DROWB=6 -o wreath7 src/corners
 ## Honest caveats
 
 * The n = 7 results are exhaustive computer searches, not proofs a person can read. For the ribbon and the wreath, n = 7 was
-  searched completely by one program only (the tube by two). A second program, `src/second.cpp`, had finished 4 of the 16
+  searched completely by one program only (the tube by two). A second program, `src/second.cpp`, had finished 11 of the 16
   parts of the ribbon search when this was written, all with 0 solutions, and had not yet started on the wreath.
 * We say "no symmetry" for the flat box, the tube and the wreath. For the ribbon we only claim that mirror symmetry is impossible.
 * The 78 x 78 picture (n = 12) on the front page is just one solution of very many. It is not a record of any kind.

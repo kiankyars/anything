@@ -5,7 +5,7 @@ OUT=sys.argv[1] if len(sys.argv)>1 else "data.json"
 PUB={0:{3:5,4:8,5:14,6:21,7:28,8:39,9:50},                                       # OEIS A357359 on 25 Dec 2026
      1:dict(zip(range(3,15),[6,8,15,20,28,40,48,58,73,88,104,126]))}             # OEIS A357358 on 25 Dec 2026
 # who confirmed which maximum ("search 1" = snake_dp.cpp, "search 2" = search2.cpp and the search in verify.py, "SAT" = snake_sat.py / count_sat.py)
-CONFIRMED={"open":{"brute force":range(3,7),"search 1":range(3,19),"search 2":[*range(3,16),17],"SAT":[4,5,6,7,8,9,11,12,14]},
+CONFIRMED={"open":{"brute force":range(3,7),"search 1":range(3,19),"search 2":[*range(3,16),17,18],"SAT":[4,5,6,7,8,9,11,12,14]},
            "closed":{"brute force":range(3,7),"search 1":range(3,19),"search 2":range(3,19),"SAT":[8,9,11]}}
 def nb(n,c): i,j=c; return [((i+1)%n,j),((i-1)%n,j),(i,(j+1)%n),(i,(j-1)%n)]
 def order(n,S):

@@ -1,10 +1,11 @@
 // Two turtle doves: one hat, n couples, one present each.
-// People are numbered 0, 1, 2, ... A hat is a list s: person a gives to person s[a]. mate[a] is a's partner, or -1 for somebody who came alone.
+// People are numbered 0, 1, 2, ... A draw is a list s: person a gives to person s[a]. mate[a] is a's partner, or -1 for somebody who came alone.
 {
 /* ---------- the data: only these lines know how data.json is laid out ---------- */
 const read = data => { const h = data.headline_numbers; return {
-  fair: new Map(data.couples.map(r => [+r.n, [BigInt(r.legal), BigInt(r.legal_mirror_rule)]])),        // number of couples -> fair hats with 2 rules, with 3 rules
-  huge: [Math.exp(2), h.limit.one_in, h.limit_mirror_rule.one_in],                                      // ever bigger parties: one fair hat in ... (e x e for rule 1 is old: OEIS A000316)
+  fair: new Map(data.couples.map(r => [+r.n, [BigInt(r.legal), BigInt(r.legal_mirror_rule)]])),        // number of couples -> fair draws with 2 rules, with 3 rules
+  mixed: data.mixed.rows.map(([n, s, two, three]) => [n, s, BigInt(two), BigInt(three)]),               // n couples and s people who come alone -> the same two numbers
+  huge: [Math.exp(2), h.limit.one_in, h.limit_mirror_rule.one_in],                                      // ever bigger parties: one fair draw in ... (e x e for rule 1 is old: OEIS A000316)
   worst: h.unluckiest_party.couples }; };
 
 /* ---------- the hat ---------- */
@@ -12,7 +13,7 @@ const read = data => { const h = data.headline_numbers; return {
 const pool = new Uint32Array(512); let left = 0;
 const pick = k => { for (;;) { if (!left) { crypto.getRandomValues(pool); left = pool.length; } const r = pool[--left]; if (r < 4294967296 - 4294967296 % k) return r % k; } };
 const shuffle = N => { const s = Array.from({ length: N }, (_, i) => i); for (let i = N - 1; i > 0; i--) { const j = pick(i + 1), t = s[i]; s[i] = s[j]; s[j] = t; } return s; };
-// everything that is wrong with a hat, as [rule, person, other person]; an empty list means: fair
+// everything that is wrong with a draw, as [rule, person, other person]; an empty list means: fair
 const faults = (s, mate, rules) => {
   const out = [];
   for (let a = 0; a < s.length; a++) {
@@ -25,7 +26,7 @@ const faults = (s, mate, rules) => {
 };
 const couples = n => Array.from({ length: 2 * n }, (_, a) => a ^ 1);
 const fact = n => { let f = 1n; for (let i = 2n; i <= n; i++) f *= i; return f; };
-// With rule 1 alone this is an old puzzle about two packs of cards (OEIS A000316): add and take away the hats with 0, 1, 2, ... wrong names.
+// With rule 1 alone this is an old puzzle about two packs of cards (OEIS A000316): add and take away the draws with 0, 1, 2, ... wrong names.
 const oneRule = n => { let r = [1n]; for (let k = 0; k < n; k++) r = [...r, 0n, 0n].map((v, i) => v + 4n * (r[i - 1] ?? 0n) + 2n * (r[i - 2] ?? 0n)); return r.reduce((t, v, k) => t + (k % 2 ? -v : v) * fact(2 * n - k), 0n); };
 
 /* ---------- stitched pictures and names ---------- */
@@ -38,13 +39,14 @@ const FONT = '"Schibsted Grotesk", system-ui, sans-serif';
 
 /* ---------- where everybody sits: 2n seats round an oval, partners side by side ---------- */
 const layout = (w, H, n) => {
-  const N = 2 * n, cap = Math.min(w / 82, H / 62), cx = w / 2, cy = H / 2; let u = cap, f, bw, bh, path, L;          // u = one stitch, f = letter size, bw x bh = dove with name
-  for (let round = 0; round < 3; round++) {
+  const N = 2 * n, cap = Math.min(w / 82, H / 62), cx = w / 2, cy = H / 2, bend = n > 6 ? .8 : 1; let u = cap, f, bw, bh, path, L;          // u = one stitch, f = letter size, bw x bh = dove with name
+  for (let round = 0; round < 6; round++) {                                                                                // the way round is measured in doves: one step is a dove's width or its height with the name
     f = clamp(u * 3.1, 12, 16); bw = 10 * u; bh = 8 * u + f * 1.15; path = []; L = 0;
-    for (let i = 0; i <= 720; i++) { const t = i * Math.PI / 360 - Math.PI / 2, x = (w / 2 - bw / 2 - 12) * Math.cos(t), y = (H / 2 - bh / 2 - 8) * Math.sin(t); if (i) L += Math.hypot(x - path[i - 1][0], y - path[i - 1][1]); path.push([x, y, L]); }
-    u = Math.min(cap, L / N / 12.5);
+    const out = v => Math.sign(v) * Math.abs(v) ** bend;                                                                   // big parties sit on a squarer oval, there is more room in the corners
+    for (let i = 0; i <= 720; i++) { const t = i * Math.PI / 360 - Math.PI / 2, x = (w / 2 - bw / 2 - 12) * out(Math.cos(t)), y = (H / 2 - bh / 2 - 8) * out(Math.sin(t)); if (i) L += Math.max(Math.abs(x - path[i - 1][0]) / Math.max(11 * u, 2.5 * f), Math.abs(y - path[i - 1][1]) / (bh + 2)); path.push([x, y, L]); }
+    if (round < 5) u = Math.min(cap, u * L / N / 1.1);
   }
-  const near = Math.min(13.5 * u, L / N) / 2 / L, seats = Array.from({ length: N }, (_, a) => { const d = (((a >> 1) / n + (a & 1 ? near : -near) + 1) % 1) * L, [x, y] = path.find(p => p[2] >= d); return { x: cx + x, y: cy + y }; });
+  const near = Math.min(1.2, L / N * .94) / 2 / L, seats = Array.from({ length: N }, (_, a) => { const d = (((a >> 1) / n + (a & 1 ? near : -near) + 1) % 1) * L, [x, y] = path.find(p => p[2] >= d); return { x: cx + x, y: cy + y }; });
   seats.forEach((q, a) => {                                                                                            // look at your partner, or at the hat; arrows leave and land on the hat side
     const m = seats[a ^ 1], beside = Math.abs(m.x - q.x) > 6 * u, r = Math.hypot(cx - q.x, cy - q.y); q.left = (beside ? m.x : cx) < q.x; q.beside = beside;
     q.ex = (cx - q.x) / r; q.ey = (cy - q.y) / r; const t = Math.min((bw / 2 + 3) / Math.abs(q.ex), (bh / 2 + 3) / Math.abs(q.ey)); q.px = q.x + q.ex * t; q.py = q.y + q.ey * t;
@@ -83,7 +85,7 @@ Toys['02'] = (root, data, kit) => {
   const say = el('p', { class: 'say', 'aria-live': 'polite', style: 'text-wrap:pretty;min-height:clamp(1.45em,calc((560px - 100vw)*99),2.9em)' }), tell = (...t) => say.replaceChildren(...t);
 
   /* ---------- counting ---------- */
-  const tally = {}; let behind = [0, 0];                                                                             // behind: hats already shuffled but not yet shown in the story
+  const tally = {}; let behind = [0, 0];                                                                             // behind: tries already made but not yet shown in the story
   const seen = () => { const [h, f] = tally[n + '/' + rules] || [0, 0]; return [h - behind[0], f - behind[1]]; }, add = (h, f) => { const v = tally[n + '/' + rules] ||= [0, 0]; v[0] += h; v[1] += f; };
   const count = () => rules === 1 ? oneRule(n) : facts.fair.get(n)[rules - 2], odds = () => { const c = count(); return c ? Number(fact(2 * n) * 100000n / c) / 100000 : Infinity; };
 
@@ -117,13 +119,13 @@ Toys['02'] = (root, data, kit) => {
     });
     // the measuring tape: the red pin is what we have seen, the gold mark is what the counting says
     const X = v => 12 + (w - 24) * clamp(Math.log(v / 3) / Math.log(50 / 3), 0, 1), y = H + 24, [hats, fair] = seen(), want = odds(), far = facts.huge[rules - 1];
-    write(g, hats ? `${fmt(fair)} of ${fmt(hats)} hats fair${fair ? ': 1 in ' + (hats / fair).toFixed(fair > 9 ? 1 : 0) : ''}` : 'How often is a hat fair?', 0, H + 9, 14, C.white, 'left');
+    write(g, hats ? `${fmt(fair)} of ${fmt(hats)} ${hats > 1 ? 'tries' : 'try'} fair${fair ? ': 1 in ' + (hats / fair).toFixed(fair > 9 ? 1 : 0) : ''}` : 'How often is a draw fair?', 0, H + 9, 14, C.white, 'left');
     g.fillStyle = C.white; g.fillRect(0, y, w, 19); g.strokeStyle = C.ink; g.lineWidth = 1; g.beginPath(); for (let v = 3; v <= 50; v++) { const x = Math.round(X(v)) + .5; g.moveTo(x, y); g.lineTo(x, y + (v % 5 ? 3 : 5)); } g.stroke();
     for (const v of [5, 10, 20, 30, 40]) write(g, v === 5 ? '1 in 5' : v, X(v), y + 16, 12, C.ink);
     g.font = `700 13px ${FONT}`; const marks = [[X(far), C.pink, 'huge party 1 in ' + far.toFixed(1)], [X(gold), C.gold, 'this party ' + (want < 1e9 ? '1 in ' + want.toFixed(1) : 'never')]].map(m => [...m, g.measureText(m[2]).width]); if (want < far - .3) marks.reverse();
     const from = Math.min(w - marks[1][3], Math.max(marks[1][0] - 5, marks[0][3] + 10)); marks.forEach(([x, colour, words, wide], i) => { g.fillStyle = colour; g.beginPath(); g.moveTo(x, y + 17); g.lineTo(x + 5, y + 26); g.lineTo(x - 5, y + 26); g.fill(); write(g, words, i ? from : Math.max(0, Math.min(x + 5, from - 10) - wide), y + 39, 13, colour, 'left'); });
     if (hats) { const x = X(needle); g.strokeStyle = g.fillStyle = C.red; g.lineWidth = 2.5; g.beginPath(); g.moveTo(x, y + 19); g.lineTo(x, y - 5); g.stroke(); g.beginPath(); g.arc(x, y - 7, 5.5, 0, 7); g.fill(); }
-  }, 'Stitched doves in a ring, two for each couple, around a red hat. A stitched arrow runs from every giver to the dove that gets the present. Below, a measuring tape shows how often a hat is fair. The left and right arrow keys go from dove to dove.');
+  }, 'Stitched doves in a ring, two for each couple, around a red hat. A stitched arrow runs from every giver to the dove that gets the present. Below, a measuring tape shows how often a draw is fair. The left and right arrow keys go from dove to dove.');
   const wake = ms => { until = Math.max(until, now() + ms); stop ||= loop(() => { const [h, f] = seen(); needle += ((f ? h / f : 50) - needle) * .25; gold += (Math.min(60, odds()) - gold) * .2; if (ring.w) ring.redraw(); if (now() > until) { stop(); stop = null; } }); };
   const show = (hat, fault = null) => { s = hat; bad = fault; chosen = -1; born = now(); place(); wake(s && !fault ? s.length * 60 + 1200 : 400); };
 
@@ -131,29 +133,30 @@ Toys['02'] = (root, data, kit) => {
   let turn = 0, draws = 0, telling = false, skip = false, hurry = null, more = 0;                                              // every new action takes a new turn, and older ones stop by themselves
   const pause = ms => skip ? null : new Promise(r => { const t = setTimeout(r, ms); hurry = () => { clearTimeout(t); r(); }; }), frame = () => new Promise(requestAnimationFrame);
   const calm = () => { turn++; telling = false; more = 0; behind = [0, 0]; shaking = false; drawIt.textContent = 'Draw'; hurry?.(); };
-  const never = () => tell(b('No hat can be fair.'), ' Each couple has to give both presents to the other one.');
+  const unluckiest = () => rules > 1 ? facts.worst : 3;                                                               // with rule 1 alone it is three couples, an old result (OEIS A000316)
+  const never = () => tell(b('No draw can be fair.'), ' Each couple has to give both presents to the other one.');
   const why = (hat, [rule, a, c]) => rule === 1 ? (a === c ? `${NAMES[a]} drew the name ${NAMES[a]}.` : `${NAMES[a]} drew ${NAMES[c]}, and they are a couple.`) : rule === 2 ? `${NAMES[a]} and ${NAMES[c]} drew each other.` : `both presents from ${NAMES[a]} and ${NAMES[c]} go to ${NAMES[hat[a]]} and ${NAMES[hat[c]]}.`;
   const draw = async () => {
     if (telling) { skip = true; hurry?.(); return; }
     calm(); const me = turn, first = [], most = draws++ ? 2 : 3, possible = count() > 0n; let hat, wrong, k = 0; telling = shaking = true; skip = false; drawIt.textContent = 'Skip';
     do { hat = shuffle(2 * n); wrong = faults(hat, couples(n), rules); k++; if (wrong.length && first.length < most) first.push([hat, wrong[pick(wrong.length)]]); } while (wrong.length && (possible || k < 3));
     add(k, possible ? 1 : 0); behind = [k, possible ? 1 : 0];
-    for (const [i, [h, fault]] of first.entries()) { if (skip) break; behind[0]--; label = 'hat ' + (i + 1); show(h, fault); tell(`Hat ${i + 1}: `, why(h, fault)); wake(1700); await pause(most > 2 ? 1500 : 1100); if (me !== turn) return; }
+    for (const [i, [h, fault]] of first.entries()) { if (skip) break; behind[0]--; label = 'try ' + (i + 1); show(h, fault); tell(`Try ${i + 1}: `, why(h, fault)); wake(1700); await pause(most > 2 ? 1500 : 1100); if (me !== turn) return; }
     if (!possible) { calm(); label = ''; show(null); return never(); }
-    show(null); for (let i = first.length + 1; i < k && !skip; i++) { behind[0]--; label = 'hat ' + i; wake(300); await pause(Math.min(70, 900 / k)); if (me !== turn) return; }
-    calm(); label = 'hat ' + fmt(k); show(hat); tell(b(k === 1 ? 'Fair at the very first hat!' : `Hat ${fmt(k)} is fair.`), k === 1 ? ` Only 1 in ${Math.round(odds())} is that lucky.` : ' Tap a dove to follow its gifts.');
+    show(null); for (let i = first.length + 1; i < k && !skip; i++) { behind[0]--; label = 'try ' + i; wake(300); await pause(Math.min(70, 900 / k)); if (me !== turn) return; }
+    calm(); label = 'try ' + fmt(k); show(hat); tell(b(k === 1 ? 'Fair at the very first try!' : `Try ${fmt(k)} is fair.`), k === 1 ? ` Only 1 in ${Math.round(odds())} is that lucky.` : ' Tap a dove to follow its gifts.');
   };
   const many = async () => {
     if (more) { more += 10000; return; }
-    calm(); const me = turn, mate = couples(n); let last = null; more = 10000; shaking = true; show(null); tell('The red pin shows what the hats say, the gold mark what counting says.');
+    calm(); const me = turn, mate = couples(n); let last = null; more = 10000; shaking = true; show(null); tell('The red pin shows what the tries say, the gold mark what counting says.');
     while (more > 0) { const k = reduced ? more : Math.min(more, Math.max(80, more / 40 | 0)); let fair = 0; for (let i = 0; i < k; i++) { const h = shuffle(2 * n); if (!faults(h, mate, rules).length) { fair++; last = h; } }
       add(k, fair); more -= k; label = fmt(seen()[0]); wake(200); await frame(); if (me !== turn) return; }
     calm(); label = ''; show(last); if (!last) return never(); const [h, f] = seen(), off = Math.abs(h / f / odds() - 1);
-    tell(b(off < .01 ? 'Right on the mark. ' : off < .03 ? 'Very close. ' : 'Not far off. '), `${fmt(h)} hats say 1 in ${(h / f).toFixed(1)}, counting says 1 in ${odds().toFixed(1)}.`, off < .01 ? '' : ' More hats?');
+    tell(b(off < .01 ? 'Right on the mark. ' : off < .03 ? 'Very close. ' : 'Not far off. '), `Counting says 1 in ${odds().toFixed(1)}. `, n === unluckiest() ? 'No number of couples has worse luck.' : 'Which number of couples has the worst luck?');
   };
   const fresh = hello => {
     calm(); label = ''; let h = null; if (count()) do h = shuffle(2 * n); while (faults(h, couples(n), rules).length); show(h);
-    if (hello) tell('Five couples drew names for presents. This hat was fair. Is the next one?'); else if (!h) never(); else tell(`Of ${fmt(fact(2 * n))} possible hats `, b(fmt(count())), ' are fair.', n === facts.worst && rules > 1 ? ' The unluckiest party that can work at all.' : '');
+    if (hello) tell('Five couples drew names for presents. This draw was fair. Will the next one be?'); else if (!h) never(); else tell(`Of ${fmt(fact(2 * n))} possible draws `, b(fmt(count())), ' are fair.', n === unluckiest() ? ' The unluckiest number of couples there is.' : '');
   };
   const choose = a => { chosen = a; born = -1e9; if (a >= 0) { hop = { k: a >> 1, t: now() }; wake(900); tell(b(NAMES[a]), ' gives to ', b(NAMES[s[a]]), ` and gets a present from ${NAMES[s.indexOf(a)]}.`); } else tell('Tap a dove to follow its gifts.'); ring.redraw(); };
   ring.el.addEventListener('click', e => {
@@ -175,9 +178,9 @@ Toys['02'] = (root, data, kit) => {
     const people = [...pairs, ...lines.filter(l => l.length === 1).flat()], mate = people.map((_, a) => a < pairs.length ? a ^ 1 : -1);
     const twice = people.find((t, i) => people.some((o, j) => j > i && o.toLowerCase() === t.toLowerCase())); if (twice) return tell(`There are two called ${twice}. Add a letter, so that everyone knows who is meant.`);
     if (people.length < 3) return tell('At least three people, please, or there is nothing to guess.');
-    // shuffle until fair, as in the game; even the unluckiest party finds 1 fair hat in 34, so 5,000 misses in a row mean that there is none
+    // shuffle until fair, as in the game; even the unluckiest party finds 1 fair draw in 34, so 5,000 misses in a row mean that there is none
     const find = r => { for (let k = 1; k <= 5000; k++) { const hat = shuffle(people.length); if (!faults(hat, mate, r).length) return { hat, k }; } }, luck = find(rules), fewer = luck ? 0 : [2, 1].find(r => r < rules && find(r));
-    if (!luck) return tell(b('No hat can be fair'), ` for this party with ${rules} rule${rules > 1 ? 's' : ''}. Add somebody${fewer ? ` or choose ${fewer} rule${fewer > 1 ? 's' : ''}` : ''}.`);
+    if (!luck) return tell(b('No draw can be fair'), ` for this party with ${rules} rule${rules > 1 ? 's' : ''}. Add somebody${fewer ? ` or choose ${fewer} rule${fewer > 1 ? 's' : ''}` : ''}.`);
     party = { people, mate, ...luck, looks: people.map(() => 0) }; go('mix');
   };
   const dove = (a, w) => { const right = +(party.mate[a] === a - 1); return icon(birds[right][right], w); };
@@ -186,23 +189,23 @@ Toys['02'] = (root, data, kit) => {
     const { people, looks, k } = party, done = looks.every(Boolean);
     desk.replaceChildren(...people.map((t, a) => el('button', { type: 'button', class: 'alt', style: 'display:flex;gap:8px;align-items:center;text-align:left;min-height:62px;padding:8px', onclick: () => go('ask', a) }, dove(a, 30),
       el('span', { style: 'overflow-wrap:anywhere' }, t, el('span', { style: `display:block;font-size:15px;font-weight:400;color:${looks[a] ? C.gold : C.dim}` }, !looks[a] ? 'not yet' : looks[a] === 1 ? 'has looked' : `looked ${looks[a]} times`)))));
-    tell(...(done ? [b('Everyone has looked.'), ' Happy wrapping!'] : looks.some(Boolean) ? ['Pass the phone on. The next one taps their own name.'] : [b(`Hat ${k} was fair.`), ' Pass the phone around. Everyone taps their own name, alone.']));
+    tell(...(done ? [b('Everyone has looked.'), ' Happy wrapping!'] : looks.some(Boolean) ? ['Pass the phone on. The next one taps their own name.'] : [b(`Try ${k} was fair.`), ' Pass the phone around. Everyone taps their own name, alone.']));
   };
   const card = el('div', { style: 'display:grid;gap:12px;justify-items:center;text-align:center;padding:26px 14px;background:' + C.deep });
   const bar = el('div', { class: 'btns' }), small = el('p', { class: 'dim' }), slim = x => { x.style.paddingInline = '12px'; return x; };
   const drawIt = slim(button('Draw', draw, 'gold')); drawIt.style.minWidth = '66px';
   const size = stepper('Couples', [2, 3, 4, 5, 6, 7, 8, 9, 10], 3, v => { n = v; mode === 'play' ? fresh() : (calm(), drawForm()); });
   const LAW = ['Nobody draws themselves or their partner.', 'No two people draw each other.', 'No couple gives both gifts to one couple.'], law = el('p', { class: 'dim' });
-  const drawLaw = () => law.replaceChildren(...LAW.map((t, i) => el('span', { style: `display:block;opacity:${i < rules ? 1 : .6}` }, `${i + 1}. ${t}`)));
+  const drawLaw = () => law.replaceChildren(...LAW.map((t, i) => el('span', { style: `display:block;color:${i < rules ? C.white : C.dim}` }, `${i + 1}. ${t}`)));
   const ruleBtns = choice(['1 rule', '2 rules', '3 rules'], 1, i => { rules = i + 1; drawLaw(); if (mode === 'play') fresh(); else calm(); }); ruleBtns.querySelectorAll('button').forEach(slim); ruleBtns.prepend(el('span', {}, 'Fair with'));
   let mode = 'play', sure = false;
   const go = (to, a) => {
     calm(); mode = to; sure = false; ring.el.hidden = to !== 'play'; form.hidden = to !== 'names'; desk.hidden = to !== 'pass'; card.hidden = !['mix', 'ask', 'tell'].includes(to); size.hidden = ruleBtns.hidden = law.hidden = to !== 'play' && to !== 'names'; small.hidden = to !== 'names' && to !== 'pass';
     const back = () => button('Back to the doves', () => { go('play'); fresh(); }, 'alt'); small.textContent = to === 'names' ? 'Leave one side empty for somebody who comes alone. The names never leave this device.' : 'Nothing is stored or sent. If this page is closed or reloaded, the draw is gone.';
-    if (to === 'play') bar.replaceChildren(drawIt, slim(button('10,000 hats', many)), slim(button(party ? 'Your party' : 'Use it for real', () => go(party ? 'pass' : 'names'), 'alt')));
+    if (to === 'play') bar.replaceChildren(drawIt, slim(button('10,000 tries', many)), slim(button(party ? 'Your party' : 'Use it for real', () => go(party ? 'pass' : 'names'), 'alt')));
     if (to === 'names') { drawForm(); tell('Who is coming? Couples share a line.'); bar.replaceChildren(button('Into the hat', intoHat, 'gold'), back()); }
-    if (to === 'mix') { const me = turn; tell('Names in, shake, look, and again until the hat is fair.'); card.replaceChildren(move(icon(santa, 150), ['rotate(0)', 'rotate(-14deg)', 'rotate(14deg)', 'rotate(0)'], 260, 5)); bar.replaceChildren(); setTimeout(() => { if (me === turn) go('pass'); }, reduced ? 300 : 1300); }
-    if (to === 'pass') { drawDesk(); const again = button('Start again', () => { if (!sure && party.looks.some(Boolean)) { sure = true; again.textContent = 'Yes, start again'; tell('Somebody has looked already. With a new hat everyone has to look again. Sure?'); return; } party = null; go('names'); }, 'alt'); bar.replaceChildren(again, back()); }
+    if (to === 'mix') { const me = turn; tell('Names in, shake, look, and again until the draw is fair.'); card.replaceChildren(move(icon(santa, 150), ['rotate(0)', 'rotate(-14deg)', 'rotate(14deg)', 'rotate(0)'], 260, 5)); bar.replaceChildren(); setTimeout(() => { if (me === turn) go('pass'); }, reduced ? 300 : 1300); }
+    if (to === 'pass') { drawDesk(); const again = button('Start again', () => { if (!sure && party.looks.some(Boolean)) { sure = true; again.textContent = 'Yes, start again'; tell('Somebody has looked already. With a new draw everyone has to look again. Sure?'); return; } party = null; go('names'); }, 'alt'); bar.replaceChildren(again, back()); }
     if (to === 'ask') { const t = party.people[a]; tell(party.looks[a] ? `${t} has looked before. Is this really ${t}?` : `Only ${t} should see the screen now.`); const me = button(`I am ${t}. Show me`, () => go('tell', a), 'gold'); me.style.textWrap = 'balance'; card.replaceChildren(dove(a, 130), me); bar.replaceChildren(button('That is not me', () => go('pass'), 'alt')); me.focus({ preventScroll: true }); }
     if (to === 'tell') { party.looks[a]++; const r = party.hat[a], m = party.mate[r]; tell(`${party.people[a]}, keep it a secret.`); card.replaceChildren(move(dove(r, 130), ['translateY(0)', 'translateY(-16px)', 'translateY(0)'], 380, 2), el('p', {}, 'You give a present to'), el('p', { style: `font-weight:800;font-size:34px;line-height:1.1;color:${C.gold};overflow-wrap:anywhere` }, party.people[r]), el('p', {}, m >= 0 ? `who comes with ${party.people[m]}` : 'who comes alone'), button('Hide it', () => go('pass'), 'gold')); bar.replaceChildren(); }
   };

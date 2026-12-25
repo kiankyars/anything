@@ -75,8 +75,8 @@ Every published value came out again, except the 73. Brute force over all snakes
 search programs were written separately (the second first in Python, then in C++). They add one row at a time. A SAT solver, which
 uses none of the ideas above, counted the longest open snakes again for n = 4 to 9, 11, 12 and 14, and found no 11 × 11 ring of 78.
 
-* Both search programs agree on all rings for n = 3 to 18, and on the open snakes for n = 3 to 15 and 17.
-* One search program so far: the open snakes for n = 16 and 18.
+* Both search programs agree on all rings for n = 3 to 18, and on all open snakes for n = 3 to 18 except n = 16.
+* One search program so far: the open snake for n = 16.
 
 `python3 verify.py` (standard library, about 20 seconds of computing) re-checks every stored snake and recipe, and re-proves and
 re-counts most of the table up to n = 14 with its own search. The big searches: `g++ -O3 -march=native -o snake_dp src/snake_dp.cpp`,
