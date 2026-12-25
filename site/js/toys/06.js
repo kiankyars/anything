@@ -1,216 +1,279 @@
 // Six geese a-laying: a snowflake is one feather made of hexagons, turned six times around a middle hexagon.
 {
 /* ---- the only place that knows how data.json is laid out ---- */
-const read = data => ({ all: n => data.table[n]?.snowflakes, perfect: n => data.table[n]?.perfect, top: data.table.length - 1, printed: data.published_until_n,
-  flakes: data.examples.map(e => ({ n: e.n, perfect: e.perfect, list: e.rings.flatMap((mask, k) => [...Array(k + 1).keys()].filter(i => mask >> i & 1).map(i => k * (k + 1) / 2 + i + 1)) })) });
+const read = data => ({
+  all: n => data.table[n]?.snowflakes, perfect: n => data.table[n]?.perfect, top: data.table.length - 1, printed: data.published_until_n,
+  flakes: (data.examples ?? []).map(e => ({ n: e.n, perfect: e.perfect, list: e.rings.flatMap((mask, k) => [...Array(k + 1).keys()].filter(i => mask >> i & 1).map(i => k * (k + 1) / 2 + i + 1)) })),
+});
 // The counts for 1, 7, 13 ... 55 hexagons were in print before (OEIS A253927; Cyvin, Brunvoll and Cyvin 1989 and 1992).
 const PRINTED = [1, 1, 2, 4, 11, 37, 136, 540, 2229, 9505];
 
 /* ---- hexagons (q, r); a sixth of a turn takes (q, r) to (-r, q + r) ---- */
-const DIR = [[1, 0], [0, 1], [-1, 1], [-1, 0], [0, -1], [1, -1]], RINGS = 30;
+const DIR = [[1, 0], [0, 1], [-1, 1], [-1, 0], [0, -1], [1, -1]], RINGS = 40;
 // Six hexagons that trade places when the flake turns are one "six" and share one number: 0 is the middle, ring k holds k sixes.
 const six = (q, r) => { const k = Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r)); if (!k) return 0; while (r < 0 || r >= k || q + r !== k) [q, r] = [-r, q + r]; return k * (k - 1) / 2 + r + 1; };
-const AT = [[0, 0]], RING = [0], MIRROR = [0];
+const AT = [[0, 0]], RING = [0], MIRROR = [0];                                     // one hexagon of each six, its ring, and the six seen in a mirror
 for (let k = 1; k <= RINGS; k++) for (let i = 0; i < k; i++) { const c = AT.length; AT.push([k - i, i]); RING.push(k); MIRROR.push(i ? c + k - 2 * i : c); }
-const NEXT = new Int16Array(AT.length * 6); AT.forEach(([q, r], c) => DIR.forEach(([a, b], d) => { const o = six(q + a, r + b); NEXT[6 * c + d] = o < AT.length ? o : -1; }));
-const copies = (c, fn) => { let [q, r] = AT[c]; for (let k = 0; k < 6; k++) { fn(q, r); [q, r] = [-r, q + r]; } };
+const NEXT = new Int16Array(AT.length * 6);                                        // the six neighbours, in a circle; -1 = beyond the last ring
+AT.forEach(([q, r], c) => DIR.forEach(([a, b], d) => { const o = six(q + a, r + b); NEXT[6 * c + d] = o < AT.length ? o : -1; }));
+const around = (c, fn) => { for (let d = 0; d < 6; d++) fn(NEXT[6 * c + d]); }, copies = (c, fn) => { let [q, r] = AT[c]; for (let k = 0; k < 6; k++) { fn(q, r); [q, r] = [-r, q + r]; } };
 
-// what an eye sees: which sixes hang together with the middle (and how far along), which float free, which empty ones are shut in
+// What an eye sees: which sixes hang together with the middle (and how far along), which float free, which empty ones are shut in.
 const look = on => {
-  const level = new Map([[0, 0]]), rim = new Set(), holes = []; let far = 0;
-  for (const [c, v] of level) for (let d = 0; d < 6; d++) { const o = NEXT[6 * c + d]; if (on.has(o) && !level.has(o)) level.set(o, v + 1); }
-  for (const c of on.keys()) far = Math.max(far, RING[c]);
-  const edge = far * (far + 1) / 2 + 1, air = new Set([edge]);                 // the ring just outside is all air; let the air flow in
-  for (const c of air) for (let d = 0; d < 6; d++) { const o = NEXT[6 * c + d]; if (o > 0 && o <= edge + far && !on.has(o)) air.add(o); }
+  const keys = [...on.keys()], far = Math.max(0, ...keys.map(c => RING[c])), edge = far * (far + 1) / 2 + 1, level = new Map([[0, 0]]), air = new Set([edge]), rim = new Set(), holes = [];
+  for (const [c, v] of level) around(c, o => { if (on.has(o) && !level.has(o)) level.set(o, v + 1); });
+  for (const c of air) around(c, o => { if (o > 0 && o <= edge + far && !on.has(o)) air.add(o); });       // the ring just outside is all air; let the air flow in
   for (let c = 1; c < edge; c++) if (!on.has(c) && !air.has(c)) holes.push(c);
-  for (const c of [0, ...on.keys()]) for (let d = 0; d < 6; d++) { const o = NEXT[6 * c + d]; if (o > 0 && !on.has(o)) rim.add(o); }
-  return { level, far, holes, rim: [...rim], loose: [...on.keys()].filter(c => !level.has(c)), perfect: [...on.keys()].every(c => on.has(MIRROR[c])) };
+  for (const c of [0, ...keys]) around(c, o => { if (o > 0 && !on.has(o)) rim.add(o); });
+  return { far, level, holes, rim: [...rim], loose: keys.filter(c => !level.has(c)), perfect: keys.every(c => on.has(MIRROR[c])) };
 };
-const name = list => [list, list.map(c => MIRROR[c])].map(l => [...l].sort((a, b) => a - b).join()).sort()[0];      // the same for a flake and its mirror image
-// how many separate runs of felt lie around a hexagon: exactly one means that it can come or go without cutting the flake or closing a ring
+// a name that is the same for a flake and its mirror image
+const name = list => [list, list.map(c => MIRROR[c])].map(l => [...l].sort((a, b) => a - b).join()).sort()[0];
+// How many separate runs of felt lie around a hexagon? One run: it can come or go without cutting the flake or closing a ring.
 const runs = (on, c) => { let k = 0, p = on[NEXT[6 * c + 5]]; for (let d = 0; d < 6; d++) { const o = on[NEXT[6 * c + d]]; if (o && !p) k++; p = o; } return k; };
 
 // A fair way to a random snowflake: point at any six and switch it on or off, if the flake stays in one piece without holes.
 // Every switch can be undone just as easily, so in the long run all flakes of one size come up equally often. We stop after some
-// thousand switches, so it is very nearly fair, not perfectly.
+// thousand switches, so this is very nearly fair, not perfectly.
 const plucker = rand => {
   const on = new Uint8Array(AT.length); let size = 0, was;
   return (n, mirror) => {
     if (was !== mirror || size > n || !size) { on.fill(0); on[0] = on[1] = size = 1; was = mirror; }
-    const sixes = n * (n + 1) / 2; let list;
+    const sixes = n * (n + 1) / 2; let list, turns = 1000 + 50 * n * n;
     do {
-      for (let i = 0; i < 1000 + 100 * n * n; i++) {
+      for (; turns > 0; turns--) {
         const c = 2 + Math.floor(rand() * (sixes - 1)), m = mirror ? MIRROR[c] : c, g = (on[c] ? -1 : 1) * (m === c ? 1 : 2);
         if (size + g > n || runs(on, c) !== 1) continue;
         on[c] ^= 1; if (m !== c) { if (runs(on, m) !== 1) { on[c] ^= 1; continue; } on[m] ^= 1; } size += g;
       }
-      list = [...on.keys()].filter(c => c && on[c]);
-    } while (size !== n || rand() < .5 && !list.every(c => on[MIRROR[c]]));     // two mirror images count as one flake, so together they get one chance
+      list = [...on.keys()].filter(c => c && on[c]); turns = 400 + 12 * n * n;      // wrong size or an unlucky coin: stir a little more
+    } while (size !== n || rand() < .5 && !list.every(c => on[MIRROR[c]]));        // two mirror images count as one flake, so together they get one chance
     return list;
   };
 };
 
 // Every way to build outward from the first six, each exactly once (Redelmeier's method), with a running count of the holes.
-// mirror = true: only mirror-perfect ones. Returns how many without holes there are of each size; pauses now and then.
+// mirror = true: only the mirror-perfect ones. Returns how many without holes there are of each size; pauses now and then.
 const census = function* (N, mirror) {
   const on = new Uint8Array(AT.length), met = on.slice(), list = new Int16Array(12 * N + 24), at = new Int16Array(N + 2), top = at.slice(), count = Array(N + 1).fill(0);
   let len = 1, deep = 0, i = 0, size = 0, holes = 0, steps = 0; on[0] = met[0] = met[1] = list[0] = count[0] = 1;
   const add = c => { holes += runs(on, c) - 1; on[c] = 1; }, drop = c => { on[c] = 0; holes -= runs(on, c) - 1; };
+  const meet = c => { for (let e = 6 * c; e < 6 * c + 6; e++) { const o = mirror ? Math.min(NEXT[e], MIRROR[NEXT[e]]) : NEXT[e]; if (!met[o]) { met[o] = 1; list[len++] = o; } } };
   for (;;) {
     if (i < len) {
       const c = list[i], m = mirror ? MIRROR[c] : c, g = m === c ? 1 : 2; if (size + g > N) { i++; continue; }
       add(c); if (m !== c) add(m); size += g; if (!holes) count[size]++;
-      if (size < N) { at[deep] = i++; top[deep++] = len; for (let e = 0; e < 6 * g; e++) { let o = NEXT[e < 6 ? 6 * c + e : 6 * m + e - 6]; if (mirror) o = Math.min(o, MIRROR[o]); if (!met[o]) { met[o] = 1; list[len++] = o; } } if (!(++steps & 8191)) yield; continue; }
+      if (size < N) { at[deep] = i++; top[deep++] = len; meet(c); if (m !== c) meet(m); if (!(++steps & 8191)) yield; continue; }
     } else { if (!deep) return count; i = at[--deep]; while (len > top[deep]) met[list[--len]] = 0; }
     const c = list[i++], m = mirror ? MIRROR[c] : c; if (m !== c) { drop(m); size--; } drop(c); size--;
   }
 };
 
 /* ---- the plaything ---- */
-const TAU = 2 * Math.PI, X = q => 1.5 * q, Y = (q, r) => Math.sqrt(3) * (r + q / 2);
-const hexagon = (g, x, y, s) => { for (let a = 0; a < 6; a++) g[a ? 'lineTo' : 'moveTo'](x + s * Math.cos(a * TAU / 6), y + s * Math.sin(a * TAU / 6)); g.closePath(); };
+const TAU = 2 * Math.PI, X = q => 1.5 * q, Y = (q, r) => Math.sqrt(3) * (r + q / 2), CORNER = [0, 1, 2, 3, 4, 5, 6].map(k => [Math.cos(k * TAU / 6), Math.sin(k * TAU / 6)]);
+const hexagon = (g, x, y, s) => { CORNER.forEach(([a, b], k) => { if (k < 6) g[k ? 'lineTo' : 'moveTo'](x + s * a, y + s * b); }); g.closePath(); };
 const clamp = t => Math.max(0, Math.min(1, t)), mix = (a, b, t) => a + (b - a) * t, soft = t => t * t * (3 - 2 * t), land = t => 1 + 2.1 * (t - 1) ** 3 + 1.1 * (t - 1) ** 2;
-const FAN = [3, -2, 2, -1, 1, 0], FALL = 1.2, OPEN = .75, found = {};          // found[n]: name -> little picture; kept while the page is open
+const FAN = [3, -2, 2, -1, 1, 0], FALL = 1.2, OPEN = .75, SHELF = 11;              // the six copies in drawing order; seconds; places on the shelf
+const found = {};                                                                  // found[size]: name -> { list, img }; kept while the page is open
 
 Toys['06'] = (root, data, kit) => {
   const { C, el, button, btns, stepper, canvas, loop, fmt, reduced } = kit, T = Stitch.THREAD, info = read(data), rand = Math.random, random = plucker(rand), dpr = Math.min(3, devicePixelRatio || 1);
-  const most = Math.min(28, info.top), sizes = Array.from({ length: most }, (_, i) => i + 1);
-  let on = new Map(), see, want = 7, mirror = false, now = 0, seen = true, R = 5, view = 1, fall = null, plucks = 0, touched = false, snow = [], crumbs = [], tiles = {}, quilt = {}, gander = {}, spin = -9, news = -9, here = '', hop = Array(6).fill(-9), tall = 0, wide = 0;
+  const sizes = Array.from({ length: Math.min(28, info.top) }, (_, i) => i + 1);
+  let on = new Map(), see, want = 7, mirror = false;                               // the flake: six -> { at: its hexagon on the feather, t: when it opens }
+  let now = 0, seen = true, touched = false, fall = null, spin = -9, news = -9, busy = 0, here = '', plucks = 0, hop = Array(6).fill(-9), snow = [], crumbs = [];
+  let R = 5, view = 1, rim, light, tiles = {}, gander = {}, quilt, still, rest = false, tall = 0, wide = 0;
 
   /* small pictures, drawn once */
-  const paper = (w, h, fn) => { const c = document.createElement('canvas'); c.width = Math.ceil(w); c.height = Math.ceil(h); fn(c.getContext('2d')); return c; };
-  const felt = (hex, S) => paper(2.1 * S, 2.1 * S, g => { const r = kit.rng(7); g.translate(1.05 * S, 1.05 * S); g.beginPath(); hexagon(g, 0, 0, S * .985); g.fillStyle = Stitch.shade(hex, .8); g.fill();
+  const paper = (w, h, fn, c = document.createElement('canvas')) => { c.width = Math.ceil(w); c.height = Math.ceil(h); fn(c.getContext('2d')); return c; };
+  const felt = (hex, S) => paper(2.1 * S, 2.1 * S, g => {
+    const r = kit.rng(7); g.translate(1.05 * S, 1.05 * S); g.beginPath(); hexagon(g, 0, 0, S * .985); g.fillStyle = Stitch.shade(hex, .8); g.fill();
     g.beginPath(); hexagon(g, 0, 0, S * .92); g.fillStyle = hex; g.fill(); g.clip(); g.lineWidth = Math.max(.6, S * .025);
-    for (let i = 0; i < 70; i++) { const a = r() * TAU, d = Math.sqrt(r()) * S, b = a + r() * 3, x = d * Math.cos(a), y = d * Math.sin(a); g.strokeStyle = Stitch.shade(hex, i % 2 ? .93 : 1.05); g.beginPath(); g.moveTo(x, y); g.lineTo(x + S * .16 * Math.cos(b), y + S * .16 * Math.sin(b)); g.stroke(); } });
-  const mini = (list, side = 48) => { let far = 1; for (const c of list) copies(c, (q, r) => { far = Math.max(far, Math.hypot(X(q), Y(q, r))); }); const D = side * dpr, s = D / 2 / (far + 1);
-    return paper(D, D, g => { g.translate(D / 2, D / 2); g.fillStyle = C.white; g.beginPath(); for (const c of list) copies(c, (q, r) => hexagon(g, s * X(q), s * Y(q, r), s * .93)); g.fill(); g.fillStyle = C.gold; g.beginPath(); hexagon(g, 0, 0, s * .93); g.fill(); }); };
+    for (let i = 0; i < 70; i++) { const a = r() * TAU, d = Math.sqrt(r()) * S, b = a + r() * 3, x = d * Math.cos(a), y = d * Math.sin(a);      // short fibres
+      g.strokeStyle = Stitch.shade(hex, i % 2 ? .93 : 1.05); g.beginPath(); g.moveTo(x, y); g.lineTo(x + S * .16 * Math.cos(b), y + S * .16 * Math.sin(b)); g.stroke(); }
+  });
+  const reach = list => Math.max(1, ...list.map(c => Math.hypot(X(AT[c][0]), Y(...AT[c]))));
+  const mini = (list, D = 48 * dpr) => paper(D, D, g => {
+    const s = D / 2 / (reach(list) + 1); g.translate(D / 2, D / 2); g.fillStyle = C.white; g.beginPath(); for (const c of list) copies(c, (q, r) => hexagon(g, s * X(q), s * Y(q, r), s * .93)); g.fill();
+    g.fillStyle = C.gold; g.beginPath(); hexagon(g, 0, 0, s * .93); g.fill();
+  });
 
   /* where things are */
   const place = (w, h) => { const strip = Math.min(48, w * .105), H = h - strip - 8; return { strip, cx: w / 2, cy: H / 2 + 4, unit: r => Math.min(H / (Math.sqrt(3) * (2 * r + 1)), w / (3 * r + 2)) }; };
-  const goose = (i, w) => { const u = Math.round(Math.min(9, w * .0195) * dpr) / dpr, k = i < 3 ? i : 5 - i, x = 5 + u * (k === 1 ? 10 : 3), y = 5 + u * (k === 2 ? 10.4 : 3); return [i < 3 ? x : w - x, y, u]; };      // three in each upper corner
-  const drift = (w, h) => { const { cx, cy } = place(w, h), [x, y] = goose(fall.goose, w), p = clamp((now - fall.t) / FALL), e = soft(p), sway = p * TAU * 1.5; return { p, x: (x - cx) * (1 - e) + Math.sin(sway) * (1 - p) * w * .12, y: (y - cy) * (1 - p), a: Math.cos(sway) * .7 * (1 - p), z: mix(.3, 1, e) }; };
+  const goose = (i, w) => {                                                        // three in each upper corner; u = one stitch
+    const u = Math.round(Math.min(9, w * .0195) * dpr) / dpr, k = i < 3 ? i : 5 - i, x = 5 + u * (k === 1 ? 10 : 3), y = 5 + u * (k === 2 ? 10.4 : 3); return [i < 3 ? x : w - x, y, u]; };
+  const drift = (w, h) => {                                                        // the falling feather, swaying less and less
+    const { cx, cy } = place(w, h), [x, y] = goose(fall.goose, w), p = clamp((now - fall.t) / FALL), e = soft(p), sway = p * TAU * 1.5;
+    return { x: (x - cx) * (1 - e) + Math.sin(sway) * (1 - p) * w * .12, y: (y - cy) * (1 - p), a: Math.cos(sway) * .7 * (1 - p), z: mix(.3, 1, e) }; };
+
+  /* around the origin, under the snow: lighter places where the flake can grow, and the mirror lines; s = side of a hexagon */
+  const patch = (list, size = .93) => { const p = new Path2D(); for (const c of list) copies(c, (q, r) => hexagon(p, X(q), Y(q, r), size)); return p; };
+  const ground = (g, s) => {
+    g.save(); g.scale(s, s); if (!fall) { g.fillStyle = C.light; g.fill(light); }
+    if (!fall && !touched && !reduced) { g.globalAlpha = Math.sin(Math.PI * clamp(now % 2 / 1.2)); g.fillStyle = T.L; g.fill(patch([rim[Math.floor(now / 2) * 5 % rim.length]])); }      // before the first tap, six of them wave
+    g.restore(); if (!mirror) return; g.save(); g.strokeStyle = C.gold; g.globalAlpha = .8; g.lineWidth = 1.5; g.setLineDash([5, 5]); g.beginPath();
+    for (let k = 0; k < 6; k++) { const a = k * TAU / 12, l = s * (k % 2 ? 1.73 : 1.5) * (R + .4), x = l * Math.cos(a), y = l * Math.sin(a); g.moveTo(-x, -y); g.lineTo(x, y); } g.stroke(); g.restore();
+  };
+  /* over the snow: the flake; d = where the feather is while it falls */
+  const paint = (g, s, d) => {
+    // first all felt, then all thread; while the flake opens, the copies fan out from the one feather
+    const turn = reduced ? 0 : TAU / 6 * (land(clamp((now - spin) / .8)) - 1), age = f => reduced ? 1 : clamp((now - f.t) / OPEN);
+    const sew = fn => { for (const k of d ? [0] : FAN) for (const [c, f] of on) { g.save(); if (d) { g.translate(d.x, d.y); g.rotate(d.a); g.scale(d.z, d.z); } g.rotate(turn + k * land(age(f)) * TAU / 6); g.scale(s, s); fn(f, see.level.get(c)); g.restore(); } };
+    if (mirror && !d) { g.save(); g.rotate(turn); g.scale(s, s); g.fillStyle = C.deep; g.fill(patch([...on.keys()].filter(c => see.level.has(c) && age(on.get(c)) === 1), 1.01)); g.restore(); }      // no mirror line shows through the seams
+    sew((f, v) => { if (v === undefined) { g.globalAlpha = .5; g.translate(0, reduced ? 0 : .09 * Math.sin(now * 3)); } g.drawImage(v % 2 ? tiles.white : tiles.ice, X(f.at[0]) - 1.05, Y(...f.at) - 1.05, 2.1, 2.1); });
+    g.save(); g.rotate(turn); g.drawImage(tiles.gold, -1.05 * s, -1.05 * s, 2.1 * s, 2.1 * s); g.restore(); g.lineCap = 'round';
+    sew(f => { g.strokeStyle = C.blue; g.lineWidth = .08; g.stroke(f.hem); g.strokeStyle = T.B; g.lineWidth = .14; g.stroke(f.vein); if (!d) { g.globalAlpha = reduced ? 1 : clamp((now - f.t - OPEN * .8) / .3); g.stroke(f.tie); } });
+    if (d || !see.holes.length) return;
+    const e = s * .32; g.strokeStyle = C.orange; g.lineWidth = Math.max(2, s * .17); g.beginPath();      // a cross in every hole
+    for (const c of see.holes) copies(c, (q, r) => { const x = s * X(q), y = s * Y(q, r); g.moveTo(x - e, y - e); g.lineTo(x + e, y + e); g.moveTo(x + e, y - e); g.lineTo(x - e, y + e); }); g.stroke();
+  };
 
   const pic = canvas(w => Math.min(w, 520), (g, w, h) => {
-    const { strip, cx, cy, unit } = place(w, h), s = unit(R) * view, age = f => reduced ? 1 : clamp((now - f.t) / OPEN), key = `${w} ${h} ${s} ${R}`;
-    if (tiles.key !== key) { const S = s * dpr; tiles = { key, white: felt(T.W, S), ice: felt(T.I, S), gold: felt(T.Y, S) };
-      quilt = paper(w * dpr, h * dpr, g => { g.scale(dpr, dpr); g.fillStyle = C.deep; g.fillRect(0, 0, w, h); g.translate(cx, cy); g.fillStyle = C.felt; g.beginPath(); for (let q = -R; q <= R; q++) for (let r = Math.max(-R, -R - q); r <= Math.min(R, R - q); r++) hexagon(g, s * X(q), s * Y(q, r), s * .93); g.fill(); }); }
-    g.drawImage(quilt, 0, 0, w, h);
-    const patches = (list, colour, size = .93) => { g.fillStyle = colour; g.beginPath(); for (const c of list) copies(c, (q, r) => hexagon(g, s * X(q), s * Y(q, r), s * size)); g.fill(); };
-    // earlier flakes fall as snow
-    for (const f of snow) { const p = f.from ? soft(clamp((now - f.t) / 1.1)) : 1, z = f.from ? mix(f.from.z, f.z, p) : f.z; g.save(); g.globalAlpha = mix(1, .34, p); g.translate(f.from ? mix(f.from.x, f.x * w, p) : f.x * w, f.from ? mix(f.from.y, f.y * h, p) : f.y * h); g.rotate(f.a); g.drawImage(p < 1 && f.big || f.img, -z / 2, -z / 2, z, z); g.restore(); }
-    g.save(); g.translate(cx, cy);
-    // lighter places: here it can grow. Before the first tap one six at a time gives a little wave.
-    const rim = see.rim.filter(c => RING[c] <= R);
-    if (!fall) { patches(rim, C.light); if (!touched && !reduced && rim.length) { const c = rim[Math.floor(now / 2) * 5 % rim.length]; g.globalAlpha = Math.sin(Math.PI * clamp(now % 2 / 1.2)); patches([c], T.L); g.globalAlpha = 1; } }
-    if (mirror) { g.strokeStyle = C.gold; g.globalAlpha = .8; g.lineWidth = 1.5; g.setLineDash([5, 5]); g.beginPath(); for (let k = 0; k < 6; k++) { const a = k * TAU / 12, l = s * (k % 2 ? 1.73 : 1.5) * (R + .4); g.moveTo(-l * Math.cos(a), -l * Math.sin(a)); g.lineTo(l * Math.cos(a), l * Math.sin(a)); } g.stroke(); g.setLineDash([]); g.globalAlpha = 1; }
-    // the flake, first all felt, then all thread; while it opens, the copies fan out from the one feather
-    const d = fall && drift(w, h), turn = reduced ? 0 : TAU / 6 * (land(clamp((now - spin) / .8)) - 1);
-    const sew = fn => { for (const k of d ? [0] : FAN) for (const [c, f] of on) { g.save(); if (d) { g.translate(d.x, d.y); g.rotate(d.a); g.scale(d.z, d.z); } g.rotate(turn + (d ? 0 : k * land(age(f)) * TAU / 6)); g.scale(s, s); fn(f, see.level.get(c)); g.restore(); } };
-    sew((f, v) => { if (v === undefined) { g.globalAlpha = .5; g.translate(0, reduced ? 0 : .09 * Math.sin(now * 3)); } g.drawImage(v % 2 ? tiles.white : tiles.ice, X(f.at[0]) - 1.05, Y(...f.at) - 1.05, 2.1, 2.1); });
-    g.save(); g.rotate(turn); g.drawImage(tiles.gold, -1.05 * s, -1.05 * s, 2.1 * s, 2.1 * s); g.restore();
-    g.lineCap = 'round'; sew(f => { g.strokeStyle = C.blue; g.lineWidth = .08; g.stroke(f.hem); g.strokeStyle = T.B; g.lineWidth = .14; g.stroke(f.vein); if (!d) { g.globalAlpha = reduced ? 1 : clamp((now - f.t - OPEN * .8) / .3); g.stroke(f.tie); } });
-    if (!d) { g.strokeStyle = C.orange; g.lineWidth = Math.max(2, s * .17); g.beginPath(); for (const c of see.holes) copies(c, (q, r) => { const x = s * X(q), y = s * Y(q, r), e = s * .32; g.moveTo(x - e, y - e); g.lineTo(x + e, y + e); g.moveTo(x + e, y - e); g.lineTo(x - e, y + e); }); g.stroke(); }
-    for (const k of crumbs) { const t = now - k.t, z = s * Math.max(0, 1 - t / .9); g.save(); g.translate(k.x + k.u * t, k.y + 60 * t + 220 * t * t); g.rotate(k.w * t); g.drawImage(tiles[k.felt], -z * 1.05, -z * 1.05, z * 2.1, z * 2.1); g.restore(); }
-    g.restore();
+    const { strip, cx, cy, unit } = place(w, h), full = unit(R), s = full * view, key = `${w} ${h} ${R}`, layer = (c, fn) => paper(w * dpr, h * dpr, g => { g.scale(dpr, dpr); g.translate(cx, cy); fn(g); }, c);
+    if (tiles.key !== key) {
+      const S = full * dpr; rest = false; tiles = { key, white: felt(T.W, S), ice: felt(T.I, S), gold: felt(T.Y, S) };
+      quilt = layer(quilt, g => { g.fillStyle = C.felt; g.beginPath(); for (let q = -R; q <= R; q++) for (let r = Math.max(-R, -R - q); r <= Math.min(R, R - q); r++) hexagon(g, full * X(q), full * Y(q, r), full * .93); g.fill(); });
+    }
+    const put = (img, x, y, z, a = 0) => { g.save(); g.translate(x, y); g.rotate(a); g.drawImage(img, -z / 2, -z / 2, z, z); g.restore(); };
+    g.fillStyle = C.deep; g.fillRect(0, 0, w, h); g.drawImage(quilt, cx * (1 - view), cy * (1 - view), w * view, h * view); g.save(); g.translate(cx, cy); ground(g, s); g.restore();
+    for (const f of snow) {                                                        // earlier flakes fall as snow: the near ones larger, brighter and faster
+      const p = f.from ? soft(clamp((now - f.t) / 1.1)) : 1, o = f.from ?? { x: 0, y: 0, z: 0 }; g.globalAlpha = mix(1, f.z / 120, p);
+      put(p < 1 && f.big || f.img, mix(o.x, f.x * w, p), mix(o.y, f.y * h, p), mix(o.z, f.z, p), f.a); }
+    g.globalAlpha = 1;
+    if (now > busy && view === 1 && !see.loose.length) { if (!rest) { still = layer(still, g => paint(g, s)); rest = true; } g.drawImage(still, 0, 0, w, h); }      // at rest one picture is enough
+    else { rest = false; g.save(); g.translate(cx, cy); paint(g, s, fall && drift(w, h)); g.restore(); }
+    for (const k of crumbs) { const t = now - k.t; put(tiles[k.felt], cx + k.x + k.u * t, cy + k.y + 60 * t + 220 * t * t, 2.1 * s * clamp(1 - t / .9), k.w * t); }
     // six geese; the plucked one hops
     const u = goose(0, w)[2]; if (gander.u !== u) gander = { u, img: Stitch.sprite(6, Math.round(u * dpr)) };
     for (let i = 0; i < 6; i++) { const [x, y] = goose(i, w), t = clamp((now - hop[i]) / .6); g.save(); g.translate(x, y - Math.abs(Math.sin(t * TAU)) * u * 1.4); if (i < 3) g.scale(-1, 1); g.drawImage(gander.img, -3 * u, -3 * u, 6 * u, 6 * u); g.restore(); }
-    // the shelf: flakes of this size found so far; a dot for each empty place
+    // the shelf: flakes of this size found so far; a dot for each empty place; a gold line under all of them when none is missing
+    const mine = [...found[want]?.entries() ?? []], total = +info.all(want), late = Math.max(0, mine.length - SHELF), room = w / SHELF, z = Math.min(room, strip) - 3, y = h - strip / 2;
     g.fillStyle = C.felt; g.fillRect(0, h - strip, w, strip);
-    const mine = [...found[want]?.entries() ?? []], total = +info.all(want), late = Math.max(0, mine.length - 11), e = Math.min(w / 11, strip) - 3;
-    for (let i = 0; i < Math.min(11, total); i++) { const x = w / 11 * (i + .5), y = h - strip / 2, it = mine[late + i]; if (!it) { g.fillStyle = C.light; g.beginPath(); hexagon(g, x, y, 4); g.fill(); continue; }
-      const mark = it[0] === here, z = e * (mark && !reduced ? 2.2 - 1.2 * soft(clamp((now - news) / .5)) : 1); g.drawImage(it[1], x - z / 2, y - z / 2, z, z); if (mark) { g.fillStyle = C.gold; g.fillRect(x - e * .3, h - 3, e * .6, 3); } }
+    for (let i = 0; i < Math.min(SHELF, total); i++) {
+      const x = room * (i + .5), it = mine[late + i], mark = it && it[0] === here;
+      if (it) put(it[1].img, x, y, z * (mark && !reduced ? 2.2 - 1.2 * soft(clamp((now - news) / .5)) : 1)); else { g.fillStyle = C.light; g.beginPath(); hexagon(g, x, y, 4); g.fill(); }
+      g.fillStyle = C.gold; if (mine.length === total && total > 1) g.fillRect(room * i, h - 3, room, 3); else if (mark) g.fillRect(x - z * .3, h - 3, z * .6, 3); }
   }, 'A honeycomb of felt hexagons with a snowflake in the middle, and six stitched geese in the corners');
 
   /* words */
-  const b = t => el('b', {}, t), say = el('p', { class: 'say', 'aria-live': 'polite', style: 'min-height:4.35em' }), tally = el('span', { style: 'flex:1 1 0;line-height:1.25' });
-  const speak = (...words) => { say.replaceChildren(...words); if (wide !== pic.w) { wide = pic.w; tall = 0; say.style.minHeight = wide > 600 ? '2.9em' : '4.35em'; } if (say.offsetHeight > tall) say.style.minHeight = (tall = say.offsetHeight) + 'px'; };      // it may grow once, but the picture never jumps back and forth
+  const b = t => el('b', {}, t), say = el('p', { class: 'say', 'aria-live': 'polite' }), whole = t => el('span', { style: 'white-space:nowrap' }, t), tally = el('span', { style: 'flex:1 1 0;line-height:1.2' });
+  const speak = (...words) => {                                                    // the line may grow once, but the picture below never jumps back and forth
+    say.replaceChildren(...words); if (wide !== root.clientWidth) { wide = root.clientWidth; tall = 0; say.style.minHeight = wide > 600 ? '2.9em' : '4.35em'; }
+    if (say.offsetHeight > tall) say.style.minHeight = (tall = say.offsetHeight) + 'px'; };
   const count = () => { const k = found[want]?.size ?? 0, all = info.all(want); tally.textContent = all > 1e6 ? `${k} found` : `${k} of ${fmt(all)} found`; };
-  const tell = () => {
-    const n = on.size, hex = 6 * n + 1, all = info.all(n); here = '';
+  const tell = (first, twins) => {                                                 // first: the flake that is there from the start; twins: its mirror image was added a moment ago
+    const n = on.size, hex = 6 * n + 1, all = info.all(n), ok = !see.loose.length && !see.holes.length; here = '';
     if (!n) speak('One hexagon alone. Tap a light one beside it, and its five partners come along.');
     else if (see.loose.length) speak(b('Not in one piece. '), `${6 * see.loose.length} hexagons float free. Join them to the rest, or tap them away.`);
-    else if (see.holes.length) speak(b('It has holes. '), `Fill the ${6 * see.holes.length} hexagons marked with a cross, and it is a snowflake.`);
-    else {
-      const mine = found[n] ||= new Map(), list = [...on.keys()], old = mine.has(here = name(list)); if (!old) mine.set(here, mini(list)); news = now;
-      if (!old && all > 1 && mine.size === +all) { feast(mine); speak(b(all > 2 ? `You have all ${all}! ` : 'You have both! '), `There is no other snowflake with ${hex} hexagons.`); }
-      else speak(b(`${n} × 6 + 1 = ${hex} hexagons. `), all === undefined ? 'That is beyond our count.' : +all === 1 ? 'The only snowflake of this size.' : `One of ${fmt(all)} snowflakes of this size` + (old ? '. You have found this one before.'
-        : see.perfect ? `, one of ${fmt(info.perfect(n))} that are mirror-perfect.` : n > info.printed ? '. That count is new.' : '. In a mirror it whirls the other way.'));
+    else if (!ok) speak(b('It has holes. '), `Fill the ${6 * see.holes.length} hexagons marked with a cross, and it is a snowflake.`);
+    if (n && ok) {
+      const mine = found[n] ||= new Map(), list = [...on.keys()], old = mine.has(here = name(list)); if (!old) mine.set(here, { list, img: mini(list) }); news = now;
+      const words = all === undefined ? ['That is beyond our count.'] : +all === 1 ? ['The only snowflake of this size.'] : [`One of ${fmt(all)} snowflakes${all < 1e6 && !twins ? ' of this size' : ''}`,
+        ...old && !first ? ['. You have found this one before.'] : +all === +info.perfect(n) ? [', and both are ', whole('mirror-perfect.')] : twins ? [', and ', whole('mirror-perfect.')] : see.perfect ? [`, one of ${fmt(info.perfect(n))} that are `, whole('mirror-perfect.')] : [n > info.printed ? '. That count is new.' : '. In a mirror it whirls the other way.']];
+      if (old || first || +all === 1 || mine.size !== +all) speak(b(`${twins ? 'With its mirror image: ' : ''}${n} × 6 + 1 = ${hex} hexagons. `), ...words);
+      else { feast(mine); speak(b(all > 2 ? `You have all ${all}! ` : 'You have both! '), `There is no other snowflake with ${hex} hexagons. With ${hex + 6} there are ${fmt(info.all(n + 1))}.`); }
+      if (see.perfect && !mirror && !old && !first && n > 3) cheer();              // mirror-perfect by luck: the geese are pleased
     }
     count();
   };
 
   /* changing the flake */
-  const thread = () => { for (const [c, f] of on) { const [q, r] = f.at, x = X(q), y = Y(q, r), v = see.level.get(c); f.vein = new Path2D(); f.tie = new Path2D(); f.hem = new Path2D();
-    DIR.forEach(([a, e], d) => { const o = six(q + a, r + e), p = [d, d + 1].map(k => [x + .76 * Math.cos(k * TAU / 6), y + .76 * Math.sin(k * TAU / 6)]), at = on.get(o)?.at;
-      if (o && !at) for (const [i, j] of [[.12, .42], [.58, .88]]) { f.hem.moveTo(mix(p[0][0], p[1][0], i), mix(p[0][1], p[1][1], i)); f.hem.lineTo(mix(p[0][0], p[1][0], j), mix(p[0][1], p[1][1], j)); }
-      if (v !== undefined && see.level.get(o) === v - 1) { const l = !o || at[0] === q + a && at[1] === r + e ? f.vein : f.tie; l.moveTo(x, y); l.lineTo(X(q + a), Y(q + a, r + e)); } }); } };
-  const settle = fit => { see = look(on); thread(); const r = Math.max(4, see.far + 1, fit ? 0 : R); if (r !== R) { const { unit } = place(pic.w, pic.h); view = pic.w && !reduced ? view * unit(R) / unit(r) : 1; R = r; }
-    if (on.size) size.set((want = Math.min(most, on.size)) - 1); };
+  const thread = () => { for (const [c, f] of on) {                                // hem = running stitch along the outside, vein = thread to the hexagons nearer to the middle, tie = the same across to the next feather
+    const [q, r] = f.at, x = X(q), y = Y(q, r), v = see.level.get(c); f.vein = new Path2D(); f.tie = new Path2D(); f.hem = new Path2D();
+    DIR.forEach(([a, e], d) => {
+      const o = six(q + a, r + e), at = on.get(o)?.at, [p, w] = [CORNER[d], CORNER[d + 1]], dot = t => [x + .76 * mix(p[0], w[0], t), y + .76 * mix(p[1], w[1], t)];
+      if (o && !at) for (const t of [.12, .58]) { f.hem.moveTo(...dot(t)); f.hem.lineTo(...dot(t + .3)); }
+      if (v !== undefined && see.level.get(o) === v - 1) { const l = !o || at[0] === q + a && at[1] === r + e ? f.vein : f.tie; l.moveTo(x, y); l.lineTo(X(q + a), Y(q + a, r + e)); }
+    }); } };
+  const settle = fit => {
+    see = look(on); thread(); rest = false; busy = now + 1.7; if (on.size) size.set((want = Math.min(sizes.length, on.size)) - 1);
+    const r = Math.max(4, see.far + 1, fit ? 0 : R), { unit } = place(pic.w, pic.h); if (r !== R) { view = pic.w && !reduced ? view * unit(R) / unit(r) : 1; R = r; }      // the picture zooms softly
+    light = patch(rim = see.rim.filter(c => RING[c] <= R)); };
   // one feather: one hexagon from every six, all hanging together, held as upright as possible
-  const feather = list => { const out = new Map(), line = [[0, -1]]; for (const [q, r] of line) { const c = six(q, r); if (!list.includes(c) || out.has(c)) continue; out.set(c, { at: [q, r], t: now }); for (const [a, e] of DIR) line.push([q + a, r + e]); }
-    const all = [...out.values()], low = () => all.reduce((v, f) => v + Y(...f.at), 0), turn = n => { while (n--) for (const f of all) f.at = [-f.at[1], f.at[0] + f.at[1]]; }, lows = [0, 1, 2, 3, 4, 5].map(() => { const v = low(); turn(1); return v; }); turn(lows.indexOf(Math.min(...lows))); return out; };
-  const flurry = (img, from, big) => { snow.push({ img, big, x: rand(), y: .4 + rand() * .4, z: 24 + rand() * 22, a: 0, w: (rand() - .5) * .5, v: 8 + rand() * 9, p: rand() * 9, t: now, from: reduced ? null : from }); if (snow.length > 24) snow.shift(); };
-  const letGo = () => { if (!on.size || !pic.w) return; const { cx, cy, unit } = place(pic.w, pic.h), d = fall ? drift(pic.w, pic.h) : { x: 0, y: 0, z: 1 }; const list = [...on.keys()]; let far = 1; for (const c of list) far = Math.max(far, Math.hypot(X(AT[c][0]), Y(...AT[c]))); flurry(mini(list), { x: cx + d.x, y: cy + d.y, z: unit(R) * 2 * (far + 1) * d.z }, reduced ? null : mini(list, 240)); };
-  const feast = mine => { hop = hop.map((_, i) => now + .1 * i); [...mine.values()].slice(0, 22).forEach((img, i) => flurry(img, { x: (i % 11 + .5) * pic.w / 11, y: pic.h, z: 40 })); };
-  const unfold = () => { fall = null; for (const [c, f] of on) f.t = now + .03 * see.level.get(c); tell(); };            // the tips follow a little later than the middle
-  const pluck = (n, from = plucks++ % 6) => {
-    touched = true; letGo(); fall = null; on = feather(random(n, mirror)); settle(true); hop[from] = now; if (reduced) { tell(); pic.redraw(); return; }
-    fall = { t: now, goose: from }; here = ''; count(); speak(b(`A feather of ${n} ${n > 1 ? 'hexagons' : 'hexagon'}. `), 'Six turned copies around the gold middle make a snowflake.');
-  };
+  const feather = list => {
+    const out = new Map(), line = [[0, -1]]; for (const [q, r] of line) { const c = six(q, r); if (!list.includes(c) || out.has(c)) continue; out.set(c, { at: [q, r], t: now }); for (const [a, e] of DIR) line.push([q + a, r + e]); }
+    const all = [...out.values()], turn = () => { for (const f of all) f.at = [-f.at[1], f.at[0] + f.at[1]]; }, high = DIR.map(() => { turn(); return all.reduce((v, f) => v - Y(...f.at), 0); });
+    for (let k = high.indexOf(Math.max(...high)); k >= 0; k--) turn(); return out; };
+  const free = f => { if (f.big) f.big.width = 0; f.big = null; };                 // phones have little room for pictures
+  const flurry = (img, from, big) => { snow.push({ img, big, x: rand(), y: .4 + rand() * .4, z: 22 + rand() * 24, a: 0, w: (rand() - .5) * .5, p: rand() * 9, t: now, from: reduced ? null : from }); if (snow.length > 16) free(snow.shift()); };
+  const letGo = () => {                                                            // the old flake becomes snow; on its way it still shows its felt and thread
+    if (!on.size || !pic.w) return; const { cx, cy, unit } = place(pic.w, pic.h), s = unit(R) * view, d = fall ? drift(pic.w, pic.h) : { x: 0, y: 0, z: 1 }, list = [...on.keys()], z = 2 * s * (reach(list) + 1), D = Math.min(600, z * dpr);
+    flurry(mini(list), { x: cx + d.x, y: cy + d.y, z: z * d.z }, reduced || fall ? null : paper(D, D, g => { g.translate(D / 2, D / 2); g.scale(D / z, D / z); if (rest) g.drawImage(still, -cx, -cy, pic.w, pic.h); else paint(g, s); })); };
+  const cheer = () => { hop = hop.map((_, i) => now + .1 * i); };
+  const feast = mine => { cheer(); [...mine.values()].slice(-SHELF).forEach(({ img }, i) => flurry(img, { x: (i + .5) * pic.w / SHELF, y: pic.h, z: 40 })); };
+  const unfold = () => { fall = null; busy = now + 1.7; for (const [c, f] of on) f.t = now + .03 * see.level.get(c); tell(); };      // the tips follow a little later than the middle
+  const pluck = (from = plucks++ % 6) => {
+    touched = true; letGo(); fall = null; on = feather(random(want, mirror)); settle(true); hop[from] = now; if (reduced) { tell(); pic.redraw(); return; }
+    fall = { t: now, goose: from }; here = ''; count(); speak(b(`A feather of ${want} ${want > 1 ? 'hexagons' : 'hexagon'}. `), 'Six turned copies around the gold middle make a snowflake.'); };
   const poke = (q, r) => {
-    const c = six(q, r); touched = true; if (fall) unfold(); if (!c) { spin = now; speak(b('A sixth of a turn, '), 'and it looks the same.'); return; } if (RING[c] > R) return;
-    const add = !on.has(c), s = place(pic.w, pic.h).unit(R);
-    for (const o of new Set(mirror ? [c, MIRROR[c]] : [c])) if (add && !on.has(o)) { let at, near = 1e9; copies(o, (a, e) => { const d = Math.hypot(X(a - q), Y(a - q, e - r)); if (d < near) { near = d; at = [a, e]; } }); on.set(o, { at, t: now }); }
-      else if (!add && on.delete(o) && !reduced) copies(o, (a, e) => crumbs.push({ x: s * X(a), y: s * Y(a, e), u: (rand() - .5) * 60, w: (rand() - .5) * 8, t: now, felt: see.level.get(o) % 2 ? 'white' : 'ice' }));
-    settle(false); tell(); pic.redraw();
-  };
+    const c = six(q, r), add = !on.has(c), s = place(pic.w, pic.h).unit(R); touched = true; if (fall) unfold();
+    if (!c) { spin = now; busy = Math.max(busy, now + 1); rest = false; speak(b('A sixth of a turn, '), 'and it looks the same.'); return; } if (!(RING[c] <= R && RING[c] < RINGS)) return;
+    for (const o of new Set([c, mirror ? MIRROR[c] : c])) {
+      if (add && !on.has(o)) { let at, near = 1e9; copies(o, (a, e) => { const d = Math.hypot(X(a - q), Y(a - q, e - r)); if (d < near) { near = d; at = [a, e]; } }); on.set(o, { at, t: now }); }
+      if (!add && on.delete(o) && !reduced) copies(o, (a, e) => crumbs.push({ x: s * X(a), y: s * Y(a, e), u: (rand() - .5) * 60, w: (rand() - .5) * 8, t: now, felt: see.level.get(o) % 2 ? 'white' : 'ice' })); }
+    settle(false); tell(); pic.redraw(); };
   pic.el.addEventListener('click', ev => {
-    const [px, py] = pic.at(ev), { cx, cy, unit } = place(pic.w, pic.h), s = unit(R) * view; for (let i = 0; i < 6; i++) { const [x, y, u] = goose(i, pic.w); if (Math.max(Math.abs(px - x), Math.abs(py - y)) < 3.3 * u) { pluck(want, i); return; } }
-    const q = (px - cx) / s / 1.5, r = (py - cy) / s / Math.sqrt(3) - q / 2; let best, near = 1; for (const a of [Math.floor(q), Math.ceil(q)]) for (const e of [Math.floor(r), Math.ceil(r)]) { const d = Math.hypot(X(a - q), Y(a - q, e - r)); if (d < near) { near = d; best = [a, e]; } } if (best) poke(...best); });
+    const [px, py] = pic.at(ev), { strip, cx, cy, unit } = place(pic.w, pic.h), s = unit(R) * view;
+    for (let i = 0; i < 6; i++) { const [x, y, u] = goose(i, pic.w); if (Math.max(Math.abs(px - x), Math.abs(py - y)) < 3 * u) { pluck(i); return; } }
+    if (py > pic.h - strip) {                                                      // a flake on the shelf comes back
+      const mine = [...found[want]?.values() ?? []], it = mine[Math.max(0, mine.length - SHELF) + Math.floor(px / pic.w * SHELF)]; if (it) { touched = true; letGo(); on = feather(it.list); settle(true); unfold(); pic.redraw(); } return; }
+    const q = (px - cx) / s / 1.5, r = (py - cy) / s / Math.sqrt(3) - q / 2; let best, near = 1;
+    for (const a of [Math.floor(q), Math.ceil(q)]) for (const e of [Math.floor(r), Math.ceil(r)]) { const d = Math.hypot(X(a - q), Y(a - q, e - r)); if (d < near) { near = d; best = [a, e]; } } if (best) poke(...best); });
 
-  const size = stepper('Size', sizes, want - 1, n => { want = n; pluck(n); }, n => 6 * n + 1); size.append(tally);
-  const twin = button('Mirror', () => { mirror = !mirror; twin.setAttribute('aria-pressed', mirror); pic.redraw(); }, 'alt'); twin.setAttribute('aria-pressed', 'false');
-  root.append(say, pic.el, btns(button('Pluck a feather', () => pluck(want), 'gold'), twin, button('Clear', () => { touched = true; letGo(); fall = null; on = new Map(); settle(true); tell(); pic.redraw(); }, 'alt')), size,
+  /* controls */
+  const size = stepper('Size', sizes, want - 1, n => { want = n; pluck(); }, n => 6 * n + 1); size.append(tally);
+  const twin = button('Mirror', () => {                                            // holding a mirror to the flake adds its mirror image, and fills the holes that this may close
+    mirror = !mirror; twin.setAttribute('aria-pressed', mirror); touched = true; if (fall) unfold(); const n = on.size;
+    if (mirror) for (const [c, f] of [...on]) if (!on.has(MIRROR[c])) on.set(MIRROR[c], { at: [-f.at[0], f.at[0] + f.at[1]], t: now });
+    const { loose, holes } = look(on); if (on.size > n && !loose.length) for (const c of holes) on.set(c, { at: AT[c], t: now + .3 });
+    settle(false); if (on.size > n) tell(false, true); else if (mirror) speak(b('Mirror on. '), 'One tap may bring twelve hexagons now, and every feather opens ', whole('mirror-perfect.')); else speak(b('Mirror off. '), 'Six at a time again, and feathers may whirl.');
+    pic.redraw(); }, 'alt'); twin.setAttribute('aria-pressed', 'false');
+  root.append(say, pic.el, btns(button('Pluck a feather', () => pluck(), 'gold'), twin, button('Clear', () => { touched = true; letGo(); fall = null; on = new Map(); settle(true); tell(); pic.redraw(); }, 'alt')), size,
     el('p', { class: 'dim' }, 'Tap a hexagon and its five partners follow. Tap the gold middle to give the flake a sixth of a turn. A flake and its mirror image count as one.'));
 
-  /* start: snow from the uniform samples in the data, and one of the prettiest flakes with 43 hexagons */
-  const old = info.flakes.filter(f => f.n > 3 && f.n < 13); for (let i = 0; i < 10 && old.length; i++) { flurry(mini(old[Math.floor(rand() * old.length)].list)); Object.assign(snow[i], { y: rand(), a: rand() * 6 }); }
-  on = feather([1, 2, 4, 7, 11, 12, 15]); for (const f of on.values()) f.t = -9; settle(true); tell();
+  /* start: snow from the samples in the data, and one of the prettiest flakes with 43 hexagons */
+  const early = info.flakes.filter(f => f.n > 3 && f.n < 13); for (let i = 0; i < 10 && early.length; i++) { flurry(mini(early[Math.floor(rand() * early.length)].list)); Object.assign(snow[i], { y: rand(), a: rand() * 6 }); }
+  on = feather([1, 2, 4, 7, 11, 12, 15]); for (const f of on.values()) f.t = -9; settle(true); tell(true);
   const io = new IntersectionObserver(e => { seen = e[0].isIntersecting; }); io.observe(pic.el);
   const stop = reduced ? null : loop((t, dt) => {
     if (!seen || !pic.w) return; now += dt; view = Math.abs(view - 1) < .004 ? 1 : view + (1 - view) * Math.min(1, dt * 9); crumbs = crumbs.filter(k => now - k.t < .9);
-    for (const f of snow) { f.a += f.w * dt; if (f.from && now - f.t < 1.1) continue; f.big = null; f.y += f.v * dt / pic.h; f.x += Math.sin(now * .6 + f.p) * 6 * dt / pic.w; if (f.y > 1.08) { f.y = -.08; f.x = rand(); } }
-    if (fall && now - fall.t >= FALL) unfold(); pic.redraw();
+    for (const f of snow) { f.a += f.w * dt; if (f.from && now - f.t < 1.1) continue; free(f); f.y += f.z * .36 * dt / pic.h; f.x += Math.sin(now * .6 + f.p) * 6 * dt / pic.w; if (f.y > 1.08) { f.y = -.08; f.x = rand(); } }
+    if (fall && now - fall.t >= FALL) unfold(); if (rand() < dt / 7) hop[Math.floor(rand() * 6)] = now; pic.redraw();
   });
-  return () => { stop?.(); io.disconnect(); pic.stop(); };
+  return () => { stop?.(); io.disconnect(); pic.stop(); snow.forEach(free); for (const c of [still, quilt, pic.el]) if (c) c.width = 0; };
 };
 
 /* ---- the check ---- */
 Checks['06'] = async (data, say, kit) => {
   const { wait, fmt } = kit, info = read(data), start = performance.now(), secs = () => (performance.now() - start) / 1000; let rest = start;
   const breathe = async () => { if (performance.now() - rest > 40) { await wait(0); rest = performance.now(); } };
-  // 1. The simple way: start with one six, add another in every possible place, keep one of each kind, and then look for holes.
+  // 1. The simple way: start with one six, add another in every possible place, keep one of each kind, and only then look for holes.
   let crowd = new Map([['1', [1]]]); const simple = [1];
   for (let n = 1; n < PRINTED.length; n++) {
     let good = 0; const next = new Map();
-    for (const list of crowd.values()) { if (!look(new Set(list)).holes.length) good++; if (n < PRINTED.length - 1) for (const c of list) for (let d = 0; d < 6; d++) { const o = NEXT[6 * c + d]; if (o > 0 && !list.includes(o)) { const more = [...list, o]; next.set(name(more), more); } } await breathe(); }
+    for (const list of crowd.values()) {
+      if (!look(new Set(list)).holes.length) good++;
+      if (n + 1 < PRINTED.length) for (const c of list) around(c, o => { if (o > 0 && !list.includes(o)) next.set(name([...list, o]), [...list, o]); });
+      await breathe();
+    }
     simple.push(good); crowd = next;
   }
-  await say(`Built piece by piece, here and now: ${simple.join(', ')} snowflakes with 1, 7, 13 and so on up to ${6 * simple.length - 5} hexagons. These are the numbers printed in 1992${simple.every((v, n) => v === +info.all(n)) ? ', and our table begins the same way' : ''}.`, simple.join() === PRINTED.join() && simple.every((v, n) => v === +info.all(n)));
+  const ours = simple.every((v, n) => v === +info.all(n)), theirs = simple.join() === PRINTED.join();
+  await say(`Built piece by piece, here and now: ${simple.join(', ')} snowflakes with 1, 7, 13 and so on up to ${6 * simple.length - 5} hexagons. ${theirs ? 'The tables printed from 1989 to 1992 say the same' : 'The tables printed from 1989 to 1992 say something else'}, ${theirs === ours ? 'and' : 'but'} our table ${ours ? 'begins that way too' : 'says something else'}.`, ours && theirs);
   // 2. The fast way, one sixth at a time, as far as this device gets in a few seconds.
   const run = async g => { for (;;) { const x = g.next(); if (x.done) return x.value; await breathe(); } };
-  let n = simple.length, took = 0; for (; n <= info.top && (n === simple.length || secs() + took * 5 < 9); n++) {
-    const t = secs(), twins = (await run(census(n, false)))[n], perfect = (await run(census(n, true)))[n], all = (twins + perfect) / 2; took = secs() - t;
-    await say(`${6 * n + 1} hexagons: ${fmt(all)} snowflakes, ${fmt(perfect)} of them mirror-perfect. ${all === +info.all(n) && perfect === +info.perfect(n) ? 'A new number, and our table has the same.' : `Our table says ${fmt(info.all(n))} and ${fmt(info.perfect(n))}!`}`, all === +info.all(n) && perfect === +info.perfect(n));
+  let n = simple.length, took = 0;
+  for (; n <= info.top && (n === simple.length || secs() + took * 5 < 9); n++) {
+    const t = secs(), turned = (await run(census(n, false)))[n], perfect = (await run(census(n, true)))[n], all = (turned + perfect) / 2, ok = all === +info.all(n) && perfect === +info.perfect(n); took = secs() - t;
+    await say(`${6 * n + 1} hexagons: ${fmt(all)} snowflakes, ${fmt(perfect)} of them mirror-perfect. ${ok ? `${n > info.printed ? 'A new number, and our' : 'Our'} table has the same.` : `But our table says ${fmt(info.all(n))} and ${fmt(info.perfect(n))}.`}`, ok);
   }
   // 3. The pictures.
-  const names = new Set(); let bad = 0, perfect = 0; for (const f of info.flakes) { const set = new Set(f.list), see = look(set); names.add(name(f.list)); perfect += see.perfect; if (set.size !== f.n || see.loose.length || see.holes.length || see.perfect !== f.perfect) bad++; await breathe(); }
-  await say(`${info.flakes.length} example flakes in the data, ${perfect} of them mirror-perfect: each has the right size, is one piece, has no hole, and no two are the same.`, !bad && names.size === info.flakes.length);
+  const names = new Set(); let bad = 0, perfect = 0;
+  for (const f of info.flakes) { const set = new Set(f.list), see = look(set); names.add(name(f.list)); perfect += see.perfect; if (set.size !== f.n || see.loose.length || see.holes.length || see.perfect !== f.perfect) bad++; await breathe(); }
+  await say(bad || names.size < info.flakes.length ? `${bad} of ${info.flakes.length} example flakes are wrong, ${info.flakes.length - names.size} appear twice.` : `${info.flakes.length} example flakes in the data, ${perfect} of them mirror-perfect: each has the right size, is one piece and has no hole, and no two are the same.`, !bad && names.size === info.flakes.length);
   // 4. Is the plucking fair? Eleven snowflakes have 25 hexagons.
   const draw = plucker(kit.rng(6)), tally = new Map(); for (let i = 0; i < 1100; i++) { const k = name(draw(4, false)); tally.set(k, (tally.get(k) || 0) + 1); await breathe(); }
   const often = [...tally.values()], low = Math.min(...often), high = Math.max(...often);
-  await say(`1,100 plucked feathers of 4 hexagons gave ${often.length} different snowflakes, each between ${low} and ${high} times. A fair draw gives about 100 each.`, often.length === +info.all(4) && low > 65 && high < 135);
-  if (n <= info.top) await say(`Not repeated here: the counts from ${6 * n + 1} to ${6 * info.top + 1} hexagons. Each step up takes this simple program about five times longer; they come from a faster method on a bigger computer.`);
+  await say(`Plucking is very nearly fair: 1,100 feathers of 4 hexagons gave ${often.length} different snowflakes, each between ${low} and ${high} times. A perfectly fair draw gives each about 100 times.`, often.length === +info.all(4) && low > 65 && high < 135);
+  if (n <= info.top) await say(`Not repeated here: the counts from ${6 * n + 1} to ${6 * info.top + 1} hexagons. Each step up takes this program about five times longer, so those come from a faster method on a bigger computer.`);
 };
 }

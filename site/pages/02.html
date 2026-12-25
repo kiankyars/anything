@@ -1,4 +1,20 @@
-<div class="text"><p class="lead">The words for this present are still being written.</p></div>
+<div class="text"><p class="lead">Secret Santa among couples. Every name goes into a hat and everybody pulls one. Nobody may pull themselves or their own partner, and no two people may simply swap presents. If that goes wrong anywhere, all the names go back into the hat.</p></div>
 <section class="toy" aria-label="Play"></section>
-<div class="fact"><div class="text"><p class="big">…</p></div></div>
-<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Runs in your browser.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
+<div class="fact"><div class="text"><p class="big">1 try in 15.2</p><p>is what four couples get, and nobody has worse luck. Not two couples, not two million, and no mix of couples and single guests either, as long as a fair draw exists at all.</p></div></div>
+<div class="text">
+<h2>Bad luck has a limit</h2>
+<p>Two couples get a fair draw once in 12 tries, three couples once in 15, four couples once in 15.2. From there on, every extra couple makes it a little easier, for ever. A huge party needs 12.18 tries on average, because the chance of a fair draw settles at <i>e</i><sup>−5/2</sup>, about 8.2 percent.</p>
+<h2>Where the 5/2 comes from</h2>
+<p>Picture a big party and one blind pull from the hat. On average, one person gets their own name, one gets their partner, and there is half a swap. That adds up to 5/2 accidents. When many small, almost unrelated accidents add up to 5/2 on average, the chance that none of them happens is <i>e</i><sup>−5/2</sup>.</p>
+<p>That is a rule of thumb. The proof counts every fair draw exactly, for any number of couples, and the four couples fall out of it.</p>
+<h2>A question from Christmas Day 2018</h2>
+<p>On 25 December 2018 Russell Webb added a close cousin of this game to the On-Line Encyclopedia of Integer Sequences, with a question: “Is there a way to compute the percentage of graphs satisfying the condition in the limit as n approaches infinity?” Eight years later, to the day, it still stood there without an answer. The answer is <i>e</i><sup>−5/2</sup>.</p>
+<p>His entry thanks the seven other members of the gift group that gave him the idea. That makes eight people. If they were four couples, they had found the unluckiest party there is.</p>
+<h2>The numbers</h2>
+<p class="terms">Fair draws for 2, 3, 4, … couples: 2, 48, 2652, 251328, 38029488, 8611638720, <b>1551337330704</b></p>
+<p class="small">A gold number is not in the encyclopedia as of 25 December 2026. The folder of this door has the first 200.</p>
+<h2>How sure is this?</h2>
+<p>The exact count, the limit and the four couples are proved. The formula gives all the values that were known before, and a second program that uses no formula at all agrees with it up to 15 couples. No other mathematician has read the proof yet. That the limit is <i>e</i><sup>−5/2</sup> is an easy guess for anyone who knows this kind of problem; I found no proof of it, and no trace of the four couples, in print or online.</p>
+<p class="small">Sources: <a href="https://oeis.org/A367537">A367537</a> and <a href="https://oeis.org/A367538">A367538</a> by Jeremy Alm, <a href="https://oeis.org/A322750">A322750</a> by Russell Webb. Without the swap rule the game is a classic: S. Penrice, “Derangements, permanents, and Christmas presents”, American Mathematical Monthly, 1991.</p>
+</div>
+<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Counts all fair draws for small parties from scratch and compares them with the formula.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Checks for "Eleven pipers piping: the longest snake on a doughnut".   Python 3 standard library only.
 
-  python3 verify.py          all checks below, well under a minute
-  python3 verify.py --full   also re-proves the slower upper bounds (n = 13 open, n = 15; several minutes)
+  python3 verify.py          all checks below, under a minute on one core
+  python3 verify.py --full   also re-proves the slower cases (n = 10 count, n = 15, n = 13 open; several minutes)
 
 The board is an n x n chessboard whose left/right and top/bottom edges are glued (a torus).  A snake is a chain of cells in
 which consecutive cells share an edge and no other two cells of the snake touch.  "open" = two ends, "ring" = it bites its tail.
@@ -11,10 +11,12 @@ which consecutive cells share an edge and no other two cells of the snake touch.
   2 brute force over ALL snakes for n = 3..6                                              (no cleverness at all)
   3 the simple rule gives a ring of n(2n-1)/3 cells for n = 5, 8, 11, ...
   4 the counting steps of the proof in README.md, on every possible row and on every stored snake
-  5 an exhaustive search shows that nothing longer exists                                 (so the values are the maximum)
+  5 the "staircase dance" gives n(2n-1)/3 - 1 cells for n = 6, 9, 12, ...
+  6 an exhaustive search: nothing longer exists, and how many longest snakes there are    (so the values are the maximum)
 This file shares no code with src/.
 """
-import json, os, sys, time
+import itertools, json, os, sys, time
+from fractions import Fraction
 HERE = os.path.dirname(os.path.abspath(__file__)); T0 = time.process_time(); bad = 0
 def report(ok, text):
     global bad; bad += not ok
@@ -30,12 +32,14 @@ def is_snake(n, path, ring):
         if touching != {w for w in want if 0 <= w < m}: return False
     return True
 
-# ---------------------------------------------------------------- 5: exhaustive search with a waste budget
-def longest_possible(n, B, ring):
-    """Is there a snake whose waste (touching pairs of empty cells) is <= B?  Returns the least waste, or None if there is none.
+# ---------------------------------------------------------------- 6: exhaustive search with a waste budget
+def search(n, B, ring):
+    """All snakes whose waste (number of touching pairs of empty cells) is <= B.
+    Returns (least waste or None if there is no such snake, number of snakes with waste exactly B).
     Rows are added one at a time.  Between two rows we remember O (snake cells of the last row), D (those that continue
     downwards), the number of snake ends used, and which open strands belong together.  By the cycle lemma we may choose the
-    first row so that after i rows the waste is at most i*B/n; that is what keeps the search small."""
+    first row so that after i rows the waste is at most i*B/n; that is what keeps the search small.  A snake with waste B that
+    touches this limit t times has 1+t possible first rows, hence the division when counting."""
     N = range(n); full = (1 << n) - 1
     left = [((x << 1) | (x >> (n-1))) & full for x in range(full+1)]
     right = [((x >> 1) | (x << (n-1))) & full for x in range(full+1)]
@@ -82,17 +86,17 @@ def longest_possible(n, B, ring):
         allow = O & ~(left[O] & right[O]); D = allow
         while True:
             if not D & left[D] and ones[O & ~left[O] & ~right[O] & ~D] <= maxe:
-                best = True
+                best = True; same = 0           # one starting state per class of shifted / mirrored states
                 for x, y in ((O, D), (mirror(O), mirror(D))):
                     for _ in N:
                         if (x, y) < (O, D): best = False; break
-                        x, y = left[x], left[y]
+                        same += (x, y) == (O, D); x, y = left[x], left[y]
                     if not best: break
-                if best and any(n*c <= B for c, *_ in nxt(O, D)[:1]): starts.append((O, D))
+                if best and any(n*c <= B for c, *_ in nxt(O, D)[:1]): starts.append((O, D, 2*n//same))
             if D == 0: break
             D = (D-1) & allow
-    answer = None
-    for O0, D0 in starts:
+    answer = None; number = [0]*n          # number[t] = snakes found with t ties
+    for O0, D0, weight in starts:
         layers = [{(O0, D0, 0): 0}]     # first pass: forget which strands belong together
         for i in range(1, n+1):
             new = {}; lim = i*B//n
@@ -123,10 +127,10 @@ def longest_possible(n, B, ring):
             back[i] = b
         if not back[0]: continue
         cols0 = [c for c in N if D0 >> c & 1]   # second pass: follow the strands
-        cur = {((O0, D0, 0), tuple(("t", c) for c in cols0), ()): 0}
+        cur = {((O0, D0, 0), tuple(("t", c) for c in cols0), (), 0, 0): 1}
         for i in range(1, n+1):
             new = {}; lim = i*B//n; nb = back[i]
-            for ((O, D, e), lab, cut), x in cur.items():
+            for ((O, D, e), lab, cut, x, t), ways in cur.items():
                 for c, O2, must, may in nxt(O, D):
                     if x+c > lim: break
                     for D2, e2 in downs(must, may, e):
@@ -134,13 +138,16 @@ def longest_possible(n, B, ring):
                         if q is None or x+c+q > B: continue
                         res = thread(n, D, O2, D2, lab, cut, ring)
                         if res is None: continue
-                        k = ((O2, D2, e2),)+res
-                        if new.get(k, 999) > x+c: new[k] = x+c
+                        k = ((O2, D2, e2),)+res+(x+c, t+(i < n and n*(x+c) == i*B))
+                        new[k] = new.get(k, 0)+ways
             cur = new
             if not cur: break
-        for (_, lab, cut), x in cur.items():
-            if single(lab, cut, cols0, ring) and (answer is None or x < answer): answer = x
-    return answer
+        for (_, lab, cut, x, t), ways in cur.items():
+            if single(lab, cut, cols0, ring):
+                if answer is None or x < answer: answer = x
+                if x == B: number[t] += ways*weight
+    total = sum(Fraction(n*v, 1+t) for t, v in enumerate(number)); assert total.denominator == 1
+    return answer, int(total)
 def thread(n, D, O2, D2, lab, cut, ring):
     """Carry the strands through one row.  Labels: ("t",c) = joined to the strand entering at the cut in column c,
     "E" = joined to a snake end, a number = joined to the other open strand with the same number."""
@@ -219,6 +226,16 @@ def brute(n):
     return best[0], best[1], count_open, rings[best[1]]*n*n//(2*best[1]), total_rings
 
 def rule(n): return {(i, j) for i in range(n) for j in range(n) if (j-2*i) % n % 3}
+def dance(n, choices, x="R", y="D"):
+    """n = 3m: a staircase x y x y ... x of 2n-3 moves, then for each choice cross to the next staircase:
+    S = straight on (x x x, same directions), T = turn (x, then twice against y, and climb the staircase backwards)."""
+    opp = {"R": "L", "L": "R", "U": "D", "D": "U"}; w = (x+y)*(n-2)+x
+    for c in choices:
+        if c == "S": w += x*3+(y+x)*(n-2)
+        else: x, y, w = opp[y], opp[x], w+x+opp[y]*2+(opp[x]+opp[y])*(n-2)
+    p = [(0, 0)]
+    for c in w: a, b = {"R": (0, 1), "L": (0, -1), "D": (1, 0), "U": (-1, 0)}[c]; p.append(((p[-1][0]+a) % n, (p[-1][1]+b) % n))
+    return p
 def trace(n, S):
     c = min(S); path = [c]; prev = None
     while True:
@@ -276,11 +293,23 @@ if __name__ == "__main__":
     ok = all(table[n]["closed"] == n*(2*n-1)//3 and table[n]["open"] == n*(2*n-1)//3-1 for n in table if n % 3 == 2)
     report(ok, "table agrees with the theorem for n = 5, 8, 11, 14, 17, 20, 23")
     # 5
-    todo = [(n, r) for n in range(3, 13) for r in (False, True)]+[(13, True), (14, True), (14, False)]
-    if "--full" in sys.argv: todo += [(15, True), (15, False), (13, False)]
-    for n, ring in todo:
-        k = table[n]["closed" if ring else "open"]; W = 2*n*n-(0 if ring else 1)-3*k
-        w = longest_possible(n, W-3, ring) if W >= 3 else None
-        # tiny boards: a full straight row (n cells) is the only ring the search skips, and it is never the longest
-        report(w is None and k >= n, "n=%d: no %s has more than %d cells (exhaustive)" % (n, "ring" if ring else "open snake", k))
+    dances = {}
+    for n in range(6, 19, 3):
+        F = {frozenset(p) for ch in itertools.product("ST", repeat=n//3-1) for y in "DU" for p in [dance(n, ch, "R", y)]
+             if is_snake(n, p, False) and len(p) == n*(2*n-1)//3-1}
+        dances[n] = 2*n*n*len(F); ok = len(F) == 2**(n//3) and dances[n] == table[n]["openCount"]
+        report(ok, "n=%d: all %d staircase dances are snakes of %d cells; moved around the board they give %d snakes = all longest ones" % (n, len(F), table[n]["open"], dances[n]))
+    ok = all(is_snake(n, dance(n, ch), False) and len(dance(n, ch)) == n*(2*n-1)//3-1 for n in range(21, 64, 3) for ch in ("S"*(n//3-1), "T"*(n//3-1), ("ST"*n)[:n//3-1]))
+    report(ok, "staircase dances (all straight / all turns / alternating) also work for n = 21, 24, ..., 63")
+    # 6
+    todo = [(n, r, True) for n in (3, 4, 5, 6, 7, 8, 9, 11, 12) for r in (False, True)]+[(10, True, True), (10, False, False), (13, True, True), (14, True, True), (14, False, True)]
+    if "--full" in sys.argv: todo += [(10, False, True), (15, True, True), (15, False, True), (13, False, False)]
+    for n, ring, count in sorted(todo):
+        kind = "closed" if ring else "open"; k = table[n][kind]; W = 2*n*n-(0 if ring else 1)-3*k
+        w, num = search(n, W if count else W-3, ring); what = "ring" if ring else "open snake"
+        # (a straight ring of n cells is the only ring the search skips, and it is never the longest)
+        if count: report(w == W and num == table[n][kind+"Count"], "n=%d: longest %s has %d cells, and there are %d of them (exhaustive)" % (n, what, k, num))
+        else: report(w is None, "n=%d: no %s has more than %d cells (exhaustive)" % (n, what, k))
+    ok = all(table[n]["closedCount"] == 4*n for n in (5, 8, 11, 14, 17))
+    report(ok, "n = 5, 8, 11, 14, 17: exactly 4n longest rings, i.e. one ring and its shifts, turns and mirror images")
     print("ALL CHECKS PASSED" if not bad else "%d CHECK(S) FAILED" % bad); sys.exit(bad > 0)

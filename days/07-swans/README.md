@@ -15,51 +15,64 @@ Turned and mirrored copies count as one. For seven swans you need 25 squares, an
 ```
 
 ## What was known
-- The smallest size for every number of lakes, 7, 11, 14, 17, 19, 23, 25, 28, ... squares: Malen and Roldan,
+- The smallest size for every number of lakes, 7, 11, 14, 17, 19, 23, 25, 28, ... squares: Greg Malen and Érika Roldán,
   [Extremal topological and geometric problems for polyominoes](https://doi.org/10.37236/9086) (2020), building on
-  [Kahle and Roldan](https://arxiv.org/abs/1807.10231); [OEIS A118797](https://oeis.org/A118797).
+  [Matthew Kahle and Érika Roldán](https://arxiv.org/abs/1807.10231); [OEIS A118797](https://oeis.org/A118797).
 - How many there are, for 1 to 8 lakes only: 1, 4, 3, 8, 1, 64, 4, 37 (from the
-  [tables of T. Oliveira e Silva](https://sweet.ua.pt/tos/animals/a44.html), 2015).
-- For 1, 5, 21, 85, 341, ... lakes there is exactly one (Malen and Roldan, Theorem 9). About all other cases they write: "it remains an
-  open problem to enumerate crystallized polyominoes" - their name for smallest islands with a given number of lakes.
+  [tables of Tomás Oliveira e Silva](https://sweet.ua.pt/tos/animals/a44.html), 2015). So the four for seven swans are not new.
+- For 1, 5, 21, 85, 341, ... lakes there is exactly one (Malen and Roldán, Theorem 9). About the other cases they write: "it remains
+  an open problem to enumerate crystallized polyominoes", their name for smallest islands with a given number of lakes.
 
 ## What is new
-1. **The count for every number of lakes from 9 to @@MAX@@** (21 was known). Starting at 1 lake, new values from the ninth on:
+1. **The count for every number of lakes from 9 to 64** (only 21 was known):
 
-@@TABLE@@
+   | lakes | number of different smallest islands |
+   |---|---|
+   | 9-18 | 3; 37; 1; 38; 3; 79; 7; 227; 17; 1,092 |
+   | 19-28 | 99; 11; 1; 60; 6; 774; 31; 3; 1,291; 115 |
+   | 29-38 | 15; 3,640; 246; 13; 14,286; 1,134; 71; 86,536; 7,954; 524 |
+   | 39-48 | 28; 84,875; 6,647; 372; 39; 127,197; 8,776; 464; 1; 291,868 |
+   | 49-58 | 21,059; 972; 111; 1,058,352; 78,915; 2,832; 113; 5,968,544; 554,266; 28,285 |
+   | 59-64 | 891; 46,890,392; 5,319,574; 373,967; 10,817; 482 |
 
 2. **A second endless family with exactly one winner: 11, 47, 191, 767, ... lakes** (3 x 4^k - 1). Each comes from the one before by
    doubling: move square (a,b) to (2a,2b), put a lake on every square with two odd coordinates, fill the rest with land. This is
-   proved for all k, not just computed: `src/proof_second_family.txt` (one page, no prior knowledge needed).
-3. Up to @@MAX@@ lakes, the smallest island is one of a kind for @@UNIQUE@@ lakes and for no other number. Whether the two families are
+   proved for all k, not just computed: `src/proof_second_family.txt` (one page, by hand).
+3. Up to 64 lakes, the smallest island is one of a kind for 1, 5, 11, 21 and 47 lakes and for no other number. Whether the two families are
    the only cases for ever, I do not know.
 
 The sequence 1, 4, 3, 8, 1, 64, 4, 37, 3, 37, 1, 38, ... is not in the OEIS as of 25 December 2026, and I found no earlier publication
-of the terms after the eighth (searched the OEIS, arXiv and the web; checked the 2026 follow-up paper on hyperbolic tilings).
+of the terms after the eighth (I searched the OEIS, arXiv and the web).
+
+**Seven swans on hexagon tiles:** there the smallest island with seven lakes has 24 tiles and is one of a kind, a honeycomb flower that
+looks the same from every side. For 1 to 8 lakes the counts are 1, 1, 1, 1, 1, 3, 1, 1.
 
 ## How it was found
-Count edges. An island of s squares with n lakes in a W x L box always has s >= W + L - 1 + 2n. The gap between the two sides counts waste:
-closed loops of land, lakes bigger than one square, and notches in the coast. So only a few nearly square boxes can hold a smallest
-island, and the island has almost nothing to spare. A program sweeps each box square by square and remembers only the edge of the sweep
-(which land pieces are already joined, what is lake, what is sea). That counts all smallest islands exactly without listing them.
-Turned and mirrored copies are removed by counting the symmetric islands separately (Burnside's lemma).
+Count edges. An island of s squares with n lakes in a W x L box always has s >= W + L - 1 + 2n. The gap between the two sides counts
+waste: closed loops of land, lakes bigger than one square, notches in the coast. So only a few nearly square boxes can hold a smallest
+island. A program sweeps each box square by square and remembers only the edge of the sweep (which land pieces are already joined, what
+is lake, what is sea). That counts all smallest islands without listing them. Turned and mirrored copies are removed by counting the
+symmetric islands separately (Burnside's lemma).
 
 ## How it was checked
-- All published values come out: the sizes, the eight counts, and the proven 1 for 21 lakes.
-- **Second method** (`src/euler_dp.cpp`): counts *all* one-piece sets of squares by size and lakes using only Euler's formula. It knows
-  nothing about lakes, boxes with waste, or smallest islands. @@EULER@@
-- **Third method** (`src/sat_sym.py`): a SAT solver finds islands one at a time until none is left. Same numbers in every box tried,
-  including the symmetric ones.
-- **Explicit lists**: @@LISTS@@
-  Every one was flood-filled by separate code (one piece, right number of squares and lakes, no repeats).
-- `verify.py` rebuilds all smallest islands with up to 26 lakes from nothing and compares them with the pictures in `data.json`.
+All published values come out: the sizes, the eight counts, and the proven 1 for 21 lakes. Then:
+
+| check | how it works | agrees for |
+|---|---|---|
+| `swan_dual.cpp` | follows the water, never the land: lakes that touch at corners, plus the sea, must form a tree | all 1-64 lakes |
+| `euler_dp.cpp` | counts all shapes, wasteful ones too, with Euler's formula only | 1-21 lakes |
+| `sat_sym.py` | a logic solver finds islands one at a time until none is left | 1-26 and 47 lakes; every mirror and turn count used for 1-33 lakes |
+| `swan_gen.cpp`, `shape_check.cpp` | writes out every island, then flood-fills it: one piece, right numbers, no repeats | 1-51, 53-55 lakes (3,661,900 pictures) |
+| `verify.py` | separate Python code, builds the islands from nothing | 1-26, 32, 39 and 47 lakes |
 
 ## Reproduce
-`python3 verify.py` (Python only, well under a minute). Full table: `bash src/reproduce.sh /some/empty/folder 24` (needs g++; 24 gives up
-to 39 lakes in about a minute, 30 gives 64 lakes; memory and time roughly double for each step of 2).
+`python3 verify.py` (plain Python, about 10 seconds). Everything else: `bash src/reproduce.sh /some/empty/folder 24` (needs g++ and the
+python-sat package; 24 means boxes up to width + length = 24, which gives 39 lakes; 30 gives all 64).
 
 ## Honest caveats
-- Counts above @@LISTMAX@@ lakes rest on one counting program (plus its agreement with the other methods wherever they reach). They are exact
-  computer counts, not hand proofs.
-- The rule "a lake may touch another lake at a corner" matters. If lakes must not touch, it is a different puzzle (OEIS A319879).
-- The doubling step is Malen and Roldan's own "expansion". New here is the second family it unlocks and the full proof for it.
+- The counts are exact computer counts, not hand proofs. All programs were written by one author on one day, on purpose with different
+  ideas. The proof of the second family is short, but no outside expert has read it yet.
+- The rule "two lakes may touch at a corner" matters. If lakes must not touch, it is a different puzzle (OEIS A319879).
+- The doubling step is Malen and Roldán's own "expansion". New here is the second family it unlocks, with a full proof.
+- The hexagon result comes from one program run once (every island it found was re-checked by separate code). Its sizes match OEIS
+  A121149 and its counts match the start of A284373, so I do not call those numbers new.

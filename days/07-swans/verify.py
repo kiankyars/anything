@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Checks for "Seven swans a-swimming: smallest islands with n lakes".  Python 3 standard library only.
 
-    python3 verify.py            about half a minute; rebuilds every smallest island with up to 21 lakes from nothing
-    python3 verify.py 26         the same up to 26 lakes (about twice as long)
+    python3 verify.py            about 10 seconds; rebuilds from nothing every smallest island with up to 26 lakes, and with 32, 39 and 47
+    python3 verify.py 21         a quicker version, up to 21 lakes (and 32, 39, 47)
 
 An island is a set of unit squares joined edge to edge. A lake is a pocket of water that cannot reach the open sea by
 moving through edges. Two lakes may touch at a corner. "Different" means: not a turned or mirrored copy.
@@ -12,7 +12,7 @@ import json, os, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = json.load(open(os.path.join(HERE, "data.json")))
 TABLE = {row["lakes"]: row for row in DATA["table"]}
-UPTO = int(sys.argv[1]) if len(sys.argv) > 1 else 21
+UPTO = int(sys.argv[1]) if len(sys.argv) > 1 else 26
 T0, BAD = time.time(), 0
 
 
@@ -179,6 +179,24 @@ def rebuild(upto):
     return res
 
 
+def rebuild_one(n):
+    """the same for a single number of lakes n for which only boxes with W + L = T and waste 0 are possible"""
+    T = TABLE[n]["squares"] + 1 - 2 * n
+    if any((W - 1) * (S - W - 1) >= 3 * n for S in range(6, T) for W in range(3, S // 2 + 1)):
+        return None  # a smaller box, or some waste, is not excluded by the area rule
+    fixed, forms = 0, set()
+    for W in range(3, T // 2 + 1):
+        L = T - W
+        room = (W - 1) * (L - 1) - 3 * n
+        if room >= 0:
+            pics = islands_in_box(W, L, 0, room, {n})
+            if any(survey(p.split("/")) != (TABLE[n]["squares"], n) for p in pics):
+                return None
+            fixed += len(set(pics)) * (1 if W == L else 2)
+            forms |= {standard(p) for p in pics}
+    return fixed, forms
+
+
 # ---------------------------------------------------------------- a second opinion that knows nothing about lakes
 def euler_count(W, L):
     """number of ALL one-piece sets of squares with bounding box exactly W x L, by (squares, lakes).
@@ -231,6 +249,51 @@ def double(rows):
             for r in range(m)]
 
 
+def hexagon_islands():
+    """the bonus: islands of hexagon tiles, drawn on a slanted grid; checks pieces, tiles, lakes and that no two are alike"""
+    six = ((1, 0), (-1, 0), (0, 1), (0, -1), (1, -1), (-1, 1))
+
+    def fill(start, inside):
+        seen, todo = {start}, [start]
+        while todo:
+            q, r = todo.pop()
+            for a, b in six:
+                p = (q + a, r + b)
+                if p not in seen and inside(p):
+                    seen.add(p)
+                    todo.append(p)
+        return seen
+
+    def positions(land):
+        for flip in (0, 1):
+            tiles = [(r, q) if flip else (q, r) for q, r in land]
+            for _ in range(6):
+                tiles = [(-r, q + r) for q, r in tiles]
+                q0, r0 = min(q for q, _ in tiles), min(r for _, r in tiles)
+                yield frozenset((q - q0, r - r0) for q, r in tiles)
+
+    good, alone = True, None
+    for row in DATA["hexagons"]["table"]:
+        met = set()
+        for pic in DATA["hexagons"]["islands"][str(row["lakes"])]:
+            rows = pic.split("/")
+            land = {(q, r) for r, line in enumerate(rows) for q, ch in enumerate(line) if ch == "#"}
+            water = {(q, r) for r in range(-1, len(rows) + 1) for q in range(-1, len(rows[0]) + 1)} - land
+            water -= fill((-1, -1), water.__contains__)
+            lakes = 0
+            while water:
+                water -= fill(next(iter(water)), water.__contains__)
+                lakes += 1
+            same = set(positions(land))
+            good = good and len(fill(next(iter(land)), land.__contains__)) == len(land) == row["hexagons"]
+            good = good and lakes == row["lakes"] and not same & met
+            met |= same
+        good = good and len(DATA["hexagons"]["islands"][str(row["lakes"])]) == row["islands"] and len(met) == row["fixed"]
+        if row["lakes"] == 7:
+            alone = (row["islands"], row["hexagons"], len(met))
+    return good and alone == (1, 24, 1)  # one island, 24 tiles, and all 12 turns and mirrors leave it unchanged
+
+
 def main():
     sys.setrecursionlimit(5000)
     published = [1, 4, 3, 8, 1, 64, 4, 37]  # Oliveira e Silva 2015; Table 1 of Malen & Roldan 2020
@@ -245,6 +308,12 @@ def main():
         total += len(pics)
     report(ok == len(DATA["islands"]), f"{total} pictured islands ({ok} complete lists): right number of squares and lakes, "
            "one piece, no two alike after turning or mirroring")
+    good, count = True, 0
+    for n, pics in DATA["samples"].items():
+        good = good and len({standard(p) for p in pics}) == len(pics) \
+            and all(survey(p.split("/")) == (TABLE[int(n)]["squares"], int(n)) for p in pics)
+        count += len(pics)
+    report(good, f"{count} sample islands for {len(DATA['samples'])} more numbers of lakes: right squares, right lakes, all different")
 
     two = {}
     for W in range(3, 7):  # all boxes with W + L <= 12, enough for up to 7 lakes
@@ -264,6 +333,13 @@ def main():
         report(good, f"{n:2d} lakes: smallest islands have {s} squares; built all {fixed} placements = {len(forms)} different island"
                + ("s" if len(forms) > 1 else ""))
 
+    for n in (32, 39, 47):  # only a few squares of sea to spare, so these are quick; 47 is the second member of the new family
+        if n not in built:
+            got = rebuild_one(n)
+            good = got is not None and got[0] == TABLE[n]["fixed"] and got[1] == set(DATA["islands"][str(n)])
+            report(good, f"{n:2d} lakes: nothing below {TABLE[n]['squares']} squares fits; built all {TABLE[n]['fixed']} placements = "
+                   f"{TABLE[n]['islands']} different island" + ("s" if TABLE[n]["islands"] > 1 else ""))
+
     good = True
     for n, row in TABLE.items():
         fixed = free = 0
@@ -276,6 +352,13 @@ def main():
     report(good, f"whole table, 1..{max(TABLE)} lakes: box counts and symmetry counts add up to the stated numbers (Burnside)")
     report([n for n in TABLE if TABLE[n]["islands"] == 1] == DATA["unique"],
            f"exactly one smallest island for these numbers of lakes and no others in the table: {DATA['unique']}")
+
+    good = True
+    for pics in (DATA["family"]["pictures"], DATA["family"]["older_family"]["pictures"]):
+        good = good and all("/".join(double(a.split("/"))) == b for a, b in zip(pics, pics[1:]))
+    report(good, "the pictures of both one-of-a-kind families are each the double of the one before")
+    report(hexagon_islands(), f"hexagon tiles, 1..{len(DATA['hexagons']['table'])} lakes: pictured islands are right and all different; "
+           "the one with 7 lakes has 24 tiles and full symmetry (that no others exist is not checked here)")
 
     rows, sizes, good = DATA["family"]["seed"].split("/"), [], True
     for k in range(1, 5):  # 11, 47, 191, 767 lakes

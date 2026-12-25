@@ -1,0 +1,22 @@
+# Draft for OEIS A200720 (NOT submitted)
+
+This is only a draft. Nothing has been sent to the OEIS. Please check it, replace the name, and submit it yourself if you like.
+
+**DATA** (new terms at the end):
+
+    0, 80, 72, 112, 3014, 10882, 53528, 396930, 2434692, 15278390, 120425006, 956536024
+
+**COMMENTS** (new):
+
+    a(n) is even for every n: replacing each number x by 2*n+1-x gives another magic star, and no magic star of type {n/2}
+    is a rotation or reflection of the star obtained this way.
+    Equivalently, a(n) counts, up to the 2*n rotations and reflections, the labelings of the edges of the circulant graph
+    C_n(1,2) with the numbers 1..2*n, each used once, such that the sum of the labels is the same at every vertex.
+
+**EXTENSIONS** (new):
+
+    a(16) from _Your Name_, Dec 25 2026
+
+**KEYWORD**: nonn,more (unchanged)
+
+How the terms were computed and checked: see README.md in this folder.

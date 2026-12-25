@@ -40,3 +40,26 @@ Everything below is proved in `src/proofs.txt` and checked by `verify.py`. Offse
 ## A322751
 
     %C The limit asked for above equals exp(-2) = 0.1353352832... = lim A000316(n)/(2n)! (Penrice, 1991), since the fraction of non-connected graphs tends to 0. - _Your Name_, Dec 25 2026
+
+## Two possible new sequences (the "unlabeled" versions wished for in the 2023 discussion of A367537)
+
+Not in the OEIS on 25 Dec 2026 (searched by terms). Three methods agree, see `src/patterns.py` and section 11 of `src/proofs.txt`.
+
+    %N Number of Secret Santa assignments among n couples as in A367537 (no self, no partner, no 2-cycles), up to renaming the couples and exchanging the partners within couples.
+    %S 0,1,4,14,87,839,10212,152340,2601879,49782116,1052405132,24346232364,611691667877,16586505798962,482796652286787,
+    %T 15015334818087570,496925284920365261,17436611530036573469,646620680725513985913,25269719964761931632230
+    %O 1,3
+    %C Orbits of the hyperoctahedral group B_n acting on the permutations of A367537 by conjugation.
+    %F a(n) ~ exp(-5/2)*(2*n-1)!!. a(n) >= A367537(n)/A000165(n).
+    %F G.f. (with a(0) = 1): Product_{L>=1} Sum_{p,q>=0} N_L(p,q)*x^(L*p+L*q/2)/((2*L)^p*p!*L^q*q!), where N_L(p,q) = Integral_{t>=0} exp(-t)*(U^2-2*w-2*e)^p*U^q dt with e = 1 for even L, 0 for odd L, w = L*t-1-e, and U^m standing for H_m(w), H_0 = 1, H_1 = w, H_{m+1} = w*H_m - m*L*H_{m-1} (q = 0 for odd L).
+    %e a(3) = 4: the 48 assignments of A367537(3) fall into classes of size 8, 8, 8 and 24.
+    %Y Cf. A367537, A367538.
+
+    %N Number of Secret Santa assignments among n couples as in A367538, up to renaming the couples and exchanging the partners within couples.
+    %S 0,0,2,6,42,438,5419,82502,1430523,27682336,590498933,13760635470,347829628172,9479860297061,277141107399531,
+    %T 8651751065468679,287265972069193958,10109006387826201141,375843813465138790216,14721450179712932193298
+    %O 1,3
+    %C Orbits of the hyperoctahedral group B_n acting on the permutations of A367538 by conjugation.
+    %F a(n) ~ exp(-3)*(2*n-1)!!. a(n) >= A367538(n)/A000165(n).
+    %e a(3) = 2: the 32 assignments of A367538(3) fall into classes of size 8 and 24.
+    %Y Cf. A367537, A367538.

@@ -1,194 +1,233 @@
 // Five gold rings: change ringing on five bells. A row is an order of the bells. From one row to the next a bell moves
-// one place at most, no row may come twice, and a piece ends where it began: 12345, which ringers call rounds.
+// one place at most, no row may come twice, and a piece ends where it began: at 12345, which ringers call rounds.
 {
 const WAYS = [[0], [1], [2], [3], [0, 2], [0, 3], [1, 3]];                  // the 7 changes: the bells in places k and k + 1 cross
 const ROWS = [];                                                            // the 120 orders of the bells 0..4; ROWS[0] is rounds
 (function fill(r) { if (r.length === 5) ROWS.push(r); else for (let b = 0; b < 5; b++) if (!r.includes(b)) fill([...r, b]); })([]);
-const ID = new Map(ROWS.map((r, i) => [r.join(''), i])), PLACE = ROWS.map(r => r.map((_, b) => r.indexOf(b)));
+const ID = new Map(ROWS.map((r, i) => [r.join(''), i])), NAME = ROWS.map(r => r.map(b => b + 1).join(''));
+const PLACE = ROWS.map(r => r.map((_, b) => r.indexOf(b)));                 // PLACE[row][bell] = where the bell stands
 const NEXT = ROWS.map(r => WAYS.map(w => { const q = [...r]; for (const k of w) [q[k], q[k + 1]] = [q[k + 1], q[k]]; return ID.get(q.join('')); }));
-const NAME = ROWS.map(r => r.map(b => b + 1).join(''));
 
-// The only place that knows the layout of data.json: loops[n] = how many pieces have n rows, paths[n] = the same without coming home.
-const read = d => ({ loops: [0, ...d.loops], paths: [0, ...(d.paths || [])], pieces: d.pieces || [] });
+// The only place that knows the layout of data.json. loops[n] = how many pieces have n rows (big numbers are strings),
+// paths[n] = the same without coming home; up to n = known this was known before; parts = loops[n] split by the row in the middle.
+const read = d => ({ loops: ['0', ...d.counts.closed], paths: ['0', ...d.counts.open], known: d.counts.known_terms,
+  pieces: d.touches.map(t => t.list.split(' ')), parts: d.closed_by_halfway_row });
 
-// Old favourites, written as changes (numbers into WAYS). They stand in the first two books about ringing, of 1668 and 1677.
+// Old favourites, written as changes (numbers into WAYS). Grandsire was printed in 1668, Stedman in 1677, in the first two books on ringing.
 const bob = '4646464642', called = '4646464641', OLD = {
   10: ['46'.repeat(5), '**Plain Hunt**: 10 rows, no row twice, and home again at the end. Press **Ring**.'],
   30: ['5646464646'.repeat(3), '**Grandsire**, 30 rows. Ringers have loved it for more than 300 years.'],
   40: [bob.repeat(4), '**Plain Bob**, 40 rows. Tap bell 2: now and then its line takes a step back.'],
   60: ['564565654656'.repeat(5), '**Stedman**, 60 rows: exactly half of all the orders five bells can have.'],
   120: [(bob.repeat(3) + called).repeat(3), '**All 120 rows**, every order once. Ringers call this an extent. No piece is longer.'] };
-const play = ways => { const p = [0]; for (const c of ways) p.push(NEXT[p[p.length - 1]][c]); return p; };
-// how many changes every row is away from rounds when the rows in `used` are closed (Infinity: no way home)
-const home = used => { const d = Array(120).fill(Infinity), queue = [0]; d[0] = 0;
-  for (const v of queue) for (const w of NEXT[v]) if (d[w] === Infinity && !used.has(w)) { d[w] = d[v] + 1; queue.push(w); } return d; };
+const rowsOf = ways => { const p = [0]; for (const c of ways) p.push(NEXT[p[p.length - 1]][c]); return p; };
+
+// how many changes every row is away from the goal when the rows in `used` are closed (Infinity: no way)
+const home = (used, goal = 0) => { const d = Array(120).fill(Infinity), queue = [goal]; d[goal] = 0;
+  for (const v of queue) for (const w of NEXT[v]) if (d[w] === Infinity && !used.has(w)) { d[w] = d[v] + 1; queue.push(w); }
+  return d; };
 // a new piece of n rows: wander about, but never so far that home is out of reach
-const wander = (n, rand) => { const far = home(new Set()); for (;;) { const p = [0], used = new Set(p); let tries = 0;
-  const go = v => { if (p.length === n) return NEXT[v].includes(0); if (++tries > 3000) return false;
-    for (const w of [...NEXT[v]].sort(() => rand() - .5)) if (!used.has(w) && far[w] <= n - p.length) { p.push(w); used.add(w); if (go(w)) return true; p.pop(); used.delete(w); } return false; };
-  if (go(0)) return [...p, 0]; } };
+const wander = (n, rand) => { const far = home(new Set());
+  for (;;) { const p = [0], used = new Set(p); let tries = 0;
+    const go = v => { if (p.length === n) return NEXT[v].includes(0); if (++tries > 3000) return false;
+      for (const w of [...NEXT[v]].sort(() => rand() - .5)) if (!used.has(w) && far[w] <= n - p.length) { p.push(w); used.add(w); if (go(w)) return true; p.pop(); used.delete(w); }
+      return false; };
+    if (go(0)) return [...p, 0]; } };
 
 // the bells, stitched, each with its number
 const DIGIT = ['.K.KK..K..K.KKK', 'KKK..KKKKK..KKK', 'KKK..KKKK..KKKK', 'K.KK.KKKK..K..K', 'KKKK..KKK..KKKK'];
-const BELL = ['......N......', '.....NNN.....', '....WYYYO....', '...WYYYYYO...', '...WYYYYYO...', '...WYYYYYO...', '...WYYYYYO...', '...WYYYYYO...', '..WYYYYYYYO..', '..WYYYYYYYO..', '.WYYYYYYYYYO.', 'OOOOOOOOOOOOO', 'WYYYYYYYYYYYO'];
+const BELL = ['......N......', '.....NNN.....', '....YYYYO....', '...YWYYYYO...', '...YYYYYYO...', '...YYYYYYO...', '...YYYYYYO...', '...YYYYYYO...',
+  '..YWYYYYYYO..', '..YWYYYYYYO..', '.YWYYYYYYYYO.', 'OOOOOOOOOOOOO', 'YWYYYYYYYYYYO'];
 const bell = n => Stitch.sprite(BELL.map((r, y) => [...r].map((c, x) => x > 4 && x < 8 && y > 3 && y < 9 && DIGIT[n][(y - 4) * 3 + x - 5] === 'K' ? 'D' : c).join('')), 14);
 
 Toys['05'] = (root, data, kit) => {
-  const { C, el, button, btns, stepper, slider, canvas, loop, sound, fmt, reduced } = kit, { loops } = read(data), last = loops.length - 1, rand = kit.rng(Date.now());
-  const TUNE = [3 / 2, 4 / 3, 5 / 4, 9 / 8, 1].map(r => r * 392), GAP = .9;  // a pure scale, so fa mi re do; GAP = the breath ringers leave before every second row
-  const bells = [0, 1, 2, 3, 4].map(bell), clapper = Stitch.sprite(['KKK', 'KKK', '.K.'], 14), dot = c => Stitch.sprite(['x'], 40, { x: c }), gold = dot(C.gold), white = dot(C.white), bare = dot('#175b48');
-  const lengths = [0, ...new Set([10, 14, last, 30, 40, 60, 120])].sort((a, b) => a - b);
-  let piece = [0], end = 0, own = false, yours = [0], best = 0, mine = 0, speed = 48;  // piece[end] is the row in which the bells stand, mine = the bell with the blue line
-  let show = null, stop = null, struck = 5, paper = 0, party = -1, greet = -1, warn = null, heard = false;  // show = the ringing that is going on
-  const from = [0, 1, 2, 3, 4], to = [0, 1, 2, 3, 4], since = [0, 0, 0, 0, 0], angle = [0, 0, 0, 0, 0], push = [0, 0, 0, 0, 0], hoops = [];
-  const closed = () => end > 0 && piece[end] === 0, settle = () => ROWS[piece[end]].forEach((b, p) => { from[b] = to[b] = p; });
-  const glide = b => { if (!show || reduced) return [to[b], 0]; const t = Math.max(0, Math.min(1, (show.seen - since[b]) / (since[b] ? 2 : show.lead))), e = t * t * (3 - 2 * t); return [from[b] + (to[b] - from[b]) * e, Math.sin(Math.PI * t) * Math.sign(to[b] - from[b])]; };
+  const { C, el, button, btns, stepper, slider, canvas, loop, sound, fmt, reduced } = kit, { loops, known } = read(data), last = loops.length - 1;
+  const TUNE = [3 / 2, 4 / 3, 5 / 4, 9 / 8, 1].map(r => r * 392), GAP = .9;  // so fa mi re do, in pure tuning; GAP = the breath ringers leave before every second row
+  const ALL = [0, 1, 2, 3, 4], bells = ALL.map(bell), clapper = Stitch.sprite(['KKK', 'KKK', '.K.'], 14), stitch = hex => Stitch.sprite(['x'], 40, { x: hex });
+  const gold = stitch(C.gold), white = stitch(C.white), bare = stitch(C.light), rand = kit.rng(Date.now());
+  // piece = the rows, piece[end] = the row in which the bells stand now, mine = the bell with the blue line
+  let piece = [0], end = 0, own = false, yours = [0], best = 0, mine = 0, speed = 48, heard = false;
+  // peal = the ringing that is going on; struck = how many bells of the last row have sounded; paper = the row at the foot of the list, while it scrolls
+  let peal = null, stop = null, struck = 5, paper = 0, party = -1, greet = -1, warn = null;
+  const from = [...ALL], to = [...ALL], since = [0, 0, 0, 0, 0], angle = [0, 0, 0, 0, 0], push = [0, 0, 0, 0, 0], hoops = [];
+  const closed = () => end > 0 && piece[end] === 0;
+  // where bell b hangs right now: [place 0..4 with fractions, a little up or down while it passes its neighbour]
+  const glide = b => { if (!peal || reduced) return [PLACE[piece[end]][b], 0];
+    const t = Math.max(0, Math.min(1, (peal.seen - since[b]) / (since[b] ? 2 : peal.lead))), way = to[b] - from[b]; return [from[b] + way * t * t * (3 - 2 * t), Math.sin(Math.PI * t) * Math.sign(way)]; };
 
   /* ---------- the picture: five threads, plaited by the changes, and the bells on their ends ---------- */
+  // it is 16 pixels wider on both sides than the rest, so that the outer bells have room to swing
   let box = {};
-  const pic = canvas(w => Math.min(384, Math.max(336, w * .975)), (g, w, h) => {
-    const cell = w > 520 ? 14 : 11, left = w - 5 * cell, cw = Math.min(96, (left - 12) / 5), x0 = Math.max(0, (left - 40 - 5 * cw) / 2), X = p => x0 + (p + .5) * cw;
+  const pic = canvas(w => Math.min(384, Math.max(336, w * .975 - 31)), (g, w, h) => {
+    const cell = w > 550 ? 13 : 11, left = w - 16 - 5 * cell, cw = Math.min(96, (left - 28) / 5), x0 = Math.max(16, (left - 40 - 5 * cw) / 2), X = p => x0 + (p + .5) * cw;
     const size = Math.min(66, cw), crown = h - size - 9, base = crown - 22, step = (base - 14) / 10, Y = i => base - (paper - i) * step, first = Math.max(0, Math.floor(paper) - 11);
-    box = { left, cell, x0, cw, crown, base, step };
-    for (const b of [0, 1, 2, 3, 4].sort((p, q) => (p === mine) - (q === mine))) { const upto = struck > PLACE[piece[end]][b] ? end : end - 1, [x, lift] = glide(b);
-      g.strokeStyle = b === mine ? C.blue : C.line; g.lineWidth = b === mine ? 5 : 2; g.lineJoin = g.lineCap = 'round'; g.beginPath();
-      for (let i = first; i <= upto; i++) g.lineTo(X(PLACE[piece[i]][b]), Y(i)); g.lineTo(X(x), crown + 2 + lift * 5); g.stroke(); }
-    g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '700 17px Schibsted Grotesk, sans-serif';
-    for (let i = first; i <= end; i++) { const y = Y(i); if (y < -12) continue; ROWS[piece[i]].forEach((b, p) => { if (i === end && p >= struck) return; const x = X(p);
-      g.fillStyle = b === mine ? C.blue : C.felt; g.beginPath(); g.arc(x, y, 11, 0, 7); g.fill(); g.fillStyle = b === mine ? C.ink : i === end ? C.white : C.dim; g.fillText(b + 1, x, y + 1); }); }
-    if (warn && warn.i >= first) { g.strokeStyle = C.gold; g.lineWidth = 3; g.strokeRect(X(0) - 17, Y(warn.i) - 13, 4 * cw + 34, 26); }
-    for (const o of hoops) { g.strokeStyle = C.gold; g.lineWidth = reduced ? 3 : 5 - o.age * 9; g.beginPath(); g.arc(X(glide(o.b)[0]), crown + size * .52, size * (reduced ? .58 : .34 + o.age * .5), 0, 7); g.stroke(); }  // five gold rings in every row
-    for (let b = 0; b < 5; b++) { const s = size * (.82 + b * .045), [x, lift] = glide(b); g.save(); g.translate(X(x), crown + lift * 5); g.save(); g.rotate(angle[b] * 1.35); g.drawImage(clapper, -s * .1, s * .93, s * .2, s * .2); g.restore(); g.rotate(angle[b]); g.drawImage(bells[b], -s / 2, 0, s, s); g.restore(); }
+    const text = (s, x, y, hex, font) => { g.fillStyle = hex; g.font = font + 'px Schibsted Grotesk, sans-serif'; g.fillText(s, x, y); };
+    const order = [...ALL].sort((p, q) => (p === mine) - (q === mine));      // the bell we follow comes last, on top
+    box = { left, cell, x0, cw, crown, base, step }; g.lineJoin = g.lineCap = 'round'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    for (const b of order) { const upto = struck > PLACE[piece[end]][b] ? end : end - 1, [x, lift] = glide(b);
+      g.strokeStyle = b === mine ? C.blue : C.line; g.lineWidth = b === mine ? 5 : 2; g.beginPath();
+      for (let i = first; i <= upto; i++) g.lineTo(X(PLACE[piece[i]][b]), Y(i));
+      g.lineTo(X(x), crown + 2 + lift * 5); g.stroke(); }
+    for (let i = first; i <= end; i++) for (let p = 0; p < (i < end ? 5 : struck); p++) { const b = ROWS[piece[i]][p], x = X(p), y = Y(i); if (y < -12) break;
+      g.fillStyle = b === mine ? C.blue : C.felt; g.beginPath(); g.arc(x, y, 11, 0, 7); g.fill(); text(b + 1, x, y + 1, b === mine ? C.ink : i === end ? C.white : C.dim, '700 17'); }
+    g.strokeStyle = C.gold;
+    if (warn && warn.i >= first) { g.lineWidth = 3; g.strokeRect(X(0) - 17, Y(warn.i) - 13, 4 * cw + 34, 26); }
+    for (const o of hoops) { g.lineWidth = reduced ? 3 : 5 - o.age * 9; g.beginPath(); g.arc(X(glide(o.b)[0]), crown + size * .52, size * (reduced ? .58 : .34 + o.age * .5), 0, 7); g.stroke(); }  // five gold rings in every row
+    for (const b of order) { const s = size * (.82 + b * .045), [x, lift] = glide(b); g.save(); g.translate(X(x), crown + lift * 5);
+      g.save(); g.rotate(angle[b] * 1.35); g.drawImage(clapper, -s * .1, s * .93, s * .2, s * .2); g.restore(); g.rotate(angle[b]); g.drawImage(bells[b], -s / 2, 0, s, s); g.restore(); }
     // one stitch for each of the 120 orders, in 5 columns by the bell that comes first; it turns gold when the order has been rung
     const when = new Map(piece.slice(0, end + 1).map((r, i) => [r, i])); when.set(0, 0);
-    for (let r = 0; r < 120; r++) { const i = when.get(r), wave = party >= 0 && Math.abs(i / end - party) < .07, blink = warn && warn.i === i && warn.age % .5 < .25;
-      g.drawImage(i === undefined ? bare : r === piece[end] || wave || blink ? white : gold, left + (r / 24 | 0) * cell, 3 + r % 24 * cell, cell, cell); }
-    const mid = left + 2.5 * cell, foot = 3 + 24 * cell; g.fillStyle = C.gold; g.font = '700 24px Schibsted Grotesk, sans-serif'; g.fillText(when.size, mid, foot + 22); g.fillStyle = C.dim; g.font = '600 14px Schibsted Grotesk, sans-serif'; g.fillText('of 120', mid, foot + 43);
+    for (let r = 0; r < 120; r++) { const i = when.get(r), flash = party >= 0 && Math.abs(i / end - party) < .07 || warn && warn.i === i && warn.age % .5 < .25;
+      g.globalAlpha = i === undefined ? .62 : 1; g.drawImage(i === undefined ? bare : r === piece[end] || flash ? white : gold, left + (r / 24 | 0) * cell, 3 + r % 24 * cell, cell, cell); }
+    g.globalAlpha = 1; text(when.size, left + 2.5 * cell, 24 * cell + 25, C.gold, '700 24'); text('of 120', left + 2.5 * cell, 24 * cell + 46, C.dim, '600 14');
   }, 'Five gold bells on threads. Above them the rows rung so far, with the path of one bell as a blue line. On the right one stitch for each of the 120 orders of five bells.');
+  pic.el.style.cssText = 'width:calc(100% + 32px);margin-inline:-16px';
 
-  /* ---------- ringing ---------- */
-  const beat = k => show.lead + k + Math.ceil((k / 5 | 0) / 2) * GAP, strikes = () => (show.to - show.from + 1) * 5;  // strike k = row k / 5, place k % 5; time is counted in beats
-  const kick = (b, hoop = true) => { if (!reduced) push[b] = (push[b] < 0 ? -1 : 1) * 2.8; if (hoop) { if (reduced) hoops.length = 0; hoops.push({ b, age: 0 }); } };
-  const ringing = dt => {
-    const s = show.s, live = s && s.ctx.state === 'running', now = live ? s.now : 0, long = 60 / (speed * (5 + GAP / 2)); // long = seconds from bell to bell
-    if (s && !live && (show.wait += dt) < .5) return;                       // give the sound half a second to wake up, then go on without it
-    show.t += (live && show.clock && now - show.clock < .3 ? now - show.clock : dt) / long; show.clock = now;
-    while (show.next < strikes() && beat(show.next) * long < show.t * long + .16) { const k = show.next++; if (live) s.bell(TUNE[ROWS[piece[show.from + (k / 5 | 0)]][k % 5]], now + Math.max(0, beat(k) - show.t) * long, .15); }
-    show.seen = show.t - Math.min(.25, s?.ctx.outputLatency || 0) / long;   // draw what is heard now, also with slow headphones
-    while (show.shown < strikes() && beat(show.shown) <= show.seen) { const k = show.shown++, i = show.from + (k / 5 | 0), b = ROWS[piece[i]][k % 5];
-      if (k % 5 === 0) { end = i; lamps(); } struck = k % 5 + 1; kick(b); from[b] = to[b]; if (i < show.to) { to[b] = PLACE[piece[i + 1]][b]; since[b] = beat(k) + .6; } }
-    if (show.shown === strikes() && show.seen > beat(show.shown - 1) + 1.3) finish();
-  };
+  /* ---------- ringing: strike k belongs to row k / 5 and place k % 5; time is counted in beats, from bell to bell ---------- */
+  const beat = k => peal.lead + k + Math.ceil((k / 5 | 0) / 2) * GAP, strikes = () => (peal.z - peal.a + 1) * 5, bellOf = k => ROWS[piece[peal.a + (k / 5 | 0)]][k % 5];
+  const second = () => speed * (5 + GAP / 2) / 60;                           // beats in a second
+  const kick = (b, hoop) => { if (!reduced) push[b] = push[b] < 0 ? -2.8 : 2.8; if (hoop) { if (reduced) hoops.length = 0; hoops.push({ b, age: 0 }); } };
+  const ringing = dt => { const s = peal.s, live = s && s.ctx.state === 'running', now = live ? s.now : 0;
+    if (s && !live && (peal.wait += dt) < .5) return;                        // give the sound half a second to wake up, then go on without it
+    peal.still = live && now === peal.clock ? peal.still + dt : 0;           // the clock of the sound leads, unless it jumps or stands still
+    peal.t += (live && peal.clock && now - peal.clock < .3 && peal.still < .3 ? now - peal.clock : dt) * second(); peal.clock = now;
+    for (; peal.next < strikes() && beat(peal.next) < peal.t + .2 * second(); peal.next++) if (live) s.bell(TUNE[bellOf(peal.next)], now + Math.max(0, beat(peal.next) - peal.t) / second(), .17);
+    peal.seen = peal.t - Math.min(.25, s?.ctx.outputLatency || 0) * second();  // draw what is heard now, also with slow headphones
+    for (; peal.shown < strikes() && beat(peal.shown) <= peal.seen; peal.shown++) { const k = peal.shown, i = peal.a + (k / 5 | 0), b = bellOf(k);
+      if (k % 5 === 0) { end = i; lamps(); if (peal.all && i === 3) say(words()); }
+      struck = k % 5 + 1; kick(b, true); from[b] = to[b]; if (i < peal.z) { to[b] = PLACE[piece[i + 1]][b]; since[b] = beat(k) + .6; } }
+    if (peal.shown === strikes() && peal.seen > beat(peal.shown - 1) + 1.3) finish(); };
   const frame = (t, dt) => {
-    if (show) ringing(dt);
-    if (greet >= 0) { const a = greet | 0; greet += dt * 7; if (a < 5 && (greet | 0) > a) kick(a, false); if (greet > 6) greet = -1; }
+    if (peal) ringing(dt);
+    if (greet >= 0) { const b = greet | 0; greet += dt * 7; if (b < 5 && (greet | 0) > b) kick(b); if (greet > 6) greet = -1; }
     paper = reduced || Math.abs(end - paper) < .002 ? end : paper + (end - paper) * (1 - Math.exp(-dt * 13));
-    let calm = !show && greet < 0 && paper === end;
-    for (let b = 0; b < 5; b++) { push[b] -= (angle[b] * 42 + push[b] * 1.6) * dt; angle[b] += push[b] * dt; if (Math.abs(angle[b]) + Math.abs(push[b]) > .02) calm = false; else if (!show) angle[b] = push[b] = 0; }
-    for (const o of hoops) o.age += dt; while (hoops[0]?.age > .5) hoops.shift();
-    if (warn && (warn.age += dt) > 2.5) warn = null; if (party >= 0 && (party += dt / 1.4) > 1.1) party = -1;
+    let calm = !peal && greet < 0 && paper === end;
+    for (const b of ALL) { push[b] -= (angle[b] * 42 + push[b] * 1.6) * dt; angle[b] += push[b] * dt; if (Math.abs(angle[b]) + Math.abs(push[b]) > .02) calm = false; else if (!peal) angle[b] = push[b] = 0; }
+    for (const o of hoops) o.age += dt;
+    while (hoops[0]?.age > .5) hoops.shift();
+    if (warn && (warn.age += dt) > 2.5) warn = null;
+    if (party >= 0 && (party += dt / 1.4) > 1.1) party = -1;
     pic.redraw(); if (calm && !hoops.length && !warn && party < 0) { stop(); stop = null; }
   };
   const run = () => { stop ||= loop(frame); };
-  const ring = (a, z, lead) => { ROWS[piece[a]].forEach((b, p) => { from[b] = glide(b)[0]; to[b] = p; since[b] = 0; });
-    show = { from: a, to: z, all: a === 0, s: sound(), wait: 0, clock: 0, t: 0, seen: 0, next: 0, shown: 0, lead: lead * speed * (5 + GAP / 2) / 60 }; end = a; struck = 0; warn = null; party = -1; paint(); run(); };
-  const halt = () => { if (show) { show = null; struck = 5; settle(); } };
-  const finish = () => { const all = show.all; halt(); heard = true; if (closed()) { const s = sound(); for (const b of [4, 2, 0]) { s?.bell(TUNE[b], s.now + .03, .13); kick(b); } kick(1, false); kick(3, false); if (!reduced) party = 0; }
-    paint(all); if (own && closed()) best = Math.max(best, end); };
+  const ring = (a, z, lead) => { for (const b of ALL) { from[b] = glide(b)[0]; to[b] = PLACE[piece[a]][b]; since[b] = 0; }
+    peal = { a, z, all: a === 0, s: sound(), lead: lead * second(), wait: 0, still: 0, clock: 0, t: 0, seen: 0, next: 0, shown: 0 }; end = a; struck = 0; warn = null; party = -1; paint(); run(); };
+  const halt = () => { peal = null; struck = 5; };
+  const finish = () => { const s = peal.s?.ctx.state === 'running' ? peal.s : null; halt(); heard = true; paint(); if (!closed()) return; if (own) best = Math.max(best, end); if (!reduced) party = 0;
+    for (const b of ALL) { if (b % 2 === 0) s?.bell(TUNE[b], s.now + .03, .14); kick(b, b % 2 === 0); } };  // home: bells 1, 3 and 5 together make a chord
 
-  /* ---------- the words and the buttons ---------- */
-  const line = el('p', { class: 'say', 'aria-live': 'polite', style: 'min-height:2.9em' }), say = text => line.replaceChildren(...text.split('**').map((t, i) => i % 2 ? el('b', {}, t) : t));
-  const rare = n => n === 120 ? '**120 rows**, every order once. No piece can be longer.' : n > last ? `**${n} rows**, off the chart: our count of all pieces ends at ${last} rows.` : `**${n} rows**, one of ${n < 4 ? 'only ' : ''}**${fmt(loops[n])}** that long.`;
-  const words = () => { const n = piece.length - 1;
-    if (show?.all) return '“Look to! Treble’s going. She’s gone!” The treble is bell 1, the smallest.';
-    if (show && closed()) return 'Here comes **12345** again …';
-    if (end < n) return `Stopped at row **${end}** of ${n}. Ring it again, or find your own way home from here.`;
-    if (closed() && heard) return own ? `${best && n > best ? 'Your longest yet!' : 'That’s all!'} ${rare(n)}${n <= last ? ` Can you stay out for ${n < 10 ? 10 : n < 20 ? 20 : 30}?` : ''}`
-      : n > last ? `That’s all! ${rare(n)}` : `That’s all! One of **${fmt(loops[n])}** pieces with ${n} rows. Now make your own below.`;
-    if (!own) return OLD[n] ? OLD[n][1] : `**${n} rows**, made up a moment ago: one of **${fmt(loops[n])}** pieces that long.`;
-    if (!end) return 'Your turn! Tap a tile: bells whose lines cross swap places. Come home to **12345**.';
-    const far = home(new Set(piece.slice(1))), d = 1 + Math.min(...NEXT[piece[end]].map(v => far[v]));
-    return d === Infinity ? '**No way home from here:** every road is used up. Take back a few rows.' : end === 1 ? 'Row **1**. The gold tile goes straight home. Or take a longer way round!'
-      : d === 1 ? `Row **${end}**. The gold tile takes you home.` : `Row **${end}**. Home is **${d}** steps away.`; };
-  const lamps = () => { const at = piece[end], used = new Set(piece.slice(0, end + 1)), all = show?.all;
-    ways.forEach((b, c) => { const v = NEXT[at][c], off = !all && !closed() && v !== 0 && used.has(v); b.setAttribute('aria-disabled', off); b.style.opacity = off ? .38 : 1;
-      b.className = (all ? end < piece.length - 1 && v === piece[end + 1] : v === 0 && end > 0) ? 'gold' : '';
-      b.innerHTML = '<svg viewBox="0 0 40 34" width="40" height="34" fill="none" stroke-width="3" stroke-linecap="round" aria-hidden="true" style="pointer-events:none">' + [0, 1, 2, 3, 4].map(p => { const q = WAYS[c].includes(p) ? p + 1 : WAYS[c].includes(p - 1) ? p - 1 : p, x = 4 + p * 8, y = 4 + q * 8, me = ROWS[at][p] === mine;
-        return [me, `<path d="M${x} 3C${x} 17 ${y} 17 ${y} 31" stroke="${me ? '#2c6c9e' : 'currentColor'}"${me ? ' stroke-width="5"' : p === q ? ' opacity=".38"' : ''}/>`]; }).sort((a, b) => a[0] - b[0]).map(a => a[1]).join('') + '</svg>'; }); };
-  const paint = () => { go.textContent = show?.all ? 'Stop' : 'Ring'; undo.disabled = !end || !!show?.all; lamps(); say(words()); pic.redraw(); };
-  const make = p => { piece = p; own = true; yours = p; heard = false; warn = null; party = -1; size.set(0); };  // from now on this is your own piece
-  const add = c => { const over = closed() && !show; halt(); if (over) { make([0]); end = paper = 0; } const v = NEXT[piece[end]][c], i = piece.slice(0, end + 1).indexOf(v);
-    if (v && i >= 0) { paint(); warn = { i, age: 0 }; say(`No row twice! That tile gives **${NAME[v]}** again, and that was ${i ? 'row ' + i : 'the start'}.`); run(); return; }
-    make([...piece.slice(0, end + 1), v]); end++; ring(end, end, .2); };
-  const load = n => { halt(); own = !n; heard = false; warn = null; party = -1; piece = !n ? yours : OLD[n] ? play(OLD[n][0]) : wander(n, rand); end = piece.length - 1; paper = Math.max(0, end - 12); settle(); paint(); run(); };
-  const ways = WAYS.map((w, c) => el('button', { type: 'button', style: 'padding:7px 0;display:grid;place-items:center', 'aria-label': 'Swap places ' + w.map(k => `${k + 1} and ${k + 2}`).join(', and '), onclick: () => add(c) }));
-  const go = button('Ring', () => { if (show?.all) { halt(); paint(); return; } halt(); paper = 0; ring(0, piece.length - 1, .55); }, 'gold');
-  const undo = button('Undo', () => { halt(); make(piece.slice(0, end)); end--; settle(); paint(); run(); });
-  const size = stepper('rows', lengths, 1, load, n => n ? n + ' rows' : 'Yours');
+  /* ---------- the words ---------- */
+  const line = el('p', { class: 'say', 'aria-live': 'polite', style: 'min-height:2.9em' }); let said = '';
+  const say = text => { if (text !== said) line.replaceChildren(...(said = text).split('**').map((t, i) => i % 2 ? el('b', {}, t) : t)); };
+  const away = k => { const far = home(new Set(piece.slice(1, k + 1))); return 1 + Math.min(...NEXT[piece[k]].map(v => far[v])); };  // steps home from row k
+  const words = () => { const n = piece.length - 1, count = `**${fmt(loops[n] || 0)}**`, off = `**${n} rows**, ${n === 120 ? 'every order once. No piece can be longer.' : `off the chart: our count ends at ${last} rows.`}`;
+    if (peal?.all) return end < 3 ? '“Look to! Treble’s going. She’s gone!” The treble is bell 1, the smallest.' : 'Watch the gold tile below: it shows how the bells cross next.';
+    if (end < n) return `Stopped at row **${end}** of ${n}. Ring again, or find your own way home.`;
+    if (closed() && peal) return 'Here comes **12345** again …';
+    if (closed() && own) return `${best && n > best ? 'New record!' : 'That’s all!'} ${n > last ? off : `One of ${n < 4 ? 'only ' : ''}${count} pieces with ${n} rows. Can you reach ${n < 10 ? 10 : n < 20 ? 20 : 30}?`}`;
+    if (closed() && heard) return `That’s all! ${n > last ? off : n > known ? `One of ${count} that long, counted for this present.` : `One of ${count} pieces with ${n} rows. Now make your own below.`}`;
+    if (!own) return OLD[n] ? OLD[n][1] : `**${n} rows**, invented this moment: one of ${count} that long.`;
+    if (!end) return 'Your turn! Tap a tile to ring that row next. Find your way back to **12345**.';
+    const d = away(end), was = away(end - 1);
+    return d === Infinity ? '**No way home from here:** every road is used up. Take back a few rows.'
+      : end === 1 ? 'Row **1**. The gold tile goes straight home. Or take a longer way round!'
+      : d === 1 ? `Row **${end}**. The gold tile takes you home.`
+      : `Row **${end}**${d < was ? ', warmer: home is' : d > was ? ', colder: home is' : ': home is still'} **${d}** steps away.`; };
+
+  /* ---------- the buttons ---------- */
+  // seven tiles: each shows how the threads can cross, and the row that comes out of it
+  const lamps = () => { const at = piece[end], rung = piece.slice(0, end + 1), d = Math.min(3, devicePixelRatio || 1);
+    tiles.forEach((tile, c) => { const v = NEXT[at][c], off = !peal?.all && !closed() && v !== 0 && rung.includes(v), art = tile.firstChild, g = art.getContext('2d'), X = k => 4.6 + k * 8.7;
+      tile.setAttribute('aria-disabled', off); tile.style.opacity = off ? .38 : 1; tile.className = (peal?.all ? v === piece[end + 1] : v === 0) ? 'gold' : '';
+      art.width = 44 * d; art.height = 40 * d; g.scale(d, d); g.lineCap = 'round'; g.textAlign = 'center'; g.font = '700 13px Schibsted Grotesk, sans-serif';
+      for (const b of [...ALL].sort((p, q) => (p === mine) - (q === mine))) { const p = PLACE[at][b], q = PLACE[v][b]; g.strokeStyle = g.fillStyle = b === mine ? Stitch.THREAD.B : C.ink; g.lineWidth = b === mine ? 4.4 : 2.4;
+        g.globalAlpha = b === mine || p !== q ? 1 : .35; g.beginPath(); g.moveTo(X(p), 3); g.lineTo(X(q), 21); g.stroke(); g.globalAlpha = 1; g.fillText(b + 1, X(q), 37); } }); };
+  const paint = () => { go.textContent = peal?.all ? 'Stop' : 'Ring'; undo.disabled = !end || !!peal?.all; lamps(); say(words()); pic.redraw(); };
+  const make = rows => { piece = yours = rows; own = true; heard = false; warn = null; party = -1; size.set(0); };  // from now on it is your own piece
+  const tap = c => { if (peal && !peal.all && closed() && peal.t < .6 * second()) return;  // a double tap must not throw away the piece that has just come home
+    halt(); if (closed()) { make([0]); end = paper = 0; }                    // the last piece is finished: begin a new one
+    const v = NEXT[piece[end]][c], i = v ? piece.slice(0, end + 1).indexOf(v) : -1;
+    if (i > 0) { paint(); warn = { i, age: 0 }; say(`No row twice! **${NAME[v]}** has been rung already, as row ${i}.`); run(); return; }
+    make([...piece.slice(0, end + 1), v]); ring(end + 1, end + 1, .17); };
+  const load = n => { halt(); own = !n; heard = false; warn = null; party = -1; piece = !n ? yours : OLD[n] ? rowsOf(OLD[n][0]) : wander(n, rand); end = piece.length - 1; paper = Math.max(0, end - 12); paint(); run(); };
+  const tiles = WAYS.map((w, c) => el('button', { type: 'button', style: 'padding:6px 0;display:grid;place-items:center', 'aria-label': 'Swap places ' + w.map(k => `${k + 1} and ${k + 2}`).join(', and '), onclick: () => tap(c) },
+    el('canvas', { 'aria-hidden': 'true', style: 'width:44px;height:40px' })));
+  const go = button('Ring', () => { const on = peal?.all; halt(); if (on) { paint(); return; } paper = 0; ring(0, piece.length - 1, .55); }, 'gold');
+  const undo = button('Undo', () => { halt(); make(piece.slice(0, end)); end--; paint(); run(); });
+  const size = stepper('rows', [0, ...new Set([10, 14, last, 30, 40, 60, 120])].sort((a, b) => a - b), 1, load, n => n ? n + ' rows' : 'Yours');
   const pace = slider('Speed', 20, 90, speed, v => { speed = v; }, v => v + ' rows a minute'); pace.style.cssText = 'display:flex;align-items:center;gap:14px'; pace.firstChild.style.flex = 'none';
-  pic.el.addEventListener('click', e => { const [x, y] = pic.at(e), { left, cell, x0, cw, crown, base, step } = box, p = Math.floor((x - x0) / cw), onBell = y > crown - 10;
-    if (x >= left - 4) { const c = Math.max(0, Math.min(4, Math.floor((x - left) / cell))), q = Math.floor((y - 3) / cell), r = c * 24 + q, i = piece.slice(0, end + 1).indexOf(r); if (q >= 0 && q < 24 && !show) say(`That stitch is the order **${NAME[r]}**. ${i < 0 ? 'It has not been rung yet.' : i ? `It was row ${i}.` : 'Every piece starts there.'}`); return; }
-    if (p < 0 || p > 4) return; mine = ROWS[piece[onBell ? end : Math.max(0, Math.min(end, Math.round(paper - (base - y) / step)))]][p]; if (onBell && !show) { const s = sound(); s?.bell(TUNE[mine], s.now, .18); kick(mine); run(); } lamps(); pic.redraw(); });
-  root.append(line, pic.el, el('div', { style: 'display:grid;grid-template-columns:repeat(7,1fr);gap:3px' }, ...ways), btns(go, undo, size.lastChild), pace,
+  pic.el.addEventListener('click', e => { const [x, y] = pic.at(e), { left, cell, x0, cw, crown, base, step } = box, p = Math.floor((x - x0) / cw), low = y > crown - 10;
+    if (x >= left - 4) { const q = Math.floor((y - 3) / cell), r = Math.max(0, Math.min(4, Math.floor((x - left) / cell))) * 24 + q, i = piece.slice(0, end + 1).indexOf(r);
+      if (q >= 0 && q < 24 && !peal) say(`That stitch is the order **${NAME[r]}**. ${i < 0 ? 'It has not been rung yet.' : i ? `It was row ${i}.` : 'Every piece starts there.'}`); return; }
+    if (p < 0 || p > 4) return; mine = ROWS[piece[low ? end : Math.max(0, Math.min(end, Math.round(paper - (base - y) / step)))]][p];  // follow this bell from now on
+    if (low && !peal) { const s = sound(); s?.bell(TUNE[mine], s.now, .18); kick(mine, true); run(); } lamps(); pic.redraw(); });
+  root.append(line, pic.el, el('div', { role: 'group', 'aria-label': 'Rows that can come next', style: 'display:grid;grid-template-columns:repeat(7,1fr);gap:3px' }, ...tiles), btns(go, undo, size.lastChild), pace,
     el('p', { class: 'dim' }, 'Tap a bell to follow its line. Every stitch on the right is one order of the five bells: gold ones have been rung. No sound? Check the silent switch.'));
-  load(10);
-  const eye = new IntersectionObserver(e => { if (e[0].isIntersecting) { eye.disconnect(); if (!show && !reduced) { greet = 0; run(); } } }, { threshold: .7 }); eye.observe(pic.el);
+  load(10); document.fonts?.ready.then(() => { lamps(); pic.redraw(); });
+  const eye = new IntersectionObserver(e => { if (!e[0].isIntersecting) return; eye.disconnect(); if (!peal && !reduced) { greet = 0; run(); } }, { threshold: .7 }); eye.observe(pic.el);  // the bells nod when you find them
   return () => { halt(); stop?.(); stop = null; eye.disconnect(); pic.stop(); };
 };
 
 Checks['05'] = async (data, say, kit) => {
-  const { fmt, wait } = kit, { loops, paths, pieces } = read(data), last = loops.length - 1, begun = performance.now(); let t = begun;
-  const same = (text, ok, yes, no) => say(text + ' ' + (ok ? yes : no), ok), rest = async () => { if (performance.now() - t > 40) { await wait(0); t = performance.now(); } };   // let the page breathe
+  const { fmt, wait } = kit, { loops, paths, known, pieces, parts } = read(data), last = loops.length - 1, all = ROWS.map((_, r) => r), begun = performance.now(); let t = begun;
+  const rest = async () => { if (performance.now() - t > 40) { await wait(0); t = performance.now(); } };   // let the page breathe
+  const same = (text, ok) => say(`${text} ${ok ? 'The same as in our list.' : 'Our list says something else!'}`, ok);
 
-  // 1. the rule itself, without using the list of changes: compare all orders with each other
-  const near = (p, q) => p !== q && ROWS[p].every((b, i) => Math.abs(i - PLACE[q][b]) < 2), all = ROWS.map((_, i) => i);
+  // 1. the rule itself, without our list of 7 changes: compare every order with every other
+  const near = (p, q) => p !== q && ROWS[p].every((b, i) => Math.abs(i - PLACE[q][b]) < 2);
   await say('Five bells have 120 orders. If no bell may move more than one place, exactly 7 orders can follow each of them.', all.length === 120 && all.every(p => all.filter(q => near(p, q)).length === 7 && NEXT[p].every(q => near(p, q))));
 
   // 2. real pieces: every step allowed, no row twice, home at the end
-  const fair = p => p[0] === 0 && p[p.length - 1] === 0 && new Set(p).size === p.length - 1 && p.every((r, i) => !i || near(p[i - 1], r));
-  const given = pieces.map(p => p.map(r => ID.get([...String(r)].map(x => x - 1).join('')))), old = Object.entries(OLD);
-  await say(`The famous pieces with ${old.map(o => o[0]).join(', ')} rows: every step is allowed, no row comes twice, each ends at 12345.`, old.every(([n, o]) => play(o[0]).length === +n + 1 && fair(play(o[0]))));
-  if (given.length) await say(`The ${given.length} pieces that came with the numbers, with ${given.map(p => p.length - 1).join(', ')} rows: all true as well.`, given.every(fair));
+  const fair = (p, n) => p.length === n + 1 && p[0] === 0 && p[n] === 0 && new Set(p).size === n && p.every((r, i) => !i || near(p[i - 1], r));
+  const famous = Object.entries(OLD), ours = pieces.map(p => [...p.map(r => ID.get([...r].map(x => x - 1).join(''))), 0]);
+  await say(`The ${famous.length} famous pieces of this toy and the ${ours.length} pieces in our file: every step is allowed, no row comes twice, and each ends at 12345.`, famous.every(([n, o]) => fair(rowsOf(o[0]), +n)) && ours.every((p, i) => fair(p, pieces[i].length)));
 
   // 3. walk through every piece of up to 10 rows, one by one
-  const one = Array(11).fill(0), open = Array(11).fill(0), used = new Uint8Array(120); used[0] = 1;
-  const walk = async (v, n) => { open[n]++; for (const w of NEXT[v]) if (w === 0) { if (n > 1) one[n]++; } else if (n < 10 && !used[w]) { used[w] = 1; if (n < 3) { await walk(w, n + 1); await rest(); } else dash(w, n + 1); used[w] = 0; } };
-  const dash = (v, n) => { open[n]++; for (const w of NEXT[v]) if (w === 0) one[n]++; else if (n < 10 && !used[w]) { used[w] = 1; dash(w, n + 1); used[w] = 0; } };
-  await walk(0, 1); one[1] = 1;
-  await same(`Every piece of up to 10 rows, walked one by one: ${one.slice(2).map(fmt).join(', ')}.`, one.every((x, n) => x === loops[n]) && (paths.length < 2 || open.every((x, n) => x === paths[n])), 'The same as in our list.', 'Our list says something else!');
+  const home10 = Array(11).fill(0), open10 = Array(11).fill(0), used = new Uint8Array(120); used[0] = home10[1] = 1;
+  const dash = (v, n) => { open10[n]++; for (const w of NEXT[v]) if (w === 0) home10[n]++; else if (n < 10 && !used[w]) { used[w] = 1; dash(w, n + 1); used[w] = 0; } };
+  open10[1] = 1; for (const a of NEXT[0]) { used[a] = 1; open10[2]++; home10[2]++; for (const b of NEXT[a]) if (!used[b]) { used[b] = 1; dash(b, 3); used[b] = 0; await rest(); } used[a] = 0; }
+  await same(`Every piece of up to 10 rows, walked one by one: ${home10.slice(2).map(fmt).join(', ')}.`, home10.every((x, n) => x === +loops[n]) && open10.every((x, n) => x === +paths[n]));
 
-  // 4. longer pieces are cut in the middle: two half pieces from rounds to the same far row, with no other row in common.
-  //    halves(s)[x] = the rows in between, for every way from rounds to x in s changes. By symmetry 45 of the far rows x are enough.
-  const mirror = r => ID.get([...ROWS[r]].reverse().map(b => 4 - b).join('')), undo = r => ID.get(PLACE[r].join('')), twins = r => [r, mirror(r), undo(r), mirror(undo(r))];
-  const far = all.filter(r => r && Math.min(...twins(r)) === r), share = r => new Set(twins(r)).size, kept = {};
-  const halves = async s => { if (kept[s]) return kept[s]; const out = all.map(r => far.includes(r) ? [] : null), way = [];
-    const go = (v, k) => { if (k === s) { if (out[v]) for (let i = 0; i < s - 1; i++) out[v].push(way[i]); return; } for (const w of NEXT[v]) if (!used[w]) { used[w] = 1; way[k] = w; go(w, k + 1); used[w] = 0; } };
-    for (const a of NEXT[0]) { used[a] = 1; way[0] = a; for (const b of NEXT[a]) if (!used[b]) { used[b] = 1; way[1] = b; go(b, 2); used[b] = 0; await rest(); } used[a] = 0; } return kept[s] = out; };
-  // For every row keep a line of bits: which halves in B pass through it? The bits of all rows of one half from A, laid over each other, are the clashes.
-  const apart = async (A, la, B, lb) => { const na = A.length / la, nb = B.length / lb, W = nb + 31 >> 5, seen = new Int32Array(120 * W), over = new Int32Array(W); let clash = 0;
-    for (let j = 0; j < nb; j++) for (let i = 0; i < lb; i++) seen[B[j * lb + i] * W + (j >> 5)] |= 1 << (j & 31);
-    for (let a = 0; a < na; a++) { over.fill(0); for (let i = 0; i < la; i++) { const at = A[a * la + i] * W; for (let w = 0; w < W; w++) over[w] |= seen[at + w]; }
-      for (let w = 0; w < W; w++) { let x = over[w]; x -= x >>> 1 & 0x55555555; x = (x & 0x33333333) + (x >>> 2 & 0x33333333); clash += Math.imul(x + (x >>> 4) & 0x0f0f0f0f, 0x01010101) >>> 24; } if (!(a & 255)) await rest(); }
+  // 4. longer pieces are cut in the middle: two halves from rounds to the same far row x that have no other row in common.
+  //    halves(x, s) = the rows in between, for every way from rounds to x in s changes, one after the other
+  const halves = (x, s) => { const far = home(new Set(), x), way = [], out = [], go = (v, k) => { if (k === s - 1) { if (far[v] === 1) out.push(...way); return; }
+    for (const w of NEXT[v]) if (!used[w] && w !== x && far[w] < s - k) { used[w] = 1; way[k] = w; go(w, k + 1); used[w] = 0; } }; go(0, 0); return out; };
+  // For every row keep a line of bits: which halves b pass through it? The lines of all rows of one half a, laid over each other, show the clashes.
+  const apart = async (x, sa, sb) => { const A = halves(x, sa), B = halves(x, sb), la = sa - 1, lb = sb - 1, na = A.length / la, nb = B.length / lb, W = nb + 31 >> 5, line = new Int32Array(120 * W), over = new Int32Array(W); let clash = 0;
+    for (let j = 0; j < nb; j++) for (let i = 0; i < lb; i++) line[B[j * lb + i] * W + (j >> 5)] |= 1 << (j & 31);
+    for (let a = 0; a < na; a++) { over.fill(0);
+      for (let i = 0; i < la; i += 2) { const p = A[a * la + i] * W, q = A[a * la + Math.min(i + 1, la - 1)] * W; for (let w = 0; w < W; w++) over[w] |= line[p + w] | line[q + w]; }
+      for (let w = 0; w < W; w++) { let y = over[w]; y -= y >>> 1 & 0x55555555; y = (y & 0x33333333) + (y >>> 2 & 0x33333333); clash += Math.imul(y + (y >>> 4) & 0x0f0f0f0f, 0x01010101) >>> 24; } if (!(a & 63)) await rest(); }
     return na * nb - clash; };
-  let sure = 10;
-  for (let n = 11; n <= Math.min(16, last) && (n < 15 || performance.now() - begun < (n - 13) * 2000); n++) { const a = n >> 1, b = n - a, A = await halves(a), B = await halves(b); let sum = 0;
-    for (const x of far) if (A[x].length && B[x].length) sum += share(x) * await apart(A[x], a - 1, B[x], b - 1);
-    sure = n; await same(`${n} rows, cut in the middle and counted again: ${fmt(sum)} pieces.`, sum === loops[n], '', `Our list says ${fmt(loops[n])}!`); }
+  // by symmetry (read backwards, mirrored) 44 of the 119 far rows are enough; share(x) = how many rows x stands for
+  const undo = r => ID.get(PLACE[r].join('')), mirror = r => ID.get([...ROWS[r]].reverse().map(b => 4 - b).join('')), twins = r => new Set([r, undo(r), mirror(r), mirror(undo(r))]), share = r => twins(r).size, far = all.filter(r => r && Math.min(...twins(r)) === r);
+  let sure = 10, bag = [];
+  for (let n = 11; n <= 16 && (n < 15 || performance.now() - begun < (n < 16 ? 3000 : 1800)); n++) { let sum = 0; for (const x of far) { sum += share(x) * await apart(x, n >> 1, n - (n >> 1)); await rest(); }
+    bag.push(sum); if (n >= 14) { await same(`${n > 14 ? n : '11 to 14'} rows, cut in the middle and counted again: ${bag.map(fmt).join(', ')}.`, bag.every((s, i) => s === +loops[n - bag.length + 1 + i])); bag = []; } sure = n; }
 
-  // 5. beyond that: glue random halves together, see how often a true piece comes out, and estimate the count from that
+  // 5. the new counts come in parts, one for each kind of row in the middle: add the parts up, and count one part again
+  const fresh = all.slice(known + 1, last + 1), at = parts.first_n, split = fresh.filter(n => parts.table[far[0]][n - at]), sum = n => far.reduce((s, x) => s + BigInt(share(x)) * BigInt(parts.table[x][n - at]), 0n);
+  const whole = split.length > 0 && far.every(x => NAME[x] === parts.row[x]) && split.every(n => sum(n) === BigInt(loops[n]));
+  await say(`The counts for ${split[0]} to ${split[split.length - 1]} rows are new. Each was put together from ${far.length} parts, one for every kind of row that can stand in the middle. The parts add up${whole ? '.' : ' to something else!'}`, whole);
+  const small = far.reduce((a, b) => +parts.table[b][0] < +parts.table[a][0] ? b : a), again = await apart(small, at >> 1, at - (at >> 1));
+  await same(`One of these parts, counted again from nothing: ${fmt(again)} pieces of ${at} rows have ${NAME[small]} in the middle.`, again === +parts.table[small][0]);
+
+  // 6. all the rest: glue short random walks together, see how often a true piece comes out, and estimate the count from that
   const rand = kit.rng(Date.now()), short = {}, mark = new Int32Array(120); let round = 0;
   const strolls = s => { if (short[s]) return short[s]; const o = { any: [], to: all.map(() => []) }, way = [];
     const go = v => { if (way.length === s) { o.any.push([...way]); o.to[v].push([...way]); return; } NEXT[v].forEach((w, c) => { if (!used[w]) { used[w] = 1; way.push(c); go(w); way.pop(); used[w] = 0; } }); }; go(0); return short[s] = o; };
-  const guess = async (n, tries) => { const k = Math.ceil(n / 5), parts = Array.from({ length: k }, (_, i) => strolls(Math.floor((n + i) / k))); let sum = 0, squares = 0;
+  const guess = async (steps, back, tries) => { const k = Math.ceil(steps / 5), walks = Array.from({ length: k }, (_, i) => strolls(Math.floor((steps + i) / k))); let sum = 0, squares = 0;
     for (let i = 0; i < tries; i++) { let v = 0, worth = 1; mark[0] = ++round;
-      for (let j = 0; j < k && worth; j++) { const list = j < k - 1 ? parts[j].any : parts[j].to[undo(v)]; worth *= list.length; if (!worth) break;
-        const s = list[rand() * list.length | 0]; for (let c = 0; c < s.length; c++) { v = NEXT[v][s[c]]; if (mark[v] === round && !(j === k - 1 && c === s.length - 1)) { worth = 0; break; } mark[v] = round; } }
+      for (let j = 0; j < k && worth; j++) { const end = back && j === k - 1, list = end ? walks[j].to[undo(v)] : walks[j].any; worth *= list.length; if (!worth) break;
+        const s = list[rand() * list.length | 0]; for (let c = 0; c < s.length; c++) { v = NEXT[v][s[c]]; if (mark[v] === round && !(end && c === s.length - 1)) { worth = 0; break; } mark[v] = round; } }
       sum += worth; squares += worth * worth; if (!(i & 4095)) await rest(); }
     const mean = sum / tries; return [mean, Math.sqrt((squares / tries - mean * mean) / tries)]; };
-  const gcd = (a, b) => b ? gcd(b, a % b) : a, big = x => x < 1e12 ? `${(x / 1e9).toFixed(1)} billion` : `${(x / 1e12).toFixed(2)} million million`;
-  for (let n = sure + 1; n <= last; n++) { const [m, e] = await guess(n, 300000), near = Math.abs(m - loops[n]) < 5 * e, odd = n / gcd(n, 60), d = odd % 2 ? 2 * odd : odd, divides = BigInt(loops[n]) % BigInt(d) === 0n;
-    // turning a round trip backwards or starting it at another row gives another one, so 60 * count / n must be whole and the count even
-    await say(`${n} rows: our count is ${fmt(loops[n])}. 300,000 random tries point to ${big(m)}, give or take ${(500 * e / m).toFixed(0)}%${near ? '' : ': that does not fit'}.${d > 2 ? ` By symmetry the count must divide by ${d}: it does${divides ? '' : ' not'}.` : ''}`, near && divides); }
-  await say(`Not proved here: the exact counts for more than ${sure} rows. They are too big for a phone; the programs that found them are in the folder of this present.`);
+  const gcd = (a, b) => b ? gcd(b, a % b) : a, big = x => x < 1e12 ? `${(x / 1e9).toFixed(0)} billion` : `${(x / 1e12).toFixed(x < 1e13 ? 2 : 1)} trillion`, fits = (m, e, x) => Math.abs(m - x) < 5 * e;
+  for (const n of fresh) { const [m, e] = await guess(n, true, 500000), ok = fits(m, e, +loops[n]), q = n / gcd(n, 60), d = q % 2 ? 2 * q : q, divides = BigInt(loops[n]) % BigInt(d) === 0n;
+    // a round trip can start at any of its rows and be rung backwards: so the count is even, and 60 times the count can be shared out among n rows
+    await say(`${n} rows: our count is ${fmt(loops[n])}. 500,000 random tries point to ${big(m)}, give or take ${Math.ceil(500 * e / m)}%${ok ? '' : ': that does not fit'}.${d > 2 ? ` By symmetry the count must divide by ${d}, and it does${divides ? '' : ' not'}.` : ''}`, ok && divides); }
+  const long = all.slice(known + 1, paths.length); let fine = true; for (const n of long) { const [m, e] = await guess(n - 1, false, 100000); fine &&= fits(m, e, +paths[n]); }
+  await say(`Pieces that do not come home, ${long[0]} to ${long[long.length - 1]} rows: the random tries ${fine ? 'fit these counts as well' : 'do not fit these counts'}.`, fine);
+  await say(`Not proved here: the full counts for more than ${sure} rows. They are too big for a phone. The programs that found them are in the folder of this present, days/05-rings.`);
 };
 }

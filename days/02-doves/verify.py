@@ -11,6 +11,7 @@ import os
 import sys
 from collections import Counter, defaultdict
 from fractions import Fraction as Fr
+from itertools import permutations, product
 from math import comb, factorial
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -224,6 +225,27 @@ def P(seq, n):
     return Fr(seq[n], factorial(2 * n))
 
 
+def odd(n, k):                                                         # O_k = (2n-1)(2n-3)...(2n-2k+1)
+    r = 1
+    for i in range(1, k + 1):
+        r *= 2 * n - 2 * i + 1
+    return r
+
+
+def step_a(n):                                                         # rule (R1) of src/proofs.txt
+    p = lambda i: P(A, i) if i >= 0 else Fr(0)
+    return p(n - 1) + 3 * p(n - 2) / odd(n, 2) + 2 * p(n - 3) / odd(n, 3) + Fr(HA[n], factorial(2 * n))
+
+
+def step_b(n):                                                         # rule (R2) of src/proofs.txt
+    q = lambda i: P(B, i) if i >= 0 else Fr(0)
+    return (q(n - 1) + 8 * q(n - 2) / odd(n, 2) - (4 * n - 20) * q(n - 3) / odd(n, 3) - 3 * q(n - 4) / odd(n, 4)
+            + (2 * n - 12) * q(n - 5) / odd(n, 5) + 7 * q(n - 6) / odd(n, 6) + 3 * q(n - 7) / odd(n, 7)
+            - 3 * q(n - 8) / odd(n, 8) + Fr(HB[n], factorial(2 * n)))
+
+
+check(all(step_a(n) == P(A, n) and step_b(n) == P(B, n) for n in range(1, 61)),
+      "the one-step rules for the chance itself, exactly as printed in src/proofs.txt, n = 1..60")
 # |h(n)| <= 20*4^n*n! and <= 28*4^n*n! (majorant series at x = 1/4): 2^1.5*2.5*e < 20, 2^0.5*3.59375*e^1.6875 < 28
 check(P(A, 4) == Fr(221, 3360) and P(B, 4) == Fr(5, 168), "4 couples: 221/3360 = 1 in 15.2036; with rule (iii) 5/168 = 1 in 33.6")
 check(all(abs(HA[n]) < 20 * 4 ** n * factorial(n) and abs(HB[n]) < 28 * 4 ** n * factorial(n) for n in range(1, 400)),
@@ -260,6 +282,33 @@ for mirror, base, seq in ((0, 6, A), (1, 8, B)):
     ok = all(p > m for p, a, s in small) and all(v > 0 for (a, s), v in fam.items() if 2 * a + s >= base - 2)
     check(ok, "couples and singles, %s: base cases (up to %d people) of the 'unluckiest party' theorem" % (
         "rule (iii) on" if mirror else "rules (i)+(ii)", base))
+
+print("--- why a bad draw must be redone from the start")
+
+
+def patched(n, mirror):
+    """People pull one after another (Ann, her partner, Bob, his partner, ...).  A forbidden name goes back and is pulled
+    again at once.  Exact chance of every legal outcome, and the chance that somebody has no allowed name left."""
+    N, give, used, out, stuck = 2 * n, [None] * (2 * n), [False] * (2 * n), [], [Fr(0)]
+
+    def go(i, p):
+        if i == N:
+            out.append(p)
+            return
+        ok = [j for j in range(N) if not used[j] and j not in (i, i ^ 1) and not (j < i and give[j] == i)
+              and not (mirror and i & 1 and give[i - 1] == j ^ 1)]
+        if not ok:
+            stuck[0] += p
+        for j in ok:
+            give[i], used[j] = j, True
+            go(i + 1, p / len(ok))
+            give[i], used[j] = None, False
+    go(0, Fr(1))
+    return len(out), max(out) / min(out), stuck[0]
+
+
+check(patched(3, 0) == (48, 4, Fr(1, 3)) and patched(4, 0) == (2652, 15, Fr(52889, 162000)) and patched(4, 1)[:2] == (1200, 18),
+      "putting back only the bad slip is unfair: with 4 couples some legal draws are 15 times likelier than others, 33% get stuck")
 
 print("--- the limit")
 
@@ -300,6 +349,66 @@ for seq, terms, C, x, name in ((A, [(2, 3), (3, 2)], 20, Fr(5, 2), "e^(-5/2)"),
           "chance for ever bigger parties lies in [%.10f, %.10f]; %s = %.10f" % (low, high, name, exp_minus(x)))
 check(all(P(A, k) < exp_minus(Fr(5, 2)) < P(A, 2) == Fr(1, 12) for k in range(3, 60)),
       "couples only: 2 couples (exactly 1 in 12) beat the limit 1 in 12.1825; 3, 4, 5, ... couples stay below it")
+
+print("--- how many really different draws? (names forgotten, partners exchangeable)")
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.join(HERE, "src"))
+PATTERNS = [0, 1, 4, 14, 87, 839, 10212, 152340, 2601879, 49782116]
+PATTERNS_M = [0, 0, 2, 6, 42, 438, 5419, 82502, 1430523, 27682336]
+
+
+def legal_draws(n, mirror):
+    give, out = [], []
+
+    def go(i):
+        if i == 2 * n:
+            out.append(tuple(give))
+            return
+        for j in range(2 * n):
+            if j in give or j in (i, i ^ 1) or (j < i and give[j] == i) or (mirror and i & 1 and give[i - 1] == j ^ 1):
+                continue
+            give.append(j)
+            go(i + 1)
+            give.pop()
+    go(0)
+    return out
+
+
+def gallery_is_complete(n, gallery, mirror):
+    """Apply all 2^n n! renamings to every example: the families must be disjoint, as big as stated, and cover all legal draws."""
+    left = set(legal_draws(n, mirror))
+    for g in gallery:
+        if not mirror or g["mirror_rule_ok"]:
+            family = set()
+            for order in permutations(range(n)):
+                for flip in product((0, 1), repeat=n):
+                    h = [2 * order[x // 2] + ((x & 1) ^ flip[x // 2]) for x in range(2 * n)]
+                    e = [0] * (2 * n)
+                    for x in range(2 * n):
+                        e[h[x]] = h[g["draw"][x]]
+                    family.add(tuple(e))
+            if len(family) != g["shown_by"] or not family <= left:
+                return False
+            left -= family
+    return not left
+
+
+try:
+    import patterns as pat
+    pics = json.load(open(os.path.join(HERE, "data.json")))["patterns"]
+    check([len(pics["gallery"][str(n)]) for n in (2, 3, 4)] == [1, 4, 14] and all(
+        gallery_is_complete(n, pics["gallery"][str(n)], m) for n in (2, 3, 4) for m in (0, 1)),
+        "the 2652 legal draws of 4 couples show exactly 14 patterns, 6 with the mirror rule (all renamings tried); 3 couples: 4 and 2")
+    f, g = pat.patterns(20, 0), pat.patterns(20, 1)
+    check(f[1:11] == PATTERNS and g[1:11] == PATTERNS_M and [len(pat.direct(n, 0)) for n in range(1, 7)] == f[1:7]
+          and [len(pat.direct(n, 1)) for n in range(1, 7)] == g[1:7],
+          "patterns for 1..6 couples: direct listing = Burnside's lemma with the closed formula; 5 couples 87, 6 couples 839 (42, 438)")
+    check(all(pat.N1(L, p, q, m) == pat.N2(L, p, q, m) for m in (0, 1) for L in range(1, 7) for p in range(4)
+              for q in range(1 if L % 2 else 7 - 2 * p) if 2 * p + q <= 6),
+          "the closed formula inside Burnside's lemma = a plain count, for all small symmetries (up to 6 cycles of length up to 6)")
+    check([int(v) for v in pics["rules_1_2"]] == f[1:] and [int(v) for v in pics["with_mirror_rule"]] == g[1:], "pattern table in data.json agrees")
+except (ImportError, OSError, KeyError, ValueError) as err:
+    check(False, "patterns: %r" % err)
 
 print("--- data files")
 try:

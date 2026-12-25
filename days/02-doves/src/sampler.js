@@ -13,6 +13,7 @@
  *
  * Main calls:  count(couples, singles, mirrorRule) -> BigInt;   averageTries(couples, singles, mirrorRule);
  *              draw(couples, singles, mirrorRule, {onTry: (draw, problems, tryNumber) => ...}) -> {draw, tries} or null.
+ *              patternKey(draw, couples) -> text; equal texts <=> same pattern (names and partners exchanged at will).
  * Bonus for bigger households (rules 1 and 2 only):  countHouseholds([4, 2, 2, 1]),  drawHouseholds([4, 2, 2, 1]).
  */
 (function (root) {
@@ -59,6 +60,27 @@
     return out;
   }
   function isLegal(draw, couples, mirrorRule) { return problems(draw, couples, mirrorRule).length === 0; }
+
+  // ---------- which pattern is it?  Forget the names: walk from a person to the receiver and to the partner, write down the
+  // order of discovery, keep the smallest text over all starting people of each linked group.  (Up to 36 people.)
+  function walk(draw, first, couples) {
+    var order = [first], seen = {}, i, steps;
+    seen[first] = 0;
+    function visit(z) { if (z >= 0 && !(z in seen)) { seen[z] = order.length; order.push(z); } }
+    for (i = 0; i < order.length; i++) { visit(draw[order[i]]); visit(partner(order[i], couples)); }
+    steps = order.map(function (y) {
+      var p = partner(y, couples);
+      return seen[draw[y]].toString(36) + (p < 0 ? "-" : seen[p].toString(36));
+    });
+    return { order: order, text: steps.join("") };
+  }
+  function patternKey(draw, couples) {
+    var done = {}, parts = [], i;
+    for (i = 0; i < draw.length; i++) if (!done[i]) {
+      parts.push(walk(draw, i, couples).order.map(function (x) { done[x] = true; return walk(draw, x, couples).text; }).sort()[0]);
+    }
+    return parts.sort().join("|");
+  }
 
   // ---------- exact number of legal draws, as a BigInt (same formula as formula.py)
   function mul(a, b) {
@@ -187,7 +209,7 @@
 
   var api = { countHouseholds: countHouseholds, drawHouseholds: drawHouseholds,
                count: count, factorial: factorial, averageTries: averageTries, partner: partner,
-              problems: problems, isLegal: isLegal, shuffle: shuffle, draw: draw };
+              problems: problems, isLegal: isLegal, shuffle: shuffle, draw: draw, patternKey: patternKey };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.SecretSanta = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

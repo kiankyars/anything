@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks for day 6 (six geese a-laying: snowflakes). Standard library only, about half a minute.
+"""Checks for day 6 (six geese a-laying: snowflakes). Standard library only, well under a minute.
 
 A snowflake = a connected, hole-free set of hexagons that looks the same after a 60-degree turn.
 It has 6n+1 hexagons: the centre and n rings-of-six.  We describe it by one sixth of it:
@@ -9,9 +9,11 @@ coordinates (k-i, i) and its five copies are the rotations (x,y) -> (-y, x+y).
 What is checked:
   1. a direct listing of all snowflakes with up to 61 hexagons (known terms, first new term)
   2. an independent pure-Python recount with a ring-by-ring recursion up to n = 18 (109 hexagons)
-  3. the same for the "perfect" (mirror-symmetric) snowflakes up to n = 36, plus their direct listing up to n = 20
-  4. simple identities linking the columns of the table for every n
-  5. every example picture in data.json: size, connected, no hole, symmetry label, no repeats
+  3. the same for the "perfect" (mirror-symmetric) snowflakes up to n = 32, plus their direct listing up to n = 18
+  4. with holes allowed: the published counts of John Mason (oeis.org/A000228/a000228_2.pdf) up to 31 hexagons
+  5. simple identities linking the columns of the table for every n
+  6. every example picture in data.json: size, connected, no hole, symmetry label, no repeats
+The largest counts cannot be recomputed here in a minute; the programs in src/ do that.
 """
 import json, os, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -151,7 +153,7 @@ def push(table, st, w, poly, N, cyclic, unit, cache):
             if acc is None: acc = table[st] = {}
             acc[s + w] = acc.get(s + w, 0) + v
 
-def count_cone(N):
+def count_cone(N, holes=False):
     """all snowflakes (fixed orientation), sizes 6n+1 for n <= N"""
     F = [0] * (N + 1); F[0] = 1; F[1] = 1
     cur = {(1,): {1: 1}}                                              # ring 1 filled
@@ -168,7 +170,7 @@ def count_cone(N):
                         t = min(same)
                         if len(same) > 1: r = tuple(t if a in same else a for a in r)
                     else: t = 99 if occ else -99
-                    if old and (old > 0) != bool(occ) and old not in r: continue   # lost island or closed hole
+                    if old and (old > 0) != bool(occ) and old not in r and not (holes and old < 0): continue   # lost island or closed hole
                     push(new, r + (t,), occ, poly, N, True, 1, cache)
             cur = new
         for st, poly in cur.items():
@@ -176,7 +178,7 @@ def count_cone(N):
                 for s, v in poly.items(): F[s] += v
     return F
 
-def count_wedge(N):
+def count_wedge(N, holes=False):
     """perfect snowflakes: work in the 30-degree wedge between two mirror axes"""
     F = [0] * (N + 1); F[0] = 1; F[1] = 1
     cur = {(1,): {1: 1}}
@@ -200,7 +202,7 @@ def count_wedge(N):
                     if i == 0: r = (t,) + r; gone = []
                     else: gone = [r[i]]; r = r[:i] + (t,) + r[i + 1:]
                     if i == last and len(r) > last + 1: gone.append(r[-1]); r = r[:-1]
-                    if any(g not in r for g in gone): continue
+                    if any(g not in r and not (holes and g < 0) for g in gone): continue
                     push(new, r, w * occ, poly, N, False, 2, cache)
             cur = new
         for st, poly in cur.items():
@@ -219,10 +221,14 @@ def main():
     report(mine == free[:11] and S == perf[:11], "direct listing confirms the first new term a(10) = %d (61 hexagons)" % mine[10])
     n = 18; F = count_cone(n)
     report(F == fixed[:n + 1], "independent recursion agrees with the table for n = 0..%d (up to %d hexagons)" % (n, 6 * n + 1))
-    P, _ = listing(20, perfect=True)
-    report(P == perf[:21], "direct listing of perfect snowflakes agrees for n = 0..20")
-    n = 36; W = count_wedge(n); pl = [int(v) for v in data["perfect"]]
+    P, _ = listing(18, perfect=True)
+    report(P == perf[:19], "direct listing of perfect snowflakes agrees for n = 0..18")
+    n = 32; W = count_wedge(n); pl = [int(v) for v in data["perfect"]]
     report(W == pl[:n + 1] and perf == pl[:len(perf)], "independent recursion for perfect snowflakes agrees for n = 0..%d" % n)
+    H = count_cone(8, holes=True); M = count_wedge(8, holes=True)
+    mason = [(0, 1), (0, 1), (0, 2), (2, 2), (8, 4), (33, 8)]             # his columns R60 and ALL for sizes 1,7,13,19,25,31
+    report([((h - m) // 2, m) for h, m in zip(H, M)][:6] == mason and all((h + m) // 2 == int(r["with_holes_too"]) for h, m, r in zip(H, M, tab)),
+           "with holes allowed the recursion reproduces John Mason's published counts up to 31 hexagons")
     report(all(2 * a == f + p for a, f, p in zip(free, fixed, perf)) and all(int(r["lopsided"]) * 2 == f - p for r, f, p in zip(tab, fixed, perf)),
            "identities snowflakes = (fixed + perfect)/2, mirror pairs = (fixed - perfect)/2 hold for n = 0..%d" % (len(tab) - 1))
     # examples

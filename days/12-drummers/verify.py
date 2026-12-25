@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+"""verify.py -- checks for "Twelve drummers drumming" (perfect quintuplet rhythmic tilings).
+
+Standard library only.  One PASS/FAIL line per check; exit code 1 if anything fails.
+A perfect rhythmic tiling of the beats 1..k*n: n voices, each plays k evenly spaced beats a, a+d, ..., a+(k-1)d,
+all tempos (spacings) d different, every beat played by exactly one voice.
+"""
+import json, os, sys, time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FAILS = 0
+
+
+def report(ok, msg):
+    global FAILS
+    print(("PASS " if ok else "FAIL ") + msg)
+    if not ok:
+        FAILS += 1
+
+
+def is_tiling(k, n, voices):
+    """voices = list of (d, a): beats a, a+d, ..., a+(k-1)d, all inside 1..k*n."""
+    N = k * n
+    hit = [0] * (N + 1)
+    if len(voices) != n or len({d for d, a in voices}) != n:
+        return False
+    for d, a in voices:
+        if d < 1:
+            return False
+        for j in range(k):
+            x = a + j * d
+            if x < 1 or x > N or hit[x]:
+                return False
+            hit[x] = 1
+    return all(hit[1:])
+
+
+def count_tilings(k, n, tempos, all_forced):
+    """Count perfect tilings of 1..k*n whose tempos come from `tempos` (mirror images counted separately).
+    Depth-first: fill the leftmost empty beat (its voice must START there) or the rightmost empty beat (its voice must
+    END there), whichever has fewer options.  If all_forced, every tempo must be used, so we stop as soon as an unused
+    tempo has no free place left.  Beats are bits 0..N-1 of the integer `free`."""
+    N = k * n
+    span = [(k - 1) * d for d in tempos]
+    nodes = 0
+    sols = 0
+
+    def fits_mask(free, d):            # bit a set  <=>  beats a, a+d, ..., a+(k-1)d all free
+        m = free
+        for j in range(1, k):
+            m &= free >> (j * d)
+        return m
+
+    def rec(free, unused, left):
+        nonlocal nodes, sols
+        nodes += 1
+        if left == 0:
+            if free == 0:
+                sols += 1
+            return
+        if all_forced:
+            for i in unused:
+                if fits_mask(free, tempos[i]) == 0:
+                    return
+        lo = (free & -free).bit_length() - 1
+        hi = free.bit_length() - 1
+        optl, optr = [], []
+        for i in unused:
+            d = tempos[i]
+            if lo + span[i] <= hi and (fits_mask(free, d) >> lo) & 1:
+                optl.append((i, lo))
+            a = hi - span[i]
+            if a >= lo and (fits_mask(free, d) >> a) & 1:
+                optr.append((i, a))
+        for i, a in (optl if len(optl) <= len(optr) else optr):
+            d = tempos[i]
+            m = 0
+            for j in range(k):
+                m |= 1 << (a + j * d)
+            rec(free & ~m, [t for t in unused if t != i], left - 1)
+
+    rec((1 << N) - 1, list(range(len(tempos))), n)
+    return sols, nodes
+
+
+data = json.load(open(os.path.join(HERE, "data.json")))
+
+# ---- 1. the counting lemma: L = floor((k n - 1)/(k - 1)) is exactly the n-th number that is not a multiple of k
+ok = True
+for k in range(2, 13):
+    for n in range(1, 20001):
+        L = (k * n - 1) // (k - 1)
+        if L % k == 0 or L - L // k != n:
+            ok = False
+report(ok, "lemma: for k=2..12 and n=1..20000 the largest possible tempo L=floor((kn-1)/(k-1)) is the n-th non-multiple of k")
+
+# ---- 2. consequences for k=5: multiples of 5 below L number floor((n-1)/4); u>=1 needs five of them, so n>=21
+ok = all(((5 * n - 1) // 4) // 5 == (n - 1) // 4 for n in range(1, 20001))
+ok &= all(((5 * n - 1) // 4) // 5 < 5 for n in range(2, 21)) and ((5 * 21 - 1) // 4) // 5 == 5
+report(ok, "k=5: exactly floor((n-1)/4) multiples of 5 fit below L, fewer than 5 for n<=20, so u=0 and the tempo set is forced")
+
+# ---- 3. the checker itself on published tilings (OEIS A261516 n=5 example, Ekhad-Pudwell 60-beat quadruplets)
+ex = data["examples"]
+report(is_tiling(3, 5, [tuple(v) for v in ex["triplets_n5"]["voices"]]), "checker accepts the published 15-beat triplet tiling")
+report(is_tiling(4, 15, [tuple(v) for v in ex["quadruplets_n15"]["voices"]]), "checker accepts the published 60-beat quadruplet tiling")
+bad = [tuple(v) for v in ex["quadruplets_n15"]["voices"]]
+bad[0] = (bad[0][0], bad[0][1] + 1)
+report(not is_tiling(4, 15, bad), "checker rejects a corrupted copy of it")
+
+# ---- 4. the search engine reproduces known counts (OEIS A261516: triplets)
+t0 = time.time()
+known = {2: 0, 3: 0, 4: 0, 5: 2, 6: 0, 7: 18, 8: 66, 9: 382}
+got = {n: count_tilings(3, n, list(range(1, (3 * n - 1) // 2 + 1)), False)[0] for n in known}
+report(got == known, "search reproduces A261516 (triplet tilings) for n=2..9: %s  [%.1fs]" % (got, time.time() - t0))
+
+# ---- 5. no quintuplet tiling for small n, unrestricted tempo choice (does not use the lemma)
+t0 = time.time()
+res = {n: count_tilings(5, n, list(range(1, (5 * n - 1) // 4 + 1)), False) for n in range(2, 13)}
+report(all(s == 0 for s, _ in res.values()), "no quintuplet tiling for n=2..12, any tempos (%d nodes) [%.1fs]" % (sum(v[1] for v in res.values()), time.time() - t0))
+
+# ---- 6. no quintuplet tiling for n=2..20 with the forced tempo set (complete by checks 1-2 and the residue argument)
+t0 = time.time()
+tot = 0
+ok = True
+for n in range(2, 21):
+    L = (5 * n - 1) // 4
+    D = [d for d in range(1, L + 1) if d % 5]
+    assert len(D) == n
+    s, nodes = count_tilings(5, n, D, True)
+    tot += nodes
+    ok &= (s == 0)
+report(ok, "no quintuplet tiling for n=2..20 (forced tempos, %d nodes) [%.1fs]" % (tot, time.time() - t0))
+
+# ---- 7. the near miss shown in the toy is a genuine packing with the stated holes
+nm = data["near_miss"]
+k, n = 5, nm["n"]
+hit = [0] * (5 * n + 1)
+ok = len({d for d, a in nm["voices"]}) == len(nm["voices"])
+for d, a in nm["voices"]:
+    for j in range(5):
+        x = a + j * d
+        ok &= 1 <= x <= 5 * n and not hit[x]
+        if 1 <= x <= 5 * n:
+            hit[x] = 1
+ok &= [x for x in range(1, 5 * n + 1) if not hit[x]] == nm["holes"]
+ok &= all(sorted(h % 5 for h in nm["holes"]).count(r) == len(nm["holes"]) // 5 for r in range(5))
+report(ok, "near miss for n=%d: %d drummers placed, empty beats %s, two in every class mod 5" % (n, len(nm["voices"]), nm["holes"]))
+
+sys.exit(1 if FAILS else 0)

@@ -31,7 +31,7 @@ sup,sub{line-height:0;font-size:.72em}
 /* ---------- front page ---------- */
 .hero{background:var(--cloth);color:var(--thread);padding-block:max(26px,env(safe-area-inset-top)) 34px}
 .hero .wrap{display:grid;gap:22px}
-.hero p{max-width:34rem}
+.hero p{max-width:34rem}.intro2 p+p{margin-top:.8em}
 .sampler{position:relative;margin-inline:-20px}
 .sampler canvas{width:100%;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .sampler .lift{position:absolute;pointer-events:none;box-shadow:0 0 0 2px var(--thread),0 6px 22px rgba(20,0,6,.6);z-index:2}
@@ -71,9 +71,10 @@ sup,sub{line-height:0;font-size:.72em}
 .lead{font-size:20px;line-height:1.45}
 .fact{background:var(--cloth);color:var(--thread);padding-block:30px 32px;margin-block:8px}
 .fact .text{padding-block:0}
-.fact .big{font:800 clamp(30px,9.4vw,60px)/1.05 var(--text);letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.fact .big{font:800 clamp(30px,9.4vw,60px)/1.05 var(--text);letter-spacing:-.02em;overflow-wrap:anywhere}
 .fact p+p{margin-top:12px}.fact a{color:inherit}
-.terms{line-height:1.9;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.terms{line-height:1.9;overflow-wrap:anywhere}
+.nb{white-space:nowrap}
 .terms b{background:var(--gold);color:#2b1117;font-weight:700;padding:.12em .38em;margin-inline:.06em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:16px;width:100%}

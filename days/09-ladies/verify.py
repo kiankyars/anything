@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """Checks for 'Nine ladies dancing' (queens that each attack exactly two others). Standard library only.
 
-  1. an exhaustive search written from scratch for small boards (3..9, and 10 if the machine is not too slow):
+  1. a complete search written from scratch for small boards (n = 3..9, and 10 if the machine is not too slow):
      reproduces the known numbers and shows that the explicit recipe lists EVERY arrangement;
-  2. the explicit recipe on bigger boards: every arrangement is legal, all are different (also after turning and
-     flipping the board), they always form ONE single ring, and their number is the formula.
+  2. the explicit recipe on bigger boards (n = 11..26): every arrangement is legal, all are different (also after
+     turning and flipping the board), they always form ONE single ring, and their number is the formula;
+  3. random coin flips on big boards (up to 101 x 101): still legal, still one ring, and the empty and doubled
+     diagonals are the ones announced in proof.md;
+  4. the dances stored in data.json for the 9 x 9 board are the complete list.
+The complete searches for n = 11..25 are in src/ (C++), they take too long for this file.
 """
-import sys, time
+import json, os, random, sys, time
 from itertools import product
 
 T0 = time.time()
@@ -88,29 +92,87 @@ def picks(lo, hi, total, bits):
     return [j if b == 0 else total - j for j, b in zip(range(lo, hi + 1), bits)]
 
 
-def recipe(n):
+def even_main(n, bits):
+    """even n >= 8; one coin flip for every pair {j, m-j}, 4 <= j <= (m-1)/2"""
     m = n - 1
-    if n % 2 == 0:                                       # even boards, n >= 8
+    A = [2, m - 3] + picks(4, (m - 1) // 2, m, bits)
+    Q = [(m, 0), (m, m), (0, 1), (1, 0), (m - 1, 0), (2, m - 1)]
+    for a in A:
+        Q += [(0, a), (m, m - a), (m - a, 0), (a, m)]
+    return Q
+
+
+def even_extra(n):
+    m = n - 1
+    return ([(0, 0), (0, 1), (0, 3)] + [(1, j) for j in range(4, m - 2, 2)] + [(1, m)]
+            + [(i, 0) for i in range(2, m, 2)] + [(i, m) for i in range(3, m - 1, 2)] + [(m - 2, 2)]
+            + [(m - 1, j) for j in range(5, m - 1, 2)] + [(m, 2), (m, m - 1)])
+
+
+def odd_set(n, q, bits):
+    return list(range(1, q + 1)) + picks(q + 1, (n - 3) // 2, n - 2, bits)
+
+
+def odd_type1(n, p, q, bits):
+    """odd n >= 5, side-steps on two walls: top after p, right after q (1 <= p <= q <= k)"""
+    m, A = n - 1, odd_set(n, q, bits)
+    return ([(0, 0), (1, m), (m, 0), (m, m - 1)] + [(0 if a < p else 1, a) for a in A]
+            + [(a + 1, m if a < q else m - 1) for a in A] + [(m - a, 0) for a in A] + [(m, m - 1 - a) for a in A])
+
+
+def odd_type2(n, p, q, bits):
+    """side-steps top after p, left after q (1 <= p < q <= k)"""
+    m, A = n - 1, odd_set(n, q, bits)
+    return ([(0, j) for j in range(1, p + 1)] + [(1, a + 1) for a in A if a >= p] + [(1, m), (m, 0), (m, m)]
+            + [(a + 1, m) for a in A] + [(m - a, 1 if a >= q else 0) for a in A] + [(m, m - a) for a in A])
+
+
+def recipe(n):
+    """all arrangements of the recipe"""
+    if n % 2 == 0:
         for bits in product((0, 1), repeat=(n - 8) // 2):
-            A = [2, m - 3] + picks(4, (m - 1) // 2, m, bits)
-            Q = [(m, 0), (m, m), (0, 1), (1, 0), (m - 1, 0), (2, m - 1)]
-            for a in A:
-                Q += [(0, a), (m, m - a), (m - a, 0), (a, m)]
-            yield Q
-        yield ([(0, 0), (0, 1), (0, 3)] + [(1, j) for j in range(4, m - 2, 2)] + [(1, m)]
-               + [(i, 0) for i in range(2, m, 2)] + [(i, m) for i in range(3, m - 1, 2)] + [(m - 2, 2)]
-               + [(m - 1, j) for j in range(5, m - 1, 2)] + [(m, 2), (m, m - 1)])
+            yield even_main(n, bits)
+        yield even_extra(n)
         return
-    k = (n - 3) // 2                                     # odd boards, n >= 5
+    k = (n - 3) // 2
     for q in range(1, k + 1):
         for bits in product((0, 1), repeat=k - q):
-            A = list(range(1, q + 1)) + picks(q + 1, k, m - 1, bits)
-            for p in range(1, q + 1):                    # side-steps on two walls: top after p, right after q
-                yield ([(0, 0), (1, m), (m, 0), (m, m - 1)] + [(0 if a < p else 1, a) for a in A]
-                       + [(a + 1, m if a < q else m - 1) for a in A] + [(m - a, 0) for a in A] + [(m, m - 1 - a) for a in A])
-            for p in range(1, q):                        # side-steps top after p, left after q
-                yield ([(0, j) for j in range(1, p + 1)] + [(1, a + 1) for a in A if a >= p] + [(1, m), (m, 0), (m, m)]
-                       + [(a + 1, m) for a in A] + [(m - a, 1 if a >= q else 0) for a in A] + [(m, m - a) for a in A])
+            for p in range(1, q + 1):
+                yield odd_type1(n, p, q, bits)
+            for p in range(1, q):
+                yield odd_type2(n, p, q, bits)
+
+
+def diagonal_table(cells, n):
+    """(empty sums, sums used twice, empty differences, differences used twice)"""
+    s, d = {}, {}
+    for i, j in cells:
+        s[i + j] = s.get(i + j, 0) + 1
+        d[i - j] = d.get(i - j, 0) + 1
+    twice = lambda t: sorted(x for x, c in t.items() for _ in range(c - 1))
+    return ([x for x in range(2 * n - 1) if x not in s], twice(s), [x for x in range(1 - n, n) if x not in d], twice(d))
+
+
+def big_board_check(n, tries, rnd):
+    """random coin flips on a big board: legal, one ring, and exactly the diagonals announced in proof.md"""
+    m, k = n - 1, (n - 3) // 2
+    for t in range(tries):
+        if n % 2 == 0:
+            if t == 0:
+                Q, table = even_extra(n), ([2 * m], [], [-m, 2 - m, m], [-3, 1])
+            else:
+                Q, table = even_main(n, [rnd.randrange(2) for _ in range((n - 8) // 2)]), ([0, 2 * m - 1], [1], [-m, 1 - m], [3 - m])
+        else:
+            q = rnd.randrange(1, k + 1)
+            p = rnd.randrange(1, q + 1)
+            bits = [rnd.randrange(2) for _ in range(k - q)]
+            if t % 2 == 0 or p == q:
+                Q, table = odd_type1(n, p, q, bits), ([p, 2 * m], [m + q], [-m, q + 1 - m], [1 - p])
+            else:
+                Q, table = odd_type2(n, p, q, bits), ([0, p + 1], [m - q + 1], [-m, m - q], [-p])
+        if not is_dance(Q, n) or ring_sizes(Q, n) != [2 * n - 2] or diagonal_table(Q, n) != table:
+            return False
+    return True
 
 
 # ------------------------------------------------------------------ exhaustive search (small boards)
@@ -190,13 +252,29 @@ def exhaustive(n):
     return [[c for c in cells if q & bit[c]] for q in found]
 
 
+def theorem2(cells, n):
+    """at most two diagonal handholds, and the distances to the edge add up to at most n-1"""
+    nb = neighbours(cells, n)
+    diagonal = sum(1 for q in cells for r in nb[q] if q[0] != r[0] and q[1] != r[1]) // 2
+    return diagonal <= 2 and sum(min(i, j, n - 1 - i, n - 1 - j) for i, j in cells) <= n - 1
+
+
+def cube_check(m, x):
+    """the 8 edge squares at distance x from the corners, joined by common lines, form a cube with exactly two perfect covers"""
+    S = [(0, x), (0, m - x), (m, x), (m, m - x), (x, 0), (m - x, 0), (x, m), (m - x, m)]
+    lines = [('r', x), ('r', m - x), ('c', x), ('c', m - x), ('s', x), ('s', m - x), ('s', m + x), ('s', 2 * m - x), ('d', x), ('d', -x), ('d', m - x), ('d', x - m)]
+    on = {l: [t for t, (i, j) in enumerate(S) if l in (('r', i), ('c', j), ('s', i + j), ('d', i - j))] for l in lines}
+    covers = [w for w in range(256) if all(sum(w >> t & 1 for t in v) == 1 for v in on.values())]
+    return all(len(v) == 2 for v in on.values()) and len({tuple(v) for v in on.values()}) == 12 and len(covers) == 2 and covers[0] ^ covers[1] == 255
+
+
 def main():
     for n in range(3, 11):
         if n == 10 and time.time() - T0 > 20:
             print("(skipping the exhaustive search for n=10: slow machine)")
             break
         S = exhaustive(n)
-        ok = all(is_dance(s, n) for s in S) and len(S) == len({tuple(s) for s in S})
+        ok = all(is_dance(s, n) and theorem2(s, n) for s in S) and len(S) == len({tuple(s) for s in S})
         classes = {canonical(s, n)[0] for s in S}
         text = "n=%d exhaustive: %d placements, %d different ones (known value %d)" % (n, len(S), len(classes), KNOWN[n])
         ok = ok and len(classes) == KNOWN[n]
@@ -207,9 +285,15 @@ def main():
             ok = ok and all(ring_sizes(s, n) == [2 * n - 2] for s in S)
             text += ", always one single ring"
         report(ok, text)
+        if n == 9:
+            path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data.json")
+            with open(path) as f:
+                stored = [[tuple(c) for ring in e["rings"] for c in ring] for e in json.load(f)["nine"]]
+            report(len(stored) == 15 and {canonical(c, 9)[0] for c in stored} == classes, "data.json: its 15 dances for the 9 x 9 board are the complete list")
+    report(all(cube_check(m, x) for m in range(4, 40) for x in range(1, (m + 1) // 2)), "the cube: 8 edge squares, 12 lines, exactly 2 ways to put one lady on every line (boards up to n=40)")
     for n in list(range(11, 22)) + [22, 24, 26]:
-        if time.time() - T0 > 48:
-            print("(stopping here: time budget used up)")
+        if time.time() - T0 > 40:
+            print("(skipping the rest of these: slow machine)")
             break
         L = list(recipe(n))
         ok = all(is_dance(s, n) and ring_sizes(s, n) == [2 * n - 2] for s in L)
@@ -218,6 +302,12 @@ def main():
         ok = ok and (n not in KNOWN or KNOWN[n] == len(L))
         report(ok, "n=%d recipe: %d legal one-ring dances, all different, none symmetric = formula %s" % (
             n, len(L), "3*2^%d-%d" % ((n - 3) // 2, n) if n % 2 else "2^%d+1" % ((n - 8) // 2)))
+    rnd = random.Random(9)
+    for n in (30, 41, 64, 75, 100, 101):
+        if time.time() - T0 > 50:
+            print("(skipping the rest of these: slow machine)")
+            break
+        report(big_board_check(n, 12, rnd), "n=%d: 12 random recipe dances of %d ladies are legal, one ring, diagonals as in proof.md" % (n, 2 * n - 2))
     print("done in %.1f s, %d failures" % (time.time() - T0, BAD))
     sys.exit(1 if BAD else 0)
 

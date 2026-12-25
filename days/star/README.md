@@ -1,0 +1,75 @@
+# The Star on the tree: how many magic stars have sixteen points?
+
+## The question
+
+Draw a star with `n` points by joining every point to the next but one. The `n` lines cross in `n` tips and
+`n` inner points, `2n` places in all, and every line carries exactly 4 of them. Now write the numbers 1, 2, ..., 2n
+into the places, each once, so that **every line has the same sum**. That sum can only be `4n + 2`.
+Such a filling is called a *normal magic star of type {n/2}*. For the six-pointed star the sum is 26.
+
+How many different ones are there? Two fillings count as the same if you can turn or flip one star into the other.
+
+## What was known
+
+There is no magic pentagram. There are 80 magic stars with 6 points, 72 with 7, 112 with 8. The list was known up to 15 points:
+
+`0, 80, 72, 112, 3014, 10882, 53528, 396930, 2434692, 15278390, 120425006`
+
+It is [A200720](https://oeis.org/A200720) in the On-Line Encyclopedia of Integer Sequences, added by William Rex Marshall
+in 2011 and marked "more terms wanted". Martin Gardner wrote about the small ones in *Mathematical Carnival*; Harvey Heinz
+collected [many examples](http://recmath.org/Magic%20Squares/magicstar.htm).
+
+## What is new
+
+* **A 16-pointed star has exactly 956,536,024 different magic fillings** (numbers 1 to 32, every line adds up to 66).
+  If turned and flipped copies are counted as well, that is 32 times as many: 30,609,152,768.
+
+This is the next number in the list above.
+
+## How it was found
+
+Filling the star line by line means walking through trillions of half-finished stars. Instead the star is cut.
+
+* Look at the most extreme number that sits on a tip (1 or 2n if possible, otherwise 2 or 2n-1, ...). Call that tip the
+  start, and pick the tip opposite to it (one of the two, if n is odd). Leave out the line that jumps over each of these
+  two tips. What remains is two separate halves which share nothing but the two chosen tips.
+* List all ways to fill one half, and all ways to fill the other. For each, note only *which* numbers were used.
+* Two halves make a magic star exactly when they use complementary sets of numbers and one more sum is right.
+  (The very last line is then right for free, because the total of all numbers is known.)
+* So the job is: find equal entries in two very long lists. For 16 points the lists have about 25 billion entries together.
+
+Swapping every `x` for `2n+1-x` turns a magic star into another magic star. That saves another factor of nearly two.
+It also shows why every number in the list is even: no star is its own swap. (If it were, the swap would act like a turn or
+flip that moves every place. Flips always keep some place fixed. The half turn moves everything, but then the lines of half the
+star would add up to an odd number, although `(n/2)(4n+2)` is even.)
+
+## How it was checked
+
+* `src/brute.cpp` (plain search, no tricks) gives the known values up to n = 12.
+  `src/mitm.cpp` gives all known values up to n = 15, and `src/quad.cpp` as well.
+* The count for n = 16 was done twice, with two different programs that match the halves in different ways and look for the
+  "most extreme tip" in a different order (1, 2, 3, 4, ... against 2, 1, 4, 3, ...). The partial counts differ, as they
+  should; the totals agree to the last digit.
+* `src/mc.cpp`, a third and very simple program, estimates the counts from random samples: 956 &plusmn; 5 million for n = 16.
+* `verify.py` recounts n = 5 to 11 from scratch in plain Python, recomputes small pieces of the big runs,
+  adds up all the partial counts, checks every example star, and makes its own random estimate.
+
+## How to reproduce
+
+    python3 verify.py                                        # about a minute
+    g++ -O3 -march=native -std=c++17 -o mitm src/mitm.cpp    # needs a processor with AVX-512
+    g++ -O3 -march=native -std=c++17 -o quad src/quad.cpp
+    ./mitm 16 7 0 0 -1 0                                     # n = 16, a few minutes on a free core
+    ./quad 16 2,1,4,3,6,5,8,7,9 0 -1 0 5 22                  # n = 16 again, other program, other order: two minutes
+
+`data.json` holds the counts, six example stars for each n from 6 to 18, all partial counts, and small puzzles
+(a few numbers given, exactly one way to finish). In every star `P[i]` are the tips, `Q[i]` the inner points, and line `i` is
+`P[i], P[i+2], Q[i], Q[i+1]` (indices go around).
+
+## Honest caveats
+
+* This is a computer count, not a formula and not a short proof. Its certainty rests on the independent recounts above.
+* "New" means: not in the OEIS and not on the usual pages about magic stars as of 25 December 2026, and I found no earlier
+  publication. Somebody may have counted them privately.
+* Only stars of type {n/2} are counted here (every tip joined to the next but one), not the more pointed {n/3}, {n/4}, ...
+* The two big programs were written by the same author, but they share neither the search order nor the matching method.

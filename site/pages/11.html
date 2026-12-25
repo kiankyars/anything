@@ -1,4 +1,26 @@
-<div class="text"><p class="lead">The words for this present are still being written.</p></div>
+<div class="text"><p class="lead">Snake charmers are pipers, so this present is about snakes. Glue the left edge of a square board to the right edge and the top to the bottom, like a wreath. Lay a snake along the squares. It may bend, but it must never touch itself, not even side by side. How long can it get?</p></div>
 <section class="toy" aria-label="Play"></section>
-<div class="fact"><div class="text"><p class="big">…</p></div></div>
-<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Runs in your browser.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
+<div class="fact"><div class="text"><p class="big">77, not 73</p><p>On the 11 by 11 wreath, the longest snake that bites its own tail covers 77 squares. The encyclopedia has said 73 since 2022.</p></div></div>
+<div class="text">
+<h2>A rule for 5, 8, 11, 14, …</h2>
+<p>For these board sizes there is now an exact answer, for ever: the longest ring has <span class="nb"><i>n</i>(2<i>n</i> − 1)/3</span> squares, and the longest snake with a head and a tail has exactly one less. For <span class="nb"><i>n</i> = 11</span> that is <span class="nb">11 × 21 / 3 = 77.</span></p>
+<h2>Why nothing longer fits</h2>
+<p>A square of a ring touches the ring on two sides, so its other two sides face empty squares. An empty square can serve four sides of the snake at once, unless it sits next to another empty square. Then a side is wasted. So a long snake is a snake that wastes little.</p>
+<p>The thriftiest way to fill a row is two squares of snake, one gap, two squares, one gap. But 5, 8, 11, 14, … leave a remainder of 2 when you divide by 3, so that pattern never closes around the wreath. Every row has to do something odd. A careful count shows that this costs at least one wasted side per row on average, and the snake in the picture wastes exactly that much. Nothing can beat it.</p>
+<h2>New numbers</h2>
+<table><tr><th>board</th><th class="n">snake</th><th class="n">ring</th></tr>
+<tr><td>9 by 9</td><td class="n">50</td><td class="n">48</td></tr>
+<tr><td>10 by 10</td><td class="n"><b>59</b></td><td class="n">58</td></tr>
+<tr><td>11 by 11</td><td class="n"><b>76</b></td><td class="n"><b>77</b></td></tr>
+<tr><td>12 by 12</td><td class="n"><b>91</b></td><td class="n">88</td></tr>
+<tr><td>13 by 13</td><td class="n"><b>103</b></td><td class="n">104</td></tr>
+<tr><td>14 by 14</td><td class="n"><b>125</b></td><td class="n">126</td></tr>
+<tr><td>15 by 15</td><td class="n"><b>144</b></td><td class="n"><b>140</b></td></tr>
+<tr><td>17 by 17</td><td class="n"><b>186</b></td><td class="n"><b>187</b></td></tr>
+<tr><td>18 by 18</td><td class="n"><b>209</b></td><td class="n"></td></tr></table>
+<p class="small">Bold numbers are new. They are not in the encyclopedia as of 25 December 2026, and I found no earlier publication.</p>
+<h2>How sure is this?</h2>
+<p>You can check the 77 by eye: every square of the ring has exactly two neighbours in the ring. The rule for 5, 8, 11, … is proved. The other sizes come from an exhaustive search by computer, most of them checked by a second program. The entries for the snakes on 13 and 18 and for the ring on 15 rest on one program only.</p>
+<p class="small">Sources: <a href="https://oeis.org/A357358">A357358</a> (rings) and <a href="https://oeis.org/A357359">A357359</a> (snakes), started by Pontus von Brömssen in 2022, with later values by Elijah Beregovsky.</p>
+</div>
+<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Walks along every stored snake and ring, and searches the small boards completely.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>

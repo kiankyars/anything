@@ -1,0 +1,201 @@
+#!/usr/bin/env python3
+"""verify.py -- checks for "The Star on the tree" (magic stars with n points).  Python 3 standard library only.
+
+A normal magic star {n/2}: outer points P[0..n-1], inner points Q[0..n-1], numbers 1..2n once each, and for every i
+(indices mod n) the line  P[i], P[i+2], Q[i], Q[i+1]  adds up to 4n+2.  Two stars are the same if one is a rotation or
+mirror image of the other.
+"""
+import json, os, random, sys, time
+from collections import defaultdict
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+D = json.load(open(os.path.join(HERE, "data.json")))
+OK = True
+T0 = time.time()
+
+def report(good, text):
+    global OK
+    OK = OK and bool(good)
+    print(("PASS " if good else "FAIL ") + text + "   [%.0f s]" % (time.time() - T0), flush=True)
+
+# ------------------------------------------------------------------ 1. the example stars really are magic
+def is_magic(n, P, Q):
+    M = 4 * n + 2
+    return (len(P) == len(Q) == n and sorted(P + Q) == list(range(1, 2 * n + 1))
+            and all(P[i] + P[(i + 2) % n] + Q[i] + Q[(i + 1) % n] == M for i in range(n)))
+
+def canon(n, P, Q):
+    """smallest of the 2n rotated / reflected copies"""
+    best = None
+    for r in range(n):
+        A = tuple(P[(i + r) % n] for i in range(n)) + tuple(Q[(i + r) % n] for i in range(n))
+        B = tuple(P[(r - i) % n] for i in range(n)) + tuple(Q[(r - i - 1) % n] for i in range(n))
+        for X in (A, B):
+            if best is None or X < best:
+                best = X
+    return best
+
+bad = [(s["n"], j) for s in D["stars"] for j, (P, Q) in enumerate(s["examples"]) if not is_magic(s["n"], P, Q)]
+num = sum(len(s["examples"]) for s in D["stars"])
+dis = all(len({canon(s["n"], P, Q) for P, Q in s["examples"]}) == len(s["examples"]) for s in D["stars"])
+report(not bad and dis, "all %d example stars (n = %d..%d) are magic and pairwise different"
+       % (num, D["stars"][0]["n"], D["stars"][-1]["n"]))
+
+# ------------------------------------------------------------------ 2. recount the small stars from scratch, two ways
+def brute(n):
+    """plain search: every star has its 1 at an outer or an inner point; put it at P[0] or Q[0] (each class seen twice)"""
+    N, M = 2 * n, 4 * n + 2
+    P, Q = [0] * (n + 2), [0] * (n + 2)
+    def go(i, av):
+        c = M - P[i] - Q[i]
+        if i == n - 2:
+            q = c - P[0]
+            return int(q in av and P[n - 1] + P[1] + q + Q[0] == M)
+        t = 0
+        for q in av:
+            p = c - q
+            if p != q and p in av:
+                Q[i + 1], P[i + 2] = q, p
+                t += go(i + 1, av - {p, q})
+        return t
+    total = 0
+    for outer in (True, False):
+        for x in range(2, N + 1):
+            for y in range(2, N + 1):
+                if x != y:
+                    P[0], P[1], Q[0] = (1, x, y) if outer else (x, y, 1)
+                    total += go(0, frozenset(range(2, N + 1)) - {x, y})
+    assert total % 2 == 0
+    return total // 2
+
+def arcs(n, L, k, K, outer_ok, want_v=None, want_b=None):
+    """all arcs of L consecutive lines that start at the outer point P[0] = k and end at the outer point b = P[L+1].
+    returns {(b, v, set of numbers used without k and b): weight},  v = P[1] + Q[0];  weight 2 if K is at an inner point"""
+    N, M = 2 * n, 4 * n + 2
+    out = defaultdict(int)
+    full = (1 << (N + 1)) - 2
+    bits = [1 << x for x in range(N + 1)]
+    def go(left, av, p0, p1, q0, used, w, v):
+        c = M - p0 - q0
+        lo, hi = max(1, c - N), min(N, c - 1)
+        if left == 1:
+            if want_b is not None:
+                rng = (c - want_b,) if lo <= c - want_b <= hi else ()
+            else:
+                rng = range(lo, hi + 1)
+            for q in rng:
+                p = c - q
+                if p != q and av & bits[q] and av & bits[p] and p in outer_ok:
+                    out[p, v, used | bits[q]] += 2 if q == K else w
+            return
+        for q in range(lo, hi + 1):
+            if av & bits[q]:
+                p = c - q
+                if p != q and p != want_b and av & bits[p] and p in outer_ok:
+                    go(left - 1, av ^ bits[q] ^ bits[p], p1, p, q, used | bits[q] | bits[p], 2 if q == K else w, v)
+    av = full & ~bits[k]
+    for p1 in outer_ok:
+        if p1 != k and p1 != want_b:
+            for q0 in range(1, N + 1):
+                if q0 != p1 and q0 != k and q0 != want_b and (want_v is None or p1 + q0 == want_v):
+                    go(L, av ^ bits[p1] ^ bits[q0], k, p1, q0, bits[p1] | bits[q0], 2 if q0 == K else 1, p1 + q0)
+    return out
+
+def join(n, A, B, k):
+    """sum over fitting pairs of arcs (same b, v + v' = 4n+2, complementary sets) of the product of the weights"""
+    full, M, t = (1 << (2 * n + 1)) - 2 - (1 << k), 4 * n + 2, 0
+    for (b, v, s), w in A.items():
+        t += w * B.get((b, M - v, full ^ (1 << b) ^ s), 0)
+    return t
+
+def meet(n):
+    """meet in the middle, stage by stage: k = the most extreme number that sits at an outer point"""
+    LA = (n - 2) // 2
+    LB = n - 2 - LA
+    total = 0
+    for k in range(1, n // 2 + 2):
+        outer_ok = set(range(k, 2 * n + 2 - k))
+        A = arcs(n, LA, k, 2 * n + 1 - k, outer_ok)
+        B = A if LB == LA else arcs(n, LB, k, 2 * n + 1 - k, outer_ok)
+        total += join(n, A, B, k)
+    assert total % 2 == 0
+    return total // 2
+
+known = {int(a): b for a, b in D["counts"].items()}
+for n in (5, 6, 7, 8):
+    t = brute(n)
+    report(t == known[n], "plain search            a(%d) = %d" % (n, t))
+for n in (7, 8, 9, 10, 11):
+    t = meet(n)
+    report(t == known[n], "meet in the middle      a(%d) = %d" % (n, t))
+
+# ------------------------------------------------------------------ 3. recompute small pieces of the big runs
+for c in D["cells"]:
+    n, k, b = c["n"], c["k"], c["b"]
+    LA = (n - 2) // 2
+    LB = n - 2 - LA
+    outer_ok = set(range(k, 2 * n + 2 - k))
+    t = 0
+    for v in range(c["v_from"], c["v_to"] + 1):
+        va = 4 * n + 2 - v if c["dir"] else v
+        t += join(n, arcs(n, LA, k, 2 * n + 1 - k, outer_ok, va, b), arcs(n, LB, k, 2 * n + 1 - k, outer_ok, 4 * n + 2 - va, b), k)
+    report(t == c["value"], "piece of the n = %d run (P0 = %d, far point = %d, P1+Q0 = %d..%d) recomputed: %d"
+           % (n, k, b, c["v_from"], c["v_to"], t))
+
+# ------------------------------------------------------------------ 4. the big totals add up, and all ways agree
+for run in D["runs"]:
+    tot = sum(2 * r["S"] + r["H"] for r in run["stages"])
+    report(tot % 2 == 0 and tot // 2 == known[run["n"]] and len(run["stages"]) == run["n"] // 2 + 1,
+           "n = %d, %s: the %d stages add up to %d" % (run["n"], run["name"], len(run["stages"]), tot // 2))
+
+# ------------------------------------------------------------------ 5. an honest guess by dice: unbiased random estimate
+def estimate(n, R, samples, rng):
+    N, M = 2 * n, 4 * n + 2
+    P, Q = [0] * (n + 2), [0] * (n + 2)
+    def go(i, av):
+        c = M - P[i] - Q[i]
+        if i == n - 2:
+            q = c - P[0]
+            return int(0 < q <= N and av >> q & 1 and P[n - 1] + P[1] + q + Q[0] == M)
+        t, m = 0, av
+        while m:
+            low = m & -m
+            m ^= low
+            q = low.bit_length() - 1
+            p = c - q
+            if 0 < p <= N and p != q and av >> p & 1:
+                Q[i + 1], P[i + 2] = q, p
+                t += go(i + 1, av ^ low ^ (1 << p))
+        return t
+    s = s2 = 0.0
+    m = samples
+    for _ in range(samples):
+        x, y = rng.sample(range(2, N + 1), 2)
+        outer = rng.random() < 0.5
+        P[0], P[1], Q[0] = (1, x, y) if outer else (x, y, 1)
+        av = ((1 << (N + 1)) - 2) & ~(2 | 1 << x | 1 << y)
+        w = (N - 1.0) * (N - 2.0)
+        for i in range(R):
+            c = M - P[i] - Q[i]
+            ch = [q for q in range(max(1, c - N), min(N, c - 1) + 1) if av >> q & 1 and c - q != q and av >> (c - q) & 1]
+            if not ch:
+                w = 0.0
+                break
+            w *= len(ch)
+            q = rng.choice(ch)
+            Q[i + 1], P[i + 2] = q, c - q
+            av ^= (1 << q) | (1 << (c - q))
+        z = w * go(R, av) if w else 0.0
+        s += z
+        s2 += z * z
+    mean = s / m
+    return mean, ((s2 / m - mean * mean) / m) ** 0.5
+
+big = sorted(n for n in known if n >= 16)
+for n in big:
+    est, err = estimate(n, n - 8, 200000 // len(big), random.Random(2026))
+    report(abs(est - known[n]) < 5 * err, "random estimate for n = %d: %.3g +- %.2g, exact count %d (off by %.1f standard errors)"
+           % (n, est, err, known[n], (est - known[n]) / err))
+
+print("ALL CHECKS PASSED" if OK else "SOME CHECK FAILED")
+sys.exit(0 if OK else 1)

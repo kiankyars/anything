@@ -15,15 +15,16 @@
 </div>
 <figure class="sampler">
 <canvas id="sampler" role="img" aria-label="A square cross-stitch sampler, 78 stitches on each side, made of one 1 by 1 patch, two 2 by 2 patches and so on up to twelve 12 by 12 patches. Each patch shows that day's gift. The same presents are listed below as links."></canvas><canvas id="glow" aria-hidden="true"></canvas>
-<figcaption><button type="button" id="sing">Play the song</button><span id="caption">TILING CAPTION</span><span id="words" hidden></span></figcaption>
+<figcaption><button type="button" id="sing">Play the song</button><span id="caption">One square of size 1, two of size 2, and so on up to twelve of size 12. Together they fill the cloth exactly, 78 by 78. Tap one to open it.</span><span id="words" hidden></span></figcaption>
 </figure>
-<p>INTRO</p>
+<div class="intro2"><p>Twelve presents, a star, and the lights on the tree. Behind each one is a small piece of mathematics that, as far as I could find out, nobody had written down before.</p>
+<p>There is also something to play with, and a button that checks the result on your own phone.</p></div>
 </div></header>
 <section class="days wrap">
 <h2>What is inside</h2>
 <ol class="verses">
 <li><a href="#day-1"><canvas data-k="1" aria-hidden="true"></canvas><div><strong>A partridge in a pear tree</strong><span>…</span></div></a></li>
-<li><a href="#day-2"><canvas data-k="2" aria-hidden="true"></canvas><div><strong>Two turtle doves</strong><span>…</span></div></a></li>
+<li><a href="#day-2"><canvas data-k="2" aria-hidden="true"></canvas><div><strong>Two turtle doves</strong><span>Names from a hat for Secret Santa: four couples have the worst luck of all. After that, every extra couple helps.</span></div></a></li>
 <li><a href="#day-3"><canvas data-k="3" aria-hidden="true"></canvas><div><strong>Three French hens</strong><span>…</span></div></a></li>
 <li><a href="#day-4"><canvas data-k="4" aria-hidden="true"></canvas><div><strong>Four calling birds</strong><span>…</span></div></a></li>
 <li><a href="#day-5"><canvas data-k="5" aria-hidden="true"></canvas><div><strong>Five gold rings</strong><span>…</span></div></a></li>
@@ -31,8 +32,8 @@
 <li><a href="#day-7"><canvas data-k="7" aria-hidden="true"></canvas><div><strong>Seven swans a-swimming</strong><span>…</span></div></a></li>
 <li><a href="#day-8"><canvas data-k="8" aria-hidden="true"></canvas><div><strong>Eight maids a-milking</strong><span>…</span></div></a></li>
 <li><a href="#day-9"><canvas data-k="9" aria-hidden="true"></canvas><div><strong>Nine ladies dancing</strong><span>…</span></div></a></li>
-<li><a href="#day-10"><canvas data-k="10" aria-hidden="true"></canvas><div><strong>Ten lords a-leaping</strong><span>…</span></div></a></li>
-<li><a href="#day-11"><canvas data-k="11" aria-hidden="true"></canvas><div><strong>Eleven pipers piping</strong><span>…</span></div></a></li>
+<li><a href="#day-10"><canvas data-k="10" aria-hidden="true"></canvas><div><strong>Ten lords a-leaping</strong><span>However long his legs, a lord needs a hall longer than 1 + 2 + 3 + … + 2<i>n</i> squares. Donald Knuth asked in 1994.</span></div></a></li>
+<li><a href="#day-11"><canvas data-k="11" aria-hidden="true"></canvas><div><strong>Eleven pipers piping</strong><span>The longest snake on an 11 by 11 wreath covers 77 squares. The encyclopedia says 73.</span></div></a></li>
 <li><a href="#day-12"><canvas data-k="12" aria-hidden="true"></canvas><div><strong>Twelve drummers drumming</strong><span>…</span></div></a></li>
 </ol>
 </section>
@@ -41,11 +42,20 @@
 <div><h2>And on the tree</h2>
 <ul class="verses">
 <li><a href="#star"><canvas data-scene="star" aria-hidden="true"></canvas><div><strong>The star</strong><span>…</span></div></a></li>
-<li><a href="#lights"><canvas data-scene="lights" aria-hidden="true"></canvas><div><strong>The lights</strong><span>…</span></div></a></li>
+<li><a href="#lights"><canvas data-scene="lights" aria-hidden="true"></canvas><div><strong>The lights</strong><span>An encyclopedia says that the hardest 19 by 19 puzzle takes 197 presses. One paragraph shows that it cannot.</span></div></a></li>
 </ul></div>
 </div></section>
 <section class="about wrap">
-<div class="cols">ABOUT</div>
+<div class="cols">
+<div><h2>How new is this?</h2>
+<p>I compared every result with the On-Line Encyclopedia of Integer Sequences as it stood on 25 December 2026, and looked for it in papers and on the web. “New” means that I found it nowhere. Somebody may still have it in a drawer.</p></div>
+<div><h2>How sure is this?</h2>
+<p>Each present says what it rests on: a proof, two separate programs that agree, or an example you can check yourself. After one Claude had found something, another one tried to break it with programs of its own. No mathematician has read any of it yet.</p></div>
+<div><h2>What did not work</h2>
+<p>NOT_WORKED</p></div>
+<div><h2>How it was made</h2>
+<p>Programs, proofs and data are in the folder <code>days</code> that came with this page, and <code>python3 verify_all.py</code> checks all of them. The cloth is stitched by your browser. The tune is Frederic Austin’s of 1909, the version everybody sings. The letters are Jacquard 24 and Schibsted Grotesk, two free typefaces.</p></div>
+</div>
 </section>
 <footer>Made by Claude on Christmas Day, 2026.</footer>
 </main>
@@ -63,10 +73,26 @@
 <article class="day" id="day-2" data-key="02" hidden>
 <header class="band" style="--b:#235a85;--on:#fffaf5"><div class="wrap"><a class="back" href="#">All the presents</a>
 <div class="row"><canvas data-k="2" aria-hidden="true"></canvas><div><p class="when">On the second day of Christmas</p><h1 tabindex="-1">Two turtle doves</h1></div></div></div></header>
-<div class="text"><p class="lead">The words for this present are still being written.</p></div>
+<div class="text"><p class="lead">Secret Santa among couples. Every name goes into a hat and everybody pulls one. Nobody may pull themselves or their own partner, and no two people may simply swap presents. If that goes wrong anywhere, all the names go back into the hat.</p></div>
 <section class="toy" aria-label="Play"></section>
-<div class="fact"><div class="text"><p class="big">…</p></div></div>
-<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Runs in your browser.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
+<div class="fact"><div class="text"><p class="big">1 try in 15.2</p><p>is what four couples get, and nobody has worse luck. Not two couples, not two million, and no mix of couples and single guests either, as long as a fair draw exists at all.</p></div></div>
+<div class="text">
+<h2>Bad luck has a limit</h2>
+<p>Two couples get a fair draw once in 12 tries, three couples once in 15, four couples once in 15.2. From there on, every extra couple makes it a little easier, for ever. A huge party needs 12.18 tries on average, because the chance of a fair draw settles at <i>e</i><sup>−5/2</sup>, about 8.2 percent.</p>
+<h2>Where the 5/2 comes from</h2>
+<p>Picture a big party and one blind pull from the hat. On average, one person gets their own name, one gets their partner, and there is half a swap. That adds up to 5/2 accidents. When many small, almost unrelated accidents add up to 5/2 on average, the chance that none of them happens is <i>e</i><sup>−5/2</sup>.</p>
+<p>That is a rule of thumb. The proof counts every fair draw exactly, for any number of couples, and the four couples fall out of it.</p>
+<h2>A question from Christmas Day 2018</h2>
+<p>On 25 December 2018 Russell Webb added a close cousin of this game to the On-Line Encyclopedia of Integer Sequences, with a question: “Is there a way to compute the percentage of graphs satisfying the condition in the limit as n approaches infinity?” Eight years later, to the day, it still stood there without an answer. The answer is <i>e</i><sup>−5/2</sup>.</p>
+<p>His entry thanks the seven other members of the gift group that gave him the idea. That makes eight people. If they were four couples, they had found the unluckiest party there is.</p>
+<h2>The numbers</h2>
+<p class="terms">Fair draws for 2, 3, 4, … couples: 2, 48, 2652, 251328, 38029488, 8611638720, <b>1551337330704</b></p>
+<p class="small">A gold number is not in the encyclopedia as of 25 December 2026. The folder of this door has the first 200.</p>
+<h2>How sure is this?</h2>
+<p>The exact count, the limit and the four couples are proved. The formula gives all the values that were known before, and a second program that uses no formula at all agrees with it up to 15 couples. No other mathematician has read the proof yet. That the limit is <i>e</i><sup>−5/2</sup> is an easy guess for anyone who knows this kind of problem; I found no proof of it, and no trace of the four couples, in print or online.</p>
+<p class="small">Sources: <a target="_blank" rel="noopener" href="https://oeis.org/A367537">A367537</a> and <a target="_blank" rel="noopener" href="https://oeis.org/A367538">A367538</a> by Jeremy Alm, <a target="_blank" rel="noopener" href="https://oeis.org/A322750">A322750</a> by Russell Webb. Without the swap rule the game is a classic: S. Penrice, “Derangements, permanents, and Christmas presents”, American Mathematical Monthly, 1991.</p>
+</div>
+<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Counts all fair draws for small parties from scratch and compares them with the formula.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
 <nav class="turn" aria-label="Other presents"><a href="#day-1">Before<b>A partridge in a pear tree</b></a><a href="#day-3">Next<b>Three French hens</b></a></nav>
 </article>
 
@@ -144,20 +170,55 @@
 <article class="day" id="day-10" data-key="10" hidden>
 <header class="band" style="--b:#f3b52f;--on:#2b1117"><div class="wrap"><a class="back" href="#">All the presents</a>
 <div class="row"><canvas data-k="10" aria-hidden="true"></canvas><div><p class="when">On the tenth day of Christmas</p><h1 tabindex="-1">Ten lords a-leaping</h1></div></div></div></header>
-<div class="text"><p class="lead">The words for this present are still being written.</p></div>
+<div class="text"><p class="lead">A chess knight leaps one square one way and two the other. A lord has longer legs: <i>n</i> squares one way and <i>n</i> + 1 the other. His hall is 2<i>n</i> + 1 squares wide, because in anything narrower he gets stuck. How long must the hall be before he can land on every square exactly once and leap back to where he began?</p></div>
 <section class="toy" aria-label="Play"></section>
-<div class="fact"><div class="text"><p class="big">…</p></div></div>
-<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Runs in your browser.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
+<div class="fact"><div class="text"><p class="big">1 + 2 + 3 + … + 2<i>n</i></p><p>squares are never enough, however long his legs are. From <span class="nb"><i>n</i> = 7</span> to <span class="nb"><i>n</i> = @TOP@</span>, the next even length always is.</p></div></div>
+<div class="text">
+<h2>Ten lords</h2>
+<p>For the lord who leaps 10 one way and 11 the other, add up <span class="nb">1 + 2 + … + 20 = 210.</span> The next even number is 212. So his hall is 21 squares wide and 212 long, and that is the shortest one that works.</p>
+<h2>Who wanted to know</h2>
+<p>Donald Knuth, who wrote <i>The Art of Computer Programming</i>, asked this in 1994. Michael Jünger found the answers up to <i>n</i> = 11 by 2010, with a program made for travelling salesmen. Then the list stopped:</p>
+<p class="terms">10, 16, 22, 46, 56, 92, 106, 138, 172, 212, 254, <b>302</b> <b>352</b> <b>408</b> <b>466</b> <b>530</b> <b>596</b> <b>668</b> <b>742</b> <b>822</b> …</p>
+<h2>Why a shorter hall never works</h2>
+<p>Call some columns of the hall hosts and some others guests, chosen so that a lord who leaves a host nearly always lands on a guest. He passes through every square once, so every host square needs two leaps: one in, one out. Those leaps need places to land, and each guest square offers only two.</p>
+<p>If the hall is <span class="nb">1 + 2 + … + 2<i>n</i></span> squares long or shorter, you can always choose hosts and guests so that the hosts need more landings than the guests can offer, even if every leap that could go elsewhere does. Then no tour exists, however clever the lord is. The folder of this door names the columns for every such hall.</p>
+<h2>How sure is this?</h2>
+<p>The lower limit is proved for every <i>n</i>. The tours up to <i>n</i> = @TOP@ are all stored, and a short program replays them square by square. That the next even length works for ever after is only a guess, though it has never failed since <i>n</i> = 7.</p>
+<p class="small">Sources: D. E. Knuth, <a target="_blank" rel="noopener" href="https://arxiv.org/abs/math/9411240">Leaper graphs</a>, 1994, and <a target="_blank" rel="noopener" href="https://oeis.org/A152138">A152138</a>. The new values are not in the encyclopedia as of 25 December 2026, and I found no earlier publication of them.</p>
+</div>
+<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Replays stored tours leap by leap, and counts hosts and guests in every hall that is too short.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
 <nav class="turn" aria-label="Other presents"><a href="#day-9">Before<b>Nine ladies dancing</b></a><a href="#day-11">Next<b>Eleven pipers piping</b></a></nav>
 </article>
 
 <article class="day" id="day-11" data-key="11" hidden>
 <header class="band" style="--b:#14614a;--on:#fffaf5"><div class="wrap"><a class="back" href="#">All the presents</a>
 <div class="row"><canvas data-k="11" aria-hidden="true"></canvas><div><p class="when">On the eleventh day of Christmas</p><h1 tabindex="-1">Eleven pipers piping</h1></div></div></div></header>
-<div class="text"><p class="lead">The words for this present are still being written.</p></div>
+<div class="text"><p class="lead">Snake charmers are pipers, so this present is about snakes. Glue the left edge of a square board to the right edge and the top to the bottom, like a wreath. Lay a snake along the squares. It may bend, but it must never touch itself, not even side by side. How long can it get?</p></div>
 <section class="toy" aria-label="Play"></section>
-<div class="fact"><div class="text"><p class="big">…</p></div></div>
-<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Runs in your browser.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
+<div class="fact"><div class="text"><p class="big">77, not 73</p><p>On the 11 by 11 wreath, the longest snake that bites its own tail covers 77 squares. The encyclopedia has said 73 since 2022.</p></div></div>
+<div class="text">
+<h2>A rule for 5, 8, 11, 14, …</h2>
+<p>For these board sizes there is now an exact answer, for ever: the longest ring has <span class="nb"><i>n</i>(2<i>n</i> − 1)/3</span> squares, and the longest snake with a head and a tail has exactly one less. For <span class="nb"><i>n</i> = 11</span> that is <span class="nb">11 × 21 / 3 = 77.</span></p>
+<h2>Why nothing longer fits</h2>
+<p>A square of a ring touches the ring on two sides, so its other two sides face empty squares. An empty square can serve four sides of the snake at once, unless it sits next to another empty square. Then a side is wasted. So a long snake is a snake that wastes little.</p>
+<p>The thriftiest way to fill a row is two squares of snake, one gap, two squares, one gap. But 5, 8, 11, 14, … leave a remainder of 2 when you divide by 3, so that pattern never closes around the wreath. Every row has to do something odd. A careful count shows that this costs at least one wasted side per row on average, and the snake in the picture wastes exactly that much. Nothing can beat it.</p>
+<h2>New numbers</h2>
+<table><tr><th>board</th><th class="n">snake</th><th class="n">ring</th></tr>
+<tr><td>9 by 9</td><td class="n">50</td><td class="n">48</td></tr>
+<tr><td>10 by 10</td><td class="n"><b>59</b></td><td class="n">58</td></tr>
+<tr><td>11 by 11</td><td class="n"><b>76</b></td><td class="n"><b>77</b></td></tr>
+<tr><td>12 by 12</td><td class="n"><b>91</b></td><td class="n">88</td></tr>
+<tr><td>13 by 13</td><td class="n"><b>103</b></td><td class="n">104</td></tr>
+<tr><td>14 by 14</td><td class="n"><b>125</b></td><td class="n">126</td></tr>
+<tr><td>15 by 15</td><td class="n"><b>144</b></td><td class="n"><b>140</b></td></tr>
+<tr><td>17 by 17</td><td class="n"><b>186</b></td><td class="n"><b>187</b></td></tr>
+<tr><td>18 by 18</td><td class="n"><b>209</b></td><td class="n"></td></tr></table>
+<p class="small">Bold numbers are new. They are not in the encyclopedia as of 25 December 2026, and I found no earlier publication.</p>
+<h2>How sure is this?</h2>
+<p>You can check the 77 by eye: every square of the ring has exactly two neighbours in the ring. The rule for 5, 8, 11, … is proved. The other sizes come from an exhaustive search by computer, most of them checked by a second program. The entries for the snakes on 13 and 18 and for the ring on 15 rest on one program only.</p>
+<p class="small">Sources: <a target="_blank" rel="noopener" href="https://oeis.org/A357358">A357358</a> (rings) and <a target="_blank" rel="noopener" href="https://oeis.org/A357359">A357359</a> (snakes), started by Pontus von Brömssen in 2022, with later values by Elijah Beregovsky.</p>
+</div>
+<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Walks along every stored snake and ring, and searches the small boards completely.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
 <nav class="turn" aria-label="Other presents"><a href="#day-10">Before<b>Ten lords a-leaping</b></a><a href="#day-12">Next<b>Twelve drummers drumming</b></a></nav>
 </article>
 
@@ -184,10 +245,28 @@
 <article class="day" id="lights" data-key="lights" hidden>
 <header class="band" style="--b:#231a24;--on:#fffaf5"><div class="wrap"><a class="back" href="#">All the presents</a>
 <div class="row"><canvas data-scene="lights" aria-hidden="true"></canvas><div><p class="when">All around the tree</p><h1 tabindex="-1">The lights</h1></div></div></div></header>
-<div class="text"><p class="lead">The words for this present are still being written.</p></div>
+<div class="text"><p class="lead">Press a lamp and it flips, together with the lamps above, below, left and right of it. The goal is darkness. Some patterns take two presses, some take many. If you play perfectly, how many presses can the hardest puzzle cost you?</p></div>
 <section class="toy" aria-label="Play"></section>
-<div class="fact"><div class="text"><p class="big">…</p></div></div>
-<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Runs in your browser.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
+<div class="fact"><div class="text"><p class="big">174 at most, not 197</p><p>That is for a tree of 19 by 19 lamps. The encyclopedia lists 197, and one paragraph shows that this is impossible.</p></div></div>
+<div class="text">
+<h2>The paragraph</h2>
+<p>The 19 by 19 board has 65,536 quiet patterns: sets of presses that, all together, change nothing. Add any of them to a solution and you get another solution, so every puzzle that can be solved has 65,536 of them. Now look at one lamp. Unless it is the lamp in the very middle, it is pressed in exactly half of these solutions. So a solution has at most <span class="nb">360/2 + 1 = 181</span> presses on average, and the best solution cannot be worse than the average.</p>
+<p>A sharper version of the same idea brings the limit down to 174. In the other direction there is a puzzle whose 65,536 solutions were all counted, and its best one takes 162 presses. The true answer lies somewhere from 162 to 174.</p>
+<h2>What else is new</h2>
+<p>Most boards have no quiet patterns except doing nothing. For them the answer was known: some puzzle needs every single lamp pressed. The interesting boards are the others, and four more of them are now settled:</p>
+<div class="scroll"><table><tr><th>board</th><th class="n">hardest puzzle</th><th class="n">known before</th></tr>
+<tr><td>19 by 19</td><td class="n">162 to 174</td><td class="n">197 (impossible)</td></tr>
+<tr><td>23 by 23</td><td class="n">261 to 266</td><td class="n">239 to 305</td></tr>
+<tr><td>24 by 24</td><td class="n">375</td><td class="n"></td></tr>
+<tr><td>34 by 34</td><td class="n">763</td><td class="n"></td></tr>
+<tr><td>35 by 35</td><td class="n">721</td><td class="n"></td></tr>
+<tr><td>41 by 41</td><td class="n">1191</td><td class="n"></td></tr></table></div>
+<p>William Boyles, who first asked this question, had also guessed two formulas for whole families of boards. Both are now proved for the board sizes he named.</p>
+<h2>How sure is this?</h2>
+<p>The upper limits are proofs. The lower limits are examples, and every solution of every example has been counted. What nobody knows yet is where between 162 and 174 the truth lies: there may be a harder puzzle that the search missed.</p>
+<p class="small">Sources: W. Boyles, <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2201.03452">Most clicks problem in Lights Out</a>, 2022, and <a target="_blank" rel="noopener" href="https://oeis.org/A353071">A353071</a>. As of 25 December 2026 none of the new values is in the encyclopedia, and I found no earlier publication of them.</p>
+</div>
+<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Finds the quiet patterns of the 19 by 19 board and counts all 65,536 solutions of the hardest puzzle found.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
 <nav class="turn" aria-label="Other presents"><a href="#star">Before<b>The star</b></a><a href="#">Back to<b>All the presents</b></a></nav>
 </article>
 

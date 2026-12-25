@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""make_data.py -- writes ../data.json from the search logs summarised below (numbers copied from the runs of xc.cpp and lr.cpp).
+Also computes the counting estimates: 'crude' is the heuristic of Grochowski-Grytczuk-Przybylo (arXiv 2612.27446, Sec. 8);
+'refined' treats the five residue classes mod 5 separately (a tile with 5 not dividing d has one beat in every class, a tile
+with 5 | d has all five beats in one class), summed over u = number of 5|d tiles per class."""
+import json, os
+from math import lgamma, log, exp
+LN10 = log(10)
+def lC(a, b): return lgamma(a + 1) - lgamma(b + 1) - lgamma(a - b + 1)
+def esym(s, m):
+    E = [1] + [0] * m
+    for x in s:
+        for i in range(m, 0, -1): E[i] += E[i - 1] * x
+    return E
+def crude(k, n):
+    N = k * n; L = (N - 1) // (k - 1)
+    e = esym([N - (k - 1) * d for d in range(1, L + 1)], n)[n]
+    return (log(e) + lgamma(N + 1) - n * lgamma(k + 1) - n * lC(N, k)) / LN10 if e else None
+def refined(k, n):
+    N = k * n; L = (N - 1) // (k - 1)
+    a = [N - (k - 1) * d for d in range(1, L + 1) if d % k]
+    b = [n - (k - 1) * d for d in range(1, (n - 1) // (k - 1) + 1)]
+    EA = esym(a, n); EB = esym(b, len(b)); tot = 0.0
+    for u in range(0, len(b) // k + 1):
+        m = n - k * u
+        if m < 0 or EA[m] == 0 or EB[k * u] == 0: continue
+        lp = k * (lgamma(n + 1) - u * lgamma(k + 1) - m * log(n) - u * lC(n, k))
+        tot += exp(log(EA[m]) + log(EB[k * u]) + lgamma(k * u + 1) - k * lgamma(u + 1) + lp)
+    return log(tot) / LN10 if tot > 0 else None
+
+# exhaustive results (tilings found = 0 in every run).  nodes = search-tree nodes, mirror symmetry broken at the root.
+xc_u0 = {2: 3, 3: 4, 4: 6, 5: 6, 6: 13, 7: 13, 8: 34, 9: 38, 10: 35, 11: 106, 12: 163, 13: 110, 14: 76, 15: 339, 16: 1342,
+         17: 2142, 18: 1690, 19: 4436, 20: 20759, 21: 23045, 22: 32388, 23: 113052, 24: 710145, 25: 362009, 26: 1086185}
+lr_u0 = {2: 0, 3: 1, 4: 4, 5: 12, 6: 12, 7: 23, 8: 51, 9: 59, 10: 56, 11: 185, 12: 836, 13: 684, 14: 304, 15: 1882,
+         16: 9461, 17: 15239, 18: 5944, 19: 26205, 20: 199215, 21: 334313, 22: 371862, 23: 1125866}
+xc_u1 = {21: 5789456}
+runs = []
+for n, v in xc_u0.items(): runs.append({"n": n, "u": 0, "program": "xc.cpp (dancing links, tempos as must-use columns)", "nodes": v, "tilings": 0})
+for n, v in lr_u0.items(): runs.append({"n": n, "u": 0, "program": "lr.cpp (left/right backtracking)", "nodes": v, "tilings": 0})
+for n, v in xc_u1.items(): runs.append({"n": n, "u": 1, "program": "xc.cpp (dancing links, one 5|d voice per class)", "nodes": v, "tilings": 0})
+
+lemma = []
+for n in range(2, 61):
+    L = (5 * n - 1) // 4
+    lemma.append({"n": n, "beats": 5 * n, "L": L, "tempos_not_div_5": L - L // 5, "multiples_of_5": L // 5, "max_u": (L // 5) // 5})
+est = [{"n": n, "log10_crude": round(crude(5, n), 2), "log10_refined": round(refined(5, n), 2)} for n in range(10, 61)]
+
+data = {
+    "title": "Twelve drummers drumming: perfect quintuplet rhythms",
+    "rule": "split the beats 1..5n among n drummers; each plays 5 evenly spaced beats a, a+d, ..., a+4d; all tempos d different; every beat played exactly once",
+    "status": "no explicit quintuplet tiling is known; we prove there is none with n<=%d drummers" % max(set(xc_u1) | {20}),
+    "smallest_possible_n_at_least": max(set(xc_u1) | {20}) + 1,
+    "lemma": {"statement": "the largest usable tempo L=floor((5n-1)/4) is exactly the n-th number that is not a multiple of 5",
+              "consequence": "a tiling uses all n non-multiples of 5 up to L except 5u of them, plus 5u multiples of 5, u in each class mod 5",
+              "table": lemma},
+    "exhaustive_runs": runs,
+    "estimates": est,
+    "examples": {
+        "triplets_n5": {"k": 3, "n": 5, "source": "OEIS A261516", "voices": [[1, 3], [2, 9], [4, 6], [5, 2], [7, 1]]},
+        "quadruplets_n15": {"k": 4, "n": 15, "source": "Ekhad-Pudwell 2004 / OEIS A261517",
+                            "voices": [[16, 1], [2, 2], [11, 3], [18, 5], [15, 7], [6, 9], [1, 10], [14, 16], [8, 18], [12, 19],
+                                       [4, 20], [9, 29], [5, 35], [7, 39], [3, 48]]}},
+    "near_miss": {"n": 21, "note": "19 of 21 drummers placed, 10 beats empty (two in every class mod 5); n=21 has no tiling, so no rearrangement can finish it",
+                  "voices": [[1, 99], [2, 8], [3, 83], [4, 28], [5, 64], [6, 1], [7, 35], [10, 58], [12, 17], [13, 20], [14, 34], [15, 37],
+                             [16, 6], [17, 9], [18, 21], [20, 11], [21, 3], [23, 4], [25, 5]],
+                  "holes": [2, 15, 18, 23, 47, 61, 81, 85, 94, 104]},
+}
+out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data.json")
+json.dump(data, open(out, "w"), indent=1)
+print("wrote", out, os.path.getsize(out), "bytes")

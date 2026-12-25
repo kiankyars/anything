@@ -2,7 +2,7 @@
 
 **In one sentence:** the encyclopedia of integer sequences says the hardest 19 x 19 Lights Out
 puzzle needs 197 presses, but that is impossible: every solvable 19 x 19 puzzle can be solved in
-at most 174 presses, and we found one that really needs 162.
+at most 174 presses, and we found one that really needs 164.
 
 ## The question
 In Lights Out, pressing a lamp toggles it and its neighbours above, below, left and right.
@@ -22,19 +22,21 @@ OEIS [A353071](https://oeis.org/A353071).
 ## What is new
 1. **a(19) = 197 is wrong.** The 19 x 19 board has nullity 16, so every solvable puzzle has
    2^16 = 65536 solutions. Only the centre cell is pressed the same way in all of them; each other
-   cell is pressed in exactly half of them. So the solutions average 360/2 + 1 = 181 presses, and
-   the best one uses at most 181. A sharper argument (peeling, below) gives **a(19) <= 174**.
-   We found a puzzle (185 lamps lit) whose best solution needs **162** presses; all 65536
-   solutions were checked. So **162 <= a(19) <= 174**. (197 is what the conjectured nullity-8
+   cell is pressed in exactly half of them. So the solutions average at most 360/2 + 1 = 181
+   presses, and the best one uses at most 181. A sharper argument (peeling, below) gives **a(19) <= 174**.
+   We found a puzzle (178 lamps lit) whose best solution needs **164** presses; all 65536
+   solutions were checked. So **164 <= a(19) <= 174**. (197 is what the conjectured nullity-8
    formula 60k^2 - 20k - 3 gives at k = 2, but nullity 8 does not apply here.)
-2. **a(23): 261 <= a(23) <= 266** (was 239 <= a(23) <= 305).
+2. **a(23): 261 <= a(23) <= 265** (was 239 <= a(23) <= 305).
 3. **New exact terms:** a(24) = 375, a(34) = 763, a(35) = 721, and a(41) = 1191 (that one is
    covered by Boyles' theorem). a(29) is 443 or 444. Upper bounds: a(30) <= 441, a(32) <= 503,
    a(33) <= 538, a(39) <= 746. The other n <= 41 have nullity 0, so a(n) = n^2.
-4. **Two of Boyles' conjectured formulas, proved for the board sizes they name:**
+4. **Boyles' conjectured formulas, proved for the board sizes they name:**
    if n = 5k - 1 has nullity 4, then a(n) = 17k^2 - 10k; and
    if n = 12k - 1 has nullity 6, then a(n) = 88k^2 - 24k + 1.
-   (Whether nullity 4 or 6 can occur at other sizes is still open.)
+   For nullity 8 (n = 10k - 1 or 17k - 1) and nullity 10 (n = 30k - 1), the conjectured formula
+   is proved to be a lower bound, and the true value is at most 1 more.
+   (Whether these nullities can occur at other sizes is still open.)
 
 ## How it was found
 - The solutions of a puzzle are one solution plus any quiet pattern. So a(n) is the
@@ -52,14 +54,17 @@ OEIS [A353071](https://oeis.org/A353071).
   rest with quiet patterns that do not disturb S. "Peeling" applies this to the cells of one
   type class at a time along a chain of subspaces. A class of M cells costs floor(M/2), so
   a(n) <= z + (sum of floor(M_i/2)), where z counts cells that no quiet pattern touches.
-  The best chain for 19 x 19 gives 174 (`src/peel.py`).
-- **Proof of the two formulas:** by Boyles' tiling theorem, the quiet patterns of these boards
-  are copies of the 4 x 4 (or 11 x 11) ones, reflected into k x k blocks. So the type counts are
-  k^2 times those of the small board. For nullity 6 every type count is even: press half of every
-  type and every untouched cell, and every solution has exactly the average size, so averaging
-  is exact. The same one-line argument re-proves Boyles' nullity-2 theorem. For nullity 4, k
-  must be odd (an even k forces nullity >= 8). Peeling along the 4 x 4 chain gives 17k^2 - 10k,
-  and the optimal 4 x 4 press counts per type, transplanted, reach it.
+  The best chain for 19 x 19 gives 174 (`src/peel.py`). For 23 x 23, splitting off a 14-cell
+  block first and solving it exactly by brute force, then peeling the rest, gives 265
+  (`src/hybrid.py`).
+- **Proof of the formulas:** by Boyles' tiling theorem, the quiet patterns of these boards are
+  copies of the 4 x 4 (11 x 11, 9 x 9, 16 x 16, 29 x 29) ones, reflected into k x k blocks. So
+  the type counts are k^2 times those of the small board, and k is odd (an even k would force a
+  larger nullity). For nullity 6 every type count is even: press half of every type and every
+  untouched cell, and every solution has exactly the average size, so averaging is exact. The
+  same one-line argument re-proves Boyles' nullity-2 theorem. Otherwise, peeling along the small
+  board's chain gives the upper bound, and the small board's hardest pattern, transplanted type
+  by type, gives the lower bound. These agree for nullity 4 and differ by 1 for nullity 8 and 10.
 
 ## How it was checked
 - `verify.py` (standard library, about 10 s) recomputes every kernel by Gaussian elimination.
@@ -71,15 +76,15 @@ OEIS [A353071](https://oeis.org/A353071).
 
 ## Reproduce
     python3 verify.py                                     # checks everything in data.json
-    cd src; python3 export.py 19                          # types19.txt
+    cd src; for n in 4 5 9 11 14 16 17 19 23 24 29 30 32 33 34 35 39 41 44 49 50; do python3 export.py $n; done
     g++ -O3 -march=native -o ls2 ls2.cpp; ./ls2 types19.txt 540 7 12 > run19.txt
     python3 certify.py 19 run19.txt; python3 peel.py 300 19; python3 make_data.py
 
 ## Honest caveats
-- a(19) and a(23) are **not** settled: the truth may be anywhere in [162, 174] and [261, 266].
+- a(19) and a(23) are **not** settled: the truth may be anywhere in [164, 174] and [261, 265].
   The lower bounds come from a heuristic search. Each one is a checked example, but harder puzzles
   may exist. The upper bounds are proofs.
 - Our own tools give 37..38 for 9 x 9 and 124..125 for 16 x 16. The exact values 37 and 124
-  are Boyles' and fit both ranges; we did not re-prove them.
-- Novelty: these values and proofs are not in the OEIS as of 25 Dec 2026, and I found no earlier
-  publication of them (search of the OEIS, arXiv and the web).
+  are Boyles' and fit both ranges; we did not re-prove them. Peeling cannot close these gaps:
+  the parity of the type counts caps the number of odd layers (at 6 for these boards).
+- Novelty: not in the OEIS as of 25 Dec 2026, and I found no earlier publication (OEIS, arXiv, web).

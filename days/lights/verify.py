@@ -122,6 +122,34 @@ for key, B in sorted(D["boards"].items(), key=lambda kv: int(kv[0])):
         report(ok, f"n={n}: peeling certificate (layer sizes {B['peel']['layer_sizes']}) gives a({n}) <= {B['peel']['bound']}")
         if ok:
             hi = min(hi, r[0])
+    if "hybrid" in B:
+        # split off the block of cells whose type lies in W = span(flag[:d]); solve it exactly by brute force;
+        # then peel the quotient along the rest of the flag.  a(n) <= z + rho(block) + sum_{i>=d} floor(M_i/2)
+        H = B["hybrid"]; d = H["block_dim"]; flag = H["flag"]
+        coords = {0: 0}
+        for i, c in enumerate(flag[:d]):
+            coords.update({x ^ c: y | (1 << i) for x, y in list(coords.items())})
+        ok = len(coords) == 1 << d
+        block = [coords[t] for t in types if t and t in coords]
+        cws = []
+        for v in range(1 << d):
+            c = 0
+            for i, x in enumerate(block):
+                if bin(v & x).count("1") & 1:
+                    c |= 1 << i
+            cws.append(c)
+        rb = max(min(bin(x ^ c).count("1") for c in cws) for x in range(1 << len(block)))
+        r = peel_bound(types, flag)
+        if ok and r is not None:
+            Ms = r[1]
+            total = len(zero) + rb + sum(M // 2 for M in Ms[d:])
+            ok = (rb == H["block_rho"] and total == H["bound"] and sum(Ms[:d]) == len(block))
+        else:
+            ok = False
+        report(ok, f"n={n}: hybrid certificate: a {len(block)}-cell block of dimension {d} has covering radius {rb} "
+                   f"(brute force over {2**len(block)} words), then peeling -> a({n}) <= {H['bound']}")
+        if ok:
+            hi = min(hi, H["bound"])
     # all column types of even multiplicity -> pressing half of every type class (and every zero cell) is exact
     from collections import Counter
     cnt = Counter(t for t in types if t)
@@ -152,6 +180,14 @@ for row in D["table"]:
             report(not inside, f"OEIS A353071 lists a(19) = {row['oeis']}, which is outside the proven range [{lo}, {hi}]")
         else:
             report(inside, f"OEIS value a({n}) = {row['oeis']} is consistent with [{lo}, {hi}]")
+
+# ---------------------------------------------------------------- 2b. Boyles' conjectured formulas, family by family
+for f in D["families"]:
+    n = f["n"]
+    ok = results.get(n) == tuple(f["proved_range"]) and f["proved_range"][0] == f["F"]
+    lo, hi = f["proved_range"]
+    what = f"a({n}) = {lo}" if lo == hi else f"{lo} <= a({n}) <= {hi}"
+    report(ok, f"family nullity {f['nullity']}, {f['form']} with k={f['k']}: formula {f['formula']} = {f['F']}; certified {what}")
 
 # ---------------------------------------------------------------- 3. the tempting shortcut that is false
 def covering_radius(cols, k):

@@ -37,7 +37,7 @@ const mount = async (page, key) => {
   catch (e) { console.error(e); box.replaceChildren(el('div', { class: 'in' }, el('p', { class: 'wait' }, 'This part could not start here. The facts below do not depend on it.'))); }
 };
 const show = id => {
-  if (id === now) return; const page = id && document.getElementById(id), isDay = page?.classList.contains('day'); if (now === '' ) homeY = scrollY;
+  if (id === now) return; const page = id ? document.getElementById(id) : null, isDay = page?.classList.contains('day'); if (now === '' ) homeY = scrollY;
   cleanup?.(); cleanup = null; $$('.day').forEach(d => { d.hidden = d !== page; if (d !== page) $('.toy', d)?.replaceChildren(); }); $('#home').hidden = !!isDay; now = isDay ? id : '';
   document.title = isDay ? $('h1', page).textContent : 'The twelve days';
   if (isDay) { Sampler.leave(); scrollTo(0, 0); mount(page, page.dataset.key); $('h1', page).focus({ preventScroll: true }); } else { Sampler.raise(null); scrollTo(0, homeY); Sampler.paint(); }

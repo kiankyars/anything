@@ -1,0 +1,93 @@
+# The proofs
+
+What is proved here for **every** board size: the maximum 2n-2, two facts about all full dances, and that the recipe always works
+(so the formulas are lower bounds for every n). That the recipe misses nothing is *not* proved here for every n; it was checked by
+complete computer search for n <= 25 (see README).
+
+**Notation.** m = n-1. Squares are (r, c) with 0 <= r, c <= m, row 0 on top. The lines are the rows, the columns, the *sum* diagonals
+r+c = 0..2m and the *difference* diagonals r-c = -m..m: 6n-2 lines. A line with t >= 1 queens has exactly t-1 handholds on it.
+A *dance* is a set of queens with exactly two hands each; it is *full* if it has 2n-2 queens.
+
+## 1. Counting lines
+**Lemma 1.** N queens with two hands each occupy exactly 3N lines.
+*Proof.* There are 4N pairs (queen, line through her) and N handholds, so 4N - (occupied lines) = N. []
+
+**Theorem 1.** For n >= 3 a dance has at most 2n-2 queens. In a full dance exactly four lines are empty.
+*Proof.* 3N <= 6n-2 gives N <= 2n-1. If N = 2n-1, just one line is empty. Every corner square is a (one-square) diagonal, so three
+corners are occupied, say (0,0), (0,m), (m,0). Queen (0,m) has a hand in her row and one on the long diagonal towards (m,0), so nobody
+else is in column m; in the same way nobody else is in row m. Then the sum diagonals 2m and 2m-1 are both empty, a contradiction.
+For N = 2n-2, 3N = 6n-6 lines are occupied. The bound is reached: n = 3, 4, 6 in data.json, all other n >= 5 in section 3. []
+
+**Theorem 2.** In every full dance (n >= 3) at most two handholds are diagonal, and the distances of all queens to the edge add up to at
+most n-1. So at least half of the ladies stand on the very edge of the board.
+*Proof.* Give a diagonal the *level* min(s, 2m-s) or m-|d|: corners have level 0, the two long diagonals level m. If a square is a steps
+away from the nearest edge, its two diagonals have levels adding up to m+2a (in the top left quarter: r+c and m-|r-c|, sum m+2min(r,c)).
+There are 4m+2 diagonals; their levels add up to 2m^2. Let e <= 4 of them be empty. The 2m queens give 4m (queen, diagonal) pairs, so the
+handholds on diagonals number 4m - (4m+2-e) = e-2 <= 2. Add up levels over all queens, with D = sum of the distances a:
+2m^2 + 2D = 2m^2 - (levels of the empty diagonals) + (levels of the at most two surplus pairs) <= 2m^2 + 2m. So D <= m. []
+
+## 2. Why coin flips: the cube
+Take 1 <= x < m/2 and the 8 edge squares T_x=(0,x), T'_x=(0,m-x), B_x=(m,x), B'_x=(m,m-x), L_x=(x,0), L'_x=(m-x,0), R_x=(x,m), R'_x=(m-x,m).
+The 12 lines: rows x, m-x; columns x, m-x; sums x, m-x, m+x, 2m-x; differences x, -x, m-x, x-m, each contain exactly two of them, and each
+square is on three. This is the graph of a cube. If each of these lines is to hold exactly one lady and she stands on one of these squares, the ladies
+form one of the two colour classes {T_x, R_x, B'_x, L'_x} or {T'_x, R'_x, B_x, L_x}: heads or tails.
+
+## 3. The recipe
+"Double: s = 5 at P, Q" means: the only queens on that line are P and Q. All lines not mentioned hold exactly one queen.
+
+### 3a. Even n >= 8, main family: 2^((n-8)/2) dances
+A = {2, m-3} plus one number of each pair {j, m-j}, 4 <= j <= (m-1)/2. So A and m-A = {m-a} split {2, ..., m-2}.
+Queens: (0,a), (a,m), (m,m-a), (m-a,0) for a in A, and (m,0), (m,m), (0,1), (1,0), (m-1,0), (2,m-1).
+- Row 0: columns 1 and A. Row m: 0, m-A, m. Row 2: m-1, m. Every other row has one queen. Column 0: rows 1, m-A, m-1, m. Column m: A, m.
+  Every other column has one queen.
+- Sums: a, m-a give 2..m-2; m+a, 2m-a give m+2..2m-2; then m, 2m, m-1, m+1 and 1 twice. Empty: 0, 2m-1. Double: 1 at (0,1), (1,0).
+- Differences: -a, a-m give -(m-2)..-2; a, m-a give 2..m-2; then m, 0, -1, 1, m-1 and -(m-3) again. Empty: -m, -(m-1).
+  Double: -(m-3) at (0,m-3), (2,m-1).
+
+The ring: (1,0), down column 0, (m,0), along row m, (m,m), up column m, (2,m), (2,m-1), (0,m-3), back along row 0, (0,1), (1,0).
+
+### 3b. Even n >= 8, one extra dance
+(0,0), (0,1), (0,3); (1,j) for j = 4,6,..,m-3; (1,m); (i,0) for i = 2,4,..,m-1; (i,m) for i = 3,5,..,m-2; (m-2,2); (m-1,j) for j = 5,7,..,m-2; (m,2), (m,m-1).
+- Rows with more than one queen: 0, 1, m-2, m-1, m. Columns: 0, 2, m. No row or column is empty.
+- Sums 0..2m-1 occur once each. Empty: 2m. Differences: empty m, -m, -(m-2); double -3 at (0,3), (1,4) and 1 at (m-1,m-2), (m,m-1).
+
+The ring: (0,0), (0,1), (0,3), (1,4), along row 1, (1,m), down column m, (m-2,m), (m-2,2), (m,2), (m,m-1), (m-1,m-2), back along row m-1, (m-1,0),
+up column 0, (0,0).
+
+### 3c. Odd n >= 5: 3*2^((n-3)/2) - n dances
+Write m = 2k+2. The pairs {j, m-1-j}, 1 <= j <= k, split {1, ..., m-2}. Choose 1 <= p <= q <= k and a set A with one number of each pair that
+contains 1, ..., q (so k-q free coin flips). A' = {m-1-a} is the other half of {1, ..., m-2}.
+
+**Type I (steps on the top and on the right wall), p <= q.** (0,0), (1,m), (m,0), (m,m-1), and for each a in A:
+top (0,a) if a < p, else (1,a); right (a+1,m) if a < q, else (a+1,m-1); left (m-a,0); bottom (m,m-1-a).
+- Row 0: 0..p-1. Row 1: the a >= p, and m. Row m: 0, A', m-1. Row i (2..m-1): one queen, right if i-1 is in A, left if i-1 is in A'.
+  Column 0: 0, m-A, m. Column m: 1..q. Column m-1: a+1 for a >= q, and m. Column j (1..m-2): one queen, top if j is in A, bottom if not.
+- Sums: empty p, 2m; double m+q at (q,m), (q+1,m-1). Differences: empty -m, -(m-1-q); double -(p-1) at (0,p-1), (1,p).
+
+The ring: (0,0), along row 0, (0,p-1), (1,p), along row 1, (1,m), down column m, (q,m), (q+1,m-1), down column m-1, (m,m-1), back along row m, (m,0), up column 0.
+
+**Type II (steps on the top and on the left wall), p < q.** (0,1), ..., (0,p), (1,m), (m,0), (m,m), (1,a+1) for the a >= p, and for each a in A:
+right (a+1,m); left (m-a,0) if a < q, else (m-a,1); bottom (m,m-a).
+- Row 0: 1..p. Row 1: a+1 for a >= p, and m. Row m: 0, m-A, m. Row i (2..m-1): one queen. Column 0: m-q+1..m. Column 1: 0 and m-a for a >= q.
+  Column m: 1, A+1, m. Column j (2..m-1): one queen.
+- Sums: empty 0, p+1; double m-q+1 at (m-q+1,0), (m-q,1). Differences: empty -m, m-q; double -p at (0,p), (1,p+1).
+
+The ring: (0,1), along row 0, (0,p), (1,p+1), along row 1, (1,m), down column m, (m,m), back along row m, (m,0), up column 0, (m-q+1,0), (m-q,1), up column 1, (0,1).
+
+**Why every lady has two hands.** In all four cases there are 2m queens. A queen in the middle of a row or column has two hands there, and the tables say that she is alone on
+her other lines. The queens at the two ends of such a line are exactly the turning points named in the ring; each belongs to two of the lines
+with several queens and is the end of both (or, on a line with two queens, one of the two). So everybody has exactly two hands and there is one single ring. []
+
+## 4. Counting the recipe
+Odd n: for each q there are 2^(k-q) sets A, q choices of p in type I and q-1 in type II. The sum over q = 1..k of (2q-1) 2^(k-q) is
+3*2^k - 2k - 3 = 3*2^((n-3)/2) - n. Even n: (m-7)/2 = (n-8)/2 free pairs, plus one extra dance.
+
+**All these are really different, and none is symmetric** (so the number of placements is 8 times as large).
+- Odd n: exactly two corners are occupied and they share a side. That side has k+2 queens, one neighbouring side has k+2, the other has x <= k and the opposite
+  side y <= k, where (x,y) = (p,q) in type I and (q,p) in type II. A symmetry carrying one dance to another respects all this; so type, p and q agree, the
+  symmetry is the identity (it keeps the side and does not swap its neighbours), and A can be read off from row m.
+- Even n, main family: the occupied corners are (m,0) and (m,m); column 0 has |A|+3 queens, column m has |A|+1. So again only the identity is possible.
+  The extra dance has one occupied corner, with 3 queens on one side of it and (m+1)/2 >= 4 on the other: different from the others, and not symmetric. []
+
+**Conclusion.** For every odd n >= 5 there are at least 3*2^((n-3)/2) - n, and for every even n >= 8 at least 2^((n-8)/2) + 1 essentially different full dances.
+For n <= 25 complete search shows that there are no others.

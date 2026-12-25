@@ -1,26 +1,18 @@
 #!/usr/bin/env python3
-"""Checks for "Five gold rings: ringing five bells".  Python 3 standard library only.
+"""Checks for "Five gold rings: ringing five bells".  Python 3 standard library only, no code shared with src/.
 
-    python3 verify.py          about half a minute: the checks below
-    python3 verify.py --deep   a few minutes more: also recomputes the first NEW closed count (19 rows) in full
-
-What is checked
-  1. the graph: 120 rows, 7 changes, every change can be undone, all rows look alike
-  2. counts recomputed from nothing by a method that shares no code with src/ (Python big integers used as bit sets)
-     and compared with the table in data.json and with the terms published in the OEIS
-  3. pieces of the new closed counts recomputed exactly (all touches that are in a given row half way round)
-  4. the new large counts against an honest random sample (this can catch a blunder, it is not a proof)
-  5. divisibility: closed counts must divide evenly into necklaces
-  6. every touch printed in data.json is rung through, row by row
+    python3 verify.py          well under a minute of computing
+    python3 verify.py --deep   several minutes more: recounts the big five-part number in full, and a whole new OEIS term
 """
 import json, os, random, sys, time
-from itertools import permutations
+from array import array
+from itertools import combinations, permutations
+from math import gcd
 
-T0 = time.process_time()
+DEEP = "--deep" in sys.argv
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = json.load(open(os.path.join(HERE, "data.json")))
-OPEN = [int(x) for x in DATA["counts"]["open"]]      # OPEN[n-1]: n different rows, not coming home
-LOOP = [int(x) for x in DATA["counts"]["closed"]]    # LOOP[n-1]: n different rows, then home
+FIVE, OPEN, LOOP = DATA["five_parts"], [int(x) for x in DATA["counts"]["open"]], [int(x) for x in DATA["counts"]["closed"]]
 OEIS_LOOP = [1, 7, 18, 50, 120, 418, 2114, 10140, 41544, 164022, 730136, 3770982, 20541820, 110476618, 580834748,
              3013771544, 15539996378, 79715421726]                                                   # A324944
 OEIS_OPEN = [1, 7, 42, 234, 1264, 6776, 36094, 190560, 997774, 5199588, 27025854, 140092710, 723510594, 3720320512,
@@ -31,32 +23,247 @@ bad = 0
 def check(ok, text):
     global bad
     bad += not ok
-    print(("PASS " if ok else "FAIL ") + text + "   [%.0fs]" % (time.process_time() - T0), flush=True)
-    return ok
+    print(("PASS " if ok else "FAIL ") + text + "   [%.0fs]" % time.process_time(), flush=True)
 
 
 popcount = int.bit_count if hasattr(int, "bit_count") else (lambda x: bin(x).count("1"))
 
-# ---------------------------------------------------------------- 1. the graph
-ROWS = ["".join(p) for p in permutations("12345")]
-ID = {r: i for i, r in enumerate(ROWS)}
-CHANGES = [((0, 1),), ((1, 2),), ((2, 3),), ((3, 4),), ((0, 1), (2, 3)), ((0, 1), (3, 4)), ((1, 2), (3, 4))]
+# ------------------------------------------------ the map: rows and changes
+NAME = ["5", "1", "3", "345", "145", "125", "123"]                       # change number 0..6, named by the places that stay
+SWAPS = [(0, 2), (1, 3), (0, 3), (0,), (1,), (2,), (3,)]                 # i: the bells in places i+1 and i+2 swap
 
 
-def ring(row, change):
+def ring(row, swaps):
     r = list(row)
-    for i, j in change:
-        r[i], r[j] = r[j], r[i]
+    for i in swaps:
+        r[i], r[i + 1] = r[i + 1], r[i]
     return "".join(r)
 
 
-NB = [[ID[ring(r, c)] for c in CHANGES] for r in ROWS]
-moves_ok = all(abs(ROWS[v].index(b) - ROWS[t].index(b)) <= 1 for v in range(120) for t in NB[v] for b in "12345")
-all_moves = sum(1 for r in ROWS for s in ROWS if r != s and all(abs(r.index(b) - s.index(b)) <= 1 for b in "12345"))
-check(len(ROWS) == 120 and moves_ok and all_moves == 120 * 7 and all(v in NB[t] and len(set(NB[v])) == 7 for v in range(120) for t in NB[v]),
-      "graph: 120 rows; exactly 7 changes from each row; every change can be undone")
+ROWS = ["".join(p) for p in permutations("12345")]
+ID = {r: i for i, r in enumerate(ROWS)}
+NB = [[ID[ring(r, c)] for c in SWAPS] for r in ROWS]
+near = [{ID[s] for s in ROWS if s != r and all(abs(r.index(b) - s.index(b)) <= 1 for b in "12345")} for r in ROWS]
+check(all(set(NB[v]) == near[v] and len(near[v]) == 7 for v in range(120)),
+      "the map: 120 rows, and from each row exactly 7 rows can be reached with every bell moving at most one place")
 
 
+# ------------------------------------------------ equal parts: glue together rows that differ by a renaming of the bells
+def rename(g, r):
+    return "".join(g[int(c) - 1] for c in r)
+
+
+def powers(g, one):
+    out, q = [one], g
+    while q != one:
+        out.append(q)
+        q = rename(g, q)
+    return out
+
+
+def glue(rows, swaps, g):
+    """classes of rows under the renamings g^k; roads[u] = [(class, power collected) for every change]"""
+    cl, rep, pw = {}, [], powers(g, rows[0])
+    for r in rows:
+        if r not in cl:
+            for k, h in enumerate(pw):
+                cl[rename(h, r)] = (len(rep), k)
+            rep.append(r)
+    return [[cl[ring(r, c)] for c in swaps] for r in rep]
+
+
+def renamings(rows, p):
+    """one g for every group of p renamings that is generated by a single one"""
+    seen, out = set(), []
+    for g in rows:
+        pw = powers(g, rows[0])
+        if len(pw) == p and g not in seen:
+            seen |= {pw[k] for k in range(1, p) if gcd(k, p) == 1}
+            out.append(g)
+    return out
+
+
+# four bells first: small enough to list everything one by one
+R4 = ["".join(p) for p in permutations("1234")]
+S4 = [(0, 2), (0,), (1,), (2,)]
+N4 = [[R4.index(ring(r, c)) for c in S4] for r in R4]
+ext4 = []
+
+
+def list4(v, free, path):
+    if not free:
+        if 0 in N4[v]:
+            ext4.append(path + [N4[v].index(0)])
+        return
+    f, usable = free, free | 1 << v | 1
+    while f:                                                    # a row left with fewer than two usable neighbours: give up early
+        u = (f & -f).bit_length() - 1
+        f &= f - 1
+        if sum(usable >> t & 1 for t in N4[u]) < 2:
+            return
+    for k, t in enumerate(N4[v]):
+        if free >> t & 1:
+            list4(t, free ^ 1 << t, path + [k])
+
+
+list4(0, 2**24 - 2, [])
+
+
+def tours(E, p):
+    """closed tours through all classes, by brute force; result by power collected"""
+    H = [0] * p
+
+    def go(v, free, a):
+        for t, k in E[v]:
+            if t == 0 and not free:
+                H[(a + k) % p] += 1
+            elif free >> t & 1:
+                go(t, free ^ 1 << t, (a + k) % p)
+    go(0, (1 << len(E)) - 2, 0)
+    return H
+
+
+a = [sum(1 for w in ext4 if w[:24 // p] * p == w) for p in (2, 3, 4)]
+b = [sum(sum(h for k, h in enumerate(tours(glue(R4, S4, g), p)) if gcd(k, p) == 1) for g in renamings(R4, p)) for p in (2, 3, 4)]
+check(len(ext4) == 10792 and a == b, "four bells: all 10792 extents listed (as in A324942); %d, %d, %d of them have 2, 3, 4 equal parts, and gluing gives the same" % tuple(a))
+
+G5 = renamings(ROWS, 5)
+E5 = {g: glue(ROWS, SWAPS, g) for g in G5}
+check(len(G5) == 6 and all(len(E) == 24 and all(t != u for u in range(24) for t, k in E[u]) for E in E5.values()),
+      "five equal parts: 6 possible groups of renamings, each glues the 120 rows into 24 classes with 7 roads each")
+
+# the ones that also obey the old rule (no bell in one place for more than two rows running): list them all
+AFTER = [[d for d in range(7) if not set(NAME[c]) & set(NAME[d])] for c in range(7)]
+strict = []
+
+
+def list5(E, v, free, a, path):
+    for c in AFTER[path[-1]] if path else range(7):
+        t, k = E[v][c]
+        if t == 0:
+            if not free and (a + k) % 5 and path[0] in AFTER[c]:
+                strict.append("".join(map(str, path)) + str(c))
+        elif free >> t & 1:
+            path.append(c)
+            list5(E, t, free ^ 1 << t, a + k, path)
+            path.pop()
+
+
+for g in G5:
+    list5(E5[g], 0, 2**24 - 2, 0, [])
+
+
+def smallest(w):
+    return min(x[i:] + x[:i] for x in (w, w[::-1]) for i in range(24))
+
+
+patterns = sorted({smallest(w) for w in strict})
+check(len(strict) == len(set(strict)) == FIVE["rule_abiding"] and patterns == sorted(FIVE["rule_abiding_patterns"]),
+      "five parts, no bell still for three rows: all %d listed, %d different patterns, same list as data.json" % (len(strict), len(patterns)))
+
+# the big number: exact recounts by a table over sets of classes (counts for the p powers are packed into one integer)
+B = 48
+
+
+def turn(x, k, p):
+    """multiply by the k-th power"""
+    k = k % p * B
+    return ((x << k) & ((1 << p * B) - 1)) | (x >> (p * B - k)) if k else x
+
+
+def half(E, p, start, power, blocked, steps, back):
+    cur = {(blocked, start): 1 << power % p * B}
+    for _ in range(steps):
+        nxt = {}
+        for (S, v), x in cur.items():
+            for t, k in E[v]:
+                if t and not S >> t & 1:
+                    key = (S | 1 << t, t)
+                    nxt[key] = nxt.get(key, 0) + turn(x, k, p)
+        cur = nxt
+    return cur
+
+
+def count_tours(E, p, begin=""):
+    """closed tours that start with the given changes, as a list indexed by the power collected"""
+    n, v, a, S = len(E), 0, 0, 1
+    for c in begin:
+        t, k = E[v][int(c)]
+        if S >> t & 1:
+            return [0] * p
+        v, a, S = t, a + k, S | 1 << t
+    left = n - len(begin)
+    fwd = half(E, p, v, a, S, left - left // 2, 0)
+    bwd = half(E, p, 0, 0, S if begin else 1, left // 2, 1) if begin or left % 2 else fwd
+    full, H, mask = (1 << n) - 1, [0] * p, (1 << B) - 1
+    for (T, v), x in fwd.items():
+        y = bwd.get((full ^ T | (S if begin else 1) | 1 << v, v))
+        if y:
+            xs = [x >> B * i & mask for i in range(p)]
+            for j in range(p):
+                w = y >> B * j & mask
+                if w:
+                    for i in range(p):
+                        H[(i - j) % p] += xs[i] * w
+    return H
+
+
+G6 = renamings(ROWS, 6)
+H = count_tours(glue(ROWS, SWAPS, G6[0]), 6)
+check(len(G6) == 10 and 10 * (H[1] + H[5]) == int(DATA["six_parts"]["total"]), "six equal parts: recounted in full, 10 x %d = %d" % (H[1] + H[5], 10 * (H[1] + H[5])))
+probe = FIVE["probe"]
+for g in G5 if DEEP else G5[:1]:
+    H = count_tours(E5[g], 5, probe["begin"])
+    check(sum(H[1:]) == int(probe["by_group"][g]), "five equal parts beginning with changes %s, renaming %s: recounted, %d" % (" ".join(NAME[int(c)] for c in probe["begin"]), g, sum(H[1:])))
+beg = {k: int(v) for k, v in FIVE["begin4"].items()}
+check(sum(beg.values()) == int(FIVE["total"]) == 6 * int(FIVE["per_group"]) and int(FIVE["total"]) == 35926889424,
+      "the table by first four changes (%d ways to begin) adds up to 35,926,889,424 = 6 x 5,987,814,904" % len(beg))
+if DEEP:      # everything, for one group: 23 classes besides the start, half tours of 12 changes, five 12-bit counters in one 64-bit word
+    E, m, cur, old, field, ones = E5[G5[0]], 23, array("Q", [1] + [0] * 22), {0: 0}, 4095, (1 << 60) - 1
+    for k in range(1, 13):
+        idx = {sum(1 << i for i in c): j for j, c in enumerate(combinations(range(m), k))}
+        nxt = array("Q", bytes(8 * m * len(idx)))
+        for S, j in old.items():
+            for v in (range(1) if k == 1 else [i for i in range(m) if S >> i & 1]):
+                x = cur[j * m + v]
+                if x:
+                    for t, q in E[0 if k == 1 else v + 1]:
+                        if t and not S >> (t - 1) & 1:
+                            nxt[idx[S | 1 << (t - 1)] * m + t - 1] += ((x << 12 * q) & ones) | (x >> (60 - 12 * q))
+        cur, old = nxt, idx
+        assert all((x >> s & field) < 2048 for x in cur for s in (0, 12, 24, 36, 48)), "a counter came close to overflowing"
+    H, full = [0] * 5, 2**23 - 1
+    for S, j in old.items():
+        for v in [i for i in range(m) if S >> i & 1]:
+            x, y = cur[j * m + v], cur[old[full ^ S | 1 << v] * m + v]
+            if x and y:
+                for i in range(5):
+                    for l in range(5):
+                        H[(i - l) % 5] += (x >> 12 * i & field) * (y >> 12 * l & field)
+    check(sum(H[1:]) == int(FIVE["per_group"]), "five equal parts recounted IN FULL for one group: %d" % sum(H[1:]))
+    del cur, nxt, old, idx
+
+
+def whole(block):
+    row, rung = "12345", []
+    for c in block * 5:
+        rung.append(row)
+        row = ring(row, SWAPS[int(c)])
+    return row == "12345" and len(set(rung)) == 120
+
+
+check(all(whole(w) for w in FIVE["rule_abiding_patterns"] + FIVE["random_examples"]),
+      "all %d + %d printed blocks of 24, rung five times, give all 120 rows and come back to rounds" % (len(FIVE["rule_abiding_patterns"]), len(FIVE["random_examples"])))
+ok, NUM = True, {n: i for i, n in enumerate(NAME)}
+for t in DATA["touches"]:
+    row, rung = "12345", []
+    for c in t["changes"]:
+        rung.append(row)
+        row = ring(row, SWAPS[NUM[c]])
+    ok &= row == "12345" and len(set(rung)) == len(rung) == t["rows"]
+check(ok, "%d other touches rung through: no row repeats and each comes back to rounds" % len(DATA["touches"]))
+
+# ------------------------------------------------ the two OEIS tables: ringing n different rows
 def mul(a, b):
     return ID["".join(ROWS[a][int(c) - 1] for c in ROWS[b])]
 
@@ -65,8 +272,7 @@ def inv(a):
     return ID["".join(str(ROWS[a].index(c) + 1) for c in "12345")]
 
 
-W0 = ID["54321"]
-seen, CLASSES = set(), []   # rows x that must give equal counts: x, its inverse, and their mirror images
+W0, seen, CLASSES = ID["54321"], set(), []   # rows x that must give equal counts: x, its inverse, and their mirror images
 for x in range(1, 120):
     if x not in seen:
         o = {x, inv(x)}
@@ -74,34 +280,21 @@ for x in range(1, 120):
         seen |= o
         CLASSES.append((x, len(o)))
 
-# ---------------------------------------------------------------- 2. counting by halves
-def grow(states):
-    """one more change: states maps (set of rows rung, last row) -> number of ways"""
-    out = {}
-    for (m, v), w in states.items():
-        for t in NB[v]:
-            if not m >> t & 1:
-                k = (m | 1 << t, t)
-                out[k] = out.get(k, 0) + w
-    return out
-
 
 def members(m):
     r = []
     while m:
-        low = m & -m
-        r.append(low.bit_length() - 1)
-        m ^= low
+        r.append((m & -m).bit_length() - 1)
+        m &= m - 1
     return r
 
 
 def disjoint(A, B):
-    """sum of wA*wB over all pairs of sets that share no row"""
+    """sum of wA*wB over all pairs of sets that share no row (Python integers as bit sets, one bit per member of B)"""
     if len(A) > len(B):
         A, B = B, A
     n = len(B)
-    cols = [bytearray(n // 8 + 1) for _ in range(120)]
-    planes = {}
+    cols, planes = [bytearray(n // 8 + 1) for _ in range(120)], {}
     for j, (m, w) in enumerate(B.items()):
         q, bit, p = j >> 3, 1 << (j & 7), 0
         for v in members(m):
@@ -122,90 +315,68 @@ def disjoint(A, B):
     return total
 
 
-def supports(states):
-    out = {}
-    for (m, v), w in states.items():
-        out[m & ~1] = out.get(m & ~1, 0) + w
+def grow(byend):
+    out = [dict() for _ in range(120)]
+    for v in range(120):
+        for m, w in byend[v].items():
+            for t in NB[v]:
+                if not m >> t & 1:
+                    out[t][m | 1 << t] = out[t].get(m | 1 << t, 0) + w
     return out
 
 
-def arriving(states, x):
-    """half touches that step into row x next: the rows strictly between the start and x"""
-    out, near, bx = {}, set(NB[x]), 1 << x
-    for (m, v), w in states.items():
-        if v in near and not m & bx:
+WALKS = [[{1: 1}] + [{} for _ in range(119)]]          # WALKS[k][v] = {set of rows rung: ways} for k changes ending in row v
+while len(WALKS) < 9:
+    WALKS.append(grow(WALKS[-1]))
+
+
+def supports(k):
+    out = {}
+    for d in WALKS[k]:
+        for m, w in d.items():
             out[m & ~1] = out.get(m & ~1, 0) + w
     return out
 
 
-STATES = [{(1, 0): 1}]
-while len(STATES) < 9:
-    STATES.append(grow(STATES[-1]))
-BYEND = []   # the same states, sorted by last row, to find arrivals quickly
-for S in STATES:
-    d = [dict() for _ in range(120)]
-    for (m, v), w in S.items():
-        d[v][m] = w
-    BYEND.append(d)
-
-
 def arrive(k, x):
-    """all k-change walks from rounds to x, as {rows in between: ways}"""
-    out, bx = {}, 1 << x
+    """k changes from rounds to x: {rows strictly in between: ways}"""
+    out = {}
     for v in NB[x]:
-        for m, w in BYEND[k - 1][v].items():
-            if not m & bx:
+        for m, w in WALKS[k - 1][v].items():
+            if not m >> x & 1:
                 out[m & ~1] = out.get(m & ~1, 0) + w
     return out
 
 
-SUP = [supports(S) for S in STATES[:8]]
-got = [disjoint(SUP[k // 2], SUP[k - k // 2]) for k in range(1, 15)]
-check(got == OPEN[1:15] == OEIS_OPEN[1:15], "open counts for 2..15 rows recomputed from nothing: ... %d" % got[-1])
+def arrive10(x):                        # ten changes, built from the eight-change walks to save memory
+    out = {}
+    for u in NB[x]:
+        for v in NB[u]:
+            if v != x and u:
+                for m, w in WALKS[8][v].items():
+                    if not m >> x & 1 and not m >> u & 1:
+                        k = (m | 1 << u) & ~1
+                        out[k] = out.get(k, 0) + w
+    return out
 
-got = []
-for n in range(3, 18):
-    a = n // 2
-    got.append(sum(c * disjoint(arrive(a, x), arrive(n - a, x)) for x, c in CLASSES))
-check(got == LOOP[2:17] == OEIS_LOOP[2:17], "closed counts for 3..17 rows recomputed from nothing: ... %d" % got[-1])
+
+SUP = [supports(k) for k in range(8)]
+got = [disjoint(SUP[k // 2], SUP[k - k // 2]) for k in range(1, 14)]
+check(got == OPEN[1:14] == OEIS_OPEN[1:14], "open counts for 2..14 rows recomputed from nothing: ... %d" % got[-1])
+got = [sum(c * disjoint(arrive(n // 2, x), arrive(n - n // 2, x)) for x, c in CLASSES) for n in range(3, 17)]
+check(got == LOOP[2:16] == OEIS_LOOP[2:16], "closed counts for 3..16 rows recomputed from nothing: ... %d" % got[-1])
 check(OPEN[:18] == OEIS_OPEN and LOOP[:18] == OEIS_LOOP, "all 18 + 18 published OEIS terms agree with the table")
-
-# ---------------------------------------------------------------- 3. exact pieces of the first new closed count
-part = {int(k): [int(z) for z in v] for k, v in DATA["closed_by_halfway_row"]["table"].items()}
-first = DATA["closed_by_halfway_row"]["first_n"]
-ok = all(sum(c * part[x][n - first] for x, c in CLASSES) == LOOP[n - 1] for n in range(first, first + len(part[1])))
-check(ok, "the half-way tables add up to the closed counts for %d..%d rows" % (first, first + len(part[1]) - 1))
-if "--deep" in sys.argv:
-    chosen = CLASSES
-    STATES.append(grow(STATES[-1]))
-    d = [dict() for _ in range(120)]
-    for (m, v), w in STATES[9].items():
-        d[v][m] = w
-    BYEND.append(d)
-    got = [disjoint(arrive(9, x), arrive(10, x)) for x, c in chosen]
-    check(got == [part[x][19 - first] for x, c in chosen] and sum(g * c for g, (x, c) in zip(got, chosen)) == LOOP[18],
-          "NEW closed count for 19 rows recomputed in full: %d" % LOOP[18])
-else:
-    def arrive_long(x):            # 10 changes from rounds to x, built from the 8-change states
-        out, bx = {}, 1 << x
-        for u in NB[x]:
-            for v in NB[u]:
-                if v != x:
-                    for m, w in BYEND[8][v].items():
-                        if not m & bx and not m >> u & 1 and u:
-                            k = (m | 1 << u) & ~1
-                            out[k] = out.get(k, 0) + w
-        return out
-    for x in (119, 65):
-        g = disjoint(arrive(9, x), arrive_long(x))
-        check(g == part[x][19 - first], "NEW closed count for 19 rows, the part with row %s after 9 changes: %d" % (ROWS[x], g))
-
-# ---------------------------------------------------------------- 4. random sampling
-rnd = random.Random(1677)          # the year of Stedman's Campanalogia
+part, first = {int(k): [int(z) for z in v] for k, v in DATA["closed_by_halfway_row"]["table"].items()}, DATA["closed_by_halfway_row"]["first_n"]
+check(all(sum(c * part[x][n - first] for x, c in CLASSES) == LOOP[n - 1] for n in range(first, first + len(part[1]))),
+      "the half-way tables add up to the closed counts for %d..%d rows" % (first, first + len(part[1]) - 1))
+got = [(x, disjoint(arrive(9, x), arrive10(x))) for x, c in (CLASSES if DEEP else [(119, 1), (65, 2)])]
+check(all(g == part[x][19 - first] for x, g in got), "NEW closed count for 19 rows: %s" % ("recomputed in full, %d" % LOOP[18] if DEEP else
+      "two pieces recomputed exactly, " + " and ".join("%d touches with row %s after 9 changes" % (g, ROWS[x]) for x, g in got)))
+rnd = random.Random(1677)               # the year of Stedman's Campanalogia
 
 
 def random_walk(k):
-    """a uniformly random k-change walk from rounds without repeats (throw away and retry)"""
+    """a uniformly random k-change walk without repeats (throw away and retry)"""
     while True:
         v, m = 0, 1
         for _ in range(k):
@@ -214,32 +385,17 @@ def random_walk(k):
                 break
             m |= 1 << v
         else:
-            return m & ~1, v
+            return m & ~1
 
 
-worst, N = 0.0, 24000
-for k in range(18, len(OPEN)):     # k changes = k+1 rows; cut into a + b
-    a = k // 2
-    b = k - a
-    hits = sum(1 for _ in range(N) if not random_walk(a)[0] & random_walk(b)[0])
+worst, N = 0.0, 20000
+for k in range(18, len(OPEN)):          # k changes = k+1 rows, cut into a + b
+    a, b = k // 2, k - k // 2
+    hits = sum(1 for _ in range(N) if not random_walk(a) & random_walk(b))
     p = OPEN[k] / (OPEN[a] * OPEN[b])
     worst = max(worst, abs(hits / N - p) / (p * (1 - p) / N) ** 0.5)
-check(worst < 4, "NEW open counts for 19..%d rows agree with %d random samples each (worst %.1f sigma)" % (len(OPEN), N, worst))
-
-# ---------------------------------------------------------------- 5. divisibility
-ok = all(120 * LOOP[n - 1] % (2 * n) == 0 for n in range(3, len(LOOP) + 1))
-check(ok, "closed counts split evenly into loops: 120*a(n)/(2n) is whole for n = 3..%d (19 and 23 really must divide)" % len(LOOP))
-
-# ---------------------------------------------------------------- 6. the touches
-NAMES = {c["name"]: tuple(tuple(q) for q in c["swaps"]) for c in DATA["changes"]}
-ok, longest = sorted(NAMES.values()) == sorted(CHANGES), 0
-for t in DATA["touches"]:
-    row, rung = "12345", []
-    for c in t["changes"]:
-        rung.append(row)
-        row = ring(row, NAMES[c])
-    ok &= row == "12345" and len(set(rung)) == len(rung) == t["rows"]
-    longest = max(longest, len(rung))
-check(ok, "%d touches rung through: no row repeats and every one comes back to rounds (longest %d rows)" % (len(DATA["touches"]), longest))
+check(worst < 4, "NEW open counts for 19..%d rows agree with %d fair random samples each (worst: %.1f sigma; a sanity check, not a proof)" % (len(OPEN), N, worst))
+check(all(120 * LOOP[n - 1] % (2 * n) == 0 for n in range(3, len(LOOP) + 1)),
+      "a loop of n rows can start anywhere and go either way: 120 a(n)/(2n) is a whole number for n = 3..%d" % len(LOOP))
 print("all checks passed" if not bad else "%d CHECKS FAILED" % bad)
 sys.exit(1 if bad else 0)

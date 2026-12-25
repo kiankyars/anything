@@ -2,8 +2,12 @@
 """Assemble the site. Plain text in, plain HTML out:
    site/days.json + site/pages/*.html + days/*/data.json  ->  site/index.html, site/data/*.js
    python3 site/build.py          rebuild
+   python3 site/build.py --text      only the page itself, leave site/data alone
+   python3 site/build.py --only 07   the page itself and the data of one present
    python3 site/build.py --pack   also write twelve-days.html, one self-contained file for offline use"""
-import json, pathlib, re, sys, base64, html
+import json, os, pathlib, re, sys, base64, html
+def write(path, text):  # never leaves a half-written file behind
+    tmp = path.with_name(f'.{path.name}.{os.getpid()}'); tmp.write_text(text, 'utf8'); os.replace(tmp, path)
 S = pathlib.Path(__file__).resolve().parent; R = S.parent
 D = json.loads((S / 'days.json').read_text('utf8'))
 days, trim = D['days'], D['tree']
@@ -24,16 +28,18 @@ def page(i, d):
 </article>'''
 t = (S / 'template.html').read_text('utf8')
 t = t.replace('<!--VERSES-->', '\n'.join(map(verse, days))).replace('<!--TREE-->', '\n'.join(map(verse, trim))).replace('<!--DAYS-->', '\n\n'.join(page(i, d) for i, d in enumerate(allp)))
-(S / 'index.html').write_text(t, 'utf8')
+t = t.replace('<a href="http', '<a target="_blank" rel="noopener" href="http')
+write(S / 'index.html', t)
 (S / 'data').mkdir(exist_ok=True)
+only = sys.argv[sys.argv.index('--only') + 1] if '--only' in sys.argv else None
 for d in allp:
     f = R / 'days' / d['folder'] / 'data.json'
-    if f.exists(): (S / 'data' / (d['key'] + '.js')).write_text(f'Data[{json.dumps(d["key"])}] = {json.dumps(json.loads(f.read_text("utf8")), separators=(",", ":"), ensure_ascii=False)};\n', 'utf8')
+    if f.exists() and '--text' not in sys.argv and only in (None, d['key']): write(S / 'data' / (d['key'] + '.js'), f'Data[{json.dumps(d["key"])}] = {json.dumps(json.loads(f.read_text("utf8")), separators=(",", ":"), ensure_ascii=False)};\n')
 if '--pack' in sys.argv:
     css = re.sub(r'url\(\.\./(fonts/[^)]+)\)', lambda m: 'url(data:font/woff2;base64,' + base64.b64encode((S / m[1]).read_bytes()).decode() + ')', (S / 'css/style.css').read_text('utf8'))
     one = t.replace('<link rel="stylesheet" href="css/style.css">', '<style>' + css + '</style>')
     lazy = {p: (S / p).read_text('utf8') for d in allp for p in (f'data/{d["key"]}.js', f'js/toys/{d["key"]}.js') if (S / p).exists()}
     pack = '<script>window.PACK=' + json.dumps(lazy, ensure_ascii=False).replace('</', '<\\/') + '</script>\n'
     one = re.sub(r'<script src="([^"]+)"></script>', lambda m: '<script>' + (S / m[1]).read_text('utf8').replace('</script', '<\\/script') + '</script>', one)
-    one = one.replace('<!--PACK-->', pack); (R / 'twelve-days.html').write_text(one, 'utf8'); print('packed', len(one) // 1024, 'KB')
+    one = one.replace('<!--PACK-->', pack); write(R / 'twelve-days.html', one); print('packed', len(one) // 1024, 'KB')
 print('built', len(t) // 1024, 'KB,', sum((S / 'pages' / (d['key'] + '.html')).exists() for d in allp), 'pages')

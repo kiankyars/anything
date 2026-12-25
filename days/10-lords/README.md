@@ -13,11 +13,11 @@ The best general lower bound I know of is Knuth's, about n^2 + 6n (repeated in N
 **What is new.**
 
 1. A rule that holds for **every** n: no closed tour exists if the hall is `n(2n+1) = 1+2+3+...+2n` long or shorter.
-2. That limit is sharp as far as I could look. For n = 3, 5 and every n from 7 to @TOP@ the answer is simply
+2. That limit is sharp as far as I could look. For n = 3, 5 and every n from 7 to 30 the answer is simply
    **the smallest even number above 1+2+...+2n**. So the list continues
 
    a(12) = 302, a(13) = 352, a(14) = 408, a(15) = 466, a(16) = 530, a(17) = 596, a(18) = 668, a(19) = 742, a(20) = 822,
-   and so on up to a(@TOP@) = @ATOP@.
+   and so on up to a(30) = 1832.
 
 I conjecture that this goes on for all n >= 7. That part is **not proved**; the lower limit is.
 
@@ -53,16 +53,17 @@ The same count forbids a second band, 2n(n+1) < N <= (n+1)(2n+1) = 1+2+...+(2n+1
 the few widths before the second band allow pairings but no single loop, and a(n) is the first even number *after* it: 16, 46, 92.
 (n = 1 is special: 10.)
 
-**How it was checked.** `verify.py` replays every tour square by square; checks (*) with the explicit columns for every forbidden N
-and every n up to @TOP@; and redoes n = 1, 2, 4 by an exhaustive search that uses none of the theory. Separately, a max-flow program
-(`src/flow.cpp`) confirmed that no pairing exists for all these N up to n = 16, and a SAT solver (`src/satcheck.py`) found its own tours
-for n = 7, 8, 9, 10, 12, 14, 16 and proved a(1), ..., a(6) from scratch (no tour on 13 x 80, 82, ..., 90).
+**How it was checked.** `verify.py` replays every tour square by square, and checks (*) with explicit columns for every forbidden
+N and every n up to 30. It also does an exhaustive search, using none of the theory, on the few short halls that this count does not
+rule out: 3 x 2 to 3 x 8, 5 x 12, 5 x 14, 9 x 38 and 9 x 40. Separately, a max-flow program (`src/flow.cpp`) confirmed for every even N and
+n up to 16 that no pairing exists exactly where the proof says so. And a SAT solver (`src/satcheck.py`), which knows nothing of the
+proof, found its own tours for n = 1 to 10, 12, 14, 16 and found none on every shorter even hall for n = 1 to 5.
 
 **Reproduce.** `python3 verify.py` (a few seconds). To search again:
 `g++ -O3 -march=native -o lords src/lords.cpp && ./lords 12 302 60 1 tour.txt`.
 
-**Honest caveats.** The values up to a(@TOP@) are certain: each has a tour you can replay and a counting proof below it. The formula for
+**Honest caveats.** The values up to a(30) are certain: each has a tour you can replay and a counting proof below it. The formula for
 all larger n is a conjecture. "New" means: not in the OEIS as of 25 Dec 2026, and I found no earlier publication; somebody may
 have computed a few of these privately.
 
-**Files.** `tours.json` holds all @TOP@ tours (compressed letters), `data.json` the numbers and small boards for the web page.
+**Files.** `tours.json` holds all 30 tours (compressed letters), `data.json` the numbers and small boards for the web page.

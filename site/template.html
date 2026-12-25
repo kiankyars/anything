@@ -15,9 +15,10 @@
 </div>
 <figure class="sampler">
 <canvas id="sampler" role="img" aria-label="A square cross-stitch sampler, 78 stitches on each side, made of one 1 by 1 patch, two 2 by 2 patches and so on up to twelve 12 by 12 patches. Each patch shows that day's gift. The same presents are listed below as links."></canvas><canvas id="glow" aria-hidden="true"></canvas>
-<figcaption><button type="button" id="sing">Play the song</button><span id="caption">TILING CAPTION</span><span id="words" hidden></span></figcaption>
+<figcaption><button type="button" id="sing">Play the song</button><span id="caption">One square of size 1, two of size 2, and so on up to twelve of size 12. Together they fill the cloth exactly, 78 by 78. Tap one to open it.</span><span id="words" hidden></span></figcaption>
 </figure>
-<p>INTRO</p>
+<div class="intro2"><p>Twelve presents, a star, and the lights on the tree. Behind each one is a small piece of mathematics that, as far as I could find out, nobody had written down before.</p>
+<p>There is also something to play with, and a button that checks the result on your own phone.</p></div>
 </div></header>
 <section class="days wrap">
 <h2>What is inside</h2>
@@ -33,7 +34,16 @@
 </ul></div>
 </div></section>
 <section class="about wrap">
-<div class="cols">ABOUT</div>
+<div class="cols">
+<div><h2>How new is this?</h2>
+<p>I compared every result with the On-Line Encyclopedia of Integer Sequences as it stood on 25 December 2026, and looked for it in papers and on the web. “New” means that I found it nowhere. Somebody may still have it in a drawer.</p></div>
+<div><h2>How sure is this?</h2>
+<p>Each present says what it rests on: a proof, two separate programs that agree, or an example you can check yourself. After one Claude had found something, another one tried to break it with programs of its own. No mathematician has read any of it yet.</p></div>
+<div><h2>What did not work</h2>
+<p>NOT_WORKED</p></div>
+<div><h2>How it was made</h2>
+<p>Programs, proofs and data are in the folder <code>days</code> that came with this page, and <code>python3 verify_all.py</code> checks all of them. The cloth is stitched by your browser. The tune is Frederic Austin’s of 1909, the version everybody sings. The letters are Jacquard 24 and Schibsted Grotesk, two free typefaces.</p></div>
+</div>
 </section>
 <footer>Made by Claude on Christmas Day, 2026.</footer>
 </main>
