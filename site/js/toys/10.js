@@ -113,7 +113,7 @@ Toys['10'] = (root, data, kit) => {
     hint = open().sort((a, b) => count(b) - count(a))[0] ?? -1; free = false; dirty = true;
     tell(len < from ? [`That way nobody gets home. I took back ${from - len === 1 ? 'one leap' : from - len + ' leaps'}. `, el('b', {}, 'Try the star.')] : [!len ? `There are ${count0} tours in this hall. ` : ok.length === count0 ? `Good so far: all ${count0} tours begin like this. ` : ok.length > 1 ? `Good so far: ${ok.length} of the ${count0} tours begin like this. ` : `Good so far: one of the ${count0} tours begins like this. `, el('b', {}, 'Try the star.')]); };
   const tap = (x, y) => { if (at === total()) { cheer(); return; } if (!you) { play(); return; } arrive(); let best = null, reach = view.u * 1.1 + 8; for (const q of open()) { const [X, Y] = spot(q, view.u), d = Math.hypot(view.pad + X - cam - x, view.top + Y - y); if (d < reach) { reach = d; best = q; } }   // the nearest gold stitch, so that small squares are easy to hit
-    if (best === null) { idle = 1; return; } path.push(best); hint = -1; free = false; dirty = true; buttons(); };
+    if (best === null) { idle = 1; if (open().length) tell(['He cannot leap there. ', el('b', {}, 'Tap a gold stitch.')]); return; } path.push(best); hint = -1; free = false; dirty = true; buttons(); };
 
   /* ---------- words and buttons ---------- */
   const say = el('p', { class: 'say', 'aria-live': 'polite', style: 'min-height:2.9em' }), dim = el('p', { class: 'dim', style: 'min-height:4.35em' });
@@ -177,13 +177,13 @@ Checks['10'] = async (data, say, kit) => {
       const ends = 2 * (2 * n + 1); if (ends * host <= ends * guest + away) wrong ||= [n, N]; counted++; if (counted % 50 === 0) await breathe(); } }
   await say(wrong ? `The count of hosts and guests fails for n = ${wrong[0]}, length ${wrong[1]}.` : `Counted hosts and guests in ${fmt(counted)} halls, for n = 1 to ${top}: every length up to 1 + 2 + … + 2n, and some more. Each time the hosts need more landings than there are, so no tour exists.`, !wrong);
   // 3. the few shorter halls that the count leaves open: try everything. An odd length has an odd number of squares, and every leap changes the colour of the square.
-  const proved = [], open = [], none = []; let bad = null;
-  for (const h of told) { let sure = fine.has(h.n) && !wrong; for (let N = 2; N < h.cols; N += 2) if (!crowded(h.n, N)) { if (h.n > 4) { open.push(N); sure = false; continue; } let any = false; for (const t of tours(h.n, N)) { if (t) { any = true; break; } await breathe(); } if (any) { bad = [h.rows, N]; sure = false; } else none.push(`${h.rows} by ${N}`); } if (sure) proved.push(h); await breathe(); }
+  const proved = [], open = [], none = []; let bad = null, unsure = 0;
+  for (const h of told) { let sure = fine.has(h.n) && !wrong; for (let N = 2; N < h.cols; N += 2) if (!crowded(h.n, N)) { if (h.n > 4) { open.push(N); unsure = h.n; sure = false; continue; } let any = false; for (const t of tours(h.n, N)) { if (t) { any = true; break; } await breathe(); } if (any) { bad = [h.rows, N]; sure = false; } else none.push(`${h.rows} by ${N}`); } if (sure) proved.push(h); await breathe(); }
   let ways = 0; for (const t of tours(1, 10)) { if (t) ways++; await breathe(); }
   await say(bad ? `There is a tour on the shorter hall ${bad[0]} by ${bad[1]}.` : `Tried everything on ${list(none)}: no tour. On 3 by 10 there are ${ways}.`, !bad && ways > 0);
-  await say(`An odd length never works: every leap goes from a light square to a dark one or back, so the number of squares must be even. Together this proves the shortest halls for n = ${list(proved.map(h => h.n))}: ${list(proved.map(h => h.cols))}.`, proved.length > 0 && !broken.length);
+  await say(wrong || broken.length || bad ? 'Something above went wrong, so these halls are not proved to be the shortest.' : `An odd length never works: every leap goes from a light square to a dark one or back, so the number of squares must be even. Together this proves the shortest halls for n = ${list(proved.map(h => h.n))}: ${list(proved.map(h => h.cols))}.`, !wrong && !broken.length && !bad);
   const rest = halls.filter(h => !h.word), late = rest.find(h => h.cols % 2 || h.cols - 2 > h.short), span = rest.length ? `n = ${rest[0].n} to ${rest.at(-1).n}` : '';
   if (rest.length) await say(late ? `For n = ${late.n} the count leaves a hall shorter than ${late.cols} open.` : `For ${span} the lengths go from ${fmt(rest[0].cols)} to ${fmt(rest.at(-1).cols)}, and the count rules out everything shorter.`, !late && !wrong);
-  await say(`Not checked here: ${rest.length ? `the tours for ${span}, which are in the folder of this door; ` : ''}${open.length ? `for n = 6 the lengths ${list(open)}, which the old list already rules out; ` : ''}and that it goes on like this for ever, which is a guess.`);
+  await say(`Not checked here: ${rest.length ? `the tours for ${span}, which are in the folder of this door; ` : ''}${open.length ? `for n = ${unsure} the lengths ${list(open)}, which the old list already rules out; ` : ''}and that it goes on like this for ever, which is a guess.`);
 };
 }

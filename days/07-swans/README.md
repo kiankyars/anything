@@ -42,7 +42,7 @@ Turned and mirrored copies count as one. For seven swans you need 25 squares, an
    the only cases for ever, I do not know.
 
 The sequence 1, 4, 3, 8, 1, 64, 4, 37, 3, 37, 1, 38, ... is not in the OEIS as of 25 December 2026, and I found no earlier publication
-of the terms after the eighth (I searched the OEIS, arXiv and the web).
+of the terms after the eighth, except the 1 for 21 lakes (I searched the OEIS, arXiv and the web).
 
 **Seven swans on hexagon tiles:** there the smallest island with seven lakes has 24 tiles and is one of a kind, a honeycomb flower that
 looks the same from every side. For 1 to 9 lakes the counts are 1, 1, 1, 1, 1, 3, 1, 1, 4.
@@ -63,16 +63,18 @@ All published values come out: the sizes, the eight counts, and the proven 1 for
 | `euler_dp.cpp` | counts all shapes, wasteful ones too, with Euler's formula only | 1-21 lakes |
 | `sat_sym.py` | a logic solver finds islands one at a time until none is left | 1-26 and 47 lakes; every mirror and turn count used for 1-64 lakes |
 | `swan_gen.cpp`, `shape_check.cpp` | writes out every island, then flood-fills it: one piece, right numbers, no repeats | 1-51, 53-55 lakes (3,661,900 pictures) |
-| `verify.py` | separate Python code, builds the islands from nothing | 1-21, 32, 39 and 47 lakes (22-26 with `verify.py 26`); nothing smaller or wasteful for 1-59 |
+| `verify.py` | separate Python code, builds the islands from nothing | 1-21, 32, 39, 47 lakes (22-26 with `verify.py 26`) |
 
 ## Reproduce
-`python3 verify.py` (plain Python, about 10 seconds of computing). Everything else: `bash src/reproduce.sh /some/empty/folder 24` (needs g++ and the
-python-sat package; 24 means boxes up to width + length = 24, which gives 39 lakes; 30 gives all 64).
+`python3 verify.py` (plain Python, about 10 seconds of computing). It also checks for 1-59 lakes that nothing smaller exists.
+Everything else: `bash src/reproduce.sh /some/empty/folder 24` (needs g++ and the python-sat package; 24 means boxes up to
+width + length = 24, which gives 39 lakes; 30 gives all 64).
 
 ## Honest caveats
-- The counts are exact computer counts, not hand proofs. All programs were written by one author on one day, on purpose with different
-  ideas. The proof of the second family is short, but no outside expert has read it yet.
+- The counts are exact computer counts, not hand proofs. All programs and the proof of the second family were written by one author in
+  one day. The programs use different ideas on purpose, but no human expert has checked them or the proof yet.
 - The rule "two lakes may touch at a corner" matters. If lakes must not touch, it is a different puzzle (OEIS A319879).
 - The doubling step is Malen and Roldán's own "expansion". New here is the second family it unlocks, with a full proof.
-- The hexagon result comes from one program run once (every island it found was re-checked by separate code). Its sizes match OEIS
-  A121149 and its counts match the start of A284373, so I do not call those numbers new.
+- The hexagon result is weaker: it comes from one program, run once. Separate code re-checked every island it found, and brute force
+  over all sets of up to 13 tiles agrees for 1 to 3 lakes, but that no other island with seven lakes exists rests on that program.
+  Its sizes match OEIS A121149 and its counts match the start of A284373, so I do not call those numbers new.

@@ -221,7 +221,30 @@ for run in D["runs"]:
     report(tot % 2 == 0 and tot // 2 == known[run["n"]] and len(run["stages"]) == run["n"] // 2 + 1,
            "n = %d, %s: the %d stages add up to %d" % (run["n"], run["name"], len(run["stages"]), tot // 2))
 
-# ------------------------------------------------------------------ 5. an honest guess by dice: unbiased random estimate
+# ------------------------------------------------------------------ 5. the twin star types {n/m} have the same count
+def lines_of(n, m):
+    """places: 0..n-1 are the tips, n..2n-1 the crossings next to them (n+i sits between tips i and i+1)"""
+    return {frozenset((i, (i + m) % n, n + i, n + (i + m - 1) % n)) for i in range(n)}
+
+def turns_and_flips(n):
+    turns = [tuple((i + r) % n for i in range(n)) + tuple(n + (i + r) % n for i in range(n)) for r in range(n)]
+    flips = [tuple((r - i) % n for i in range(n)) + tuple(n + (r - i - 1) % n for i in range(n)) for r in range(n)]
+    return set(turns + flips)
+
+for t in D["twins"]["list"]:
+    n, m = t["n"], t["m"]
+    move = [0] * (2 * n)                                     # place j of the star {n/2} -> place move[j] of the star {n/m}
+    for j in range(n):
+        for first, (kind, a, b) in ((0, t["P_goes_to"]), (n, t["Q_goes_to"])):
+            move[first + j] = (n if kind == "V" else 0) + (a * j + b) % n
+    good = sorted(move) == list(range(2 * n)) and {frozenset(move[c] for c in l) for l in lines_of(n, 2)} == lines_of(n, m)
+    back = [move.index(c) for c in range(2 * n)] if good else []
+    good = good and {tuple(move[g[back[c]]] for c in range(2 * n)) for g in turns_and_flips(n)} == turns_and_flips(n)
+    good = good and all(sum((A + B)[c] for c in l) == 4 * n + 2 for A, B in t["examples"] for l in lines_of(n, m))
+    report(good and t["count"] == known[n], "the places of {%d/2} can be moved to {%d/%d}: lines go to lines, turns and flips to turns "
+           "and flips, so the counts are equal" % (n, n, m))
+
+# ------------------------------------------------------------------ 6. an honest guess by dice: unbiased random estimate
 def estimate(n, R, samples, rng):
     N, M = 2 * n, 4 * n + 2
     P, Q = [0] * (n + 2), [0] * (n + 2)

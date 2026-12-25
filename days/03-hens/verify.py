@@ -313,6 +313,21 @@ for e, qs in B64["primes_found_by_search"].items():
     sm = [q for q in range(1 + s, 3 * 10 ** 7, s) if pow(2, e, q) == 1 and all(pow(2, e // r, q) != 1 for r in (2, 3, 5, 13) if e % r == 0) and mr13(q)]
     small_ok &= all(q in known for q in sm) and set(sm) <= set(qs) and all(q in known for q in qs)
 check("the sieve search, redone here below 3*10^7, finds only primes already in the factorisation", small_ok)
+TD = B64["trial_division"]                # method 2: trial division of the probable primes themselves (trialdiv.cpp)
+def candidates(e, bound):                 # q = 1 (mod e or 2e), and q = +-1 (mod 8) exactly when (q-1)/e is even
+    step = e if e % 2 == 0 else 2 * e
+    return [q for q in range(1 + step, bound, step) if ((q % 8) in (1, 7)) == (((q - 1) // e) % 2 == 0)]
+ok = agree = True
+for e_str, hits in TD["divisors_found"].items():
+    e = int(e_str)
+    Re = math.prod(N for N in PRP if exact_order(N, e))
+    ok &= hits == [] and not any(Re % q == 0 for q in candidates(e, 10 ** 8))          # redone here below 10^8
+    ctrl = TD["control_primes_dividing_Phi_e"][e_str]
+    Phi = cyclo2(e)
+    ok &= [q for q in candidates(e, 10 ** 8) if Phi % q == 0 and mr13(q)] == [q for q in ctrl if q < 10 ** 8]
+    agree &= ctrl == [q for q in B64["primes_found_by_search"][e_str] if q < TD["control_bound"]]
+check("trial division: no q below 2.2*10^11 of the right form divides the ten probable primes (redone here below 10^8)", ok)
+check("two different searches agree (sieve over orders, trial division control run), so no prime is missing: exactly 41", agree)
 
 # ---------------------------------------------------------------- 9. small Poulet numbers by brute force
 LIM = 3 * 10 ** 6

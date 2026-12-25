@@ -22,8 +22,9 @@ More that seems to be new:
   1, 3, 5, 7, 9, 11, 14, 17, 20, 24 pours. The fewest jugs that can do this: 2, 4, 5, 6, 5, 6, 6, 8, 8, 9.
 * **Measuring one amount is much easier.** If you only want *some* jug to hold exactly t pints, then 7 pours are always
   enough with 8 pints of milk, whatever the jugs (if it can be done at all). For 1 to 10 pints: 0, 1, 1, 3, 5, 5, 7, 7, 9, 9.
-  From 4 pints on that is the largest odd number up to n. That many can always be forced (n odd: use 2-pint jugs and ask
-  for n-1; n even: use one big jug and a 1-pint jug and ask for n/2). That it is always enough I know only up to 10 pints.
+  From 4 pints on that is the largest odd number up to n. That it is always enough I know only up to 10 pints. That many
+  can always be forced: for odd n take only 2-pint jugs and ask for n-1 (the first jug must run down to 1 pint and fill up
+  again, 2 pints at a time); for even n take one big jug and a 1-pint jug and ask for n/2 (the milk moves pint by pint).
 * **Four jugs.** In 1556 Tartaglia shared 24 pints into 8 + 8 + 8 with jugs for 5, 11 and 13. The best way takes 6 pours.
   The hardest 24-pint puzzle with four jugs takes 40 (jugs 24, 13, 13, 11; goal 3, 5, 5, 11). From 41 to 90 pints the
   four-jug record is always 2n-7 pours (n odd) or 2n-9 (n even). That is only an observation. More tables: `data.json`.
@@ -64,7 +65,9 @@ pint in a big jug. Repeat while b pints remain. This parks n-b+1 single pints. H
   it finds every smallest-possible jug collection for every arrangement, then does one plain search per collection.
   `verify.py` is a fresh version in plain Python. For 8 pints and 2 to 8 jugs, `every_set.cpp` also tried every choice of sizes
   one by one (3,432 choices for eight jugs) and gets the same table.
-* **9 and 10 pints:** `all_jugs.cpp` and `needed_jugs.cpp` agree. The 9s in the list for single amounts were computed one way only.
+* **9 and 10 pints:** `all_jugs.cpp` and `needed_jugs.cpp` agree. (The second one left out 1-pint jugs here. That is safe:
+  with a 1-pint jug you can carry the milk pint by pint, which never takes more than 2n-1 pours.) The 9s in the list for
+  single amounts were computed one way only.
 * **Tables for a fixed number of jugs:** `every_set.cpp`; for four jugs a second program agrees up to 40 pints. Beyond 40: once.
 
 ## Reproduce

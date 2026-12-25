@@ -69,22 +69,22 @@ w, 1093w, 1093^2 w are all Poulet numbers **if and only if** w is a product of a
   The trio counts: `src/gp_dp.py` and `src/gp_count.py`; consecutive gaps: `src/closest_calls.py`.
 
 ## Reproduce
-- `python3 verify.py` (standard library, about 15 s): 27 checks, one PASS/FAIL line each.
+- `python3 verify.py` (standard library, 15-25 s): 31 checks, one PASS/FAIL line each.
 - `src/make_data.py`, then `src/extras.py`, rebuild `data.json`; `src/pocklington.py` makes the certificates;
   `g++ -O3 -march=native src/pspgen.cpp -o pspgen; ./pspgen 100000000000` lists all Poulet numbers below 10^11.
 
 ## Honest caveats
 - The 7,834,968,050 count is a theorem plus a computation; both are checked above. The proof is the short one
   sketched here; verify.py checks every fact it uses.
-- "No evenly spaced consecutive triple below 10^12", the ratio-3511 part of the 158 and 235 trios, and "no row of 8"
-  rest on Pinch's list below 10^12 being complete. All 101,629 entries pass the Fermat test and are composite
-  (I checked), the count matches A055550 (whose table is credited to Feitsma and Galway's search to 2^64), and my
-  own program reproduces the list exactly up to 10^11. verify.py itself re-derives Poulet numbers only below 3 x 10^6.
+- "No evenly spaced consecutive triple", "tightest flock" and "no row of 8" (all below 10^12) rest on Pinch's list
+  being complete. All 101,629 entries pass the Fermat test and are composite (I checked), the count matches A055550
+  (whose table is credited to Feitsma and Galway's search to 2^64), and my own program reproduces the list exactly
+  up to 10^11. verify.py itself re-derives Poulet numbers only below 3 x 10^6.
 - "Ratio 1093 or 3511" holds because no other Wieferich prime is below 6.7 x 10^15. A bigger Wieferich prime,
   if one exists, could give trios above 4.4 x 10^31 with a new ratio. The 1093 count is not affected.
 - The ratio-3511 total is conditional: 10 factors of 2^3510 - 1 (25 to 146 digits) are only probable primes.
-  The "259 below 2^64" does not need them: one exhaustive sieve run (pspgen.cpp) showed that no prime up to
-  2.2 x 10^11 with their orders of 2 is missing from the factorisation. That run was done once; the 38 trios with
-  w below 10^12 are confirmed twice (published list and factor rule), the last 3 rest on that single run.
+  The "259 below 2^64" does not need them, only all prime factors of 2^3510 - 1 below 2.2 x 10^11. Two different
+  searches (`pspgen.cpp`: primes with the right order of 2; `trialdiv.cpp`: trial division of the ten) found none
+  missing. Each big search ran once; verify.py redoes them on smaller ranges (3 x 10^7 and 10^8).
 - A rough model (not a proof, `src/heuristic.py`): shuffling the gaps locally predicts about 0.3 evenly spaced
   consecutive triples below 10^12 and roughly 0.1 more up to 2^64. Seeing none is no surprise; it may never happen.

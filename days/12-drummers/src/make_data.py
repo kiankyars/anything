@@ -29,8 +29,8 @@ def refined(k, n):
     return log(tot) / LN10 if tot > 0 else None
 
 # exhaustive results (tilings found = 0 in every run).  nodes = search-tree nodes, mirror symmetry broken at the root.
-xc_u0 = {2: 3, 3: 4, 4: 6, 5: 6, 6: 13, 7: 13, 8: 34, 9: 38, 10: 35, 11: 106, 12: 163, 13: 110, 14: 76, 15: 339, 16: 1342,
-         17: 2142, 18: 1690, 19: 4436, 20: 20759, 21: 23045, 22: 32388, 23: 113052, 24: 710145, 25: 362009, 26: 1086185}
+xc_u0 = {2: 4, 3: 7, 4: 10, 5: 15, 6: 18, 7: 20, 8: 34, 9: 42, 10: 35, 11: 68, 12: 163, 13: 164, 14: 76, 15: 339, 16: 1342,
+         17: 1915, 18: 1690, 19: 4068, 20: 20759, 21: 29853, 22: 32388, 23: 148892, 24: 710145, 25: 1058792, 26: 1086185}
 lr_u0 = {2: 0, 3: 1, 4: 4, 5: 12, 6: 12, 7: 23, 8: 51, 9: 59, 10: 56, 11: 185, 12: 836, 13: 684, 14: 304, 15: 1882,
          16: 9461, 17: 15239, 18: 5944, 19: 26205, 20: 199215, 21: 334313, 22: 371862, 23: 1125866}
 xc_u1 = {21: 5789456}
@@ -48,6 +48,8 @@ est = [{"n": n, "log10_crude": round(crude(5, n), 2), "log10_refined": round(ref
 # ---- loops on a circle of 5n beats (definition in the README); T(n) = number of loops, counted with their turnings
 loop_counts = {1: 1, 2: 0, 3: 0, 4: 0, 5: 0, 6: 240, 7: 560, 8: 1280, 9: 22680}   # xcyc.cpp; n<=9 also the coordinator's loop.cpp
 loop_nodes = {1: 2, 2: 12, 3: 42, 4: 292, 5: 2503, 6: 6840, 7: 53048, 8: 206700, 9: 3240178}
+# xcyc.cpp mode 2: within one round with the forced step set (u=0, exhaustive for n<=20), step-1 drummer turned to start at 0; nodes
+round_forced = {2: 2, 3: 3, 4: 2, 5: 9, 6: 4, 7: 7, 8: 11, 9: 62, 10: 869, 11: 685, 12: 2310, 13: 10810, 14: 23941, 15: 1316371, 16: 676968}
 round_none = {2: 7, 3: 18, 4: 34, 5: 160, 6: 283, 7: 794, 8: 2933, 9: 16256, 10: 69086, 11: 291847, 12: 885463}  # xcyc.cpp mode 1, nodes
 loop6 = [[1, 0], [2, 14], [4, 11], [8, 5], [11, 25], [14, 12]]
 loops12 = [
@@ -71,13 +73,16 @@ data = {
                        "1<=d<=5n/2 (d and -d sound the same), the five hits distinct, and of the two steps n and 2n (same rhythm) only n is allowed",
               "counts_T": loop_counts, "T12_one_program": {"T": 579840, "up_to_turning": 9664, "note": "computed once (team program loop.cpp), not yet double-checked"}, "nodes": loop_nodes, "counts_up_to_turning": {n: (c // (5 * n) if n > 1 else 1) for n, c in loop_counts.items()},
               "smallest": {"n": 6, "beats": 30, "loop": loop6, "loop_other_class": [[1, 0], [2, 12], [4, 11], [8, 5], [11, 25], [14, 26]],
+                           "step_sets": {"1,2,4,8,11,14": 120, "2,4,7,8,13,14": 120},
                            "note": "the 240 loops for n=6 fall into exactly two classes of 120 under turning, mirroring and multiplying by a unit mod 30; "
                                    "every one of them has a hidden symmetry x -> u*x+s of order 2 (for the two loops here: x -> 19x+9 and x -> 11x+25)"},
               "loops12": loops12,
-              "within_one_round_none": {"n_max_checked_here": 12, "nodes": round_none, "coordinator_checked_up_to": 18}},
+              "within_one_round_none": {"rule": "same loops, but every drummer must finish inside one round: 4d < 5n",
+                                        "n_max_checked_here": max(round_forced), "nodes_all_steps": round_none, "nodes_forced_steps": round_forced,
+                                        "checked_by_second_team_program_up_to": 18}},
     "rule": "split the beats 1..5n among n drummers; each plays 5 evenly spaced beats a, a+d, ..., a+4d; all tempos d different; every beat played exactly once",
-    "status": "no explicit quintuplet tiling is known; we prove there is none with n<=%d drummers" % max(set(xc_u1) | {20}),
-    "smallest_possible_n_at_least": max(set(xc_u1) | {20}) + 1,
+    "status": "no explicit quintuplet tiling of the line is known; exhaustive search finds none for n<=20 (four programs agree) and none for n=21 (one program so far)",
+    "smallest_possible_n_at_least": 22, "smallest_possible_n_note": "22 rests on the single-program result for n=21; with two programs: 21",
     "lemma": {"statement": "the largest usable tempo L=floor((5n-1)/4) is exactly the n-th number that is not a multiple of 5",
               "consequence": "a tiling uses all n non-multiples of 5 up to L except 5u of them, plus 5u multiples of 5, u in each class mod 5",
               "table": lemma},
@@ -98,6 +103,7 @@ data["counts"] = {str(n): c for n, c in loop_counts.items()}
 data["loop6"] = loop6
 data["loops12"] = loops12
 data["line_none_up_to"] = max(set(xc_u1) | {20})
+data["line_none_up_to_note"] = "n<=20: four programs; n=21: one program (xc.cpp, 5,789,456 nodes)"
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data.json")
 json.dump(data, open(out, "w"), indent=1)
 print("wrote", out, os.path.getsize(out), "bytes")

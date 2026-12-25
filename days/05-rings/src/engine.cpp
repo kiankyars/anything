@@ -15,6 +15,7 @@
 //                                        "X x size ... a+b=count", to be summed with the weights "size"
 //        engine edge  a,b,..  0 63 x     walks cut at a middle CHANGE (rounds -> row number x): a+1+b changes; a second formula for "path"
 //                                        (x = 1, 2, 7 count twice, x = 25 once; a+b and b+a must be averaged)
+// environment: ORDER=seed takes the rows in another order (a check), ARENA=MB, GENCAP=millions of sets
 // memory: about 1-2 GB for halves of 12 changes.  Needs AVX-512 (VBMI, GFNI, VPOPCNTDQ).   g++ -O3 -march=native -o engine engine.cpp
 #include <bits/stdc++.h>
 #include <immintrin.h>
@@ -147,7 +148,8 @@ struct Job{ int b,sz; };                                                // label
 static int K,nbr[120][7],dist_[120][120]; static u128 NB[120]; static vector<int> lab; static vector<Job> jobs; // jobs from the highest label down
 static void relabel(const vector<double>&pop,const vector<int>&tau,const vector<int>&special){
   int top=119,c=0; lab.assign(120,-1); vector<char> seen(120,0); for(int s:special){ lab[s]=top--; seen[s]=1; } K=top+1; jobs.clear();
-  vector<pair<double,int>> orb; for(int v=0;v<120;v++) if(!seen[v]){ seen[v]=seen[tau[v]]=1; orb.push_back({-(pop[v]+pop[tau[v]])/2,v}); } sort(orb.begin(),orb.end());
+  vector<double> q(120,1); if(getenv("ORDER")){ mt19937 g(atoi(getenv("ORDER"))); for(auto&z:q) z=0.8+0.4*(g()%1000)/1000; }  // another order of the rows: all steps change, the sum must not
+  vector<pair<double,int>> orb; for(int v=0;v<120;v++) if(!seen[v]){ seen[v]=seen[tau[v]]=1; orb.push_back({-(pop[v]+pop[tau[v]])*q[v],v}); } sort(orb.begin(),orb.end());
   for(auto&o:orb){ int v=o.second; lab[v]=c; if(tau[v]!=v) lab[tau[v]]=c+1; int z=tau[v]==v?1:2; jobs.push_back({c,z}); c+=z; } assert(c==K); reverse(jobs.begin(),jobs.end());
   for(int v=0;v<120;v++){ NB[lab[v]]=0; for(int k=0;k<7;k++){ nbr[lab[v]][k]=lab[nb0[v][k]]; NB[lab[v]]|=(u128)1<<lab[nb0[v][k]]; } }
   for(int s=0;s<120;s++){ fill(dist_[s],dist_[s]+120,99); deque<int> q={s}; dist_[s][s]=0; while(q.size()){ int v=q.front(); q.pop_front(); for(int t:nbr[v]) if(dist_[s][t]==99){ dist_[s][t]=dist_[s][v]+1; q.push_back(t); } } }

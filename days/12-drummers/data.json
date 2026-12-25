@@ -95,6 +95,10 @@
      26
     ]
    ],
+   "step_sets": {
+    "1,2,4,8,11,14": 120,
+    "2,4,7,8,13,14": 120
+   },
    "note": "the 240 loops for n=6 fall into exactly two classes of 120 under turning, mirroring and multiplying by a unit mod 30; every one of them has a hidden symmetry x -> u*x+s of order 2 (for the two loops here: x -> 19x+9 and x -> 11x+25)"
   },
   "loops12": [
@@ -650,8 +654,9 @@
    ]
   ],
   "within_one_round_none": {
-   "n_max_checked_here": 12,
-   "nodes": {
+   "rule": "same loops, but every drummer must finish inside one round: 4d < 5n",
+   "n_max_checked_here": 16,
+   "nodes_all_steps": {
     "2": 7,
     "3": 18,
     "4": 34,
@@ -664,12 +669,30 @@
     "11": 291847,
     "12": 885463
    },
-   "coordinator_checked_up_to": 18
+   "nodes_forced_steps": {
+    "2": 2,
+    "3": 3,
+    "4": 2,
+    "5": 9,
+    "6": 4,
+    "7": 7,
+    "8": 11,
+    "9": 62,
+    "10": 869,
+    "11": 685,
+    "12": 2310,
+    "13": 10810,
+    "14": 23941,
+    "15": 1316371,
+    "16": 676968
+   },
+   "checked_by_second_team_program_up_to": 18
   }
  },
  "rule": "split the beats 1..5n among n drummers; each plays 5 evenly spaced beats a, a+d, ..., a+4d; all tempos d different; every beat played exactly once",
- "status": "no explicit quintuplet tiling is known; we prove there is none with n<=21 drummers",
+ "status": "no explicit quintuplet tiling of the line is known; exhaustive search finds none for n<=20 (four programs agree) and none for n=21 (one program so far)",
  "smallest_possible_n_at_least": 22,
+ "smallest_possible_n_note": "22 rests on the single-program result for n=21; with two programs: 21",
  "lemma": {
   "statement": "the largest usable tempo L=floor((5n-1)/4) is exactly the n-th number that is not a multiple of 5",
   "consequence": "a tiling uses all n non-multiples of 5 up to L except 5u of them, plus 5u multiples of 5, u in each class mod 5",
@@ -1153,42 +1176,42 @@
    "n": 2,
    "u": 0,
    "program": "xc.cpp (dancing links, tempos as must-use columns)",
-   "nodes": 3,
+   "nodes": 4,
    "tilings": 0
   },
   {
    "n": 3,
    "u": 0,
    "program": "xc.cpp (dancing links, tempos as must-use columns)",
-   "nodes": 4,
+   "nodes": 7,
    "tilings": 0
   },
   {
    "n": 4,
    "u": 0,
    "program": "xc.cpp (dancing links, tempos as must-use columns)",
-   "nodes": 6,
+   "nodes": 10,
    "tilings": 0
   },
   {
    "n": 5,
    "u": 0,
    "program": "xc.cpp (dancing links, tempos as must-use columns)",
-   "nodes": 6,
+   "nodes": 15,
    "tilings": 0
   },
   {
    "n": 6,
    "u": 0,
    "program": "xc.cpp (dancing links, tempos as must-use columns)",
-   "nodes": 13,
+   "nodes": 18,
    "tilings": 0
   },
   {
    "n": 7,
    "u": 0,
    "program": "xc.cpp (dancing links, tempos as must-use columns)",
-   "nodes": 13,
+   "nodes": 20,
    "tilings": 0
   },
   {
@@ -1202,7 +1225,7 @@
    "n": 9,
    "u": 0,
    "program": "xc.cpp (dancing links, tempos as must-use columns)",
-   "nodes": 38,
+   "nodes": 42,
    "tilings": 0
   },
   {
@@ -1216,7 +1239,7 @@
    "n": 11,
    "u": 0,
    "program": "xc.cpp (dancing links, tempos as must-use columns)",
-   "nodes": 106,
+   "nodes": 68,
    "tilings": 0
   },
   {
@@ -1230,7 +1253,7 @@
    "n": 13,
    "u": 0,
    "program": "xc.cpp (dancing links, tempos as must-use columns)",
-   "nodes": 110,
+   "nodes": 164,
    "tilings": 0
   },
   {
@@ -1258,7 +1281,7 @@
    "n": 17,
    "u": 0,
    "program": "xc.cpp (dancing links, tempos as must-use columns)",
-   "nodes": 2142,
+   "nodes": 1915,
    "tilings": 0
   },
   {
@@ -1272,7 +1295,7 @@
    "n": 19,
    "u": 0,
    "program": "xc.cpp (dancing links, tempos as must-use columns)",
-   "nodes": 4436,
+   "nodes": 4068,
    "tilings": 0
   },
   {
@@ -1286,7 +1309,7 @@
    "n": 21,
    "u": 0,
    "program": "xc.cpp (dancing links, tempos as must-use columns)",
-   "nodes": 23045,
+   "nodes": 29853,
    "tilings": 0
   },
   {
@@ -1300,7 +1323,7 @@
    "n": 23,
    "u": 0,
    "program": "xc.cpp (dancing links, tempos as must-use columns)",
-   "nodes": 113052,
+   "nodes": 148892,
    "tilings": 0
   },
   {
@@ -1314,7 +1337,7 @@
    "n": 25,
    "u": 0,
    "program": "xc.cpp (dancing links, tempos as must-use columns)",
-   "nodes": 362009,
+   "nodes": 1058792,
    "tilings": 0
   },
   {
@@ -2522,5 +2545,6 @@
    ]
   ]
  ],
- "line_none_up_to": 21
+ "line_none_up_to": 21,
+ "line_none_up_to_note": "n<=20: four programs; n=21: one program (xc.cpp, 5,789,456 nodes)"
 }

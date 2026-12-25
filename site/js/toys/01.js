@@ -45,7 +45,7 @@ Toys['01'] = (root, data, kit) => {
       else { g.strokeStyle = GOLD; g.lineWidth = max(2.5, s * .3); g.strokeRect(x * s, y * s, k * s, k * s); if (count && fam > 1 && k * s > 25) { g.fillStyle = GOLD; g.fillRect(x * s, y * s, 22, 21); g.fillStyle = '#231a24'; g.fillText(i, x * s + 11, y * s + 11.5); } } }
     if (fam === 1) for (const [x, y] of places(lit[0], T, x0, y0)) { g.fillStyle = C.red; g.fillRect(x * s, y * s, s, s); g.strokeStyle = C.white; g.lineWidth = max(2, s * .2); g.strokeRect(x * s, y * s, s, s); } };
   // cloth for the wreath: five strengths of light, a margin all round, and gold running stitches where the edges are sewn together
-  const NV = 60, NU = 28, dye = () => { const s = max(8, round(600 / T)), m = ceil(T / NU) + 1, one = blank(T * s, T * s), g = one.getContext('2d'); g.drawImage(sheet, 0, 0, T * s, T * s); light(g, s, 0, 0);
+  const NV = 60, NU = 28, dye = () => { if (!sheet) return; const s = max(8, round(600 / T)), m = ceil(T / NU) + 1, one = blank(T * s, T * s), g = one.getContext('2d'); g.drawImage(sheet, 0, 0, T * s, T * s); light(g, s, 0, 0);
     g.fillStyle = GOLD; for (let i = 0; i < T; i += 2) for (const o of [0, T]) { const [a, b] = [mod(round(from[0]), T) + o, mod(round(from[1]), T) + o]; g.fillRect((a - .2 - (o && a >= T ? T : 0)) * s, i * s, .4 * s, 1.2 * s); g.fillRect(i * s, (b - .2 - (o && b >= T ? T : 0)) * s, 1.2 * s, .4 * s); }
     skins = [0, .16, .32, .48, .64].map(a => { const c = blank((T + 2 * m) * s, (T + 2 * m) * s), h = c.getContext('2d'); for (const x of [-T, 0, T]) for (const y of [-T, 0, T]) h.drawImage(one, (x + m) * s, (y + m) * s); h.fillStyle = `rgba(8,22,20,${a})`; h.fillRect(0, 0, c.width, c.height); return c; }); skins.s = s; skins.m = m; };
 

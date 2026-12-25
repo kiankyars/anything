@@ -1,7 +1,21 @@
 #!/usr/bin/env python3
 """Collects the program outputs in results/ into ../data.json (standard library only), refusing any disagreement.
 Also makes the complete list of all snowflakes with n <= 5 by yet another, very simple method: start from the
-centre, add one orbit of six at a time and throw away repeats (mirror images are merged)."""
+centre, add one orbit of six at a time and throw away repeats (mirror images are merged).
+
+How the files in results/ were made ("fixed" counts: mirror images counted separately):
+  turn_strands_last.txt    strand_fast 40 0 1            turn_strands_first.txt  strand_fast 33 0 0
+  turn_labels.txt          label_stream 38 0             turn_brackets.txt       cone_tm cone 1 28 0
+  turn_listing.txt, mirror_listing.txt   the two hole-free columns of   brute 14
+  mirror_brackets.txt      cone_tm wedge 72              mirror_labels.txt       wedge_labels 54
+  mirror_python.txt        count_wedge(40) of verify.py
+  turn_holes_labels.txt    label_stream 30 1             turn_holes_strands.txt  strand_fast 30 1 1
+  turn_holes_brackets.txt  cone_tm cone 1 26 1           mirror_holes.txt        wedge_labels 30 1
+  samples_mirror.txt       sample_perfect.py 30 6 12 60 20 60 30 60   and   sample_perfect.py 36 6 36 45
+  samples_turn.txt         ring_sampler N DIR 20261225 n m   for n = 8 (60 draws), 12, 16, 20, 24, 28 (50 each) with
+                           N = 28, n = 32 (45) with N = 32 and n = 40 (6) with N = 40, where the layers in the folder
+                           DIR come from   strand_fast N 0 1 0 unused.bin 1e9 DIR
+"""
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, ".."))
 import verify as v

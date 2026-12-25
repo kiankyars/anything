@@ -7,8 +7,9 @@
 // Extra jugs can only make a puzzle easier, so the largest number seen in step 2 is the hardest puzzle of all.
 //
 // Build: g++ -O3 -march=native -std=c++17 -o needed_jugs needed_jugs.cpp
-// Run:   ./needed_jugs 8        (4 s;  9: under a minute;  10 2: several minutes, 1-2 GB)
-//        optional second number = smallest capacity allowed (2 = no 1-pint jugs, enough once the answer is >= 2n-1, see README)
+// Run:   ./needed_jugs 8        (3 s;  9 2: 15 s;  10 2: 3-4 minutes, 1 GB)
+//        optional second number = smallest capacity allowed (2 = no 1-pint jugs. Enough if the answer is >= 2n-1, because
+//        with a 1-pint jug the milk can be carried pint by pint in at most 2n-1 pours)
 #include <bits/stdc++.h>
 using namespace std;
 typedef unsigned long long u64; typedef unsigned int u32;

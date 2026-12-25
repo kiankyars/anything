@@ -49,6 +49,15 @@ static bool swappableB(const St&s,int t,int x,bool B){ int r0=SQ[t][0],c0=SQ[t][
   bool have = B ? isQ(s,r0,c0+S-x)&&isQ(s,r0+S-x,c0+S)&&isQ(s,r0+S,c0+x)&&isQ(s,r0+x,c0) : isQ(s,r0,c0+x)&&isQ(s,r0+x,c0+S)&&isQ(s,r0+S,c0+S-x)&&isQ(s,r0+S-x,c0);
   return have && spans(s.q[0][r0],c0+x,c0+S-x) && spans(s.q[0][r0+S],c0+x,c0+S-x) && spans(s.q[1][c0],r0+x,r0+S-x) && spans(s.q[1][c0+S],r0+x,r0+S-x); }
 static bool hasSwap(const St&s){ for(int t=0;t<5;t++){ int S=mm-SQ[t][2]; for(int x=1;2*x<S;x++) if(swappableB(s,t,x,true)) return true; } return false; }
+// Mirror images: with exactly the two top corners occupied, the bottom row's leftmost queen may be assumed at least as close to the left side as the
+// rightmost one is to the right side (otherwise look at the mirror image); with one corner occupied the same for the far ends of row 0 and column 0.
+// Swaps never change the outermost queens of a border line, so this goes together with looking at normal dances only.
+static int PAT=0;
+static inline void farEnd(u32 q,u32 f,int&lo,int&hi){ u32 a=q|f; if(!a){lo=hi=0;return;} hi=63-__builtin_clzll(a); lo=q?63-__builtin_clzll(q):__builtin_ctzll(a); } // range of the last queen's position
+static bool wrongMirror(const St&s){ int lo,hi,lo2,hi2;
+  if(PAT==3){ u32 q=s.q[0][mm],a=q|s.f[0][mm]; if(!q&&(s.empt<4||!a)) return false; /* the row could still stay empty */ farEnd(q,s.f[0][mm],lo,hi); int first=__builtin_ctzll(a); return first>mm-lo; } // leftmost >= first, right gap <= mm-lo
+  if(PAT==1){ farEnd(s.q[0][0],s.f[0][0],lo,hi); farEnd(s.q[1][0],s.f[1][0],lo2,hi2); return hi<lo2; } // want: end of row 0 >= end of column 0
+  return false; }
 static u64 nodes=0; static vector<vector<u32>> sols; static u64 nsol=0;
 static bool clearCell(St&s,int i,int j){ for(int k=0;k<4;k++) s.f[k][L(k,i,j)]&=~(1ull<<B(k,i,j)); return true; }
 static bool isF(const St&s,int i,int j){return s.f[0][i]>>j&1;}
@@ -59,7 +68,7 @@ static bool propagate(St&s){
   for(;;){ bool ch=false;
     if(s.nq>NQ) return false;
     int emp=0; for(int k=0;k<4;k++){int m=k<2?n:D; for(int l=0;l<m;l++) emp+=!(s.q[k][l]|s.f[k][l]);}
-    if(emp>4) return false; s.empt=emp; if(hasSwap(s)) return false;
+    if(emp>4) return false; s.empt=emp; if(hasSwap(s)||wrongMirror(s)) return false;
     int sl[80]; if(!slackOf(s,sl)) return false;
     bool same=true; for(int K=0;K<=KM;K++) if(s.slo[K]!=sl[K]){ same=false; s.slo[K]=sl[K]; }
     if(!same){ // squares whose marks no longer fit under the bound
@@ -120,7 +129,7 @@ int main(int c,char**a){ n=atoi(a[1]); NQ=2*n-2; int pr=c>2?atoi(a[2]):0; D=2*n-
   auto act=[&](int w,int g){ int r=0; for(int b=0;b<4;b++) if(w>>b&1){ int i=b>>1,j=b&1; if(g&1)i^=1; if(g&2)j^=1; if(g&4)swap(i,j); r|=1<<(2*i+j);} return r; };
   size_t total=0; u64 labelled=0;
   for(int w=0;w<16;w++){ set<int> orb; for(int g=0;g<8;g++) orb.insert(act(w,g)); if(*orb.begin()!=w) continue;
-    St s; memset(&s,0,sizeof s); for(int i=0;i<n;i++)for(int j=0;j<n;j++)for(int k=0;k<4;k++) s.f[k][L(k,i,j)]|=1ull<<B(k,i,j);
+    PAT = pr==2?0:w; St s; memset(&s,0,sizeof s); for(int i=0;i<n;i++)for(int j=0;j<n;j++)for(int k=0;k<4;k++) s.f[k][L(k,i,j)]|=1ull<<B(k,i,j);
     for(int b=0;b<4;b++){ int i=(b>>1)*mm,j=(b&1)*mm; if(w>>b&1) setQ(s,i,j); else clearCell(s,i,j); }
     sols.clear(); u64 n0=nodes; rec(s); set<vector<u32>> all(sols.begin(),sols.end()); total+=all.size();
     printf("n=%d corners %d%d%d%d: %zu normal dances, %llu nodes\n",n,w&1,w>>1&1,w>>2&1,w>>3&1,all.size(),(unsigned long long)(nodes-n0)); fflush(stdout);

@@ -22,8 +22,9 @@ There is no magic pentagram. There are 80 magic stars with 6 points, 72 with 7, 
 `0, 80, 72, 112, 3014, 10882, 53528, 396930, 2434692, 15278390, 120425006`
 
 It is [A200720](https://oeis.org/A200720) in the On-Line Encyclopedia of Integer Sequences, added by William Rex Marshall
-in 2011 and marked "more terms wanted". Martin Gardner wrote about the small ones in *Mathematical Carnival*; Harvey Heinz
-collected [many examples](http://recmath.org/Magic%20Squares/magicstar.htm).
+in 2011 and marked "more terms wanted". Martin Gardner wrote about the small ones in *Mathematical Carnival*. Harvey Heinz
+[collected and counted](http://recmath.org/Magic%20Squares/magicstar.htm) many kinds of magic stars, and
+[Andrew Howroyd](http://recmath.org/Magic%20Squares/howroyd.htm) counted up to 13 points in 2005.
 
 ## What is new
 
@@ -34,8 +35,13 @@ This is the next number in the list above.
 
 Drawing them all, one star every second, day and night, would take a little over thirty years.
 
-A curiosity met on the way: 16 is the smallest number of points for which the tips can hold just the middle numbers (here 9
-to 24). Exactly **608** of the 16-pointed stars do that. Their inner ring then alternates small, large, small, large, ...
+Two things that come with it:
+
+* **A twin for free.** Join every tip to the sixth next one instead, {16/6}, and put the numbers on the tips and on the 16
+  crossings next to them. Howroyd found in 2005 that such pairs of star types can be turned into each other, line by line.
+  So this much spikier star has exactly 956,536,024 fillings as well.
+* **The calm ones.** 16 is the smallest number of points for which the tips can hold just the middle numbers (here 9 to 24).
+  Exactly **608** of the 16-pointed stars do that. Their inner ring then goes small, large, small, large, ...
 
 ## How it was found
 
@@ -63,7 +69,7 @@ star would add up to an odd number, although `(n/2)(4n+2)` is even.)
   should; the totals agree to the last digit.
 * `src/mc.cpp`, a third and very simple program, estimates the counts from random samples: 956 &plusmn; 5 million for n = 16.
 * `verify.py` recounts n = 5 to 11 and the 608 special stars from scratch in plain Python, recomputes small pieces of the big
-  runs, adds up all the partial counts, checks every example star, and makes its own random estimate.
+  runs, adds up all the partial counts, checks the twin, the examples and the puzzles, and makes its own random estimate.
 
 ## How to reproduce
 
@@ -72,14 +78,15 @@ star would add up to an odd number, although `(n/2)(4n+2)` is even.)
     g++ -O3 -march=native -std=c++17 -o quad src/quad.cpp
     ./mitm 16 7 0 0 -1 0                                     # n = 16, a few minutes on a free core
     ./quad 16 2,1,4,3,6,5,8,7,9 0 -1 0 5 22                  # n = 16 again, other program, other order
-`data.json` holds the counts, six example stars for each n from 6 to 18, some of the 608, all partial counts, and small
-puzzles (a few numbers given, exactly one way to finish). `P[i]` are the tips, `Q[i]` the inner points, and line `i` is
-`P[i], P[i+2], Q[i], Q[i+1]` (indices go around).
+
+`data.json` holds the counts, six example stars for each n from 6 to 18, some of the 608, some twins, all partial counts, and
+26 small puzzles (a few numbers given, exactly one way to finish). `P[i]` are the tips, `Q[i]` the inner points, and line `i`
+is `P[i], P[i+2], Q[i], Q[i+1]` (indices go around).
 
 ## Honest caveats
 
 * This is a computer count, not a formula and not a short proof. Its certainty rests on the independent recounts above.
 * "New" means: not in the OEIS and not on the usual pages about magic stars as of 25 December 2026, and I found no earlier
   publication. Somebody may have counted them privately.
-* Only stars of type {n/2} are counted here (every tip joined to the next but one), not the more pointed {n/3}, {n/4}, ...
+* Only stars of type {n/2} (and the twin above) are counted here, not {16/3}, {16/4}, {16/5} or {16/7}.
 * The two big programs have the same author, but they share neither the search order nor the matching method.

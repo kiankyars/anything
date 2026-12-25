@@ -1,6 +1,6 @@
 {
  "days": [
-  {"id":"day-1","key":"01","k":1,"folder":"01-partridge","cloth":"Y","when":"On the first day of Christmas","title":"A partridge in a pear tree","fact":"…"},
+  {"id":"day-1","key":"01","k":1,"folder":"01-partridge","cloth":"Y","when":"On the first day of Christmas","title":"A partridge in a pear tree","fact":"One square of size 1, two of size 2, and so on. Seven sizes never fill a big square, not even when you roll it up."},
   {"id":"day-2","key":"02","k":2,"folder":"02-doves","cloth":"B","when":"On the second day of Christmas","title":"Two turtle doves","fact":"Names from a hat for Secret Santa: four couples have the worst luck of all. After that, every extra couple helps."},
   {"id":"day-3","key":"03","k":3,"folder":"03-hens","cloth":"G","when":"On the third day of Christmas","title":"Three French hens","fact":"Take a number, multiply by 1093, and again. When are all three hens? Exactly 7,834,968,050 times."},
   {"id":"day-4","key":"04","k":4,"folder":"04-calling","cloth":"I","when":"On the fourth day of Christmas","title":"Four calling birds","fact":"How many telephone lines do 13 birds need to share all their news quickly? The one missing answer is 17."},

@@ -109,8 +109,9 @@ x >= 4, and the flip changes one coin. In 3b row m holds two queens and columns 
 part with rows 1..m, columns 0..m-1, where column m-1 starts in row q+1, so x > q: again one coin. In type II row m-1 and column m-1 hold one queen, row 0 ends at p; what is left is
 rows 1..m, columns 1..m, where column 1 ends in row m-q, so x > q: one coin. []
 
-So: **if all normal full dances of an n x n board belong to the recipe (up to turning and flipping the board), then all full dances do.** The program `src/flips.cpp` lists all normal full dances. There are few of them
-(for odd n: 2k^2 with k = (n-3)/2, for even n: 4, each dance counted with its mirror image), and in practice the number of cases it has to try grows only like a power of n. It found that every normal full dance is in the recipe for all n <= NMAX.
+So: **if all normal full dances of an n x n board belong to the recipe (up to turning and flipping the board), then all full dances do.** Flips also leave the outermost queens of every border line in place, so of two mirror images it is
+enough to look at one. The program `src/flips.cpp` lists all normal full dances in this way. There are very few: k^2 with k = (n-3)/2 for odd n (one for each type and each p, q) and 2 for even n (3a with all coins "heads", and 3b); and in practice
+the number of cases the program has to try grows only like a power of n. It found that every normal full dance is in the recipe for all n <= NMAX.
 
 **Cover count.** The search also uses this identity, which follows from counting queens on diagonals as in Theorem 2. For 0 <= K < m/2 let E_s, X_s be the number of empty diagonals and of surplus queens on the 4(K+1) diagonals at distance <= K from
 a corner, and E_l, X_l the same for the 4K+2 diagonals at distance <= K from the two main ones. A queen whose distances to the nearest horizontal and to the nearest vertical side are, in increasing order, a <= b gets a mark if b-a <= K < a+b and a mark if m-a-b <= K. Then the

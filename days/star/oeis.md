@@ -12,6 +12,12 @@ This is only a draft. Nothing has been sent to the OEIS. Please check it, replac
     is a rotation or reflection of the star obtained this way.
     Equivalently, a(n) counts, up to the 2*n rotations and reflections, the labelings of the edges of the circulant graph
     C_n(1,2) with the numbers 1..2*n, each used once, such that the sum of the labels is the same at every vertex.
+    For n > 5 not divisible by 3, a(n) is also the number of normal magic stars of type {n/k} with k = floor((n+2)/3)
+    (Howroyd, 2005, see link).
+
+**LINKS** (new):
+
+    Harvey Heinz, <a href="http://recmath.org/Magic%20Squares/howroyd.htm">Andrew Howroyd</a> (emails from 2005 on counting magic stars).
 
 **EXTENSIONS** (new):
 

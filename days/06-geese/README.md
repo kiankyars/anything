@@ -12,9 +12,9 @@ The centre plus n sixes makes 6n+1 tiles, so the possible sizes are 1, 7, 13, 19
 
 ## What was known
 
-These shapes are skeletons of flat carbon molecules. The chemists S. J. Cyvin, B. N. Cyvin and J. Brunvoll really did
-call them "snowflakes" ([1989](https://doi.org/10.1016/0898-1221(89)90168-5), [1992](https://doi.org/10.1007/BFb0018563)).
-The published counts stop at 55 tiles: 1, 1, 2, 4, 11, 37, 136, 540, 2229, 9505. That is all of
+Shapes like these are the skeletons of flat carbon molecules. The chemists S. J. Cyvin, B. N. Cyvin and J. Brunvoll
+really did call them "snowflakes" ([1989](https://doi.org/10.1016/0898-1221(89)90168-5), [1992](https://doi.org/10.1007/BFb0018563)).
+The published counts we could find stop at 55 tiles: 1, 1, 2, 4, 11, 37, 136, 540, 2229, 9505. That is all of
 [OEIS A253927](https://oeis.org/A253927), which carries the keywords "hard" and "more".
 
 ## What is new
@@ -34,8 +34,7 @@ The confirmed count now runs up to **193 tiles**. For that size there are exactl
 | 39 | 235 | 2,220,526,929,750,558,359,586,361\* | 11,814,578,224 |
 | 40 | 241 | 11,009,462,519,090,087,731,434,260\* | 24,150,739,899 |
 
-\* Computed by one program so far, see the caveats.
-All sizes are in `data.json`. Rows from 61 tiles on are new. Some things we like:
+\* One program so far, see the caveats. All sizes are in `data.json`. Everything from 61 tiles on is new. Some things we like:
 
 * With 235 tiles there are more than 10^24 different snowflakes. By one physicist's rough guess, about 10^24 snow
   crystals fall on Earth in a year. Every one of them could have its own design.
@@ -64,7 +63,7 @@ All sizes are in `data.json`. Rows from 61 tiles on are new. Some things we like
 * For perfect snowflakes two programs agree up to 325 tiles. The values from there to 433 tiles come from one program.
 
 `verify.py` repeats the listing up to 61 tiles, recounts all snowflakes up to 109 tiles and the perfect ones up to 181
-tiles with its own code, and checks every example picture. It needs only Python and about 7 seconds.
+tiles with its own code, and checks every example picture. It needs only Python and about 6 seconds.
 
 ## Reproduce
 
@@ -77,15 +76,14 @@ cd src; for f in *.cpp; do g++ -O3 -march=native -o ${f%.cpp} $f; done
 ./brute 12               # direct listing
 ```
 
-The random snowflakes in `data.json` are fair draws: every pattern of that size, mirror images counted separately, had
-the same chance.
+The random snowflakes in `data.json` are fair draws: every pattern of that size had the same chance.
 
 ## Honest caveats
 
 * These are tile patterns, not ice physics. The large numbers are exact counts, but nobody can list that many patterns:
   the evidence is agreement between programs.
 * Not in the OEIS as of 25 Dec 2026, and we found no earlier publication of counts beyond 55 tiles. We could not open the
-  old chemistry papers in full. A search summary says the 1989 paper already draws the perfect ones up to 55 tiles.
+  old chemistry papers. A search summary says the 1989 one already draws all perfect snowflakes up to 55 tiles.
 * The 10^24 is a very rough guess by the cloud physicist Jon Nelson: "If another scientist says that I'm off by one or
   two zeros, then I won't quibble" ([source](https://www.nbcnews.com/id/wbna16759121)).
 * The counts with a star come from one program so far. It is right at every smaller size, and the starred numbers fit the

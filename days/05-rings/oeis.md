@@ -1,16 +1,17 @@
 # DRAFT for the OEIS. NOT submitted. Please check before use.
 
 Two existing entries, both by Jonas K. Sønsteby, extended to n = 18 by Bert Dobbelaere (2019).
-The new terms are n = 19..22 for A324944 and n = 19..23 for A324945.
+The new terms are n = 19..24 for A324944 and n = 19..23 for A324945.
 
 ## A324944, Number of cyclic change-ringing sequences of length n for 5 bells
 
 ```
 %S A324944 1,7,18,50,120,418,2114,10140,41544,164022,730136,3770982,20541820,
 %T A324944 110476618,580834748,3013771544,15539996378,79715421726,406436091978,
-%U A324944 2059526455302,10379809487334,52056880962592
+%U A324944 2059526455302,10379809487334,52056880962592,259733552674802,
+%U A324944 1288300051888736
 %F A324944 For n >= 3, a(n) = 2*n*c(n)/120, where c(n) is the number of n-cycles in the Cayley graph of S_5 with respect to the 7 non-identity products of disjoint adjacent transpositions. - _Your Name_, Dec 25 2026
-%E A324944 a(19)-a(22) from _Your Name_, Dec 25 2026
+%E A324944 a(19)-a(24) from _Your Name_, Dec 25 2026
 ```
 
 ## A324945, Number of path change-ringing sequences of length n for 5 bells
@@ -32,6 +33,8 @@ A324944
 20 2059526455302
 21 10379809487334
 22 52056880962592
+23 259733552674802
+24 1288300051888736
 A324945
 19 12500104398912
 20 62535460933312

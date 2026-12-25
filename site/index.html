@@ -23,7 +23,7 @@
 <section class="days wrap">
 <h2>What is inside</h2>
 <ol class="verses">
-<li><a href="#day-1"><canvas data-k="1" aria-hidden="true"></canvas><div><strong>A partridge in a pear tree</strong><span>…</span></div></a></li>
+<li><a href="#day-1"><canvas data-k="1" aria-hidden="true"></canvas><div><strong>A partridge in a pear tree</strong><span>One square of size 1, two of size 2, and so on. Seven sizes never fill a big square, not even when you roll it up.</span></div></a></li>
 <li><a href="#day-2"><canvas data-k="2" aria-hidden="true"></canvas><div><strong>Two turtle doves</strong><span>Names from a hat for Secret Santa: four couples have the worst luck of all. After that, every extra couple helps.</span></div></a></li>
 <li><a href="#day-3"><canvas data-k="3" aria-hidden="true"></canvas><div><strong>Three French hens</strong><span>Take a number, multiply by 1093, and again. When are all three hens? Exactly 7,834,968,050 times.</span></div></a></li>
 <li><a href="#day-4"><canvas data-k="4" aria-hidden="true"></canvas><div><strong>Four calling birds</strong><span>How many telephone lines do 13 birds need to share all their news quickly? The one missing answer is 17.</span></div></a></li>
@@ -52,7 +52,7 @@
 <div><h2>How sure is this?</h2>
 <p>Each present says what it rests on: a proof, two separate programs that agree, or an example you can check yourself. After one Claude had found something, another one tried to break it with programs of its own. No mathematician has read any of it yet.</p></div>
 <div><h2>What did not work</h2>
-<p>NOT_WORKED</p></div>
+<p>Three consecutive hens with equal gaps: none below a million million. Five strokes for each drummer on a straight line: nothing up to 21 drummers. All the ways to ring five bells: still nobody knows the number. And several of my programs were wrong at first. The second ones caught them.</p></div>
 <div><h2>How it was made</h2>
 <p>Programs, proofs and data are in the folder <code>days</code> that came with this page, and <code>python3 verify_all.py</code> checks all of them. The cloth is stitched by your browser. The tune is Frederic Austin’s of 1909, the version everybody sings. The letters are Jacquard 24 and Schibsted Grotesk, two free typefaces.</p></div>
 </div>
@@ -63,10 +63,22 @@
 <article class="day" id="day-1" data-key="01" hidden>
 <header class="band" style="--b:#f3b52f;--on:#2b1117"><div class="wrap"><a class="back" href="#">All the presents</a>
 <div class="row"><canvas data-k="1" aria-hidden="true"></canvas><div><p class="when">On the first day of Christmas</p><h1 tabindex="-1">A partridge in a pear tree</h1></div></div></div></header>
-<div class="text"><p class="lead">The words for this present are still being written.</p></div>
+<div class="text"><p class="lead">One square of size 1, two of size 2, three of size 3, and so on. Can they fill one big square without a gap? Robert Wainwright invented this puzzle and named it after this song. The cloth on the front page is an answer with twelve sizes.</p></div>
 <section class="toy" aria-label="Play"></section>
-<div class="fact"><div class="text"><p class="big">…</p></div></div>
-<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Runs in your browser.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
+<div class="fact"><div class="text"><p class="big">Never fewer than 8</p><p>sizes. For a flat cloth that was known. I rolled the cloth up, so that opposite edges meet and a square may lie across the seam. Seven sizes still never fit.</p></div></div>
+<div class="text">
+<h2>Why rolling could have helped</h2>
+<p>With seven sizes the areas are perfect: 1 + 8 + 27 + 64 + 125 + 216 + 343 is exactly <span class="nb">28 × 28.</span> But the squares keep getting stuck at the edges. So take the edges away. Roll the cloth into a tube, and two of the four are gone. Bend the tube into a wreath, and none are left. I also tried a ribbon with half a twist in it. On every one of them, all the ways to place seven sizes were tried by computer, and none works.</p>
+<p>With eight sizes it suddenly does. And rolling gives patterns that no flat cloth has: wherever you cut them open along a straight line, you cut through a square.</p>
+<h2>The smallest square is a windmill</h2>
+<p>Look at the single square of size 1. The squares beside it are all bigger, so each of them sticks out past one of its corners. Four sides, four corners: every corner is used once, and the four big squares go round the little one like the sails of a windmill.</p>
+<p>In a mirror the windmill turns the other way. And there is only one little square. So a pattern like this can never be its own mirror image, with any number of sizes, flat or rolled. With a little more work, half turns are ruled out too.</p>
+<h2>How sure is this?</h2>
+<p>The windmill is a proof that you can redo with a pencil. That seven sizes never fit comes from complete searches by computer: two programs for the tube, one for the wreath and one for the twisted ribbon, all tested on smaller cloths first.</p>
+<p>For a flat cloth, Bill Cutler and Patrick Hamlyn counted 2332 ways with eight sizes. Matthew Scroggs guessed that none of the flat patterns is ever symmetric, and Danila P. sketched a proof. The rolled ones are new, as far as I could find out.</p>
+<p class="small">Sources: <a target="_blank" rel="noopener" href="https://erich-friedman.github.io/papers/partridge/partridge.html">Partridge numbers</a> by Patrick Hamlyn and Erich Friedman, <a target="_blank" rel="noopener" href="https://oeis.org/A381976">A381976</a> in the On-Line Encyclopedia of Integer Sequences, and <a target="_blank" rel="noopener" href="https://www.mscroggs.co.uk/blog/119">Matthew Scroggs’s page</a>.</p>
+</div>
+<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Checks every pattern on this page stitch by stitch, looks for the windmill, and tries the small cases from scratch.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
 <nav class="turn" aria-label="Other presents"><a href="#">Back to<b>All the presents</b></a><a href="#day-2">Next<b>Two turtle doves</b></a></nav>
 </article>
 
@@ -86,7 +98,7 @@
 <p>In the Christmas week of 2018 Russell Webb added a close cousin of this game to the On-Line Encyclopedia of Integer Sequences, with a question: “Is there a way to compute the percentage of graphs satisfying the condition in the limit as n approaches infinity?” Eight years later it still stood there without an answer. The answer is <i>e</i><sup>−5/2</sup>.</p>
 <p>His entry thanks the seven other members of the gift group that gave him the idea. That makes eight people. If they were four couples, they had found the unluckiest party there is.</p>
 <h2>The numbers</h2>
-<p class="terms">Fair draws for 2, 3, 4, … couples: 2, 48, 2652, 251328, 38029488, 8611638720, <b>1551337330704</b></p>
+<p class="terms">Fair draws for 2, 3, 4, … couples: 2, 48, 2652, 251328, 34213080, 6362490816, <b>1551337330704</b></p>
 <p class="small">A gold number is not in the encyclopedia as of 25 December 2026. The folder of this door has the first 200.</p>
 <h2>How sure is this?</h2>
 <p>The exact count, the limit and the four couples are proved. The formula gives all the values that were known before, and a second program that uses no formula at all agrees with it up to 15 couples. No other mathematician has read the proof yet. That the limit is <i>e</i><sup>−5/2</sup> is an easy guess for anyone who knows this kind of problem; I found no proof of it, and no trace of the four couples, in print or online.</p>
@@ -137,7 +149,7 @@
 <p class="terms">Fewest lines for 1, 2, 3, … birds: 0, 1, 2, 4, 5, 6, 7, 12, 9, 13, 11, 18, <b>17</b>, 21, 19, 32, <b>20</b></p>
 <p class="small">The gold numbers are new, as far as I can find.</p>
 <h2>How sure is this?</h2>
-<p>That 17 lines are enough, you can check by hand. That 16 are not rests on two complete computer searches that work in different ways and agree. It is not a proof that a person can read in an evening. I could read the 1999 paper, but only the summaries of two later and earlier ones.</p>
+<p>That 17 lines are enough, you can check by hand. That 16 are not rests on two complete computer searches that work in different ways and agree. It is not a proof that a person can read in an evening. I could read the 1999 paper, but only the summaries of two others, from 1993 and 2000.</p>
 <p class="small">Sources: <a target="_blank" rel="noopener" href="https://oeis.org/A317185">A317185</a>, which stops at 12 birds. <a target="_blank" rel="noopener" href="https://www.math.uni-rostock.de/math/pub/preprints/preprint/1999/pre99_02.html">G. Fertin and R. Labahn, 1999</a>. The number of rounds: W. Knödel, 1975.</p>
 </div>
 <section class="check"><div class="text"><h3>Check it here</h3><p class="small">Follows every call of the 17 lines, and repeats the search for small flocks.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
@@ -231,7 +243,7 @@
 <p class="terms">Hardest puzzle for 1, 2, 3, … pints: <b>1</b>, <b>3</b>, <b>5</b>, <b>7</b>, <b>9</b>, <b>11</b>, <b>14</b>, <b>17</b>, <b>20</b>, <b>24</b></p>
 <p>I know no rule for these numbers. But they must grow like a square: with 100 pints there is a puzzle that needs at least 1224 pours, and that has a short proof.</p>
 <h2>How sure is this?</h2>
-<p>Up to 8 pints, two different programs agree, and a third one repeats it from scratch. The values for 9 and 10 pints rest on one method. I found no table of hardest puzzles for four or more jugs anywhere, but this is an old and well-loved kind of puzzle, and somebody may have one in a drawer.</p>
+<p>Up to 8 pints, three separate programs agree. For 9 and 10 pints, two do. I found no table of hardest puzzles for four or more jugs anywhere, but this is an old and well-loved kind of puzzle, and somebody may have one in a drawer.</p>
 <p class="small">Sources: the puzzle with 8, 5 and 3 is in the Annals of Abbot Albert, written around 1240. An English book of 1857 gives it to a milkmaid with eight quarts. Both are in <a target="_blank" rel="noopener" href="https://www.puzzlemuseum.com/singma/singma6/SOURCES/singma-sources-edn8-2004-03-19.htm">David Singmaster’s collection of sources</a>.</p>
 </div>
 <section class="check"><div class="text"><h3>Check it here</h3><p class="small">Repeats the search over all jugs for small amounts of milk, and solves the 17-pour puzzle.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
@@ -265,7 +277,7 @@
 <div class="row"><canvas data-k="10" aria-hidden="true"></canvas><div><p class="when">On the tenth day of Christmas</p><h1 tabindex="-1">Ten lords a-leaping</h1></div></div></div></header>
 <div class="text"><p class="lead">A chess knight leaps one square one way and two the other. A lord has longer legs: <i>n</i> squares one way and <i>n</i> + 1 the other. His hall is 2<i>n</i> + 1 squares wide, because in anything narrower he gets stuck. How long must the hall be before he can land on every square exactly once and leap back to where he began?</p></div>
 <section class="toy" aria-label="Play"></section>
-<div class="fact"><div class="text"><p class="big">1 + 2 + 3 + … + 2<i>n</i></p><p>squares are never enough, however long his legs are. From <span class="nb"><i>n</i> = 7</span> to <span class="nb"><i>n</i> = @TOP@</span>, the next even length always is.</p></div></div>
+<div class="fact"><div class="text"><p class="big">1 + 2 + 3 + … + 2<i>n</i></p><p>squares are never enough, however long his legs are. From <span class="nb"><i>n</i> = 7</span> to <span class="nb"><i>n</i> = 30</span>, the next even length always is.</p></div></div>
 <div class="text">
 <h2>Ten lords</h2>
 <p>For the lord who leaps 10 one way and 11 the other, add up <span class="nb">1 + 2 + … + 20 = 210.</span> The next even number is 212. So his hall is 21 squares wide and 212 long, and that is the shortest one that works.</p>
@@ -276,7 +288,7 @@
 <p>Call some columns of the hall hosts and some others guests, chosen so that a lord who leaves a host nearly always lands on a guest. He passes through every square once, so every host square needs two leaps: one in, one out. Those leaps need places to land, and each guest square offers only two.</p>
 <p>If the hall is <span class="nb">1 + 2 + … + 2<i>n</i></span> squares long or shorter, you can always choose hosts and guests so that the hosts need more landings than the guests can offer, even if every leap that could go elsewhere does. Then no tour exists, however clever the lord is. The folder of this door names the columns for every such hall.</p>
 <h2>How sure is this?</h2>
-<p>The lower limit is proved for every <i>n</i>. The tours up to <i>n</i> = @TOP@ are all stored, and a short program replays them square by square. That the next even length works for ever after is only a guess, though it has never failed since <i>n</i> = 7.</p>
+<p>The lower limit is proved for every <i>n</i>. The tours up to <i>n</i> = 30 are all stored, and a short program replays them square by square. That the next even length works for ever after is only a guess, though it has never failed since <i>n</i> = 7.</p>
 <p class="small">Sources: D. E. Knuth, <a target="_blank" rel="noopener" href="https://arxiv.org/abs/math/9411240">Leaper graphs</a>, 1994, and <a target="_blank" rel="noopener" href="https://oeis.org/A152138">A152138</a>. The new values are not in the encyclopedia as of 25 December 2026, and I found no earlier publication of them.</p>
 </div>
 <section class="check"><div class="text"><h3>Check it here</h3><p class="small">Replays stored tours leap by leap, and counts hosts and guests in every hall that is too short.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
@@ -304,11 +316,12 @@
 <tr><td>13 by 13</td><td class="n"><b>103</b></td><td class="n">104</td></tr>
 <tr><td>14 by 14</td><td class="n"><b>125</b></td><td class="n">126</td></tr>
 <tr><td>15 by 15</td><td class="n"><b>144</b></td><td class="n"><b>140</b></td></tr>
+<tr><td>16 by 16</td><td class="n"><b>159</b></td><td class="n"><b>156</b></td></tr>
 <tr><td>17 by 17</td><td class="n"><b>186</b></td><td class="n"><b>187</b></td></tr>
-<tr><td>18 by 18</td><td class="n"><b>209</b></td><td class="n"></td></tr></table>
+<tr><td>18 by 18</td><td class="n"><b>209</b></td><td class="n"><b>204</b></td></tr></table>
 <p class="small">Bold numbers are new. They are not in the encyclopedia as of 25 December 2026, and I found no earlier publication.</p>
 <h2>How sure is this?</h2>
-<p>You can check the 77 by eye: every square of the ring has exactly two neighbours in the ring. The rule for 5, 8, 11, … is proved. The other sizes come from an exhaustive search by computer, most of them checked by a second program. The entries for the snakes on 13 and 18 and for the ring on 15 rest on one program only.</p>
+<p>You can check the 77 by eye: every square of the ring touches exactly two others. The rule for 5, 8, 11, … is proved. The other sizes come from complete searches by computer. Up to 12 by 12 two programs agree, and also for 14 by 14. A few of the larger entries rest on one program so far.</p>
 <p class="small">Sources: <a target="_blank" rel="noopener" href="https://oeis.org/A357358">A357358</a> (rings) and <a target="_blank" rel="noopener" href="https://oeis.org/A357359">A357359</a> (snakes), started by Pontus von Brömssen in 2022, with later values by Elijah Beregovsky.</p>
 </div>
 <section class="check"><div class="text"><h3>Check it here</h3><p class="small">Walks along every stored snake and ring, and searches the small boards completely.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>

@@ -10,6 +10,8 @@
 //            ceil(n / 2^(T-t)) birds.  In particular every bird calls in round 1 or in round 2, because 2^(T-2) < n.
 //  (tidy)    Once the lines are fixed, extra calls never hurt.  So we may assume that in no round an installed line has two
 //            silent ends.  The film may also be run backwards; so we may assume round 1 has at least as many calls as round T.
+//  (budget)  In the end the network is connected.  A connected network with n birds and m lines has m-n+1 more lines than it
+//            needs for that, so at most m-n+1 lines may join two birds that were already connected.
 //  (names)   Two half-finished schedules that differ only by the names of the birds are the same.
 // Rounds 1 and 2 together form alternating paths, alternating rings and doubled calls; these "openings" are listed up to
 // names, and for each of them ALL continuations with at most m lines are tried.
@@ -21,7 +23,6 @@
 #include <set>
 #include <string>
 #include <vector>
-#include <immintrin.h>
 using namespace std;
 typedef uint32_t u32; typedef unsigned long long u64;
 #define ctz __builtin_ctz
@@ -33,8 +34,11 @@ static signed char mate[10][20];             // mate[t][i] = partner of i in rou
 static u64 nodes[10],full[10],kept[10],found; static set<string> nets;
 
 // ---- 32 small counters at once: counter a = number of birds (in some set) that know piece of news a
-static __m256i tabA[1024],tabB[1024];
-static inline __m256i vec(u32 K){ return _mm256_or_si256(tabA[K&1023],tabB[K>>10]); }
+typedef uint8_t V __attribute__((vector_size(32)));      // understood by g++ and clang++
+static V tabA[1024],tabB[1024];
+static inline V vec(u32 K){ return tabA[K&1023]|tabB[K>>10]; }
+static inline V smaller(V a,V b){ V c=(V)(a<b); return (a&c)|(b&~c); }
+static inline bool all_at_least(V a,V b){ V c=(V)(a>=b); u64 w[4]; memcpy(w,&c,32); return (w[0]&w[1]&w[2]&w[3])==~0ull; }
 
 // ---- names: the calls so far are a graph whose edges carry round numbers, each number at most once at each bird.  Its smallest
 //      "walk record" (start at any bird, follow the calls in the order of the rounds, number the birds as they appear) is a name.
@@ -63,8 +67,7 @@ static bool fresh(int t){
 }
 
 static string graph6(){ string s(1,char(63+n)); int k=0,b=0; for(int j=1;j<n;j++) for(int i=0;i<j;i++){ b=b<<1|(adj[i]>>j&1); if(++k%6==0){ s+=char(63+b); b=0; } } if(k%6) s+=char(63+(b<<(6-k%6))); return s; }
-// (budget) In the end the network is connected.  A connected network with n birds and m lines has m-n+1 more lines than it needs
-// for that, so at most m-n+1 new lines may join two birds that were already connected.
+// (budget) installing and removing a line, with a count of the lines that closed a ring
 struct Undo{ u32 ci=0,cj=0; bool ring=false; };
 static inline bool install(int i,int j,Undo&u){
   u.ring=comp[i]>>j&1; if(u.ring){ if(rings>=max_rings) return false; rings++; }
@@ -89,29 +92,29 @@ static void last_round(const u32*K,u32 open,int lines,int calls){   // every bir
 }
 // Round t<T: K = knowledge before, N = knowledge after (for birds already decided), open = undecided birds, idle = silent birds;
 // done / und = audiences among decided birds (new knowledge) / undecided birds (old knowledge).
-static void decide(int t,__m256i need,const u32*K,u32*N,u32 open,u32 idle,__m256i done,__m256i und,int lines){
+static void decide(int t,V need,const u32*K,u32*N,u32 open,u32 idle,V done,V und,int lines){
   nodes[t]++;
-  __m256i pot=_mm256_add_epi8(done,_mm256_min_epu8(_mm256_add_epi8(und,und),_mm256_set1_epi8((char)pc(open)))); // best possible audience
-  if(_mm256_movemask_epi8(_mm256_cmpeq_epi8(_mm256_max_epu8(pot,need),pot))!=-1) return;                        // (growth) violated
-  if(!open){ full[t]++; busy[t]=ALL&~idle; if(!fresh(t)) return; kept[t]++; u32 K2[20]; memcpy(K2,N,sizeof(u32)*n); next_round(t+1,K2,lines); return; }
+  V pot=done+smaller(und+und,V{}+(uint8_t)pc(open));   // best possible audience of each piece of news after this round
+  if(!all_at_least(pot,need)) return;                  // (growth) violated
+  if(!open){ full[t]++; busy[t]=ALL&~idle; if(t<T-1&&!fresh(t)) return; /* the last check is quicker than finding a name */ kept[t]++; u32 K2[20]; memcpy(K2,N,sizeof(u32)*n); next_round(t+1,K2,lines); return; }
   // decide next about a holder of the piece of news that is closest to being lost
-  alignas(32) uint8_t sl[32],un[32]; _mm256_store_si256((__m256i*)sl,_mm256_sub_epi8(pot,need)); _mm256_store_si256((__m256i*)un,und);
+  uint8_t sl[32],un[32]; V slack=pot-need; memcpy(sl,&slack,32); memcpy(un,&und,32);
   int i=ctz(open),bs=255; for(int a=0;a<n;a++) if(un[a]&&sl[a]<bs){ bs=sl[a]; for(u32 x=open;x;x&=x-1) if(K[ctz(x)]>>a&1){ i=ctz(x); break; } }
   u32 rest=open&~(1u<<i);
   for(u32 x=rest;x;x&=x-1){ int j=ctz(x); bool nw=!(adj[i]>>j&1);
     Undo u; if(nw&&(!tidy(t,i,j)||!install(i,j,u))) continue;
-    N[i]=N[j]=K[i]|K[j]; mate[t][i]=j; mate[t][j]=i; __m256i v=vec(N[i]);
-    decide(t,need,K,N,rest&~(1u<<j),idle,_mm256_add_epi8(done,_mm256_add_epi8(v,v)),_mm256_sub_epi8(und,_mm256_add_epi8(vec(K[i]),vec(K[j]))),lines+nw);
+    N[i]=N[j]=K[i]|K[j]; mate[t][i]=j; mate[t][j]=i; V v=vec(N[i]);
+    decide(t,need,K,N,rest&~(1u<<j),idle,done+v+v,und-vec(K[i])-vec(K[j]),lines+nw);
     if(nw) remove_(i,j,u);
     if(stop_) return; }
-  if(!(adj[i]&idle)){ N[i]=K[i]; mate[t][i]=-1; decide(t,need,K,N,rest,idle|1u<<i,_mm256_add_epi8(done,vec(K[i])),_mm256_sub_epi8(und,vec(K[i])),lines); }
+  if(!(adj[i]&idle)){ N[i]=K[i]; mate[t][i]=-1; decide(t,need,K,N,rest,idle|1u<<i,done+vec(K[i]),und-vec(K[i]),lines); }
 }
 static void next_round(int t,const u32*K,int lines){
   if(t==T){ last_round(K,ALL,lines,0); return; }
-  __m256i und=_mm256_setzero_si256(); for(int i=0;i<n;i++) und=_mm256_add_epi8(und,vec(K[i]));
-  alignas(32) uint8_t p[32]; for(int a=0;a<32;a++) p[a]=a<n?0:100;   // counters beyond n are padding
+  V und={},pad; for(int i=0;i<n;i++) und+=vec(K[i]);
+  for(int a=0;a<32;a++) pad[a]=a<n?0:100;              // counters beyond n are padding
   u32 N[20]; int need=(n+(1<<(T-t))-1)>>(T-t);
-  decide(t,_mm256_set1_epi8((char)need),K,N,ALL,0,_mm256_load_si256((__m256i*)p),und,lines);
+  decide(t,V{}+(uint8_t)need,K,N,ALL,0,pad,und,lines);
 }
 
 struct Piece{ int k; vector<pair<int,int>> a,b; };                  // k birds, their calls in round 1 and in round 2
@@ -135,13 +138,14 @@ int main(int argc,char**argv){
   n=atoi(argv[1]); T=atoi(argv[2]); m=atoi(argv[3]); int q=4; if(argc>q&&!strcmp(argv[q],"-all")){ want_all=true; q++; } if(argc>q+1){ part=atoi(argv[q]); parts=atoi(argv[q+1]); }
   if(n>20||T<3||(1<<(T-2))>=n){ fprintf(stderr,"needs n<=20, T>=3 and 2^(T-2)<n\n"); return 1; }
   ALL=(1u<<n)-1;
-  for(u32 K=0;K<1024;K++){ alignas(32) uint8_t a[32],b[32]; for(int i=0;i<32;i++){ a[i]=i<10?K>>i&1:0; b[i]=i>=10&&i<20?K>>(i-10)&1:0; } tabA[K]=_mm256_load_si256((__m256i*)a); tabB[K]=_mm256_load_si256((__m256i*)b); }
+  for(u32 K=0;K<1024;K++) for(int i=0;i<32;i++){ tabA[K][i]=i<10?K>>i&1:0; tabB[K][i]=i>=10&&i<20?K>>(i-10)&1:0; }
   P.push_back({2,{{0,1}},{{0,1}}});                                 // the same call twice
   for(int k=3;k<=n;k++){ Piece p{k,{},{}},r{k,{},{}}; for(int i=0;i+1<k;i++){ (i%2?p.b:p.a).push_back({i,i+1}); (i%2?r.a:r.b).push_back({i,i+1}); }
     P.push_back(p);                                                 // path that begins with a round-1 call
     if(k%2==0){ P.push_back(r); p.b.push_back({0,k-1}); P.push_back(p); } } // path that begins and ends in round 2; ring
   vector<int> ch; list_openings(0,n,ch);
   for(auto&s:nets) printf("G %s\n",s.c_str());
-  for(int t=3;t<T;t++) printf("round %d: %llu ways to complete it, %llu up to names\n",t,full[t],kept[t]);
+  for(int t=3;t<T-1;t++) printf("rounds 1-%d: %llu half-finished schedules, %llu up to names\n",t,full[t],kept[t]);
+  if(T>3) printf("rounds 1-%d: %llu almost finished schedules, each checked for a possible last round\n",T-1,full[T-1]);
   printf("n=%d T=%d at most %d lines, part %d/%d: %llu openings, %llu successful schedules, %zu labelled networks\n",n,T,m,part,parts,openings,found,nets.size());
 }

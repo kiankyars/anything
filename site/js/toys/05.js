@@ -201,7 +201,8 @@ Checks['05'] = async (data, say, kit) => {
       if (t === 0) { if (!free && gcd((a + k) % p, p) === 1 && after[c].includes(way[0])) found.push([...way, c].join('')); } else if (free >> t & 1) { way.push(c); go(t, free ^ 1 << t, a + k); way.pop(); } } };
     for (const c of after.keys()) { const [t, k] = map[0][c]; way.push(c); go(t, (1 << map.length) - 2 ^ 1 << t, k); way.pop(); await rest(); } return found; };
   let hits = 0, listed = true; for (const map of maps) { const f = await search(map, 5); hits += f.length; listed &&= f.every(w => starts.has(w)); }
-  await say(`We looked for all rings with this good manner on the small map of 24 towns: ${fmt(hits)}, counting every start and both directions.${listed && hits === starts.size ? ` They are the ${rings.length} rings of the file and no others.` : ' That is not what the file says!'}`, listed && hits === starts.size && hits === +five.rule_abiding);
+  listed &&= hits === starts.size && hits === +five.rule_abiding;
+  await say(`We looked for all rings with this good manner on the small map of 24 towns: ${fmt(hits)}, counting every start and both directions.${listed ? ` They are the ${rings.length} rings of the file and no others.` : ' That is not what the file says!'}`, listed);
 
   //    tours(map, p, begin) = all rings that begin with these changes, with or without manners. Each is cut in the middle:
   //    ways[(set of towns seen, last town) and turn of the names], for the half after the beginning and for the half that comes home
