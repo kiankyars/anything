@@ -1,0 +1,86 @@
+A265878.c1	Number of nX1 integer arrays with each element equal to the number of horizontal, vertical and antidiagonal neighbors less than itself.
+A265878.c2	Number of nX2 integer arrays with each element equal to the number of horizontal, vertical and antidiagonal neighbors less than itself.
+A265887.c1	Number of nX1 0..2 arrays with the sum of the absolute differences of each element with its horizontal and vertical neighbors equal to the number of neighbors.
+A265887.c2	Number of nX2 0..2 arrays with the sum of the absolute differences of each element with its horizontal and vertical neighbors equal to the number of neighbors.
+A265887.c3	Number of nX3 0..2 arrays with the sum of the absolute differences of each element with its horizontal and vertical neighbors equal to the number of neighbors.
+A265887.c4	Number of nX4 0..2 arrays with the sum of the absolute differences of each element with its horizontal and vertical neighbors equal to the number of neighbors.
+A265887.c5	Number of nX5 0..2 arrays with the sum of the absolute differences of each element with its horizontal and vertical neighbors equal to the number of neighbors.
+A265887.c6	Number of nX6 0..2 arrays with the sum of the absolute differences of each element with its horizontal and vertical neighbors equal to the number of neighbors.
+A265887.c7	Number of nX7 0..2 arrays with the sum of the absolute differences of each element with its horizontal and vertical neighbors equal to the number of neighbors.
+A265960.c1	Number of n X 1 integer arrays with each element equal to the number of horizontal, vertical, diagonal and antidiagonal neighbors less than itself.
+A265960.c2	Number of n X 2 integer arrays with each element equal to the number of horizontal, vertical, diagonal and antidiagonal neighbors less than itself.
+A265965.c1	Number of nX1 integer arrays with each element equal to the number of horizontal, vertical and antidiagonal neighbors less than or equal to itself.
+A265965.c2	Number of nX2 integer arrays with each element equal to the number of horizontal, vertical and antidiagonal neighbors less than or equal to itself.
+A265981.c1	Number of nX1 integer arrays with each element equal to the number of horizontal, diagonal and antidiagonal neighbors less than itself.
+A265981.c2	Number of nX2 integer arrays with each element equal to the number of horizontal, diagonal and antidiagonal neighbors less than itself.
+A265981.c3	Number of nX3 integer arrays with each element equal to the number of horizontal, diagonal and antidiagonal neighbors less than itself.
+A265981.r1	Number of 1Xn integer arrays with each element equal to the number of horizontal, diagonal and antidiagonal neighbors less than itself.
+A265981.r2	Number of 2Xn integer arrays with each element equal to the number of horizontal, diagonal and antidiagonal neighbors less than itself.
+A265991.c1	Number of nX1 integer arrays with each element equal to the number of horizontal and antidiagonal neighbors not equal to itself.
+A265991.c2	Number of nX2 integer arrays with each element equal to the number of horizontal and antidiagonal neighbors not equal to itself.
+A265991.c3	Number of nX3 integer arrays with each element equal to the number of horizontal and antidiagonal neighbors not equal to itself.
+A265991.c4	Number of nX4 integer arrays with each element equal to the number of horizontal and antidiagonal neighbors not equal to itself.
+A265991.c5	Number of nX5 integer arrays with each element equal to the number of horizontal and antidiagonal neighbors not equal to itself.
+A265991.c6	Number of nX6 integer arrays with each element equal to the number of horizontal and antidiagonal neighbors not equal to itself.
+A265991.c7	Number of nX7 integer arrays with each element equal to the number of horizontal and antidiagonal neighbors not equal to itself.
+A265991.r1	Number of 1Xn integer arrays with each element equal to the number of horizontal and antidiagonal neighbors not equal to itself.
+A265991.r2	Number of 2Xn integer arrays with each element equal to the number of horizontal and antidiagonal neighbors not equal to itself.
+A265991.r3	Number of 3Xn integer arrays with each element equal to the number of horizontal and antidiagonal neighbors not equal to itself.
+A265991.r4	Number of 4Xn integer arrays with each element equal to the number of horizontal and antidiagonal neighbors not equal to itself.
+A266012.c1	Number of nX1 integer arrays with each element equal to the number of horizontal and antidiagonal neighbors equal to itself.
+A266012.c2	Number of nX2 integer arrays with each element equal to the number of horizontal and antidiagonal neighbors equal to itself.
+A266012.c3	Number of nX3 integer arrays with each element equal to the number of horizontal and antidiagonal neighbors equal to itself.
+A266012.c4	Number of nX4 integer arrays with each element equal to the number of horizontal and antidiagonal neighbors equal to itself.
+A266012.c6	Number of nX6 integer arrays with each element equal to the number of horizontal and antidiagonal neighbors equal to itself.
+A266012.c7	Number of nX7 integer arrays with each element equal to the number of horizontal and antidiagonal neighbors equal to itself.
+A266012.r1	Number of 1Xn integer arrays with each element equal to the number of horizontal and antidiagonal neighbors equal to itself.
+A266012.r2	Number of 2Xn integer arrays with each element equal to the number of horizontal and antidiagonal neighbors equal to itself.
+A266012.r3	Number of 3Xn integer arrays with each element equal to the number of horizontal and antidiagonal neighbors equal to itself.
+A266012.r4	Number of 4Xn integer arrays with each element equal to the number of horizontal and antidiagonal neighbors equal to itself.
+A266020	Number of nX3 integer arrays with each element equal to the number of horizontal, vertical and antidiagonal neighbors exactly one smaller than itself.
+A266025.c1	Number of nX1 integer arrays with each element equal to the number of horizontal, vertical and antidiagonal neighbors exactly one smaller than itself.
+A266025.c2	Number of nX2 integer arrays with each element equal to the number of horizontal, vertical and antidiagonal neighbors exactly one smaller than itself.
+A266025.c3	Number of nX3 integer arrays with each element equal to the number of horizontal, vertical and antidiagonal neighbors exactly one smaller than itself.
+A266033.c1	Number of nX1 integer arrays with each element equal to the number of horizontal and antidiagonal neighbors less than itself.
+A266033.c2	Number of nX2 integer arrays with each element equal to the number of horizontal and antidiagonal neighbors less than itself.
+A266033.c3	Number of nX3 integer arrays with each element equal to the number of horizontal and antidiagonal neighbors less than itself.
+A266033.c4	Number of nX4 integer arrays with each element equal to the number of horizontal and antidiagonal neighbors less than itself.
+A266033.c5	Number of nX5 integer arrays with each element equal to the number of horizontal and antidiagonal neighbors less than itself.
+A266033.r1	Number of 1Xn integer arrays with each element equal to the number of horizontal and antidiagonal neighbors less than itself.
+A266033.r2	Number of 2Xn integer arrays with each element equal to the number of horizontal and antidiagonal neighbors less than itself.
+A266053	Number of nX6 integer arrays with each element equal to the number of horizontal and antidiagonal neighbors less than or equal to itself.
+A266055.c1	Number of nX1 integer arrays with each element equal to the number of horizontal and antidiagonal neighbors less than or equal to itself.
+A266055.c2	Number of nX2 integer arrays with each element equal to the number of horizontal and antidiagonal neighbors less than or equal to itself.
+A266055.c3	Number of nX3 integer arrays with each element equal to the number of horizontal and antidiagonal neighbors less than or equal to itself.
+A266055.c4	Number of nX4 integer arrays with each element equal to the number of horizontal and antidiagonal neighbors less than or equal to itself.
+A266055.c5	Number of nX5 integer arrays with each element equal to the number of horizontal and antidiagonal neighbors less than or equal to itself.
+A266055.c6	Number of nX6 integer arrays with each element equal to the number of horizontal and antidiagonal neighbors less than or equal to itself.
+A266055.r1	Number of 1Xn integer arrays with each element equal to the number of horizontal and antidiagonal neighbors less than or equal to itself.
+A266055.r2	Number of 2Xn integer arrays with each element equal to the number of horizontal and antidiagonal neighbors less than or equal to itself.
+A266055.r3	Number of 3Xn integer arrays with each element equal to the number of horizontal and antidiagonal neighbors less than or equal to itself.
+A266057	Number of 3Xn integer arrays with each element equal to the number of horizontal and antidiagonal neighbors less than or equal to itself.
+A266063	Number of nX3 integer arrays with each element equal to the number of horizontal, vertical, diagonal and antidiagonal neighbors exactly one smaller than itself.
+A266067.c1	Number of nX1 integer arrays with each element equal to the number of horizontal, vertical, diagonal and antidiagonal neighbors exactly one smaller than itself.
+A266067.c2	Number of nX2 integer arrays with each element equal to the number of horizontal, vertical, diagonal and antidiagonal neighbors exactly one smaller than itself.
+A266067.c3	Number of nX3 integer arrays with each element equal to the number of horizontal, vertical, diagonal and antidiagonal neighbors exactly one smaller than itself.
+A266081.c1	Number of nX1 integer arrays with each element equal to the number of horizontal and vertical neighbors differing from itself by exactly one.
+A266081.c2	Number of nX2 integer arrays with each element equal to the number of horizontal and vertical neighbors differing from itself by exactly one.
+A266081.c3	Number of nX3 integer arrays with each element equal to the number of horizontal and vertical neighbors differing from itself by exactly one.
+A266081.c4	Number of nX4 integer arrays with each element equal to the number of horizontal and vertical neighbors differing from itself by exactly one.
+A266099	Number of nX6 integer arrays with each element equal to the number of horizontal and antidiagonal neighbors exactly one smaller than itself.
+A266101.c1	Number of nX1 integer arrays with each element equal to the number of horizontal and antidiagonal neighbors exactly one smaller than itself.
+A266101.c2	Number of nX2 integer arrays with each element equal to the number of horizontal and antidiagonal neighbors exactly one smaller than itself.
+A266101.c3	Number of nX3 integer arrays with each element equal to the number of horizontal and antidiagonal neighbors exactly one smaller than itself.
+A266101.c4	Number of nX4 integer arrays with each element equal to the number of horizontal and antidiagonal neighbors exactly one smaller than itself.
+A266101.c5	Number of nX5 integer arrays with each element equal to the number of horizontal and antidiagonal neighbors exactly one smaller than itself.
+A266101.c6	Number of nX6 integer arrays with each element equal to the number of horizontal and antidiagonal neighbors exactly one smaller than itself.
+A266101.r1	Number of 1Xn integer arrays with each element equal to the number of horizontal and antidiagonal neighbors exactly one smaller than itself.
+A266101.r2	Number of 2Xn integer arrays with each element equal to the number of horizontal and antidiagonal neighbors exactly one smaller than itself.
+A266101.r3	Number of 3Xn integer arrays with each element equal to the number of horizontal and antidiagonal neighbors exactly one smaller than itself.
+A266131.c1	Number of n X 1 integer arrays with each element equal to the number of horizontal, diagonal and antidiagonal neighbors exactly one smaller than itself.
+A266131.c2	Number of n X 2 integer arrays with each element equal to the number of horizontal, diagonal and antidiagonal neighbors exactly one smaller than itself.
+A266131.c3	Number of n X 3 integer arrays with each element equal to the number of horizontal, diagonal and antidiagonal neighbors exactly one smaller than itself.
+A266131.r1	Number of 1 X n integer arrays with each element equal to the number of horizontal, diagonal and antidiagonal neighbors exactly one smaller than itself.
+A266131.r2	Number of 2 X n integer arrays with each element equal to the number of horizontal, diagonal and antidiagonal neighbors exactly one smaller than itself.
+A266131.r3	Number of 3 X n integer arrays with each element equal to the number of horizontal, diagonal and antidiagonal neighbors exactly one smaller than itself.
+A266133	Number of 3Xn integer arrays with each element equal to the number of horizontal, diagonal and antidiagonal neighbors exactly one smaller than itself.

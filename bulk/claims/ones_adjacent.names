@@ -1,0 +1,557 @@
+A163685	Number of n X 2 binary arrays with all 1s connected, a path of 1s from upper left corner to lower right corner, and no 1 having more than two 1s adjacent.
+A163686	Number of n X 3 binary arrays with all 1s connected, a path of 1s from upper left corner to lower right corner, and no 1 having more than two 1s adjacent.
+A163696	Number of n X 3 binary arrays with all 1s connected, a path of 1s from top row to lower right corner, and no 1 having more than two 1s adjacent.
+A163704	Number of n X 2 binary arrays with all 1s connected, a path of 1s from left column to lower right corner, and no 1 having more than two 1s adjacent.
+A163705	Number of n X 3 binary arrays with all 1s connected, a path of 1s from left column to lower right corner, and no 1 having more than two 1s adjacent.
+A163714	Number of n X 2 binary arrays with all 1s connected, a path of 1s from top row to bottom row, and no 1 having more than two 1s adjacent.
+A163715	Number of n X 3 binary arrays with all 1s connected, a path of 1s from top row to bottom row, and no 1 having more than two 1s adjacent.
+A163723	Number of n X 2 binary arrays with all 1s connected, a path of 1s from left column to right column, and no 1 having more than two 1s adjacent.
+A163724	Number of n X 3 binary arrays with all 1s connected, a path of 1s from left column to right column, and no 1 having more than two 1s adjacent.
+A163733	Number of n X 2 binary arrays with all 1's connected, all corners 1, and no 1 having more than two 1's adjacent.
+A163734	Number of n X 3 binary arrays with all 1s connected, all corners 1, and no 1 having more than two 1s adjacent.
+A183324	Number of nX3 binary arrays with each 1 adjacent to exactly two other 1s.
+A183325	Number of n X 4 binary arrays with each 1 adjacent to exactly two other 1s.
+A183326	Number of n X 5 binary arrays with each 1 adjacent to exactly two other 1s.
+A183327	Number of n X 6 binary arrays with each 1 adjacent to exactly two other 1's.
+A183330	Number of n X 2 binary arrays with each 1 adjacent to exactly two 0's.
+A183331	Number of n X 3 binary arrays with each 1 adjacent to exactly two 0's.
+A183332	Number of n X 4 binary arrays with each 1 adjacent to exactly two 0's.
+A183333	Number of n X 5 binary arrays with each 1 adjacent to exactly two 0's.
+A183336	Number of n X 4 binary arrays with each 1 adjacent to exactly one 1 vertically and one 1 horizontally.
+A183337	Number of n X 5 binary arrays with each 1 adjacent to exactly one 1 vertically and one 1 horizontally.
+A183338	Number of n X 6 binary arrays with each 1 adjacent to exactly one 1 vertically and one 1 horizontally.
+A183339	Number of nX7 binary arrays with each 1 adjacent to exactly one 1 vertically and one 1 horizontally.
+A183340	Number of nX8 binary arrays with each 1 adjacent to exactly one 1 vertically and one 1 horizontally.
+A183341	Number of nX9 binary arrays with each 1 adjacent to exactly one 1 vertically and one 1 horizontally.
+A183344	Number of n X 2 binary arrays with each 1 adjacent to exactly one 0 vertically and one 0 horizontally.
+A183345	Number of n X 3 binary arrays with each 1 adjacent to exactly one 0 vertically and one 0 horizontally.
+A183346	Number of n X 4 binary arrays with each 1 adjacent to exactly one 0 vertically and one 0 horizontally.
+A183347	Number of nX5 binary arrays with each 1 adjacent to exactly one 0 vertically and one 0 horizontally.
+A183348	Number of nX6 binary arrays with each 1 adjacent to exactly one 0 vertically and one 0 horizontally.
+A183349	Number of nX7 binary arrays with each 1 adjacent to exactly one 0 vertically and one 0 horizontally.
+A183350	Number of nX8 binary arrays with each 1 adjacent to exactly one 0 vertically and one 0 horizontally.
+A183351	Number of nX9 binary arrays with each 1 adjacent to exactly one 0 vertically and one 0 horizontally.
+A183435	Number of n X 2 binary arrays with every 1 having exactly one king-move neighbor equal to 1.
+A183436	Number of n X 3 binary arrays with every 1 having exactly one king-move neighbor equal to 1.
+A183437	Number of n X 4 binary arrays with every 1 having exactly one king-move neighbor equal to 1.
+A183438	Number of nX5 binary arrays with every 1 having exactly one king-move neighbor equal to 1.
+A183439	Number of nX6 binary arrays with every 1 having exactly one king-move neighbor equal to 1.
+A183444	Number of n X 3 binary arrays with every 1 having exactly two king-move neighbors equal to 1.
+A183445	Number of n X 4 binary arrays with every 1 having exactly two king-move neighbors equal to 1.
+A183446	Number of nX5 binary arrays with every 1 having exactly two king-move neighbors equal to 1.
+A183447	Number of nX6 binary arrays with every 1 having exactly two king-move neighbors equal to 1.
+A183458	Number of (n+4)X5 binary arrays with every 1 having exactly three king-move neighbors equal to 1 but with no 2X2 blocks of 1s.
+A183459	Number of (n+4)X6 binary arrays with every 1 having exactly three king-move neighbors equal to 1 but with no 2X2 blocks of 1s.
+A184755	Half the number of n X 3 binary arrays with no 1 having an adjacent 1 both above and to its left.
+A184756	Half the number of n X 4 binary arrays with no 1 having an adjacent 1 both above and to its left.
+A184757	Half the number of n X 5 binary arrays with no 1 having an adjacent 1 both above and to its left.
+A203103	Number of n X 3 binary arrays with every 1 immediately preceded by 0 0 to the left or above.
+A203104	Number of nX4 binary arrays with every 1 immediately preceded by 0 0 to the left or above.
+A203105	Number of n X 5 binary arrays with every 1 immediately preceded by 0 0 to the left or above.
+A203176	Number of n X 3 0..2 arrays with every 1 immediately preceded by 0 to the left or above, no 0 immediately preceded by a 0, and every 2 immediately preceded by 0 1 to the left or above.
+A203177	Number of nX4 0..2 arrays with every 1 immediately preceded by 0 to the left or above, no 0 immediately preceded by a 0, and every 2 immediately preceded by 0 1 to the left or above.
+A203178	Number of n X 5 0..2 arrays with every 1 immediately preceded by 0 to the left or above, no 0 immediately preceded by a 0, and every 2 immediately preceded by 0 1 to the left or above.
+A203179	Number of nX6 0..2 arrays with every 1 immediately preceded by 0 to the left or above, no 0 immediately preceded by a 0, and every 2 immediately preceded by 0 1 to the left or above.
+A203357	Number of n X 3 binary arrays with every 1 immediately preceded by 0 to the left or above.
+A203358	Number of n X 4 binary arrays with every 1 immediately preceded by 0 to the left or above.
+A203359	Number of nX5 binary arrays with every 1 immediately preceded by 0 to the left or above.
+A203360	Number of nX6 binary arrays with every 1 immediately preceded by 0 to the left or above.
+A203361	Number of nX7 binary arrays with every 1 immediately preceded by 0 to the left or above.
+A203365	Number of n X 2 0..2 arrays with every 1 immediately preceded by 0 to the left or above, and every 2 immediately preceded by both a 1 and a 0.
+A203366	Number of n X 3 0..2 arrays with every 1 immediately preceded by 0 to the left or above, and every 2 immediately preceded by both a 1 and a 0.
+A203367	Number of nX4 0..2 arrays with every 1 immediately preceded by 0 to the left or above, and every 2 immediately preceded by both a 1 and a 0.
+A203368	Number of nX5 0..2 arrays with every 1 immediately preceded by 0 to the left or above, and every 2 immediately preceded by both a 1 and a 0.
+A203369	Number of nX6 0..2 arrays with every 1 immediately preceded by 0 to the left or above, and every 2 immediately preceded by both a 1 and a 0.
+A203969	Number of n X 2 0..2 arrays with every 1 immediately preceded by 0 to the left or above, and every 2 immediately preceded by 0 1 to the left or above.
+A203970	Number of nX3 0..2 arrays with every 1 immediately preceded by 0 to the left or above, and every 2 immediately preceded by 0 1 to the left or above.
+A203971	Number of nX4 0..2 arrays with every 1 immediately preceded by 0 to the left or above, and every 2 immediately preceded by 0 1 to the left or above.
+A232059	Number of n X 2 0..2 arrays with every 0 next to a 1 and every 1 next to a 2 horizontally or vertically, with no adjacent values equal.
+A232060	Number of n X 3 0..2 arrays with every 0 next to a 1 and every 1 next to a 2 horizontally or vertically, with no adjacent values equal.
+A232061	Number of nX4 0..2 arrays with every 0 next to a 1 and every 1 next to a 2 horizontally or vertically, with no adjacent values equal.
+A232062	Number of nX5 0..2 arrays with every 0 next to a 1 and every 1 next to a 2 horizontally or vertically, with no adjacent values equal.
+A232063	Number of nX6 0..2 arrays with every 0 next to a 1 and every 1 next to a 2 horizontally or vertically, with no adjacent values equal.
+A232145	Number of n X 2 0..2 arrays with every 0 next to a 1 and every 1 next to a 2 horizontally, diagonally or antidiagonally.
+A232146	Number of nX3 0..2 arrays with every 0 next to a 1 and every 1 next to a 2 horizontally, diagonally or antidiagonally.
+A232147	Number of n X 4 0..2 arrays with every 0 next to a 1 and every 1 next to a 2 horizontally, diagonally or antidiagonally.
+A232150	Number of 2 X n 0..2 arrays with every 0 next to a 1 and every 1 next to a 2 horizontally, diagonally or antidiagonally.
+A232151	Number of 3Xn 0..2 arrays with every 0 next to a 1 and every 1 next to a 2 horizontally, diagonally or antidiagonally.
+A232155	Number of n X 2 0..3 arrays with every 0 next to a 1, every 1 next to a 2 and every 2 next to a 3 horizontally, vertically or antidiagonally, and no adjacent values equal.
+A232156	Number of nX3 0..3 arrays with every 0 next to a 1, every 1 next to a 2 and every 2 next to a 3 horizontally, vertically or antidiagonally, and no adjacent values equal.
+A232289	Number of nX2 0..2 arrays with every 0 next to a 1 and every 1 next to a 2 horizontally or antidiagonally.
+A232290	Number of n X 3 0..2 arrays with every 0 next to a 1 and every 1 next to a 2 horizontally or antidiagonally.
+A232291	Number of nX4 0..2 arrays with every 0 next to a 1 and every 1 next to a 2 horizontally or antidiagonally.
+A232292	Number of nX5 0..2 arrays with every 0 next to a 1 and every 1 next to a 2 horizontally or antidiagonally.
+A232293	Number of nX6 0..2 arrays with every 0 next to a 1 and every 1 next to a 2 horizontally or antidiagonally.
+A232296	Number of 2Xn 0..2 arrays with every 0 next to a 1 and every 1 next to a 2 horizontally or antidiagonally.
+A232297	Number of 3Xn 0..2 arrays with every 0 next to a 1 and every 1 next to a 2 horizontally or antidiagonally.
+A232303	Number of n X 2 0..2 arrays with every 0 next to a 1 and every 1 next to a 2 horizontally, vertically or antidiagonally.
+A232304	Number of nX3 0..2 arrays with every 0 next to a 1 and every 1 next to a 2 horizontally, vertically or antidiagonally.
+A232305	Number of nX4 0..2 arrays with every 0 next to a 1 and every 1 next to a 2 horizontally, vertically or antidiagonally.
+A232331	Number of nX4 0..2 arrays with every 0 next to a 1 and every 1 next to a 2 horizontally or antidiagonally, with no adjacent elements equal.
+A232332	Number of n X 5 0..2 arrays with every 0 next to a 1 and every 1 next to a 2 horizontally or antidiagonally, with no adjacent elements equal.
+A232333	Number of n X 6 0..2 arrays with every 0 next to a 1 and every 1 next to a 2 horizontally or antidiagonally, with no adjacent elements equal.
+A232334	Number of nX7 0..2 arrays with every 0 next to a 1 and every 1 next to a 2 horizontally or antidiagonally, with no adjacent elements equal.
+A232336	Number of 2 X n 0..2 arrays with every 0 next to a 1 and every 1 next to a 2 horizontally or antidiagonally, with no adjacent elements equal.
+A232337	Number of 3 X n 0..2 arrays with every 0 next to a 1 and every 1 next to a 2 horizontally or antidiagonally, with no adjacent elements equal.
+A232338	Number of 4Xn 0..2 arrays with every 0 next to a 1 and every 1 next to a 2 horizontally or antidiagonally, with no adjacent elements equal.
+A232339	Number of 5Xn 0..2 arrays with every 0 next to a 1 and every 1 next to a 2 horizontally or antidiagonally, with no adjacent elements equal.
+A232363	Number of n X 3 0..2 arrays with every 0 next to a 1 and every 1 next to a 2 horizontally or vertically.
+A232370	Number of n X 2 0..3 arrays with every 0 next to a 1, every 1 next to a 2 and every 2 next to a 3 horizontally, diagonally or antidiagonally, and no adjacent values equal.
+A232371	Number of nX3 0..3 arrays with every 0 next to a 1, every 1 next to a 2 and every 2 next to a 3 horizontally, diagonally or antidiagonally, and no adjacent values equal.
+A232372	Number of nX4 0..3 arrays with every 0 next to a 1, every 1 next to a 2 and every 2 next to a 3 horizontally, diagonally or antidiagonally, and no adjacent values equal.
+A232377	Number of 2Xn 0..3 arrays with every 0 next to a 1, every 1 next to a 2 and every 2 next to a 3 horizontally, diagonally or antidiagonally, and no adjacent values equal.
+A232378	Number of 3Xn 0..3 arrays with every 0 next to a 1, every 1 next to a 2 and every 2 next to a 3 horizontally, diagonally or antidiagonally, and no adjacent values equal.
+A232453	Number of n X 2 0..2 arrays with every 0 next to a 1 and every 1 next to a 2 horizontally, vertically, diagonally or antidiagonally.
+A232454	Number of nX3 0..2 arrays with every 0 next to a 1 and every 1 next to a 2 horizontally, vertically, diagonally or antidiagonally.
+A232455	Number of nX4 0..2 arrays with every 0 next to a 1 and every 1 next to a 2 horizontally, vertically, diagonally or antidiagonally.
+A282310	Number of n X 2 0..1 arrays with no 1 equal to more than four of its king-move neighbors.
+A282311	Number of n X 3 0..1 arrays with no 1 equal to more than four of its king-move neighbors.
+A282312	Number of nX4 0..1 arrays with no 1 equal to more than four of its king-move neighbors.
+A282333	Number of nX3 0..1 arrays with no 1 equal to more than four of its king-move neighbors, with the exception of exactly one element.
+A282334	Number of nX4 0..1 arrays with no 1 equal to more than four of its king-move neighbors, with the exception of exactly one element.
+A282371	Number of n X 2 0..1 arrays with no 1 equal to more than four of its king-move neighbors, with the exception of exactly two elements.
+A282372	Number of n X 3 0..1 arrays with no 1 equal to more than four of its king-move neighbors, with the exception of exactly two elements.
+A282393	Number of nX2 0..1 arrays with no 1 equal to more than three of its king-move neighbors.
+A282394	Number of nX3 0..1 arrays with no 1 equal to more than three of its king-move neighbors.
+A282395	Number of nX4 0..1 arrays with no 1 equal to more than three of its king-move neighbors.
+A282396	Number of n X 5 0..1 arrays with no 1 equal to more than three of its king-move neighbors.
+A282435	Number of nX2 0..1 arrays with no 1 equal to more than three of its king-move neighbors, with the exception of exactly one element.
+A282436	Number of nX3 0..1 arrays with no 1 equal to more than three of its king-move neighbors, with the exception of exactly one element.
+A282437	Number of n X 4 0..1 arrays with no 1 equal to more than three of its king-move neighbors, with the exception of exactly one element.
+A282475	Number of n X 2 0..1 arrays with no 1 equal to more than three of its king-move neighbors, with the exception of exactly two elements.
+A282476	Number of nX3 0..1 arrays with no 1 equal to more than three of its king-move neighbors, with the exception of exactly two elements.
+A282477	Number of n X 4 0..1 arrays with no 1 equal to more than three of its king-move neighbors, with the exception of exactly two elements.
+A282522	Number of nX2 0..1 arrays with no 1 equal to more than two of its king-move neighbors.
+A282523	Number of n X 3 0..1 arrays with no 1 equal to more than two of its king-move neighbors.
+A282524	Number of nX4 0..1 arrays with no 1 equal to more than two of its king-move neighbors.
+A282525	Number of nX5 0..1 arrays with no 1 equal to more than two of its king-move neighbors.
+A282554	Number of nX2 0..1 arrays with no 1 equal to more than two of its king-move neighbors, with the exception of exactly one element.
+A282555	Number of nX3 0..1 arrays with no 1 equal to more than two of its king-move neighbors, with the exception of exactly one element.
+A282556	Number of n X 4 0..1 arrays with no 1 equal to more than two of its king-move neighbors, with the exception of exactly one element.
+A282587	Number of nX2 0..1 arrays with no 1 equal to more than two of its king-move neighbors, with the exception of exactly two elements.
+A282588	Number of nX3 0..1 arrays with no 1 equal to more than two of its king-move neighbors, with the exception of exactly two elements.
+A282589	Number of nX4 0..1 arrays with no 1 equal to more than two of its king-move neighbors, with the exception of exactly two elements.
+A282641	Number of nX2 0..1 arrays with no 1 equal to more than one of its king-move neighbors.
+A282642	Number of n X 3 0..1 arrays with no 1 equal to more than one of its king-move neighbors.
+A282643	Number of nX4 0..1 arrays with no 1 equal to more than one of its king-move neighbors.
+A282644	Number of n X 5 0..1 arrays with no 1 equal to more than one of its king-move neighbors.
+A282645	Number of nX6 0..1 arrays with no 1 equal to more than one of its king-move neighbors.
+A282785	Number of n X 2 0..1 arrays with no 1 equal to more than one of its king-move neighbors, with the exception of exactly one element.
+A282786	Number of nX3 0..1 arrays with no 1 equal to more than one of its king-move neighbors, with the exception of exactly one element.
+A282787	Number of n X 4 0..1 arrays with no 1 equal to more than one of its king-move neighbors, with the exception of exactly one element.
+A282788	Number of nX5 0..1 arrays with no 1 equal to more than one of its king-move neighbors, with the exception of exactly one element.
+A282831	Number of nX1 0..1 arrays with no 1 equal to more than one of its king-move neighbors, with the exception of exactly two elements.
+A282832	Number of nX2 0..1 arrays with no 1 equal to more than one of its king-move neighbors, with the exception of exactly two elements.
+A282833	Number of nX3 0..1 arrays with no 1 equal to more than one of its king-move neighbors, with the exception of exactly two elements.
+A282834	Number of nX4 0..1 arrays with no 1 equal to more than one of its king-move neighbors, with the exception of exactly two elements.
+A282856	Number of nX2 0..1 arrays with no 1 equal to more than one of its horizontal, vertical and antidiagonal neighbors.
+A282857	Number of nX3 0..1 arrays with no 1 equal to more than one of its horizontal, vertical and antidiagonal neighbors.
+A282858	Number of nX4 0..1 arrays with no 1 equal to more than one of its horizontal, vertical and antidiagonal neighbors.
+A282859	Number of nX5 0..1 arrays with no 1 equal to more than one of its horizontal, vertical and antidiagonal neighbors.
+A282879	Number of n X 2 0..1 arrays with no 1 equal to more than one of its horizontal, vertical and antidiagonal neighbors, with the exception of exactly one element.
+A282880	Number of nX3 0..1 arrays with no 1 equal to more than one of its horizontal, vertical and antidiagonal neighbors, with the exception of exactly one element.
+A282881	Number of nX4 0..1 arrays with no 1 equal to more than one of its horizontal, vertical and antidiagonal neighbors, with the exception of exactly one element.
+A282963	Number of nX2 0..1 arrays with no 1 equal to more than one of its horizontal, vertical and antidiagonal neighbors, with the exception of exactly two elements.
+A282964	Number of nX3 0..1 arrays with no 1 equal to more than one of its horizontal, vertical and antidiagonal neighbors, with the exception of exactly two elements.
+A282965	Number of nX4 0..1 arrays with no 1 equal to more than one of its horizontal, vertical and antidiagonal neighbors, with the exception of exactly two elements.
+A282990	Number of nX2 0..1 arrays with no 1 equal to more than one of its horizontal and vertical neighbors.
+A282991	Number of nX3 0..1 arrays with no 1 equal to more than one of its horizontal and vertical neighbors.
+A282992	Number of n X 4 0..1 arrays with no 1 equal to more than one of its horizontal and vertical neighbors.
+A282993	Number of nX5 0..1 arrays with no 1 equal to more than one of its horizontal and vertical neighbors.
+A283036	Number of n X 2 0..1 arrays with no 1 equal to more than one of its horizontal and vertical neighbors, with the exception of exactly one element.
+A283037	Number of nX3 0..1 arrays with no 1 equal to more than one of its horizontal and vertical neighbors, with the exception of exactly one element.
+A283038	Number of nX4 0..1 arrays with no 1 equal to more than one of its horizontal and vertical neighbors, with the exception of exactly one element.
+A283094	Number of n X 2 0..1 arrays with no 1 equal to more than one of its horizontal and vertical neighbors, with the exception of exactly two elements.
+A283095	Number of nX3 0..1 arrays with no 1 equal to more than one of its horizontal and vertical neighbors, with the exception of exactly two elements.
+A283096	Number of nX4 0..1 arrays with no 1 equal to more than one of its horizontal and vertical neighbors, with the exception of exactly two elements.
+A283124	Number of nX2 0..1 arrays with no 1 equal to more than two of its horizontal and vertical neighbors.
+A283125	Number of nX3 0..1 arrays with no 1 equal to more than two of its horizontal and vertical neighbors.
+A283126	Number of nX4 0..1 arrays with no 1 equal to more than two of its horizontal and vertical neighbors.
+A283127	Number of nX5 0..1 arrays with no 1 equal to more than two of its horizontal and vertical neighbors.
+A283197	Number of n X 2 0..1 arrays with no 1 equal to more than two of its horizontal and vertical neighbors, with the exception of exactly one element.
+A283198	Number of n X 3 0..1 arrays with no 1 equal to more than two of its horizontal and vertical neighbors, with the exception of exactly one element.
+A283199	Number of nX4 0..1 arrays with no 1 equal to more than two of its horizontal and vertical neighbors, with the exception of exactly one element.
+A283226	Number of n X 2 0..1 arrays with no 1 equal to more than two of its horizontal and vertical neighbors, with the exception of exactly two elements.
+A283227	Number of n X 3 0..1 arrays with no 1 equal to more than two of its horizontal and vertical neighbors, with the exception of exactly two elements.
+A283228	Number of nX4 0..1 arrays with no 1 equal to more than two of its horizontal and vertical neighbors, with the exception of exactly two elements.
+A283276	Number of n X 2 0..1 arrays with no 1 equal to more than two of its horizontal, vertical and antidiagonal neighbors.
+A283277	Number of n X 3 0..1 arrays with no 1 equal to more than two of its horizontal, vertical and antidiagonal neighbors.
+A283278	Number of nX4 0..1 arrays with no 1 equal to more than two of its horizontal, vertical and antidiagonal neighbors.
+A283341	Number of nX2 0..1 arrays with no 1 equal to more than two of its horizontal, vertical and antidiagonal neighbors, with the exception of exactly one element.
+A283342	Number of nX3 0..1 arrays with no 1 equal to more than two of its horizontal, vertical and antidiagonal neighbors, with the exception of exactly one element.
+A283343	Number of nX4 0..1 arrays with no 1 equal to more than two of its horizontal, vertical and antidiagonal neighbors, with the exception of exactly one element.
+A283380	Number of nX2 0..1 arrays with no 1 equal to more than two of its horizontal, vertical and antidiagonal neighbors, with the exception of exactly two elements.
+A283381	Number of nX3 0..1 arrays with no 1 equal to more than two of its horizontal, vertical and antidiagonal neighbors, with the exception of exactly two elements.
+A283409	Number of n X 2 0..1 arrays with no 1 equal to more than three of its horizontal, vertical and antidiagonal neighbors.
+A283410	Number of n X 3 0..1 arrays with no 1 equal to more than three of its horizontal, vertical and antidiagonal neighbors.
+A283411	Number of nX4 0..1 arrays with no 1 equal to more than three of its horizontal, vertical and antidiagonal neighbors.
+A283412	Number of n X 5 0..1 arrays with no 1 equal to more than three of its horizontal, vertical and antidiagonal neighbors.
+A283488	Number of n X 2 0..1 arrays with no 1 equal to more than three of its horizontal, vertical and antidiagonal neighbors, with the exception of exactly one element.
+A283489	Number of nX3 0..1 arrays with no 1 equal to more than three of its horizontal, vertical and antidiagonal neighbors, with the exception of exactly one element.
+A283490	Number of nX4 0..1 arrays with no 1 equal to more than three of its horizontal, vertical and antidiagonal neighbors, with the exception of exactly one element.
+A283516	Number of nX2 0..1 arrays with no 1 equal to more than three of its horizontal, vertical and antidiagonal neighbors, with the exception of exactly two elements.
+A283517	Number of nX3 0..1 arrays with no 1 equal to more than three of its horizontal, vertical and antidiagonal neighbors, with the exception of exactly two elements.
+A283518	Number of nX4 0..1 arrays with no 1 equal to more than three of its horizontal, vertical and antidiagonal neighbors, with the exception of exactly two elements.
+A283538	Number of nX3 0..1 arrays with no 1 equal to more than one of its horizontal, diagonal and antidiagonal neighbors.
+A283539	Number of n X 4 0..1 arrays with no 1 equal to more than one of its horizontal, diagonal and antidiagonal neighbors.
+A283540	Number of n X 5 0..1 arrays with no 1 equal to more than one of its horizontal, diagonal and antidiagonal neighbors.
+A283541	Number of n X 6 0..1 arrays with no 1 equal to more than one of its horizontal, diagonal and antidiagonal neighbors.
+A283544	Number of 3 X n 0..1 arrays with no 1 equal to more than one of its horizontal, diagonal and antidiagonal neighbors.
+A283545	Number of 4 X n 0..1 arrays with no 1 equal to more than one of its horizontal, diagonal and antidiagonal neighbors.
+A283546	Number of 5Xn 0..1 arrays with no 1 equal to more than one of its horizontal, diagonal and antidiagonal neighbors.
+A283547	Number of 6 X n 0..1 arrays with no 1 equal to more than one of its horizontal, diagonal and antidiagonal neighbors.
+A283567	Number of nX3 0..1 arrays with no 1 equal to more than one of its horizontal, diagonal and antidiagonal neighbors, with the exception of exactly one element.
+A283568	Number of n X 4 0..1 arrays with no 1 equal to more than one of its horizontal, diagonal and antidiagonal neighbors, with the exception of exactly one element.
+A283569	Number of nX5 0..1 arrays with no 1 equal to more than one of its horizontal, diagonal and antidiagonal neighbors, with the exception of exactly one element.
+A283573	Number of 2Xn 0..1 arrays with no 1 equal to more than one of its horizontal, diagonal and antidiagonal neighbors, with the exception of exactly one element.
+A283574	Number of 3Xn 0..1 arrays with no 1 equal to more than one of its horizontal, diagonal and antidiagonal neighbors, with the exception of exactly one element.
+A283575	Number of 4Xn 0..1 arrays with no 1 equal to more than one of its horizontal, diagonal and antidiagonal neighbors, with the exception of exactly one element.
+A283576	Number of 5Xn 0..1 arrays with no 1 equal to more than one of its horizontal, diagonal and antidiagonal neighbors, with the exception of exactly one element.
+A283629	Number of nX3 0..1 arrays with no 1 equal to more than one of its horizontal, diagonal and antidiagonal neighbors, with the exception of exactly two elements.
+A283630	Number of nX4 0..1 arrays with no 1 equal to more than one of its horizontal, diagonal and antidiagonal neighbors, with the exception of exactly two elements.
+A283635	Number of 2 X n 0..1 arrays with no 1 equal to more than one of its horizontal, diagonal and antidiagonal neighbors, with the exception of exactly two elements.
+A283636	Number of 3Xn 0..1 arrays with no 1 equal to more than one of its horizontal, diagonal and antidiagonal neighbors, with the exception of exactly two elements.
+A283637	Number of 4Xn 0..1 arrays with no 1 equal to more than one of its horizontal, diagonal and antidiagonal neighbors, with the exception of exactly two elements.
+A283686	Number of nX3 0..1 arrays with no 1 equal to more than two of its horizontal, diagonal and antidiagonal neighbors.
+A283687	Number of nX4 0..1 arrays with no 1 equal to more than two of its horizontal, diagonal and antidiagonal neighbors.
+A283688	Number of nX5 0..1 arrays with no 1 equal to more than two of its horizontal, diagonal and antidiagonal neighbors.
+A283692	Number of 2 X n 0..1 arrays with no 1 equal to more than two of its horizontal, diagonal and antidiagonal neighbors.
+A283693	Number of 3Xn 0..1 arrays with no 1 equal to more than two of its horizontal, diagonal and antidiagonal neighbors.
+A283694	Number of 4Xn 0..1 arrays with no 1 equal to more than two of its horizontal, diagonal and antidiagonal neighbors.
+A283721	Number of n X 3 0..1 arrays with no 1 equal to more than two of its horizontal, diagonal and antidiagonal neighbors, with the exception of exactly one element.
+A283722	Number of nX4 0..1 arrays with no 1 equal to more than two of its horizontal, diagonal and antidiagonal neighbors, with the exception of exactly one element.
+A283727	Number of 2 X n 0..1 arrays with no 1 equal to more than two of its horizontal, diagonal and antidiagonal neighbors, with the exception of exactly one element.
+A283728	Number of 3Xn 0..1 arrays with no 1 equal to more than two of its horizontal, diagonal and antidiagonal neighbors, with the exception of exactly one element.
+A283729	Number of 4Xn 0..1 arrays with no 1 equal to more than two of its horizontal, diagonal and antidiagonal neighbors, with the exception of exactly one element.
+A283779	Number of n X 3 0..1 arrays with no 1 equal to more than two of its horizontal, diagonal and antidiagonal neighbors, with the exception of exactly two elements.
+A283780	Number of nX4 0..1 arrays with no 1 equal to more than two of its horizontal, diagonal and antidiagonal neighbors, with the exception of exactly two elements.
+A283785	Number of 2Xn 0..1 arrays with no 1 equal to more than two of its horizontal, diagonal and antidiagonal neighbors, with the exception of exactly two elements.
+A283786	Number of 3Xn 0..1 arrays with no 1 equal to more than two of its horizontal, diagonal and antidiagonal neighbors, with the exception of exactly two elements.
+A283852	Number of n X 3 0..1 arrays with no 1 equal to more than three of its horizontal, diagonal and antidiagonal neighbors.
+A283853	Number of nX4 0..1 arrays with no 1 equal to more than three of its horizontal, diagonal and antidiagonal neighbors.
+A283854	Number of nX5 0..1 arrays with no 1 equal to more than three of its horizontal, diagonal and antidiagonal neighbors.
+A283858	Number of 2 X n 0..1 arrays with no 1 equal to more than three of its horizontal, diagonal and antidiagonal neighbors.
+A283859	Number of 3Xn 0..1 arrays with no 1 equal to more than three of its horizontal, diagonal and antidiagonal neighbors.
+A283860	Number of 4Xn 0..1 arrays with no 1 equal to more than three of its horizontal, diagonal and antidiagonal neighbors.
+A283945	Number of nX3 0..1 arrays with no 1 equal to more than three of its horizontal, diagonal and antidiagonal neighbors, with the exception of exactly one element.
+A283946	Number of nX4 0..1 arrays with no 1 equal to more than three of its horizontal, diagonal and antidiagonal neighbors, with the exception of exactly one element.
+A283951	Number of 2Xn 0..1 arrays with no 1 equal to more than three of its horizontal, diagonal and antidiagonal neighbors, with the exception of exactly one element.
+A283952	Number of 3Xn 0..1 arrays with no 1 equal to more than three of its horizontal, diagonal and antidiagonal neighbors, with the exception of exactly one element.
+A283953	Number of 4Xn 0..1 arrays with no 1 equal to more than three of its horizontal, diagonal and antidiagonal neighbors, with the exception of exactly one element.
+A284070	Number of n X 3 0..1 arrays with no 1 equal to more than three of its horizontal, diagonal and antidiagonal neighbors, with the exception of exactly two elements.
+A284071	Number of nX4 0..1 arrays with no 1 equal to more than three of its horizontal, diagonal and antidiagonal neighbors, with the exception of exactly two elements.
+A284076	Number of 2Xn 0..1 arrays with no 1 equal to more than three of its horizontal, diagonal and antidiagonal neighbors, with the exception of exactly two elements.
+A284077	Number of 3Xn 0..1 arrays with no 1 equal to more than three of its horizontal, diagonal and antidiagonal neighbors, with the exception of exactly two elements.
+A295035	Number of nX3 0..1 arrays with each 1 horizontally or vertically adjacent to 1 or 2 1s.
+A295036	Number of nX4 0..1 arrays with each 1 horizontally or vertically adjacent to 1 or 2 1s.
+A295045	Number of n X 2 0..1 arrays with each 1 horizontally or vertically adjacent to 0 or 2 1s.
+A295046	Number of n X 3 0..1 arrays with each 1 horizontally or vertically adjacent to 0 or 2 1s.
+A295047	Number of n X 4 0..1 arrays with each 1 horizontally or vertically adjacent to 0 or 2 1's.
+A295048	Number of nX5 0..1 arrays with each 1 horizontally or vertically adjacent to 0 or 2 1s.
+A295091	Number of n X 2 0..1 arrays with each 1 horizontally or vertically adjacent to 1 or 3 1s.
+A295092	Number of nX3 0..1 arrays with each 1 horizontally or vertically adjacent to 1 or 3 1s.
+A295093	Number of nX4 0..1 arrays with each 1 horizontally or vertically adjacent to 1 or 3 1s.
+A295115	Number of n X 3 0..1 arrays with each 1 horizontally or vertically adjacent to 1 or 4 1s.
+A295116	Number of nX4 0..1 arrays with each 1 horizontally or vertically adjacent to 1 or 4 1s.
+A295117	Number of nX5 0..1 arrays with each 1 horizontally or vertically adjacent to 1 or 4 1s.
+A295200	Number of nX3 0..1 arrays with each 1 horizontally or vertically adjacent to 2 or 4 1s.
+A295201	Number of n X 4 0..1 arrays with each 1 horizontally or vertically adjacent to 2 or 4 1s.
+A295202	Number of n X 5 0..1 arrays with each 1 horizontally or vertically adjacent to 2 or 4 1's.
+A295208	Number of n X 3 0..1 arrays with each 1 horizontally or vertically adjacent to 2 or 3 1's.
+A295209	Number of n X 4 0..1 arrays with each 1 horizontally or vertically adjacent to 2 or 3 1's.
+A295247	Number of n X 2 0..1 arrays with each 1 horizontally or vertically adjacent to 0, 1 or 3 1s.
+A295248	Number of nX3 0..1 arrays with each 1 horizontally or vertically adjacent to 0, 1 or 3 1s.
+A295249	Number of nX4 0..1 arrays with each 1 horizontally or vertically adjacent to 0, 1 or 3 1s.
+A295270	Number of n X 3 0..1 arrays with each 1 horizontally or vertically adjacent to 0, 1 or 4 1s.
+A295271	Number of n X 4 0..1 arrays with each 1 horizontally or vertically adjacent to 0, 1 or 4 1s.
+A295272	Number of nX5 0..1 arrays with each 1 horizontally or vertically adjacent to 0, 1 or 4 1s.
+A295346	Number of n X 2 0..1 arrays with each 1 horizontally or vertically adjacent to 0, 2 or 3 1s.
+A295347	Number of nX3 0..1 arrays with each 1 horizontally or vertically adjacent to 0, 2 or 3 1s.
+A295348	Number of nX4 0..1 arrays with each 1 horizontally or vertically adjacent to 0, 2 or 3 1s.
+A295374	Number of n X 3 0..1 arrays with each 1 horizontally or vertically adjacent to 0, 2 or 4 1s.
+A295375	Number of nX4 0..1 arrays with each 1 horizontally or vertically adjacent to 0, 2 or 4 1s.
+A295411	Number of n X 3 0..1 arrays with each 1 horizontally or vertically adjacent to 1, 2 or 3 1s.
+A295412	Number of nX4 0..1 arrays with each 1 horizontally or vertically adjacent to 1, 2 or 3 1s.
+A295413	Number of nX5 0..1 arrays with each 1 horizontally or vertically adjacent to 1, 2 or 3 1s.
+A295525	Number of n X 2 0..1 arrays with each 1 horizontally or vertically adjacent to 1, 2 or 4 1s.
+A295526	Number of nX3 0..1 arrays with each 1 horizontally or vertically adjacent to 1, 2 or 4 1s.
+A295527	Number of nX4 0..1 arrays with each 1 horizontally or vertically adjacent to 1, 2 or 4 1s.
+A295546	Number of n X 3 0..1 arrays with each 1 horizontally or vertically adjacent to 1, 3 or 4 1's.
+A295547	Number of nX4 0..1 arrays with each 1 horizontally or vertically adjacent to 1, 3 or 4 1s.
+A295601	Number of n X 3 0..1 arrays with each 1 horizontally or vertically adjacent to 0, 2, 3 or 4 1s.
+A295602	Number of n X 4 0..1 arrays with each 1 horizontally or vertically adjacent to 0, 2, 3 or 4 1's.
+A295647	Number of nX3 0..1 arrays with each 1 horizontally or vertically adjacent to 0, 1, 3 or 4 1s.
+A295648	Number of nX4 0..1 arrays with each 1 horizontally or vertically adjacent to 0, 1, 3 or 4 1s.
+A295711	Number of nX3 0..1 arrays with each 1 horizontally or vertically adjacent to 0, 1, 2 or 4 1s.
+A295712	Number of nX4 0..1 arrays with each 1 horizontally or vertically adjacent to 0, 1, 2 or 4 1s.
+A295776	Number of n X 3 0..1 arrays with each 1 adjacent to 0 or 2 king-move neighboring 1s.
+A295777	Number of nX4 0..1 arrays with each 1 adjacent to 0 or 2 king-move neighboring 1s.
+A295778	Number of nX5 0..1 arrays with each 1 adjacent to 0 or 2 king-move neighboring 1s.
+A295779	Number of nX6 0..1 arrays with each 1 adjacent to 0 or 2 king-move neighboring 1s.
+A295841	Number of n X 2 0..1 arrays with each 1 adjacent to 1 or 2 king-move neighboring 1s.
+A295842	Number of n X 3 0..1 arrays with each 1 adjacent to 1 or 2 king-move neighboring 1s.
+A295843	Number of nX4 0..1 arrays with each 1 adjacent to 1 or 2 king-move neighboring 1s.
+A295844	Number of nX5 0..1 arrays with each 1 adjacent to 1 or 2 king-move neighboring 1s.
+A295913	Number of n X 3 0..1 arrays with each 1 adjacent to 0 or 3 king-move neighboring 1's.
+A295914	Number of n X 4 0..1 arrays with each 1 adjacent to 0 or 3 king-move neighboring 1s.
+A295915	Number of nX5 0..1 arrays with each 1 adjacent to 0 or 3 king-move neighboring 1s.
+A295937	Number of n X 2 0..1 arrays with each 1 adjacent to 1 or 3 king-move neighboring 1s.
+A295938	Number of n X 3 0..1 arrays with each 1 adjacent to 1 or 3 king-move neighboring 1's.
+A295939	Number of n X 4 0..1 arrays with each 1 adjacent to 1 or 3 king-move neighboring 1's.
+A295940	Number of nX5 0..1 arrays with each 1 adjacent to 1 or 3 king-move neighboring 1s.
+A295979	Number of n X 2 0..1 arrays with each 1 adjacent to 2 or 3 king-move neighboring 1s.
+A295980	Number of n X 3 0..1 arrays with each 1 adjacent to 2 or 3 king-move neighboring 1s.
+A295981	Number of nX4 0..1 arrays with each 1 adjacent to 2 or 3 king-move neighboring 1s.
+A296014	Number of n X 3 0..1 arrays with each 1 adjacent to 1 or 4 king-move neighboring 1s.
+A296015	Number of n X 4 0..1 arrays with each 1 adjacent to 1 or 4 king-move neighboring 1s.
+A296016	Number of nX5 0..1 arrays with each 1 adjacent to 1 or 4 king-move neighboring 1s.
+A296033	Number of n X 2 0..1 arrays with each 1 adjacent to 2 or 4 king-move neighboring 1s.
+A296034	Number of n X 3 0..1 arrays with each 1 adjacent to 2 or 4 king-move neighboring 1s.
+A296035	Number of nX4 0..1 arrays with each 1 adjacent to 2 or 4 king-move neighboring 1s.
+A296036	Number of nX5 0..1 arrays with each 1 adjacent to 2 or 4 king-move neighboring 1s.
+A296109	Number of n X 2 0..1 arrays with each 1 adjacent to 3 or 4 king-move neighboring 1s.
+A296110	Number of n X 3 0..1 arrays with each 1 adjacent to 3 or 4 king-move neighboring 1's.
+A296111	Number of nX4 0..1 arrays with each 1 adjacent to 3 or 4 king-move neighboring 1s.
+A296124	Number of n X 4 0..1 arrays with each 1 adjacent to 2 or 5 king-move neighboring 1s.
+A296125	Number of nX5 0..1 arrays with each 1 adjacent to 2 or 5 king-move neighboring 1s.
+A296152	Number of nX3 0..1 arrays with each 1 adjacent to 3 or 5 king-move neighboring 1s.
+A296153	Number of nX4 0..1 arrays with each 1 adjacent to 3 or 5 king-move neighboring 1s.
+A296309	Number of n X 4 0..1 arrays with each 1 adjacent to 3 or 6 king-move neighboring 1s.
+A296310	Number of nX5 0..1 arrays with each 1 adjacent to 3 or 6 king-move neighboring 1s.
+A296315	Number of n X 3 0..1 arrays with each 1 horizontally, vertically or antidiagonally adjacent to 1 neighboring 1.
+A296316	Number of n X 4 0..1 arrays with each 1 horizontally, vertically or antidiagonally adjacent to 1 neighboring 1.
+A296317	Number of nX5 0..1 arrays with each 1 horizontally, vertically or antidiagonally adjacent to 1 neighboring 1.
+A296322	Number of n X 3 0..1 arrays with each 1 horizontally, vertically or antidiagonally adjacent to 2 neighboring 1s.
+A296323	Number of nX4 0..1 arrays with each 1 horizontally, vertically or antidiagonally adjacent to 2 neighboring 1s.
+A296324	Number of n X 5 0..1 arrays with each 1 horizontally, vertically or antidiagonally adjacent to 2 neighboring 1's.
+A296329	Number of n X 2 0..1 arrays with each 1 horizontally, vertically or antidiagonally adjacent to 0 or 2 neighboring 1s.
+A296330	Number of n X 3 0..1 arrays with each 1 horizontally, vertically or antidiagonally adjacent to 0 or 2 neighboring 1s.
+A296331	Number of nX4 0..1 arrays with each 1 horizontally, vertically or antidiagonally adjacent to 0 or 2 neighboring 1s.
+A296332	Number of nX5 0..1 arrays with each 1 horizontally, vertically or antidiagonally adjacent to 0 or 2 neighboring 1s.
+A296380	Number of n X 2 0..1 arrays with each 1 horizontally, vertically or antidiagonally adjacent to 1 or 2 neighboring 1s.
+A296381	Number of n X 3 0..1 arrays with each 1 horizontally, vertically or antidiagonally adjacent to 1 or 2 neighboring 1s.
+A296382	Number of nX4 0..1 arrays with each 1 horizontally, vertically or antidiagonally adjacent to 1 or 2 neighboring 1s.
+A296390	Number of n X 2 0..1 arrays with each 1 horizontally, vertically or antidiagonally adjacent to 1 or 3 neighboring 1's.
+A296391	Number of nX3 0..1 arrays with each 1 horizontally, vertically or antidiagonally adjacent to 1 or 3 neighboring 1s.
+A296392	Number of nX4 0..1 arrays with each 1 horizontally, vertically or antidiagonally adjacent to 1 or 3 neighboring 1s.
+A296399	Number of n X 2 0..1 arrays with each 1 horizontally, vertically or antidiagonally adjacent to 2 or 3 neighboring 1s.
+A296400	Number of nX3 0..1 arrays with each 1 horizontally, vertically or antidiagonally adjacent to 2 or 3 neighboring 1s.
+A296401	Number of nX4 0..1 arrays with each 1 horizontally, vertically or antidiagonally adjacent to 2 or 3 neighboring 1s.
+A296536	Number of n X 3 0..1 arrays with each 1 horizontally, vertically or antidiagonally adjacent to 2 or 4 neighboring 1s.
+A296537	Number of nX4 0..1 arrays with each 1 horizontally, vertically or antidiagonally adjacent to 2 or 4 neighboring 1s.
+A296550	Number of n X 4 0..1 arrays with each 1 horizontally, vertically or antidiagonally adjacent to 3 or 6 neighboring 1s.
+A296551	Number of n X 5 0..1 arrays with each 1 horizontally, vertically or antidiagonally adjacent to 3 or 6 neighboring 1s.
+A296552	Number of n X 6 0..1 arrays with each 1 horizontally, vertically or antidiagonally adjacent to 3 or 6 neighboring 1s.
+A296572	Number of n X 2 0..1 arrays with each 1 horizontally, vertically or antidiagonally adjacent to 0, 1 or 3 neighboring 1s.
+A296573	Number of nX3 0..1 arrays with each 1 horizontally, vertically or antidiagonally adjacent to 0, 1 or 3 neighboring 1s.
+A296574	Number of nX4 0..1 arrays with each 1 horizontally, vertically or antidiagonally adjacent to 0, 1 or 3 neighboring 1s.
+A296582	Number of n X 2 0..1 arrays with each 1 horizontally, vertically or antidiagonally adjacent to 0, 2 or 3 neighboring 1s.
+A296583	Number of nX3 0..1 arrays with each 1 horizontally, vertically or antidiagonally adjacent to 0, 2 or 3 neighboring 1s.
+A296584	Number of nX4 0..1 arrays with each 1 horizontally, vertically or antidiagonally adjacent to 0, 2 or 3 neighboring 1s.
+A296593	Number of n X 2 0..1 arrays with each 1 horizontally, vertically or antidiagonally adjacent to 1, 2 or 3 neighboring 1s.
+A296594	Number of nX3 0..1 arrays with each 1 horizontally, vertically or antidiagonally adjacent to 1, 2 or 3 neighboring 1s.
+A296595	Number of n X 4 0..1 arrays with each 1 horizontally, vertically or antidiagonally adjacent to 1, 2 or 3 neighboring 1's.
+A296630	Number of nX3 0..1 arrays with each 1 horizontally, vertically or antidiagonally adjacent to 0, 2 or 4 neighboring 1s.
+A296631	Number of nX4 0..1 arrays with each 1 horizontally, vertically or antidiagonally adjacent to 0, 2 or 4 neighboring 1s.
+A296638	Number of nX3 0..1 arrays with each 1 horizontally, vertically or antidiagonally adjacent to 1, 2 or 4 neighboring 1s.
+A296645	Number of n X 2 0..1 arrays with each 1 adjacent to 0, 1 or 3 king-move neighboring 1s.
+A296646	Number of n X 3 0..1 arrays with each 1 adjacent to 0, 1 or 3 king-move neighboring 1s.
+A296647	Number of nX4 0..1 arrays with each 1 adjacent to 0, 1 or 3 king-move neighboring 1s.
+A296668	Number of n X 2 0..1 arrays with each 1 adjacent to 0, 2 or 3 king-move neighboring 1s.
+A296669	Number of nX3 0..1 arrays with each 1 adjacent to 0, 2 or 3 king-move neighboring 1s.
+A296670	Number of nX4 0..1 arrays with each 1 adjacent to 0, 2 or 3 king-move neighboring 1s.
+A296682	Number of n X 2 0..1 arrays with each 1 adjacent to 1, 2 or 3 king-move neighboring 1s.
+A296683	Number of n X 3 0..1 arrays with each 1 adjacent to 1, 2 or 3 king-move neighboring 1s.
+A296684	Number of nX4 0..1 arrays with each 1 adjacent to 1, 2 or 3 king-move neighboring 1s.
+A296719	Number of n X 2 0..1 arrays with each 1 adjacent to 0, 2 or 4 king-move neighboring 1s.
+A296720	Number of n X 3 0..1 arrays with each 1 adjacent to 0, 2 or 4 king-move neighboring 1s.
+A296721	Number of nX4 0..1 arrays with each 1 adjacent to 0, 2 or 4 king-move neighboring 1s.
+A296722	Number of nX5 0..1 arrays with each 1 adjacent to 0, 2 or 4 king-move neighboring 1s.
+A296733	Number of n X 2 0..1 arrays with each 1 adjacent to 1, 2 or 4 king-move neighboring 1s.
+A296734	Number of nX3 0..1 arrays with each 1 adjacent to 1, 2 or 4 king-move neighboring 1s.
+A296735	Number of nX4 0..1 arrays with each 1 adjacent to 1, 2 or 4 king-move neighboring 1s.
+A296798	Number of n X 2 0..1 arrays with each 1 adjacent to 1, 3 or 4 king-move neighboring 1s.
+A296799	Number of nX3 0..1 arrays with each 1 adjacent to 1, 3 or 4 king-move neighboring 1s.
+A296800	Number of nX4 0..1 arrays with each 1 adjacent to 1, 3 or 4 king-move neighboring 1s.
+A296821	Number of n X 2 0..1 arrays with each 1 adjacent to 2, 3 or 4 king-move neighboring 1s.
+A296822	Number of nX3 0..1 arrays with each 1 adjacent to 2, 3 or 4 king-move neighboring 1s.
+A296823	Number of nX4 0..1 arrays with each 1 adjacent to 2, 3 or 4 king-move neighboring 1s.
+A296829	Number of nX3 0..1 arrays with each 1 adjacent to 0, 3 or 5 king-move neighboring 1s.
+A296830	Number of nX4 0..1 arrays with each 1 adjacent to 0, 3 or 5 king-move neighboring 1s.
+A296946	Number of n X 2 0..1 arrays with each 1 adjacent to 1, 3 or 5 king-move neighboring 1s.
+A296947	Number of n X 3 0..1 arrays with each 1 adjacent to 1, 3 or 5 king-move neighboring 1s.
+A296948	Number of n X 4 0..1 arrays with each 1 adjacent to 1, 3 or 5 king-move neighboring 1s.
+A296957	Number of n X 2 0..1 arrays with each 1 adjacent to 2, 3 or 5 king-move neighboring 1s.
+A296958	Number of nX3 0..1 arrays with each 1 adjacent to 2, 3 or 5 king-move neighboring 1s.
+A296959	Number of nX4 0..1 arrays with each 1 adjacent to 2, 3 or 5 king-move neighboring 1s.
+A296968	Number of n X 2 0..1 arrays with each 1 adjacent to 2, 4 or 5 king-move neighboring 1s.
+A296969	Number of nX3 0..1 arrays with each 1 adjacent to 2, 4 or 5 king-move neighboring 1s.
+A296970	Number of nX4 0..1 arrays with each 1 adjacent to 2, 4 or 5 king-move neighboring 1s.
+A296984	Number of n X 2 0..1 arrays with each 1 adjacent to 3, 4 or 5 king-move neighboring 1s.
+A296985	Number of nX3 0..1 arrays with each 1 adjacent to 3, 4 or 5 king-move neighboring 1s.
+A296986	Number of nX4 0..1 arrays with each 1 adjacent to 3, 4 or 5 king-move neighboring 1s.
+A297015	Number of nX3 0..1 arrays with each 1 adjacent to 3, 4 or 6 king-move neighboring 1s.
+A297016	Number of nX4 0..1 arrays with each 1 adjacent to 3, 4 or 6 king-move neighboring 1s.
+A297067	Number of n X 2 0..1 arrays with no 1 adjacent to 1 king-move neighboring 1.
+A297068	Number of nX3 0..1 arrays with no 1 adjacent to 1 king-move neighboring 1.
+A297069	Number of nX4 0..1 arrays with no 1 adjacent to 1 king-move neighboring 1.
+A297079	Number of n X 2 0..1 arrays with no 1 adjacent to 2 king-move neighboring 1s.
+A297080	Number of n X 3 0..1 arrays with no 1 adjacent to 2 king-move neighboring 1's.
+A297081	Number of nX4 0..1 arrays with no 1 adjacent to 2 king-move neighboring 1s.
+A297088	Number of n X 2 0..1 arrays with no 1 adjacent to 3 king-move neighboring 1s.
+A297089	Number of nX3 0..1 arrays with no 1 adjacent to 3 king-move neighboring 1s.
+A297090	Number of nX4 0..1 arrays with no 1 adjacent to 3 king-move neighboring 1s.
+A297096	Number of n X 2 0..1 arrays with no 1 adjacent to 4 king-move neighboring 1s.
+A297097	Number of nX3 0..1 arrays with no 1 adjacent to 4 king-move neighboring 1s.
+A297098	Number of nX4 0..1 arrays with no 1 adjacent to 4 king-move neighboring 1s.
+A297219	Number of n X 3 0..1 arrays with every 1 horizontally or antidiagonally adjacent to 1 neighboring 1s.
+A297220	Number of n X 4 0..1 arrays with every 1 horizontally or antidiagonally adjacent to 1 neighboring 1s.
+A297221	Number of n X 5 0..1 arrays with every 1 horizontally or antidiagonally adjacent to 1 neighboring 1s.
+A297222	Number of nX6 0..1 arrays with every 1 horizontally or antidiagonally adjacent to 1 neighboring 1s.
+A297223	Number of nX7 0..1 arrays with every 1 horizontally or antidiagonally adjacent to 1 neighboring 1s.
+A297225	Number of 3Xn 0..1 arrays with every 1 horizontally or antidiagonally adjacent to 1 neighboring 1s.
+A297226	Number of 4Xn 0..1 arrays with every 1 horizontally or antidiagonally adjacent to 1 neighboring 1s.
+A297227	Number of 5Xn 0..1 arrays with every 1 horizontally or antidiagonally adjacent to 1 neighboring 1s.
+A297296	Number of n X 5 0..1 arrays with every 1 horizontally or antidiagonally adjacent to 2 neighboring 1s.
+A297297	Number of nX6 0..1 arrays with every 1 horizontally or antidiagonally adjacent to 2 neighboring 1s.
+A297298	Number of nX7 0..1 arrays with every 1 horizontally or antidiagonally adjacent to 2 neighboring 1s.
+A297300	Number of 3 X n 0..1 arrays with every 1 horizontally or antidiagonally adjacent to 2 neighboring 1s.
+A297301	Number of 4 X n 0..1 arrays with every 1 horizontally or antidiagonally adjacent to 2 neighboring 1s.
+A297302	Number of 5Xn 0..1 arrays with every 1 horizontally or antidiagonally adjacent to 2 neighboring 1s.
+A297309	Number of n X 3 0..1 arrays with every 1 horizontally or antidiagonally adjacent to 1 or 2 neighboring 1s.
+A297310	Number of n X 4 0..1 arrays with every 1 horizontally or antidiagonally adjacent to 1 or 2 neighboring 1s.
+A297311	Number of nX5 0..1 arrays with every 1 horizontally or antidiagonally adjacent to 1 or 2 neighboring 1s.
+A297312	Number of nX6 0..1 arrays with every 1 horizontally or antidiagonally adjacent to 1 or 2 neighboring 1s.
+A297313	Number of nX7 0..1 arrays with every 1 horizontally or antidiagonally adjacent to 1 or 2 neighboring 1s.
+A297315	Number of 2 X n 0..1 arrays with every 1 horizontally or antidiagonally adjacent to 1 or 2 neighboring 1s.
+A297316	Number of 3Xn 0..1 arrays with every 1 horizontally or antidiagonally adjacent to 1 or 2 neighboring 1s.
+A297317	Number of 4Xn 0..1 arrays with every 1 horizontally or antidiagonally adjacent to 1 or 2 neighboring 1s.
+A297333	Number of n X 3 0..1 arrays with every 1 horizontally or antidiagonally adjacent to 0 or 2 neighboring 1s.
+A297334	Number of n X 4 0..1 arrays with every 1 horizontally or antidiagonally adjacent to 0 or 2 neighboring 1s.
+A297335	Number of n X 5 0..1 arrays with every 1 horizontally or antidiagonally adjacent to 0 or 2 neighboring 1s.
+A297336	Number of nX6 0..1 arrays with every 1 horizontally or antidiagonally adjacent to 0 or 2 neighboring 1s.
+A297337	Number of nX7 0..1 arrays with every 1 horizontally or antidiagonally adjacent to 0 or 2 neighboring 1s.
+A297339	Number of 2 X n 0..1 arrays with every 1 horizontally or antidiagonally adjacent to 0 or 2 neighboring 1s.
+A297340	Number of 3Xn 0..1 arrays with every 1 horizontally or antidiagonally adjacent to 0 or 2 neighboring 1s.
+A297341	Number of 4Xn 0..1 arrays with every 1 horizontally or antidiagonally adjacent to 0 or 2 neighboring 1s.
+A297369	Number of n X 3 0..1 arrays with every 1 horizontally or antidiagonally adjacent to 0, 1 or 2 neighboring 1s.
+A297370	Number of n X 4 0..1 arrays with every 1 horizontally or antidiagonally adjacent to 0, 1 or 2 neighboring 1's.
+A297371	Number of nX5 0..1 arrays with every 1 horizontally or antidiagonally adjacent to 0, 1 or 2 neighboring 1s.
+A297372	Number of nX6 0..1 arrays with every 1 horizontally or antidiagonally adjacent to 0, 1 or 2 neighboring 1s.
+A297373	Number of nX7 0..1 arrays with every 1 horizontally or antidiagonally adjacent to 0, 1 or 2 neighboring 1s.
+A297375	Number of 2 X n 0..1 arrays with every 1 horizontally or antidiagonally adjacent to 0, 1 or 2 neighboring 1s.
+A297376	Number of 3Xn 0..1 arrays with every 1 horizontally or antidiagonally adjacent to 0, 1 or 2 neighboring 1s.
+A297377	Number of 4Xn 0..1 arrays with every 1 horizontally or antidiagonally adjacent to 0, 1 or 2 neighboring 1s.
+A297390	Number of n X 3 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1 neighboring 1.
+A297391	Number of n X 4 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1 neighboring 1.
+A297392	Number of nX5 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1 neighboring 1.
+A297393	Number of nX6 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1 neighboring 1.
+A297394	Number of nX7 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1 neighboring 1.
+A297396	Number of 3 X n 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1 neighboring 1.
+A297397	Number of 4 X n 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1 neighboring 1.
+A297398	Number of 5Xn 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1 neighboring 1.
+A297399	Number of 6Xn 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1 neighboring 1.
+A297426	Number of n X 3 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 2 neighboring 1s.
+A297427	Number of n X 4 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 2 neighboring 1s.
+A297428	Number of nX5 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 2 neighboring 1s.
+A297429	Number of nX6 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 2 neighboring 1s.
+A297432	Number of 2 X n 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 2 neighboring 1s.
+A297433	Number of 3Xn 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 2 neighboring 1s.
+A297434	Number of 4 X n 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 2 neighboring 1s.
+A297435	Number of 5 X n 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 2 neighboring 1s.
+A297436	Number of 6Xn 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 2 neighboring 1s.
+A297452	Number of n X 3 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 0 or 2 neighboring 1s.
+A297453	Number of nX4 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 0 or 2 neighboring 1s.
+A297454	Number of n X 5 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 0 or 2 neighboring 1's.
+A297455	Number of nX6 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 0 or 2 neighboring 1s.
+A297458	Number of 2 X n 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 0 or 2 neighboring 1s.
+A297459	Number of 3 X n 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 0 or 2 neighboring 1s.
+A297460	Number of 4Xn 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 0 or 2 neighboring 1s.
+A297461	Number of 5Xn 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 0 or 2 neighboring 1s.
+A297501	Number of nX3 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1 or 2 neighboring 1s.
+A297502	Number of nX4 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1 or 2 neighboring 1s.
+A297503	Number of n X 5 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1 or 2 neighboring 1's.
+A297507	Number of 2 X n 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1 or 2 neighboring 1s.
+A297508	Number of 3 X n 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1 or 2 neighboring 1s.
+A297509	Number of 4Xn 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1 or 2 neighboring 1s.
+A297514	Number of n X 3 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1 or 3 neighboring 1s.
+A297515	Number of nX4 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1 or 3 neighboring 1s.
+A297516	Number of nX5 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1 or 3 neighboring 1s.
+A297520	Number of 2 X n 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1 or 3 neighboring 1s.
+A297521	Number of 3Xn 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1 or 3 neighboring 1s.
+A297522	Number of 4Xn 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1 or 3 neighboring 1s.
+A297539	Number of nX3 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 2 or 3 neighboring 1s.
+A297540	Number of nX4 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 2 or 3 neighboring 1s.
+A297541	Number of nX5 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 2 or 3 neighboring 1s.
+A297545	Number of 2 X n 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 2 or 3 neighboring 1s.
+A297546	Number of 3Xn 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 2 or 3 neighboring 1s.
+A297547	Number of 4Xn 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 2 or 3 neighboring 1s.
+A297577	Number of n X 3 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1 or 4 neighboring 1s.
+A297578	Number of n X 4 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1 or 4 neighboring 1s.
+A297579	Number of nX5 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1 or 4 neighboring 1s.
+A297580	Number of nX6 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1 or 4 neighboring 1s.
+A297583	Number of 2 X n 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1 or 4 neighboring 1s.
+A297584	Number of 3 X n 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1 or 4 neighboring 1's.
+A297585	Number of 4Xn 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1 or 4 neighboring 1s.
+A297586	Number of 5Xn 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1 or 4 neighboring 1s.
+A297590	Number of n X 3 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1 or 5 neighboring 1s.
+A297591	Number of n X 4 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1 or 5 neighboring 1s.
+A297592	Number of nX5 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1 or 5 neighboring 1s.
+A297593	Number of nX6 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1 or 5 neighboring 1s.
+A297596	Number of 3 X n 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1 or 5 neighboring 1s.
+A297597	Number of 4Xn 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1 or 5 neighboring 1s.
+A297598	Number of 5Xn 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1 or 5 neighboring 1s.
+A297599	Number of 6Xn 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1 or 5 neighboring 1s.
+A297602	Number of nX3 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 0, 1 or 3 neighboring 1s.
+A297603	Number of nX4 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 0, 1 or 3 neighboring 1s.
+A297604	Number of nX5 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 0, 1 or 3 neighboring 1s.
+A297608	Number of 2Xn 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 0, 1 or 3 neighboring 1s.
+A297609	Number of 3Xn 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 0, 1 or 3 neighboring 1s.
+A297610	Number of 4Xn 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 0, 1 or 3 neighboring 1s.
+A297632	Number of nX3 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 0, 2 or 3 neighboring 1s.
+A297633	Number of nX4 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 0, 2 or 3 neighboring 1s.
+A297638	Number of 2Xn 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 0, 2 or 3 neighboring 1s.
+A297639	Number of 3Xn 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 0, 2 or 3 neighboring 1s.
+A297640	Number of 4Xn 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 0, 2 or 3 neighboring 1s.
+A297649	Number of nX3 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1, 2 or 3 neighboring 1s.
+A297650	Number of nX4 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1, 2 or 3 neighboring 1s.
+A297655	Number of 2Xn 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1, 2 or 3 neighboring 1s.
+A297656	Number of 3Xn 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1, 2 or 3 neighboring 1s.
+A297657	Number of 4 X n 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1, 2 or 3 neighboring 1's.
+A297677	Number of n X 3 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 0, 1 or 4 neighboring 1's.
+A297678	Number of nX4 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 0, 1 or 4 neighboring 1s.
+A297679	Number of nX5 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 0, 1 or 4 neighboring 1s.
+A297683	Number of 3Xn 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 0, 1 or 4 neighboring 1s.
+A297684	Number of 4Xn 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 0, 1 or 4 neighboring 1s.
+A297685	Number of 5Xn 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 0, 1 or 4 neighboring 1s.
+A297689	Number of nX3 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 0, 2 or 4 neighboring 1s.
+A297690	Number of nX4 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 0, 2 or 4 neighboring 1s.
+A297691	Number of n X 5 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 0, 2 or 4 neighboring 1's.
+A297695	Number of 2Xn 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 0, 2 or 4 neighboring 1s.
+A297696	Number of 3Xn 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 0, 2 or 4 neighboring 1s.
+A297697	Number of 4Xn 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 0, 2 or 4 neighboring 1s.
+A297715	Number of nX3 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1, 2 or 4 neighboring 1s.
+A297716	Number of nX4 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1, 2 or 4 neighboring 1s.
+A297721	Number of 2Xn 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1, 2 or 4 neighboring 1s.
+A297722	Number of 3Xn 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1, 2 or 4 neighboring 1s.
+A297723	Number of 4Xn 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1, 2 or 4 neighboring 1s.
+A297728	Number of nX3 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 2 or 4 neighboring 1s.
+A297729	Number of n X 4 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 2 or 4 neighboring 1s.
+A297730	Number of nX5 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 2 or 4 neighboring 1s.
+A297734	Number of 2Xn 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 2 or 4 neighboring 1s.
+A297735	Number of 3Xn 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 2 or 4 neighboring 1s.
+A297736	Number of 4Xn 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 2 or 4 neighboring 1s.
+A297744	Number of n X 3 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1, 3 or 4 neighboring 1's.
+A297745	Number of nX4 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1, 3 or 4 neighboring 1s.
+A297750	Number of 2Xn 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1, 3 or 4 neighboring 1s.
+A297751	Number of 3Xn 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1, 3 or 4 neighboring 1s.
+A297752	Number of 4Xn 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 1, 3 or 4 neighboring 1s.
+A297757	Number of nX3 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 2, 3 or 4 neighboring 1s.
+A297758	Number of nX4 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 2, 3 or 4 neighboring 1s.
+A297763	Number of 2Xn 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 2, 3 or 4 neighboring 1s.
+A297764	Number of 3 X n 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 2, 3 or 4 neighboring 1's.
+A297765	Number of 4Xn 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 2, 3 or 4 neighboring 1s.
+A297797	Number of nX3 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 2, 3 or 5 neighboring 1s.
+A297798	Number of nX4 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 2, 3 or 5 neighboring 1s.
+A297803	Number of 3Xn 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 2, 3 or 5 neighboring 1s.
+A297804	Number of 4Xn 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 2, 3 or 5 neighboring 1s.
