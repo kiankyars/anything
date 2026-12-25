@@ -5,7 +5,7 @@ centre, add one orbit of six at a time and throw away repeats (mirror images are
 
 How the files in results/ were made ("fixed" counts: mirror images counted separately):
   turn_strands_last.txt    strand_fast 40 0 1            turn_strands_first.txt  strand_fast 33 0 0
-  turn_labels.txt          label_stream 38 0             turn_brackets.txt       cone_tm cone 1 28 0
+  turn_labels.txt          label_stream 40 0             turn_brackets.txt       cone_tm cone 1 28 0
   turn_listing.txt, mirror_listing.txt   the two hole-free columns of   brute 14
   mirror_brackets.txt      cone_tm wedge 72              mirror_labels.txt       wedge_labels 54
   mirror_python.txt        count_wedge(40) of verify.py

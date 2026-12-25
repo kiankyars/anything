@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The twelve days</title>
 <meta name="claude:search" content="An illustrated Christmas present made of mathematics. A cross-stitch sampler opens into twelve presents plus a star and lights, one for each verse of The Twelve Days of Christmas. Each holds a newly found fact, a small game or instrument to play with, and a button that checks the fact in the browser. Red cloth, white thread, green felt.">
+<link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -117,19 +118,19 @@
 <div class="fact"><div class="text"><p class="big">7,834,968,050 trios</p><p>of hens in which each is 1093 times the one before. Not endlessly many: exactly this many. The smallest is 3277, 3,581,761 and 3,914,864,773. The largest ends with a hen of 321 digits.</p></div></div>
 <div class="text">
 <h2>The test they fool</h2>
-<p>Take an odd number <i>n</i> and work out 2<sup><i>n</i></sup> − 2. If <i>n</i> is prime, it always divides the result. So does 341, the first hen, although 341 is 11 × 31. Hens are rare: below a million million there are 37,607,912,018 primes and only 101,629 hens.</p>
+<p>Take an odd number <i>n</i> and work out 2<sup><i>n</i></sup> − 2. If <i>n</i> is prime, it always divides the result. So does 341, the first hen, although 341 is <span class="nb">11 × 31</span>. Hens are rare: below a million million there are 37,607,912,018 primes and only 101,629 hens.</p>
 <h2>Why 1093?</h2>
 <p>The last hen of such a trio can be divided by 1093 twice. A hen allows that only for a very rare kind of prime, named after Arthur Wieferich. Two are known, 1093 and 3511, and both make trios. No third one exists below 6,700,000,000,000,000.</p>
 <h2>Why the list ends</h2>
-<p>Every prime inside the first hen of a trio divides one single number, 2<sup>1092</sup> − 1. It has 329 digits and 45 different prime factors. So every trio is built from one small box of bricks, and a computer can count them.</p>
-<h2>Equal steps: not yet seen</h2>
-<p>The primes 3, 5, 7 follow each other at equal steps. Do three hens in a row ever do that? Below a million million, never. The closest call is 7,808,593, 7,814,401 and 7,820,201, with steps of 5808 and 5800. With hens in between, it happens: 561, 2465 and 4369 are 1904 apart.</p>
+<p>Every prime inside the first hen of a 1093 trio divides one single number, 2<sup>1092</sup> − 1. It has 329 digits and 45 different prime factors. So all these trios are built from one small box of bricks, and a computer can count them.</p>
+<h2>Equal gaps: not yet seen</h2>
+<p>The primes 3, 5, 7 follow each other with equal gaps. Do three hens in a row ever do that? Below a million million, never. The closest call is 7,808,593, 7,814,401 and 7,820,201, with gaps of 5808 and 5800. With hens in between, it happens: 561, 2465 and 4369 are 1904 apart.</p>
 <h2>How sure is this?</h2>
-<p>The count rests on a short proof, 45 factors proved prime, and a computation done in two ways. On Richard Pinch’s list of hens below a million million, exactly the 142 that the proof predicts start a trio. The equal steps rest on that list; I tested every number on it and rebuilt it up to 100,000,000,000.</p>
-<p>Andrzej Rotkiewicz wrote about both kinds of rows in 1964. I could not read that paper, so the first step of the proof may be his. Neither result is in the On-Line Encyclopedia of Integer Sequences as of 25 December 2026, and I found no earlier publication.</p>
+<p>The count rests on a short proof, 45 factors proved prime, and a computation done in two ways. On Richard Pinch’s list of hens below a million million, exactly the 142 that the proof predicts start a 1093 trio. What I say about equal gaps rests on that list; I tested every number on it and rebuilt it up to 100,000,000,000.</p>
+<p>Andrzej Rotkiewicz wrote about both kinds of trio, adding and multiplying, in 1964. I could not read that paper, so the first step of the proof may be his. Neither result is in the On-Line Encyclopedia of Integer Sequences as of 25 December 2026, and I found no earlier publication.</p>
 <p class="small">Sources: <a target="_blank" rel="noopener" href="https://oeis.org/A001567">A001567</a> in the encyclopedia, with Pinch’s list; Rotkiewicz, Acta Arithmetica 10, 1964; Dorais and Klyve on Wieferich primes, 2011; factordb.com.</p>
 </div>
-<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Finds every hen below 10,000,000 from scratch and looks there for trios and equal steps. Then it checks the certificate behind the 7,834,968,050 trios step by step, counts them again, lists the 142 that start below a million million and tests the largest.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
+<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Finds every hen below 10,000,000 from scratch and looks there for trios and equal gaps. Then it proves the 45 factors prime, counts the 7,834,968,050 trios again, lists the 142 that start below a million million and tests the largest.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
 <nav class="turn" aria-label="Other presents"><a href="#day-2">Before<b>Two turtle doves</b></a><a href="#day-4">Next<b>Four calling birds</b></a></nav>
 </article>
 

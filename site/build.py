@@ -29,6 +29,10 @@ def page(i, d):
 t = (S / 'template.html').read_text('utf8')
 t = t.replace('<!--VERSES-->', '\n'.join(map(verse, days))).replace('<!--TREE-->', '\n'.join(map(verse, trim))).replace('<!--DAYS-->', '\n\n'.join(page(i, d) for i, d in enumerate(allp)))
 t = t.replace('<a href="http', '<a target="_blank" rel="noopener" href="http')
+# the three typefaces travel inside a stylesheet, so that they load wherever the page is shown
+FONTS = [('Jacquard 24', 'jacquard24', ''), ('Schibsted Grotesk', 'schibsted', 'font-weight:400 900;'), ('Schibsted Grotesk', 'schibsted-italic', 'font-weight:400 900;font-style:italic;')]
+fonts = '\n'.join('@font-face{font-family:"%s";%sfont-display:swap;src:url(data:font/woff2;base64,%s) format("woff2")}' % (name, more, base64.b64encode((S / 'fonts' / (f + '.woff2')).read_bytes()).decode()) for name, f, more in FONTS) + '\n'
+if not (S / 'css/fonts.css').exists() or (S / 'css/fonts.css').read_text('utf8') != fonts: write(S / 'css/fonts.css', fonts)
 write(S / 'index.html', t)
 (S / 'data').mkdir(exist_ok=True)
 only = sys.argv[sys.argv.index('--only') + 1] if '--only' in sys.argv else None
@@ -36,8 +40,8 @@ for d in allp:
     f = R / 'days' / d['folder'] / 'data.json'
     if f.exists() and '--text' not in sys.argv and only in (None, d['key']): write(S / 'data' / (d['key'] + '.js'), f'Data[{json.dumps(d["key"])}] = {json.dumps(json.loads(f.read_text("utf8")), separators=(",", ":"), ensure_ascii=False)};\n')
 if '--pack' in sys.argv:
-    css = re.sub(r'url\(\.\./(fonts/[^)]+)\)', lambda m: 'url(data:font/woff2;base64,' + base64.b64encode((S / m[1]).read_bytes()).decode() + ')', (S / 'css/style.css').read_text('utf8'))
-    one = t.replace('<link rel="stylesheet" href="css/style.css">', '<style>' + css + '</style>')
+    one = t
+    for f in ('css/fonts.css', 'css/style.css'): one = one.replace(f'<link rel="stylesheet" href="{f}">', '<style>' + (S / f).read_text('utf8') + '</style>')
     lazy = {p: (S / p).read_text('utf8') for d in allp for p in (f'data/{d["key"]}.js', f'js/toys/{d["key"]}.js') if (S / p).exists()}
     pack = '<script>window.PACK=' + json.dumps(lazy, ensure_ascii=False).replace('</', '<\\/') + '</script>\n'
     one = re.sub(r'<script src="([^"]+)"></script>', lambda m: '<script>' + (S / m[1]).read_text('utf8').replace('</script', '<\\/script') + '</script>', one)

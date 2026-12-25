@@ -65,12 +65,13 @@ All published values come out: the sizes, the eight counts, and the proven 1 for
 | `swan_gen.cpp`, `shape_check.cpp` | writes out every island, then flood-fills it: one piece, right numbers, no repeats | 1-51, 53-55 lakes (3,661,900 pictures: turned and mirrored copies in the same box are all drawn) |
 | `verify.py` | separate Python code, builds the islands from nothing | 1-21, 26, 32, 39, 47 lakes (all of 1-26 with `verify.py 26`) |
 | `second_opinion.py` | written by a second checker before reading any of the code above; follows land and water at once, straight from the rules | all 1-64 lakes: sizes, every box, every mirror and turn count |
+| `second_opinion.py hex` | the same idea for hexagon tiles, added later; lists the islands | hexagon tiles, 1-9 lakes: sizes and islands |
 
 ## Reproduce
 `python3 verify.py` (plain Python, about 10 seconds of computing). It also checks for 1-59 lakes that nothing smaller exists.
 Everything else: `bash src/reproduce.sh /some/empty/folder 24` (needs g++ and the python-sat package; 24 means boxes up to
 width + length = 24, which gives 39 lakes; 30 gives all 64). The second opinion: `python3 src/second_opinion.py` (needs g++; 1-43 lakes in
-about 10 seconds of computing; with the number 15 behind it, all 64 in a few minutes).
+about 10 seconds of computing; with the number 15 behind it, all 64 in a few minutes; with `hex`, the hexagon table in seconds).
 
 ## Honest caveats
 - The counts are exact computer counts, not hand proofs. The main programs and both proofs were written by one author in one day. A second
@@ -79,7 +80,6 @@ about 10 seconds of computing; with the number 15 behind it, all 64 in a few min
 - The doubling step is Malen and Roldán's own "expansion", and that smallest islands with 11, 47, 191, ... lakes exist, with 35, 119, 431, ...
   squares, follows from their Theorems 3 and 4. New here is that there is only one of each, with a full proof.
 - Hexagon tiles: that seven lakes need 24 tiles was already noted, without proof, by Luca Petrone in OEIS A121149 (2017). I have not
-  seen "exactly one" written down, but it is close to known facts about honeycombs. For other numbers of lakes, one program gives
-  1, 1, 1, 1, 1, 3, 1, 1, 4 different smallest islands for 1 to 9 lakes.
-  Brute force over all sets of up to 13 tiles agrees for 1 to 3 lakes. These counts match the start of OEIS A284373
-  (honeycomb patches with the fewest corners), so I do not call them new.
+  seen "exactly one" written down, but it is close to known facts about honeycombs. For 1 to 9 lakes two separate programs give
+  1, 1, 1, 1, 1, 3, 1, 1, 4 different smallest islands, and brute force over all sets of up to 13 tiles agrees for 1 to 3 lakes.
+  These counts match the start of OEIS A284373 (honeycomb patches with the fewest corners), so I do not call them new.

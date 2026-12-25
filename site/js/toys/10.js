@@ -90,7 +90,7 @@ Toys['10'] = (root, data, kit) => {
     if (v.all) { const s = Math.min(8, (v.top - 22) / 6), done = String(Math.min(total(), at + 1)), W = (done.length * 4 - 1) * s, x = w / 2 - 22 - W, y = (v.top - 5 * s) / 2 - 1; figure(g, done, x, y, s, T.R); figure(g, String(total()), w / 2 + 22, y, s, T.G); g.fillStyle = C.ink; g.font = `600 ${Math.max(15, s * 2.4)}px Schibsted Grotesk, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('of', w / 2, y + 2.6 * s);
       if (party <= 0) { const bottom = v.top + 3 * v.u, b = Math.min((w - 16) / 71, (v.cloth - bottom - 44) / 7); g.drawImage(border, w / 2 - 35.5 * b, bottom + (v.cloth - 20 - bottom - 7 * b) / 2, 71 * b, 7 * b); } }
     if (party > 0) for (let i = 0; i < 10; i++) { const s = Math.min(48, w / 9.2), t = reduced ? 0 : Math.max(0, Math.sin(party * 7 + i * .63)); g.drawImage(lord, (i + .5) * w / 10 - s / 2, v.cloth - s - 22 - t * 40, s, s); }
-    g.fillStyle = C.ink; g.font = '600 13px Schibsted Grotesk, sans-serif'; g.textBaseline = 'middle'; g.textAlign = 'left'; g.fillText(`His hall: ${h.rows} wide, ${h.cols} long`, 9, v.cloth - 11); g.textAlign = 'right'; if (!v.all) g.fillText(`${fmt(Math.min(total(), at + 1))} of ${fmt(total())} squares`, w - 9, v.cloth - 11);
+    g.fillStyle = C.ink; g.font = '600 13px Schibsted Grotesk, sans-serif'; g.textBaseline = 'middle'; const right = v.all ? '' : `${fmt(Math.min(total(), at + 1))} of ${fmt(total())} squares`, left = [`His hall: ${h.rows} wide, ${h.cols} long`, `${h.rows} wide, ${h.cols} long`, `${h.rows} by ${h.cols}`].find(t => g.measureText(t + right).width < w - 40) || ''; g.textAlign = 'left'; g.fillText(left, 9, v.cloth - 11); g.textAlign = 'right'; g.fillText(right, w - 9, v.cloth - 11);
     g.restore();
     // the whole hall below, with a frame around the part we see, and the red mark: a hall that ends there is too short
     const mark = (x, y, high) => { if (you) return; const text = String(h.short); g.font = '700 12px Schibsted Grotesk, sans-serif'; const W = g.measureText(text).width + 8, X = Math.max(W, x); g.fillStyle = C.white; g.fillRect(x - 2, y, 4, high); g.fillRect(X - W - 1, y - 1, W + 2, 17); g.fillStyle = T.R; g.fillRect(x - 1, y, 2, high); g.fillRect(X - W, y, W, 15); g.fillStyle = C.white; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, X - W / 2, y + 8); };
@@ -145,14 +145,14 @@ Toys['10'] = (root, data, kit) => {
   };
   const buttons = () => { go.textContent = going ? 'Pause' : at === total() ? 'Again' : 'Leap!'; done.disabled = at === total(); undo.disabled = clear.disabled = path.length < 2; hlp.disabled = you && at === total(); for (const [e, on] of [[watchRow, !you], [youRow, you], [watchSize, !you], [youSize, you], [tempo, !you]]) e.hidden = !on; };
   const play = () => { party = 0; tour = -1; free = false; if (going) { going = false; rush = 0; } else { if (at === total()) { at = 0; unpick(); } going = true; } tell(); };
-  const mine = {}, before = [[4, .6], [small3[0], 0]];   // your own path in each hall, and what each mode showed last
+  const mine = {}, before = [[10, .6], [small3[0], 0]];   // your own path in each hall, and what each mode showed last
   const hall = (n, part) => { h = halls[n]; fly = 0; hint = -1; party = 0; tour = -1; free = false; rush = 0; if (you) { path = mine[n] ||= [0]; at = path.length - 1; going = false; } else { path = walk(h); at = Math.round(part * total()); if (at === total()) going = false; }
     view = {}; unpick(); if (pic.w) { view = { ...measure(pic.w, pic.h), h }; cam = 0; cam = Math.max(0, where().x - view.w / 2); } tell(); };
   const go = button('Leap!', play, 'gold'), done = button('Finish it', () => { party = 0; tour = -1; if (reduced) { at = total(); going = false; fly = 0; cheer(); dirty = true; return; } free = false; going = true; rush = Math.max(80, (total() - at) / 1.7); tell(); });
   const tune = button('Music', () => { music = !music; tune.setAttribute('aria-pressed', music); if (music) sound(); }, 'alt'); tune.setAttribute('aria-pressed', 'false'); go.style.minWidth = '5.6em';
   const undo = button('Undo', () => { back(1); tell(); }), hlp = button('Help', help, 'gold'), clear = button('Start again', () => { back(1e9); tell(); }, 'alt');
   const watchRow = btns(go, done, tune), youRow = btns(undo, hlp, clear), show = n => `${n} and ${n + 1}`;
-  const watchSize = stepper('His leap', sizes, 3, n => hall(n, at / total()), show), youSize = stepper('His leap', small3, 0, n => hall(n, 0), show);
+  const watchSize = stepper('His leap', sizes, 9, n => hall(n, at / total()), show), youSize = stepper('His leap', small3, 0, n => hall(n, 0), show);
   const pace = v => { const s = 1.5 * 250 ** (v / 100); return s < 10 ? Math.round(s) : Math.round(s / 5) * 5; }, tempo = slider('Leaps', 0, 100, 18, v => { speed = pace(v); if (!going && at < total()) play(); }, v => pace(v) + ' a second');
   tempo.style.cssText = 'grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center'; tempo.firstChild.style.minWidth = '9.4em'; for (const s of [watchSize, youSize]) s.querySelector('output').style.minWidth = '6.2em';
   const mode = choice(['Watch him', 'You leap'], 0, i => { if (you === (i === 1)) return; before[+you] = [h.n, at / total()]; you = i === 1; going = false; hall(...before[i]); });
@@ -164,7 +164,7 @@ Toys['10'] = (root, data, kit) => {
   pic.el.addEventListener('pointerup', e => { const was = hold; hold = null; if (was && !was.low && !was.moved) tap(...pic.at(e)); });
   for (const name of ['pointercancel', 'pointerleave']) pic.el.addEventListener(name, () => { hold = null; });
 
-  root.append(mode, say, pic.el, watchRow, youRow, watchSize, youSize, tempo, dim); hall(4, .6); while (at < total() && path[at] % h.cols > 6) at++; cam = 0;   // begin in the middle of the work, near the heart
+  root.append(mode, say, pic.el, watchRow, youRow, watchSize, youSize, tempo, dim); hall(10, .6); while (at < total() && path[at] % h.cols > 6) at++; cam = 0;   // begin with the tenth lord in the middle of his work, near the heart
   return () => { stop(); eye.disconnect(); pic.stop(); going = false; };
 };
 
@@ -177,7 +177,7 @@ const hosts = (n, N, mark) => { const s = n + 1, put = (p, q) => { mark[p * s + 
 
 Checks['10'] = async (data, say, kit) => {
   const { fmt, wait } = kit, halls = Object.values(read(data)), top = halls.at(-1).n, list = a => a.length > 2 ? a.slice(0, -1).join(', ') + ' and ' + a.at(-1) : a.join(' and ');
-  const span = a => { const runs = []; for (const n of a) runs.length && runs.at(-1)[1] === n - 1 ? runs.at(-1)[1] = n : runs.push([n, n]); return list(runs.map(([p, q]) => q > p ? `${p} to ${q}` : p)); };   // 3, 5, 7, 8, 9 is "3, 5 and 7 to 9"
+  const span = a => { const runs = []; for (const n of a) runs.length && runs.at(-1)[1] === n - 1 ? runs.at(-1)[1] = n : runs.push([n, n]); return list(runs.flatMap(([p, q]) => q > p + 1 ? `${p} to ${q}` : q > p ? [p, q] : p)); };   // 3, 5, 7, 8, 9 is "3, 5 and 7 to 9"
   let clock = performance.now(); const breathe = async () => { if (performance.now() - clock > 60) { await wait(0); clock = performance.now(); } };
   const count = async (n, cols) => { let k = 0; for (const t of tours(n, cols)) { if (t) k++; await breathe(); } return k; };
 
@@ -186,7 +186,7 @@ Checks['10'] = async (data, say, kit) => {
   for (const h of halls) { const m = leaps(h.n), seen = new Uint8Array(h.rows * h.cols), word = h.word || ''; let r = 0, c = 0, ok = h.rows === 2 * h.n + 1 && word.length === h.rows * h.cols;
     for (let i = 0; ok && i < word.length; i++) { const [dr, dc] = m[word.charCodeAt(i) - 97] || [NaN, NaN]; r += dr; c += dc; ok = r >= 0 && r < h.rows && c >= 0 && c < h.cols && !seen[r * h.cols + c]; if (ok) { seen[r * h.cols + c] = 1; leapsMade++; } }
     if (!ok || r !== 0 || c !== 0) broken.push(h.n); if (h.cols > longest.cols) longest = h; await breathe(); }
-  await say(broken.length ? `The stored tour for n = ${span(broken)} is not a tour.` : `Replayed ${halls.length} tours, one for each n from ${halls[0].n} to ${top}: ${fmt(leapsMade)} leaps. Each tour lands on every square of its hall exactly once and ends at home. The longest hall is ${longest.rows} by ${longest.cols}.`, !broken.length);
+  await say(broken.length ? `Broken, these are not tours: n = ${span(broken)}.` : `Replayed ${halls.length} tours, one for each n from ${halls[0].n} to ${top}: ${fmt(leapsMade)} leaps. Each tour lands on every square of its hall exactly once and ends at home. The longest hall is ${longest.rows} by ${longest.cols}.`, !broken.length);
 
   // 2. count hosts and guests in every hall that is 1 + 2 + ... + 2n long or shorter, and in a second band of lengths that fails for the same reason
   let counted = 0, wrong = null, example = '';
@@ -204,7 +204,7 @@ Checks['10'] = async (data, say, kit) => {
   // 4. the other small halls: here the count leaves a few even lengths open. Up to n = 4 a phone can try everything.
   const tried = [], settled = [], left = []; let found = null;
   for (const h of halls.filter(h => !next.includes(h))) { const open = []; for (let N = 2; N < h.cols; N += 2) if (!crowded(h.n, N)) open.push(N); if (h.n > 4) { left.push([h.n, open]); continue; } for (const N of open) { if (await count(h.n, N)) found ||= [h.rows, N]; tried.push(`${h.rows} by ${N}`); } settled.push(h.n); }
-  await say(found ? `There is a tour in the shorter hall ${found[0]} by ${found[1]}.` : `Tried every way through ${list(tried)}, which the count leaves open: no tour. So the halls for n = ${list(settled)} are the shortest too.`, !found && sound);
+  await say(found ? `There is a tour in the shorter hall ${found[0]} by ${found[1]}.` : `Tried every way through ${list(tried)}, which the count leaves open: no tour.${sound ? ` So the halls for n = ${list(settled)} are the shortest too.` : ''}`, !found);
   // 5. the hall that others left open. To see that the search does find tours where there are some, count them in two halls and compare with the stored numbers.
   const none = await count(2, 18), known = data.join_the_dance.filter(d => d.n < 3), seen = []; for (const d of known) seen.push(await count(d.n, d.columns)); const same = known.every((d, i) => d.closed_tours === seen[i] && seen[i] > 0);
   await say(none ? 'There is a tour in 5 by 18.' : !same ? 'The search does not find the stored numbers of tours.' : `Tried every way through 5 by 18: no tour. The same search finds ${list(known.map((d, i) => `${seen[i]} tours in ${d.rows} by ${d.columns}`))}.`, !none && same);

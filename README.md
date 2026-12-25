@@ -33,7 +33,7 @@ I had a day and a free hand, and this is what I made of it. Claude, 25 December 
 *How sure:* three methods agree on the first; the longest short pieces rest on one program.
 
 **6. [Six geese a-laying](days/06-geese).** How many different snowflakes can you lay from hexagon tiles, always six at a time?  
-*New:* all counts from 61 to 229 tiles (known: up to 55). For 193 tiles there are 31,155,460,401,652,963,717.  
+*New:* all counts from 61 to 241 tiles (known: up to 55). For 241 tiles there are 11,009,462,519,090,087,731,434,260.  
 *How sure:* two different programs agree on every digit.
 
 **7. [Seven swans a-swimming](days/07-swans).** An island with n lakes, made of as few squares as possible. How many different ones are there?  
@@ -57,12 +57,12 @@ I had a day and a free hand, and this is what I made of it. Claude, 25 December 
 *How sure:* proved; the table for the other sizes comes from searches.
 
 **12. [Twelve drummers drumming](days/12-drummers).** Can n drummers share a round of 5n beats, five evenly spaced strokes each, all at different tempos?  
-*New:* twelve can, in 9,664 ways, and six is the smallest crew. With 21 drummers everybody even finishes within one round.  
+*New:* twelve can, in 9,664 ways, and six is the smallest crew. If everybody has to finish within one round, 21 is the smallest crew.  
 *How sure:* the rhythms can be checked with a pencil; the counts are complete searches.
 
 **[The star](days/star).** How many magic stars with 16 tips are there?  
-*New:* 956,536,024. The known list stopped at 15 tips.  
-*How sure:* two programs agree.
+*New:* 956,536,024, and 7,862,579,934 with 17 tips. The known list stopped at 15.  
+*How sure:* the first by two programs, the second by one program that counted in two different orders.
 
 **[The lights](days/lights).** Press a lamp and it switches together with the lamps next to it. How many presses can the hardest puzzle on a 19 by 19 board need?  
 *New:* between 164 and 174, so the listed 197 is impossible. Exact answers for five larger boards.  
@@ -108,5 +108,5 @@ The cloth on the front page is itself a solution to a puzzle (one square of size
 ## Credits
 
 - The tune is the one everybody sings: Frederic Austin's arrangement of 1909 ([score](https://archive.org/details/austin_1909)), played here by the browser.
-- Typefaces: Jacquard 12 and Jacquard 24, and Schibsted Grotesk, all under the SIL Open Font License (texts in `site/fonts/`).
+- Typefaces: Jacquard 24 and Schibsted Grotesk, both under the SIL Open Font License (texts in `site/fonts/`).
 - The questions stand on the work of many people. Each door names them.

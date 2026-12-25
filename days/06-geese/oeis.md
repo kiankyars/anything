@@ -8,13 +8,13 @@
 %S A253927 1,1,2,4,11,37,136,540,2229,9505,41407,183463,824098,3743656,17170048,79398662,369786467,1733035607,8167138147,38679071045,183994625711,878757390760,4212167332608,20256983299991,97713424437691,472646872709981,2292069927178465,11141499035406174
 %C A253927 Such a polyhex consists of a central hexagon and n orbits of 6 hexagons, so it is determined by one 60-degree sector. Gluing the two edges of the sector together gives a cone; the polyhexes correspond to the sets of n cells of this cone that are connected together with the tip and have a connected complement.
 %F A253927 a(n) = (F(n) + P(n))/2, where F(n) counts these polyhexes with mirror images regarded as different (1, 1, 2, 6, 19, 69, 264, 1067, 4438, 18975, ...) and P(n) counts those that have all 12 symmetries of the hexagon (1, 1, 2, 2, 3, 5, 8, 13, 20, 35, ...).
-%H A253927 _Your Name_, <a href="/A253927/b253927.txt">Table of n, a(n) for n = 0..38</a>
+%H A253927 _Your Name_, <a href="/A253927/b253927.txt">Table of n, a(n) for n = 0..40</a>
 %E A253927 a(10)-a(27) from _Your Name_, Dec 25 2026
 ```
 
 The keyword "more" could then be dropped. Terms were computed by at least two different programs each.
 
-b-file (n = 0..38):
+b-file (n = 0..40):
 
 ```
 0 1
@@ -56,6 +56,8 @@ b-file (n = 0..38):
 36 18338085249191975915339
 37 90620134277152885091624
 38 448333109525439035395787
+39 2220526929750558359586361
+40 11009462519090087731434260
 ```
 
 ## Possible new sequence 1 (not in the OEIS): the mirror-symmetric ones

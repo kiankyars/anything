@@ -227,6 +227,13 @@ def brute(n):
     return best[0], best[1], count_open, rings[best[1]]*n*n//(2*best[1]), total_rings
 
 def rule(n): return {(i, j) for i in range(n) for j in range(n) if (j-2*i) % n % 3}
+def images(n, S):
+    """All different boards that shifts, turns and mirror images make out of S."""
+    out = set()
+    for f in range(8):
+        M = [((-i if f & 1 else i), (-j if f & 2 else j)) for i, j in S]; M = [(j, i) if f & 4 else (i, j) for i, j in M]
+        out |= {frozenset(((i+a) % n, (j+b) % n) for i, j in M) for a in range(n) for b in range(n)}
+    return out
 def dance(n, choices, x="R", y="D"):
     """n = 3m: a staircase x y x y ... x of 2n-3 moves, then for each choice cross to the next staircase:
     S = straight on (x x x, same directions), T = turn (x, then twice against y, and climb the staircase backwards)."""
@@ -313,7 +320,8 @@ if __name__ == "__main__":
         F = {frozenset(p) for ch in itertools.product("ST", repeat=n//3-1) for y in "DU" for p in [dance(n, ch, "R", y)]
              if is_snake(n, p, False) and len(p) == n*(2*n-1)//3-1}
         dances[n] = 2*n*n*len(F); ok = len(F) == 2**(n//3) and dances[n] == table[n]["openCount"]
-        report(ok, "n=%d: all %d staircase dances are snakes of %d cells; moved around the board they give %d snakes = all longest ones" % (n, len(F), table[n]["open"], dances[n]))
+        report(ok, "n=%d: all %d staircase dances are snakes of %d cells; moved around the board they give %d snakes = all longest ones%s"
+               % (n, len(F), table[n]["open"], dances[n], " (recounted below)" if n < 15 else " (count stored in data.json, from src/)"))
     ok = all(is_snake(n, dance(n, ch), False) and len(dance(n, ch)) == n*(2*n-1)//3-1 for n in range(21, 64, 3) for ch in ("S"*(n//3-1), "T"*(n//3-1), ("ST"*n)[:n//3-1]))
     report(ok, "staircase dances (all straight / all turns / alternating) also work for n = 21, 24, ..., 63")
     # 6
@@ -333,7 +341,7 @@ if __name__ == "__main__":
     report(ok, "n = 16, 22, ..., 58: a ring of 2n(n-1)/3 - 4 cells exists")
     best = lambda n: (2*n*(n-1) if n % 3 == 1 else n*(2*n-1))//3-1
     ok = all(r["open"] == best(n)+(n in (3, 4, 7)) for n, r in table.items() if r["open"] and r["openStatus"] != "at least")
-    report(ok, "so the open recipe exists for every n >= 5; it is the exact maximum for every n in the table except 7 (and the tiny boards 3, 4)")
+    report(ok, "so the open recipe exists for every n >= 5; it equals the maximum in data.json for every n from 5 to 18 except 7")
     # 7
     todo = [(n, r, True) for n in (3, 4, 5, 6, 7, 8, 9, 11, 12) for r in (False, True)]+[(10, True, True), (10, False, False), (13, True, True), (14, True, True), (14, False, True)]
     if "--full" in sys.argv: todo += [(10, False, True), (15, True, True), (15, False, True), (13, False, False)]
@@ -343,6 +351,6 @@ if __name__ == "__main__":
         # (a straight ring of n cells is the only ring the search skips, and it is never the longest)
         if count: report(w == W and num == table[n][kind+"Count"], "n=%d: longest %s has %d cells, and there are %d of them (exhaustive)" % (n, what, k, num))
         else: report(w is None, "n=%d: no %s has more than %d cells (exhaustive)" % (n, what, k))
-    ok = all(table[n]["closedCount"] == 4*n for n in (5, 8, 11, 14, 17))
-    report(ok, "n = 5, 8, 11, 14, 17: exactly 4n longest rings, i.e. one ring and its shifts, turns and mirror images")
+    ok = all(table[n]["closedCount"] == 4*n == len(images(n, rule(n))) for n in (5, 8, 11, 14, 17))
+    report(ok, "n = 5, 8, 11, 14, 17: the shifts, turns and mirror images of the rule ring are 4n different rings = all longest ones (n = 17: stored count, from src/)")
     print("ALL CHECKS PASSED" if not bad else "%d CHECK(S) FAILED" % bad); sys.exit(bad > 0)

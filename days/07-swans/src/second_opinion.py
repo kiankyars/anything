@@ -1,12 +1,46 @@
 #!/usr/bin/env python3
 """second_opinion.py [WIDTH] : recount the table in ../data.json with programs written separately by a second checker (needs g++).
+second_opinion.py hex     : the same for the hexagon table, 1-9 lakes (a few seconds): lists all islands of every size up to the smallest that works.
 WIDTH = widest box side that is swept: 7 -> 1-13 lakes, 11 -> 1-35, 12 -> 1-43 (default, about 10 seconds of computing), 13 -> 1-51, 14 -> 1-59,
 15 -> all of 1-64 (a few minutes).
 For every number of lakes h it starts from the smallest size the area rule allows, not from the published size, so it also shows that nothing smaller exists.
 Compared: sizes, every box count, every mirror / half-turn / quarter-turn count, and the number of different islands (Burnside's lemma)."""
 import collections, json, math, os, subprocess, sys, tempfile
-HERE = os.path.dirname(os.path.abspath(__file__)); WIDTH = int(sys.argv[1]) if len(sys.argv) > 1 else 12
-TABLE = {r['lakes']: r for r in json.load(open(HERE + '/../data.json'))['table']}
+HERE = os.path.dirname(os.path.abspath(__file__)); DATA = json.load(open(HERE + '/../data.json'))
+
+def hexagons():
+    tiles = lambda p: {(q, r) for r, line in enumerate(p.split('/')) for q, ch in enumerate(line) if ch == '#'}
+    around = lambda q, r: ((q+1, r), (q-1, r), (q, r+1), (q, r-1), (q+1, r-1), (q-1, r+1))
+    def turns(land):                                                     # all turned and mirrored copies, moved to the corner
+        out = set()
+        for t in (land, {(r, q) for q, r in land}):
+            for _ in range(6):
+                t = {(-r, q + r) for q, r in t}; a = min(q for q, _ in t); b = min(r for _, r in t); out.add(tuple(sorted((q-a, r-b) for q, r in t)))
+        return out
+    def lakes(land):                                                     # flood fill of the water, minus the sea
+        water = {(q, r) for q in range(-1, 32) for r in range(-1, 32)} - land; k = -1
+        while water:
+            todo = [water.pop()]; k += 1
+            while todo:
+                for x in around(*todo.pop()):
+                    if x in water: water.remove(x); todo.append(x)
+        return k
+    bad = 0
+    with tempfile.TemporaryDirectory() as tmp:
+        subprocess.run(['g++', '-O2', '-std=c++17', '-w', '-o', tmp + '/hex', HERE + '/second_opinion_hex.cpp'], check=True)
+        for row in DATA['hexagons']['table']:
+            h, n = row['lakes'], row['hexagons']
+            for size in range(1, n + 1):
+                pics = subprocess.run([tmp + '/hex', str(size), str(h)], capture_output=True, text=True, check=True).stdout.split()
+                if any(lakes(tiles(p)) != h or len(tiles(p)) != size for p in pics): bad += 1
+                if size < n and pics: bad += 1
+            mine = {min(turns(tiles(p))) for p in pics}; ok = mine == {min(turns(tiles(p))) for p in DATA['hexagons']['islands'][str(h)]}
+            ok = ok and (len(mine), sum(len(turns(set(m))) for m in mine)) == (row['islands'], row['fixed']); bad += not ok
+            print(f'hexagons, {h} lakes: nothing below {n} tiles, then {len(mine)} different islands,', 'agrees' if ok else 'DIFFERS')
+    print('PROBLEM' if bad else 'ALL AGREE'); sys.exit(bad > 0)
+
+if sys.argv[1:] == ['hex']: hexagons()
+WIDTH = int(sys.argv[1]) if len(sys.argv) > 1 else 12; TABLE = {r['lakes']: r for r in DATA['table']}
 root = lambda x: math.isqrt(x - 1) + 1                                   # square root, rounded up
 def least(h):                                                            # n+1-2h >= half the perimeter of the box, and the box holds n+h squares
     n = 1
