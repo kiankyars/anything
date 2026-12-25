@@ -1,15 +1,23 @@
 # Conjectures settled one by one
 
-80 conjectures printed in the OEIS: 61 proved, 19 disproved. Each has a proof checked by the Lean kernel (`Settled/`) or, for a counterexample too heavy for Lean, a short program (`refuted/`). Most of them are easy once looked at; the level is given for each one. "Nothing found" means that a short search found no earlier proof, not that none exists. No mathematician has reviewed this file.
+89 conjectures printed in the OEIS: 61 proved, 28 disproved. Each has a proof checked by the Lean kernel (`Settled/`) or, for a counterexample too heavy for Lean, a short program (`refuted/`). Most of them are easy once looked at; the level is given for each one. "Nothing found" means that a short search found no earlier proof, not that none exists. No mathematician has reviewed this file.
 
 | Sequence | Result | In one sentence |
 |---|---|---|
+| [A225577](#a225577) | false | Sun conjectured that the least number of the form 2^m-1 that separates the squares 1^2,...,n^2 is always the next Mersenne prime, which would imply that there are infinitely many Mersenne primes. At n = 2^30 the composite number 2^49-1 = 127 * 4432676798593 already works, long before the next Mersenne prime 2^61-1. |
+| [A225577 (second conjecture in the same e](#a225577-second-conjecture-in-the-same-entry) | false | Sun conjectured the same for Fibonacci numbers: the least one that separates the squares 1^2,...,n^2 should be the next Fibonacci prime. At n = 1485607537 the composite Fibonacci number F(65) already works, while the next Fibonacci prime is F(83). |
 | [A046960](#a046960) | false | The record values of the Bessel function J_0 seem to come every 710 steps, because 710 is almost a multiple of 2*Pi. The tiny mismatch adds up: after 25732 the next record is not 26442 but only 129725. |
 | [A046961](#a046961) | false | The regular steps of 710 are interrupted after 25743: the next record is 26431 instead of 26453. The steps of 710 then resume and last until 77551, so the simple formula is false, but the pattern does not vanish at once. |
+| [A103225](#a103225) | false | For primes that stay prime in the Gaussian integers, a(n) is the number of lattice points inside a circle of radius n, minus one. That count usually stays below the area Pi*n^2, but at n = 6203 it exceeds it by about 11. |
 | [A182336](#a182336) | proved | a(n) is the smallest number m >= n whose binary form differs from that of n in exactly 4 places. Greathouse conjectured in 2012 that n+1 <= a(n) <= 9n/8 + 1 for every n > 96, and this is now proved for all such n. |
 | [A188570](#a188570) | false | Clark Kimberling conjectured in 2024 that every prime divides infinitely many of the numbers a(n), where a(n) is the rational part of (1+sqrt(2)+sqrt(3))^n. This is false: the prime 23 divides none of them, because the numbers repeat modulo 23 with period 22 and no value in that cycle is 0. |
 | [A231548](#a231548) | false | The conjecture says the sum of the non-divisors of n never drops when you go from n-3 to n. It does drop at n = 332640, by about ten thousand, because that number has unusually many divisors. This is the first time it happens. |
+| [A295520](#a295520) | proved | Let a(n) be the smallest k >= 0 for which n XOR k is prime. The entry reported, from numerical evidence only, that a(2k+1) = a(2k) - 1 for every k > 1; this is now proved. |
 | [A317587](#a317587) | false | For a prime p, the conjecture says that whenever a(p) is odd it must be the next prime after p. For p = 198139 the value is 198151, which is odd but equals 19 times 10429. This is the smallest prime where the rule fails. |
+| [A364919](#a364919) | proved | The sequence starts with a(0) = 1, and a(n) is then the smallest unused positive integer whose prime factors all lie in the set of primes selected by the binary digits of n. The entry conjectured that it is a permutation of the natural numbers; it is now proved that every positive integer appears exactly once. |
+| [A178375](#a178375) | false | The records were expected to run through all primes in order. At n = 411 the prime 1231 divides both Lucas(411)-1 and Perrin(411), so the record jumps from 409 straight to 1231 and skips 419 and many others. |
+| [A376360](#a376360) | false | Among numbers whose base-of-squares representation ends in 3, a gap of 12 was believed never to occur. It first occurs between 336391 and 336403, and the gaps grow without bound. |
+| [A398259](#a398259) | false | The author checked the first million terms, found 26 zeros and guessed there are no more. There are more: the 27th zero comes at position 700000442, because the term before it, 699999999, has digit sum 78 and 78 had never appeared in the sequence. More zeros follow, at least 127 by position 1000000631. So the list in A398307 is incomplete too. |
 | [A026002](#a026002) | proved | J. M. Bergot conjectured that an array with n(n-1)+1 in its first row and column, filled by the rule west + north-west + north, has this sequence (the Delannoy numbers two steps off the diagonal) on its main diagonal. This is now proved for all n >= 1: the array is the average of two shifted Delannoy arrays. |
 | [A103528](#a103528) | proved | Mikhail Kurkov conjectured that the sum of 2^(k-1) over all k < n with n == k (mod 2^k) equals (b(n) - b(n-1) - 1)/2 for n > 1, where b(n) adds up the numbers n-k rounded down to multiples of 2^k for k = 0 to floor(log2 n). This is now proved as an exact identity, with no truncated subtraction or division. |
 | [A164012](#a164012) | proved | R. J. Mathar conjectured that for every n > 36 the 12th smallest number whose largest divisor not exceeding its square root is n equals n*(n+11). This is now proved for all n > 36. |
@@ -22,10 +30,19 @@
 | [A382074](#a382074) | false | The refutation stands. If a prime p equals q + 2^k with q an odd prime, then x = 2q and 2p - x = 2^(k+1) always solve phi(x) + phi(2p - x) = phi(2p). The conjecture amounts to saying that primes p > 2 not of that form have no solution at all. That holds for the first 49 such primes after 2 but fails at p = 3697, where 959 + 6435 = 7394 and 816 + 2880 = 3696. It is not a one-off: 115 of the 1245 such primes between 2 and 10^5 fail. The author would very likely accept this, because his own published table already lists a(7394) = 1. It is a real but modest result: a numerical pattern that breaks once the numbers get larger, not a deep statement. |
 | [A403966](#a403966) | false | The conjecture says that from n = 7 on, no a(n) is divisible by the square of a prime. That is false: a(1589), a number with 4469 digits, is divisible by 1709 squared, and a(1590) has the same value. I confirmed this with a separate program built only from the definition. The failure is real but not very surprising. The conjecture was five days old, and the published table stops at n = 450. A rough probability estimate, not a proof, also suggests that such square factors should turn up occasionally as n grows. The related entry A403965 has a similar conjecture, which this example does not settle. |
 | [A084199](#a084199) | false | The conjecture says every prime appears as a value. The prime 5 never can, because whenever 5 would qualify, the smaller prime 2 qualifies as well. This is certain and machine-checked, but very easy. |
+| [A339147](#a339147) | false | The observed inequality for primes p >= 19 fails first at p = 1367. The term just before is 5, itself a prime, so the next term drops to 2, which equals the number of divisors of 1367. |
+| [A345993](#a345993) | false | The refutation holds. The rule for a(n) = 3 allows 3 times a prime of the form 6k-1 but forgets odd powers of such primes. The first missed case is 375 = 3*5*5*5. The same wrong rule also stands in the sister entry A345992. With 'odd powers of primes' instead of 'primes', the rule is correct for every n above 3 and has a short proof. |
+| [A376358](#a376358) | false | For numbers whose base-of-squares representation ends in 1, the gaps were believed to stop at 7. A gap of 8 exists near 7.8*10^15, far beyond any direct search; it was found by construction. |
+| [A376359](#a376359) | false | For numbers whose base-of-squares representation ends in 2, the gaps were believed to stop at 10. The first gap of 11 appears near 274 million, and larger ones must follow. |
 | [A044279](#a044279) | proved | Take the numbers k whose base-9 expansion contains the string 31 while that of k-1 does not; Harvey P. Dale conjectured in 2025 that the decimal digit sum of such a k is always a multiple of 9 or one more than a multiple of 9. This is true, because the last base-9 digit of such a k must be 0 or 1. |
 | [A104863](#a104863) | false | Start with 10 and 30. Each new number is the hypotenuse of a right triangle whose legs are the two previous numbers, rounded down: 10, 30, 31, 43, 53, 68, ... In 2010 Ralf Stephan conjectured that from the 13th term on, the numbers follow a simple Fibonacci formula. The OEIS listed only 32 terms at the time, and the formula fits every one from the 13th to the 32nd. It fails at the very next term: the 33rd number is 43873, but the formula gives 43874, and the gap grows from there. The add-on rule he printed also has a sign typo (+1 should be -1), but the corrected rule fails at the same place. |
 | [A224928](#a224928) | proved | Triangular numbers are 0, 1, 3, 6, 10, 15, ... The powers 8, 32, 128, 512, ... (2 to an odd power above 1) are never a sum of two of them. |
+| [A276646](#a276646) | proved | Write 0.k for the decimal obtained by putting k after the decimal point (0.12 for k = 12). The entry conjectured that the average of 0.1, 0.2, ..., 0.n never exceeds 0.55; this is now proved, with strict inequality for every n >= 1, and an exact formula at n = 10^d - 1 shows that no smaller bound works. |
 | [A285129](#a285129) | false | Take the endless 0/1 word built by repeatedly replacing 0 with 10 and 1 with 0000, and list where the zeros stand: 2, 4, 6, 8, 9, ... The conjecture says the n-th zero always stands less than 1 away from n times 1.3903. The second zero already breaks this: it stands at 4, but 2 times 1.3903 is only 2.78. This is not just a slip at the start. Among the first 833,049 zeros, only the 1st and the 8th obey the rule, and the gap keeps growing without limit (about 651 at n = 448,894 and about 1,589 at n = 2,948,041). Neither a different constant nor a wider fixed margin can rescue the statement. It is an easy refutation, because the failure is visible in the first few listed terms. |
+| [A173644](#a173644) | proved | Let a(n) be the smallest positive integer m such that n^2 + 7m is a perfect square (n = 1, 2, 3, ...); the OEIS entry states as a conjecture that a(n) = 2a(n-7) - a(n-14). This is now proved for every n >= 15, the full range in which the formula makes sense for this entry, by a short elementary argument modulo 7: n^2 + 7a(n) = (n+d)^2, where the step d depends only on n mod 7, so 7a(n) = d(2n+d). |
+| [A285127](#a285127) | false | The statement is false and cannot be repaired: the positions of the ones drift further and further from any straight line. But it already fails at the second number printed in the entry, so it was probably never checked. It is a correct but very minor find. |
+| [A285140](#a285140) | false | The entry claims that a(n) stays within 1 of n*r. This already fails at n = 2, where the difference is about 1.15, and it keeps failing for about one n in twelve. |
+| [A288999](#a288999) | false | The suggested rounding formula is right for the first ten terms and wrong at the eleventh, then wrong again for roughly one term in twelve. A slightly different floor formula fits the tested terms. |
 | [A000178](#a000178) | proved | Take the functions x^x, x^(x+1), x^(x+2), ... and tabulate their values and successive derivatives at x = 1. The determinant of that square table is always the product of factorials 0!*1!*...*(n-1)!; a pattern seen in examples now holds for every size. |
 | [A009003](#a009003) | proved | The longest sides of right triangles with whole-number sides (5, 10, 13, 15, ...) are exactly the numbers for which a certain signed sum over the divisors cancels to zero. Equivalently, they are the numbers for which a certain expression with the zeta function stays finite at s = 1. |
 | [A025060](#a025060) | proved | Jon Perry asked whether every integer has the form i*j + j*k + k*i once i, j, k may be negative but must stay nonzero and distinct. The answer is yes: take i = &#124;N&#124;+3, j = -(&#124;N&#124;+2), k = N + (&#124;N&#124;+3)(&#124;N&#124;+2). Since i + j = 1, this is a one-line identity. |
@@ -42,17 +59,14 @@
 | [A266982](#a266982) | proved | The black-and-white pattern that the cellular automaton Rule 81 grows from one black cell can be read off from a simple sum. The n-th cell is black exactly when floor((n-2)/1) + floor((n-2)/2) + ... is odd. |
 | [A284005](#a284005) | proved | The terms are products that depend on the ones in the binary digits of n. A guessed formula that builds a term from other terms with binomial coefficients is always right, because it is the binomial theorem in disguise. |
 | [A284364](#a284364) | proved | Start with 1 and keep replacing every 0 by 1 and every 1 by 101010. In the endless string this produces, the share of 1s settles at (sqrt(21)+1)/10, about 55.8 percent. |
-| [A295520](#a295520) | proved | Take the smallest number that turns n into a prime when the two are combined bit by bit with XOR. For every odd n from 5 on, this number is exactly one less than for the even number just before n. |
 | [A302706](#a302706) | proved | Take whole numbers x <= y up to n and divide x^2+y^2 by x+y. The largest remainder you can get is close to 2n, about as big as it could possibly be, and it only happens when x and y are both close to n. |
 | [A337949](#a337949) | proved | For n >= 1 let a(n) = 2^(n(n-1)/2) + 2^(n(n+1)/2). The entry conjectures that the remainders of a(1), a(2), a(3), ... modulo 3 repeat in the pattern 0, 1, 0, 2, and this is now proved by an easy parity argument. |
 | [A340991](#a340991) | proved | A number triangle built by repeatedly combining the list of primes with itself can also be produced row by row with a short rule. The rule has nothing to do with primes: it works for any list of numbers. |
-| [A364919](#a364919) | proved | At each step this sequence takes the smallest unused number that can be built from an allowed set of primes. In the end it uses every positive whole number exactly once. |
 | [A372420](#a372420) | proved | Look at the p-th term for an odd prime p. If p leaves remainder 1 on division by 4, the term is 5 more than a multiple of p; if p leaves remainder 3, it is 1 less than a multiple of p. |
 | [A389000](#a389000) | proved | For n = 5, 14, 23, 32, ... the smallest number whose digit sum and whose square's digit sum are both divisible by n is a 1 followed by nines: 19, 1999, 199999, ... |
 | [A049473](#a049473) | proved | Take a(n), the integer nearest to n/sqrt(2). Cutting the series 1/1^3 + 1/2^3 + ... after a(n) terms always leaves a remainder below 1/n^2, while stopping one term earlier always leaves one above 1/n^2. Also, a(n) only ever grows by 0 or 1 per step: by 0 exactly when n is a term floor((j+1/2)*(2+sqrt(2))) of A001954, and by 1 exactly when n is a term floor((j+1/2)*sqrt(2)) of A001953. |
 | [A129455](#a129455) | proved | Build a Pascal-like triangle from the products of gcd(i,j,k) over all i,j,k up to n, in the way Pascal's triangle is built from factorials. Every entry is a whole number, it is divisible by the ordinary binomial coefficient C(n,k), and the quotient is always a perfect sixth power. |
 | [A163617](#a163617) | proved | The sequence with a(2n) = 2a(n) and a(2n+1) = 2a(n) + 2 + (-1)^n equals the binary Gray code of n plus 3n/2 rounded up. This is proved for all n >= 0, the range of the sequence and of A003188; the entry's name also mentions negative n, which is not covered. |
-| [A173644](#a173644) | proved | Let a(n) be the smallest positive m for which n^2 + 7m is a perfect square. It is now proved that a(n) = 2a(n-7) - a(n-14) for every n >= 15, which is the full range the entry (starting at n = 1) allows. The reason is that the smallest step d from n to the next suitable square root depends only on n mod 7, and 7*a(n) = d(2n+d). |
 | [A196020](#a196020) | proved | Every entry of this triangle (odd numbers interleaved with zeros) equals N(n)^2 - N(n-1)^2, where N(n) counts the partitions of all numbers up to n into exactly k consecutive parts. This is proved for all n >= 1 and k >= 1. |
 | [A203299](#a203299) | proved | The sum of all products of two different terms among the first n terms of 2,2,3,3,4,4,5,5,... is given by Mathar's explicit formula for every n. This is a routine closed form, proved by induction. |
 | [A211516](#a211516) | proved | The number of triples (w,x,y) with entries in 1..n and w^2 = x+y is given for every n >= 0 by the conjectured closed formula in the integer square roots of n and 2n. |
@@ -64,14 +78,10 @@
 | [A292273](#a292273) | proved | The sequence that is 0 at odd n and -mu(n) at even n equals the real part of mu(n)*i^n for every n >= 1. Odd powers of i have real part 0, i^n = -1 when n is twice an odd number, and mu(n) = 0 when 4 divides n. |
 | [A321770](#a321770) | proved | In the tree that generates all primitive Pythagorean triples from (3,4,5), the first, middle and last hypotenuse of row n are the centered square number 2n(n+1)+1, the (n+1)-th number s for which 2s^2-1 is a square, and 4n^2+1. All three formulas are proved for every row; the middle one includes a proof that the listed numbers s are all of them, in order. |
 | [A324017](#a324017) | false | The claim was that a power tower of height m with base 2n-1 already has the same last m+1 base-2n digits as the tower one storey higher. This is false already for m = 2, n = 3: 5^5 = 3125 leaves remainder 101 modulo 6^3 = 216, but 5^(5^5) leaves 29, which is also the value A(3,3) printed in the entry's own table. |
-| [A339147](#a339147) | false | The recursion can run into a prime value just before a prime index, and then the next term drops to 2. The first time this happens for a prime p >= 19 is p = 1367. |
 | [A339979](#a339979) | false | The number 3375 has the 'half' property but is missing from the sequence, because the sum of all its coreful divisors is odd. So the two sequences are not the same. |
-| [A345993](#a345993) | false | The rule for when a(n) equals 3 misses odd powers of primes: it allows 3 times a prime of the form 6k-1, but 3 times the cube of such a prime works too. The first missed case is 375 = 3*5*5*5. |
 | [A352425](#a352425) | proved | Write n in every possible way as a sum of an odd number of consecutive positive integers and count all the summands used. The total is exactly the sum of those odd divisors d of n for which 1+2+...+d is at most n, because each such divisor gives exactly one such sum, with d summands. |
 | [A354062](#a354062) | false | The polylogarithm values a(n) = Li(-2^n, 1/3) are not always divisible by the Fermat numbers as conjectured. The claim fails at k = 5, n = 32: a(32) is not divisible by 641, which is a prime factor of 2^32+1. |
-| [A363798](#a363798) | false | The author thought p^k + 2k can be composite for all primes p only when one fixed small prime q always divides it. For k = 320000 there is another reason: the number always splits algebraically into two factors, and no such q exists. |
 | [A370461](#a370461) | false | With 463 points on a circle and any two step sizes, some point always needs at least 38 steps to reach, while the claimed rule allows only 36 or 37. The rule holds for every smaller n except 3, but fails again and again after 463. |
-| [A376360](#a376360) | false | The gap 12, which was believed not to occur, does occur just beyond the range that was checked. Even larger gaps follow, without any bound. |
 | [A379907](#a379907) | proved | In this number triangle, built from alternating sums of products of binomial coefficients, every entry from column 2 on can be computed from four neighbouring entries by one fixed rule. The rule was only observed before; it is now proved for every row n and every column 2 <= k <= n. |
 | [A384350](#a384350) | proved | A subset of {1..n} contains an element that is a sum of distinct non-elements exactly when its elements can be split into pairwise disjoint strict partitions in more than one way. So the two ways of counting subsets give the same sequence for every n. |
 | [A391620](#a391620) | proved | A partition of n, written in decreasing order, is the list of neighbour sums (c1+c2, c2+c3, ...) of some composition with all parts at least 2 exactly when all its parts are at least 4. So the partitions counted by the sequence are precisely those with least part below 4. |
@@ -81,9 +91,40 @@
 | [A143132](#a143132) | proved | The last digits of this sequence repeat 1, 6, 6, 6 forever. |
 | [A260619](#a260619) | proved | The arithmetic derivative gives every prime the derivative 1 and obeys the product rule of calculus. The derivative of 1^1 · 2^2 · ... · n^n is that number times the sum of the derivatives of 1, 2, ..., n. |
 | [A274536](#a274536) | proved | Multiplying n by 5 multiplies the sum of its divisors by 6 exactly when n was not already a multiple of 5. |
-| [A276646](#a276646) | proved | Write each whole number behind a decimal point: 0.1, 0.2, ..., 0.9, 0.10, 0.11, and so on. The average of the first n of these is always below 0.55, and it gets as close to 0.55 as you like. |
 | [A355007](#a355007) | proved | Two number triangles in the encyclopedia are the same up to a factor: row n of one is n times row n of the other. It shows at once when y is replaced by n*y in the standard product formula for the Stirling numbers. |
 | [A390088](#a390088) | proved | Every whole number except 0, 1, 4, 6 and 9 can be written in some number base using only prime digits. From 10 on, the digits 22 or 23 always work. |
+
+### A225577
+
+[A225577](https://oeis.org/A225577): Least integer m>1 such that 1^2,2^2,...,n^2 are pairwise incongruent modulo 2^m-1.
+
+> Conjecture: a(n) is the least prime p such that 2^p-1 is a Mersenne prime greater than 2n-1.
+>
+> Zhi-Wei Sun, May 10 2013
+
+**False.** Sun conjectured that the least number of the form 2^m-1 that separates the squares 1^2,...,n^2 is always the next Mersenne prime, which would imply that there are infinitely many Mersenne primes. At n = 2^30 the composite number 2^49-1 = 127 * 4432676798593 already works, long before the next Mersenne prime 2^61-1.
+
+*Counterexample.* n = 2^30 = 1073741824. Here a(n) = 49, but the least Mersenne prime greater than 2n-1 = 2^31-1 is 2^61-1, so the conjecture predicts 61. The composite modulus 2^49-1 = 127 * 4432676798593 keeps 1^2,...,n^2 pairwise incongruent for all n <= 2216338399359, because its large prime factor exceeds 2n.
+
+- Check: [`refuted/A225577.py`](refuted/A225577.py)
+- Earlier proof: not searched
+
+
+### A225577 (second conjecture in the same entry)
+
+[A225577](https://oeis.org/A225577): Least integer m>1 such that 1^2,2^2,...,n^2 are pairwise incongruent modulo 2^m-1.
+
+> Zhi-Wei Sun also conjectured that for each n>17 the least Fibonacci number modulo which 1^2,2^2,...,n^2 are pairwise incongruent is just the first Fibonacci prime greater than 2n-1.
+>
+> Zhi-Wei Sun, 2013
+
+**False.** Sun conjectured the same for Fibonacci numbers: the least one that separates the squares 1^2,...,n^2 should be the next Fibonacci prime. At n = 1485607537 the composite Fibonacci number F(65) already works, while the next Fibonacci prime is F(83).
+
+*Counterexample.* n = 1485607537. The least such Fibonacci number is F(65) = 17167680177565 = 5*233*14736206161, which is composite. The first Fibonacci prime greater than 2n-1 = F(47) is F(83) = 99194853094755497.
+
+- Check: [`refuted/A225577.py`](refuted/A225577.py)
+- Earlier proof: not searched
+
 
 ### A046960
 
@@ -127,6 +168,28 @@ By hand: Y_0(x) = sqrt(2/(pi x)) * sin(t) with t = x - pi/4 - 1/(8x) (errors far
 - Level: easy
 - Follows from a known theorem: Same two standard facts as for A046960 (Hankel's asymptotic formula, pi irrational). Nothing in the entry contradicts the conjecture; the search made for A046960 also covered this one and found no correction.
 - Does the check match the printed statement? Same remarks as for A046960: the greedy rule is the program's reading (0 < Y_0(n) < all earlier values, from n = 1) and reproduces all 39 printed terms; the g.f. is not mentioned in the program but is equivalent to the recurrence.
+
+
+### A103225
+
+[A103225](https://oeis.org/A103225): Number of Gaussian integers z with abs(z) < n and gcd(n,z)=1.
+
+> Conjecture: a(n) < Pi*n^2.
+>
+> Bill McEachen, Aug 14 2025
+
+**False.** For primes that stay prime in the Gaussian integers, a(n) is the number of lattice points inside a circle of radius n, minus one. That count usually stays below the area Pi*n^2, but at n = 6203 it exceeds it by about 11.
+
+*Why.* Counterexample: n = 6203, a(n) = 120879728 > Pi*n^2 = 120879717.125...
+6203 is prime and 6203 = 3 mod 4, so it stays prime in the Gaussian integers. If 0 < |z| < 6203, the norm of z is below 6203^2, the norm of 6203, so 6203 does not divide z and gcd(6203, z) = 1. Only z = 0 is excluded. (The entry itself notes that a(n) = A051132(n) - 1 for such n.) Hence a(6203) is the number of integer points strictly inside the circle of radius 6203, minus 1:
+Sum_{x=-6202..6202} (2*floor(sqrt(6203^2 - 1 - x^2)) + 1) - 1 = 120879729 - 1.
+Check in Python: from math import isqrt; n=6203; sum(2*isqrt(n*n-1-x*x)+1 for x in range(1-n,n))-1
+6203 is the smallest counterexample: a(1) = 1 < Pi; for smaller primes n = 3 mod 4 the same count is below Pi*n^2; every other n > 1 has a Gaussian prime factor of norm at most n, and removing only its multiples from the points inside the circle already leaves fewer than Pi*n^2 (computed for every n).
+
+- Check: [`refuted/A103225.py`](refuted/A103225.py)
+- Level: easy
+- Earlier proof: nothing found in a short search
+- Does the check match the printed statement? Yes. The program reproduces the first 31 printed terms from the definition and gets a(6203) by the argument above, not by testing every gcd. Its statement that 6203 is the smallest counterexample is checked only when it is run with the argument 'all'. I confirmed it with a separate program covering every n from 2 to 6203. The rest of the comment (dominant lines in the plot) is not part of the conjecture.
 
 
 ### A182336
@@ -205,6 +268,28 @@ That there are infinitely many counterexamples also follows at once from a theor
 - Does the check match the printed statement? Yes. The program computes antisigma as n(n+1)/2 - sigma(n), tests every n from 4 to 332640 (n-3 must be at least 1), finds 332640 as the only and therefore smallest counterexample in that range, and recomputes both values directly from the definition. I reran it (about one second of computing time) with the same result.
 
 
+### A295520
+
+[A295520](https://oeis.org/A295520): a(n) is the least k >= 0 such that n XOR k is prime (where XOR denotes the bitwise XOR operator).
+
+> Empirically, for any k > 1, a(2*k+1) = a(2*k)-1.
+>
+> Rémy Sigrist, Nov 23 2017 (entry author and date; the line itself is unsigned)
+
+**Proved.** Let a(n) be the smallest k >= 0 for which n XOR k is prime. The entry reported, from numerical evidence only, that a(2k+1) = a(2k) - 1 for every k > 1; this is now proved.
+
+*Why.* Let N = 2k with k > 1 and 2^t <= N < 2^(t+1), so t >= 2. Let j = a(N), the least j with N XOR j prime.
+
+**j is odd.** By Bertrand's postulate there is a prime p with 2^t < p < 2^(t+1). N and p have the same leading bit, so q = N XOR p is below 2^t, and N XOR q = p is prime. Hence j <= q < 2^t. So N XOR j still contains the bit 2^t; it is a prime >= 4, hence odd. As N is even, j is odd.
+
+**From N to N+1.** Since N+1 = N XOR 1, a number i works for N+1 exactly when i XOR 1 works for N. As j is odd, j-1 = j XOR 1 works for N+1. If some i < j-1 worked for N+1, then i XOR 1 <= i+1 < j would work for N, impossible. Hence a(N+1) = j-1 = a(N)-1.
+
+- Check: [`Settled/A295520.lean`](Settled/A295520.lean)
+- Level: easy
+- Earlier proof: nothing found in a short search
+- Does the check match the printed statement? Yes. The range k > 1 is the entry's (the formula is false for k = 0 and k = 1, where the pairs are 2,2 and 0,0). Lean states it in the integers, so that the minus sign is an ordinary subtraction, and compares 85 terms with the data.
+
+
 ### A317587
 
 [A317587](https://oeis.org/A317587): a(n) is the smallest number m > n such that Sum_{k=1..n-1} k^(m-1) == n-1 (mod m).
@@ -232,6 +317,80 @@ m = 198151 works:
 - Level: easy
 - Earlier proof: nothing found in a short search
 - Does the check match the printed statement? Yes: same rule as the entry's PARI program, and the program reproduces the 69 printed terms. The program does not claim that p = 198139 is the smallest counterexample, and it should not be called that: my quick scan found none among primes below 76333, the range from there to 198139 was not scanned.
+
+
+### A364919
+
+[A364919](https://oeis.org/A364919): a(0) = 1; a(n) is the smallest number m not already in the sequence such that rad(m) divides A019565(n).
+
+> Conjecture: permutation of natural numbers.
+>
+> Michael De Vlieger, Aug 30 2023 (entry author and date; the line itself is unsigned)
+
+**Proved.** The sequence starts with a(0) = 1, and a(n) is then the smallest unused positive integer whose prime factors all lie in the set of primes selected by the binary digits of n. The entry conjectured that it is a permutation of the natural numbers; it is now proved that every positive integer appears exactly once.
+
+*Why.* Write P(n) = A019565(n), the product of the primes selected by the 1s in the binary form of n.
+
+For n >= 1 some prime p divides P(n), and all powers of p are candidates, so a(n) is always defined. By the rule no value repeats. It remains to show that every m >= 1 occurs.
+
+Suppose m never occurs. Choose K >= 1 so that all primes dividing m are among the first K primes. For j >= K take n = 2^j - 1. Its binary form is j ones, so P(n) is the product of the first j primes and rad(m) divides P(n). As m is never used, it is a candidate at this step. The rule takes the smallest candidate, and that is not m, so a(n) < m.
+
+This happens for infinitely many n, and the values a(n) are all different. But only m-1 positive integers are smaller than m. Contradiction.
+
+So every positive integer occurs exactly once.
+
+- Check: [`Settled/A364919.lean`](Settled/A364919.lean)
+- Level: easy
+- Earlier proof: nothing found in a short search
+- Does the check match the printed statement? Yes. "Permutation of natural numbers" is read as: every value is positive, none repeats, and every positive integer occurs. (The entry has offset 0 and a(0) = 1, so the map goes from 0, 1, 2, ... onto 1, 2, 3, ....) The candidate m is required to be positive, and the file proves that a candidate always exists.
+
+
+### A178375
+
+[A178375](https://oeis.org/A178375): The greatest common prime divisor of A000032(n)-1 and A001608(n), or 1 if no such divisor exists.
+
+> Conjecture: Records of the sequence are consecutive primes.
+>
+> Vladimir Shevelev, May 26 2010
+
+**False.** The records were expected to run through all primes in order. At n = 411 the prime 1231 divides both Lucas(411)-1 and Perrin(411), so the record jumps from 409 straight to 1231 and skips 419 and many others.
+
+*Counterexample.* n = 411: the prime 1231 divides both Lucas(411)-1 and Perrin(411), so a(411) = 1231, while all earlier terms are at most 409. The record after 409 is therefore 1231 and not 419.
+
+- Check: [`refuted/A178375.py`](refuted/A178375.py)
+- Earlier proof: not searched
+
+
+### A376360
+
+[A376360](https://oeis.org/A376360): Positions of numbers in A007961 that end in 3.
+
+> Conjecture: {a(n+1) - a(n) : n >= 1} = {4,5,6,7,8,9,10,11,13}. It has been checked that a(n+1) - a(n) is not 12 for 1<=n<=300000.
+>
+> Clark Kimberling, Sep 25 2024
+
+**False.** Among numbers whose base-of-squares representation ends in 3, a gap of 12 was believed never to occur. It first occurs between 336391 and 336403, and the gaps grow without bound.
+
+*Counterexample.* a(65603) = 336391 and a(65604) = 336403 differ by 12. Later differences outside the set: 14 (1830598, 1830612) and 16 (starting at 1833303).
+
+- Check: [`Settled/A376360_refuted.lean`](Settled/A376360_refuted.lean)
+- Earlier proof: not searched
+
+
+### A398259
+
+[A398259](https://oeis.org/A398259): a(1)=0; for n>=2, let s = digit sum of a(n-1); if s=a(m) for some m < n-1, let m be the greatest such index and set a(n)=n-1-m; otherwise set a(n) = 0.
+
+> Among the first 10^6 terms there are 26 zeros, see A398307. No further zero was found through n=10^6. It is conjectured that these are all the zeros.
+>
+> Bence Bernáth, Jul 2026 (author of the sequence; repeated in A398307: "There are no further terms between 541 and 10^6. It is conjectured this list is complete.")
+
+**False.** The author checked the first million terms, found 26 zeros and guessed there are no more. There are more: the 27th zero comes at position 700000442, because the term before it, 699999999, has digit sum 78 and 78 had never appeared in the sequence. More zeros follow, at least 127 by position 1000000631. So the list in A398307 is incomplete too.
+
+*Counterexample.* a(700000442) = 0 is a 27th zero. It follows a(700000441) = 699999999, whose digit sum 78 is not an earlier term of the sequence.
+
+- Check: [`refuted/A398259.cpp`](refuted/A398259.cpp)
+- Earlier proof: not searched
 
 
 ### A026002
@@ -516,6 +675,70 @@ The computation takes about a second. The full 4469-digit integer a(1589), compu
 - Earlier proof: not searched
 
 
+### A339147
+
+[A339147](https://oeis.org/A339147): a(1) = 1; a(n) = max (A000005(n-1) , A000005(a(n-1))) , for n > 1.
+
+> Empirically a(n) > A000005(n-1) for (n-1) = p, p >= 19 and for (n-1) = q^2, q >= 5; p, q primes.
+>
+> Ctibor O. Zizka, Nov 25 2020
+
+**False.** The observed inequality for primes p >= 19 fails first at p = 1367. The term just before is 5, itself a prime, so the next term drops to 2, which equals the number of divisors of 1367.
+
+*Counterexample.* p = 1367 (prime), n = 1368: a(1368) = 2 = A000005(1367), so it is not greater. The preceding values are a(1365..1367) = 12, 16, 5. Further failures: p = 1487, 2459, 3863, 4127, 4787, ...
+
+- Check: [`Settled/A339147_refuted.lean`](Settled/A339147_refuted.lean)
+- Earlier proof: not searched
+
+
+### A345993
+
+[A345993](https://oeis.org/A345993): Let m = A344005(n) = smallest m such that n divides m*(m+1); a(n) = gcd(n,m+1).
+
+> Empirical: For n >= 3, a(n) >= 3, and a(n) = 3 iff n in 3*{2^odd, primes == -1 mod 6}.
+>
+> Robert Dougherty-Bliss and N. J. A. Sloane (unsigned comment in their own entry, dated Jul 15 2021)
+
+**False.** The refutation holds. The rule for a(n) = 3 allows 3 times a prime of the form 6k-1 but forgets odd powers of such primes. The first missed case is 375 = 3*5*5*5. The same wrong rule also stands in the sister entry A345992. With 'odd powers of primes' instead of 'primes', the rule is correct for every n above 3 and has a short proof.
+
+*Counterexample.* n = 375 = 3*5^3. The smallest m >= 1 with 375 | m(m+1) is m = 125 (125*126 = 15750 = 42*375), so a(375) = gcd(375,126) = 3. But 375/3 = 125 is neither an odd power of 2 nor a prime. The next counterexamples are 3993 = 3*11^3, 9375 = 3*5^5, 14739 = 3*17^3, 36501 = 3*23^3, 73167 = 3*29^3.
+
+- Check: [`Settled/A345993_refuted.lean`](Settled/A345993_refuted.lean)
+- Earlier proof: not searched
+
+
+### A376358
+
+[A376358](https://oeis.org/A376358): Positions of numbers in A007961 that end in 1.
+
+> Conjecture: {a(n+1) - a(n) : n >= 1} = {2,3,4,5,6,7}.
+>
+> Clark Kimberling, Sep 2024
+
+**False.** For numbers whose base-of-squares representation ends in 1, the gaps were believed to stop at 7. A gap of 8 exists near 7.8*10^15, far beyond any direct search; it was found by construction.
+
+*Counterexample.* 7789633076174397 and 7789633076174405 are consecutive terms, difference 8.
+
+- Check: [`refuted/A376359.py`](refuted/A376359.py)
+- Earlier proof: not searched
+
+
+### A376359
+
+[A376359](https://oeis.org/A376359): Positions of numbers in A007961 that end in 2.
+
+> Conjecture: {a(n+1) - a(n) : n >= 1} = {3,4,5,6,7,8,9,10}.
+>
+> Clark Kimberling, Sep 2024
+
+**False.** For numbers whose base-of-squares representation ends in 2, the gaps were believed to stop at 10. The first gap of 11 appears near 274 million, and larger ones must follow.
+
+*Counterexample.* 274332960 and 274332971 are consecutive terms, difference 11.
+
+- Check: [`refuted/A376359.py`](refuted/A376359.py)
+- Earlier proof: not searched
+
+
 ### A044279
 
 [A044279](https://oeis.org/A044279): Numbers k such that string 3,1 occurs in the base 9 representation of k but not of k-1.
@@ -588,6 +811,30 @@ Case q = 3. Then m = 3^k, k >= 2. Since 2^9+1 = 27·19, the same lemma gives v_1
 - Does the check match the printed statement? Only the first of the entry's two conjectures. For that one, yes: a(n) is the number of pairs x <= y of nonnegative integers with T(x)+T(y) = 2^n, and the claim is for all odd n > 1. The second conjecture ("a(n) is even for even n > 14") is not treated; it would imply that there is no Fermat prime above 65537, so it is out of reach. The file's header says this.
 
 
+### A276646
+
+[A276646](https://oeis.org/A276646): a(n) = floor(Sum_{k=1..n} 0.k).
+
+> Conjecture: function ((Sum_{k=1..n} 0.k) / n) is bounded above by values 0.55.
+>
+> Jaroslav Krizek, Sep 09 2016 (entry author and date; the line itself is unsigned)
+
+**Proved.** Write 0.k for the decimal obtained by putting k after the decimal point (0.12 for k = 12). The entry conjectured that the average of 0.1, 0.2, ..., 0.n never exceeds 0.55; this is now proved, with strict inequality for every n >= 1, and an exact formula at n = 10^d - 1 shows that no smaller bound works.
+
+*Why.* Split 1,...,n by number of digits. The numbers with e+1 digits that occur run from 10^e to some K <= 10^(e+1)-1, and 0.k = k/10^(e+1) is an arithmetic progression there, so its mean is
+
+(10^e+K)/(2·10^(e+1)) <= (11·10^e-1)/(20·10^e) < 11/20 = 0.55.
+
+Every block has mean below 0.55, so the overall mean, (Sum 0.k)/n, is below 0.55.
+
+The constant is best possible: a full block sums to 9·10^e·(11·10^e-1)/(20·10^e) = 4.95·10^e-0.45, and adding e = 0,...,D-1 gives, for n = 10^D-1, Sum = 0.55n-0.45D, so the ratio tends to 0.55. (Check D=1: 0.1+...+0.9 = 4.5; D=2: 53.55.)
+
+- Check: [`Settled/A276646.lean`](Settled/A276646.lean)
+- Level: one-line
+- Earlier proof: nothing found in a short search
+- Does the check match the printed statement? Yes, and slightly stronger: strict inequality for every n >= 1. 0.k is k divided by 10^(number of digits of k), the same as the entry's Magma program. The file also proves that 0.55 cannot be lowered, which the entry does not claim.
+
+
 ### A285129
 
 [A285129](https://oeis.org/A285129): Positions of 0 in A285128; complement of A285130.
@@ -616,6 +863,68 @@ For any other real number s in place of r, the gap at n = z_m is (s-r) z_m + (1-
 - Level: one-line
 - Earlier proof: not searched
 - Does the check match the printed statement? Yes. The program builds the word from the morphism of A285128 with an odd number of steps, as that entry specifies, checks it against all printed terms of A285129 and the printed terms of A285128, and tests the inequality for every r between 1.3903 and 1.3904, so the truncated decimal does not matter. I ran it: it finishes in seconds, and of the first 833049 terms only two are not violations; with the exact r those are n = 1 and n = 8. The entry never says what r is; the program takes r = (3+sqr
+
+
+### A173644
+
+[A173644](https://oeis.org/A173644): a(n) = smallest positive integer m such that n^2+7m is a square.
+
+> Conjecture: a(n)= +2*a(n-7) -a(n-14).
+>
+> Zak Seidov, Dec 05 2010 (the conjecture line itself is unsigned; this is the author and date of the entry)
+
+**Proved.** Let a(n) be the smallest positive integer m such that n^2 + 7m is a perfect square (n = 1, 2, 3, ...); the OEIS entry states as a conjecture that a(n) = 2a(n-7) - a(n-14). This is now proved for every n >= 15, the full range in which the formula makes sense for this entry, by a short elementary argument modulo 7: n^2 + 7a(n) = (n+d)^2, where the step d depends only on n mod 7, so 7a(n) = d(2n+d).
+
+- Check: [`Settled/A173644.lean`](Settled/A173644.lean)
+- Earlier proof: nothing found in a short search
+
+
+### A285127
+
+[A285127](https://oeis.org/A285127): Positions of 1 in A285125; complement of A285126.
+
+> Conjecture: -3 < n*r - a(n) < 0 for n>=1, where r = 3.5621...
+>
+> Clark Kimberling (unsigned comment in his own entry, dated Apr 19 2017)
+
+**False.** The statement is false and cannot be repaired: the positions of the ones drift further and further from any straight line. But it already fails at the second number printed in the entry, so it was probably never checked. It is a correct but very minor find.
+
+*Counterexample.* n = 2: a(2) = 11 and 2*3.5621 - 11 = -3.88 < -3. It fails for every real r: a(1) = 5 forces r < 5, while a(4) = 23 forces 4r > 20, i.e. r > 5.
+
+- Check: [`refuted/A285127.py`](refuted/A285127.py)
+- Earlier proof: not searched
+
+
+### A285140
+
+[A285140](https://oeis.org/A285140): Positions of 0 in A285139; complement of A285141.
+
+> Conjecture: -1 < n*r - a(n) < 1 for n>=1, where r = (3 + sqrt(3))/3.
+>
+> Clark Kimberling
+
+**False.** The entry claims that a(n) stays within 1 of n*r. This already fails at n = 2, where the difference is about 1.15, and it keeps failing for about one n in twelve.
+
+*Counterexample.* n = 2: a(2) = 2 and 2r - 2 = 1.1547 > 1. The upper bound also fails at n = 6, 7, 16, 26, 30, ..., 1000002, ...; the lower bound fails at n = 504, 1072, 2624, ..., 1000216, ...
+
+- Check: [`refuted/A285140.py`](refuted/A285140.py)
+- Earlier proof: not searched
+
+
+### A288999
+
+[A288999](https://oeis.org/A288999): Positions of 1 in A288997; complement of A288998.
+
+> a(n) = 2n+round(n*sqrt(2)) (conjectured).
+>
+> Chai Wah Wu, Feb 06 2025
+
+**False.** The suggested rounding formula is right for the first ten terms and wrong at the eleventh, then wrong again for roughly one term in twelve. A slightly different floor formula fits the tested terms.
+
+*Counterexample.* n = 11: a(11) = 37 (visible in the published data), but the formula gives 22 + round(15.556) = 38. Next failures: n = 23, 40, 52, 64, 69, ...
+
+- Check: [`refuted/A288999.py`](refuted/A288999.py)
+- Earlier proof: not searched
 
 
 ### A000178
@@ -1014,28 +1323,6 @@ By induction |D(p)| < 3, because 0.8·3 + 0.5 < 3. So the number of 1s among the
 - Does the check match the printed statement? Yes for the mean conjecture. The entry also contains Clark Kimberling's 2017 conjecture (-2 < n·r - u(n) < 2 and -1 < n·s - v(n) < 2), which Lean does not touch; comments dated Nov 15 2026 in A284365 and A284366 already give counterexamples to its upper bounds. In Lean the k-th term is the k-th letter of the k-th iterate starting from 1, and the file proves that later iterates agree.
 
 
-### A295520
-
-[A295520](https://oeis.org/A295520): a(n) is the least k >= 0 such that n XOR k is prime (where XOR denotes the bitwise XOR operator).
-
-> Empirically, for any k > 1, a(2*k+1) = a(2*k)-1.
->
-> Rémy Sigrist, Nov 23 2017 (entry author and date; the line itself is unsigned)
-
-**Proved.** Take the smallest number that turns n into a prime when the two are combined bit by bit with XOR. For every odd n from 5 on, this number is exactly one less than for the even number just before n.
-
-*Why.* Let N = 2k with k > 1 and 2^t <= N < 2^(t+1), so t >= 2. Let j = a(N), the least j with N XOR j prime.
-
-**j is odd.** By Bertrand's postulate there is a prime p with 2^t < p < 2^(t+1). N and p have the same leading bit, so q = N XOR p is below 2^t, and N XOR q = p is prime. Hence j <= q < 2^t. So N XOR j still contains the bit 2^t; it is a prime >= 4, hence odd. As N is even, j is odd.
-
-**From N to N+1.** Since N+1 = N XOR 1, a number i works for N+1 exactly when i XOR 1 works for N. As j is odd, j-1 = j XOR 1 works for N+1. If some i < j-1 worked for N+1, then i XOR 1 <= i+1 < j would work for N, impossible. Hence a(N+1) = j-1 = a(N)-1.
-
-- Check: [`Settled/A295520.lean`](Settled/A295520.lean)
-- Level: easy
-- Earlier proof: nothing found in a short search
-- Does the check match the printed statement? Yes. The range k > 1 is the entry's (the formula is false for k = 0 and k = 1, where the pairs are 2,2 and 0,0). Lean states it in the integers, so that the minus sign is an ordinary subtraction, and compares 85 terms with the data.
-
-
 ### A302706
 
 [A302706](https://oeis.org/A302706): a(n) is the maximum remainder of x^2 + y^2 divided by x + y with 0 < x <= y <= n.
@@ -1109,32 +1396,6 @@ Put k = 1 in (2) and V_n = x R(n,1): V_n = x(p(n) + Sum_{i=1..n-1} p(n-i)V_i). S
 - Level: easy
 - Earlier proof: nothing found in a short search
 - Does the check match the printed statement? Yes, both sentences: the statement for the primes, and the statement for an arbitrary sequence, with values in any commutative ring. T(n,k) is the coefficient formula printed in the entry, and the file proves that its R satisfies exactly the stated recursion. Values at k = 0 exist in Lean but are never used.
-
-
-### A364919
-
-[A364919](https://oeis.org/A364919): a(0) = 1; a(n) is the smallest number m not already in the sequence such that rad(m) divides A019565(n).
-
-> Conjecture: permutation of natural numbers.
->
-> Michael De Vlieger, Aug 30 2023 (entry author and date; the line itself is unsigned)
-
-**Proved.** At each step this sequence takes the smallest unused number that can be built from an allowed set of primes. In the end it uses every positive whole number exactly once.
-
-*Why.* Write P(n) = A019565(n), the product of the primes selected by the 1s in the binary form of n.
-
-For n >= 1 some prime p divides P(n), and all powers of p are candidates, so a(n) is always defined. By the rule no value repeats. It remains to show that every m >= 1 occurs.
-
-Suppose m never occurs. Choose K >= 1 so that all primes dividing m are among the first K primes. For j >= K take n = 2^j - 1. Its binary form is j ones, so P(n) is the product of the first j primes and rad(m) divides P(n). As m is never used, it is a candidate at this step. The rule takes the smallest candidate, and that is not m, so a(n) < m.
-
-This happens for infinitely many n, and the values a(n) are all different. But only m-1 positive integers are smaller than m. Contradiction.
-
-So every positive integer occurs exactly once.
-
-- Check: [`Settled/A364919.lean`](Settled/A364919.lean)
-- Level: easy
-- Earlier proof: nothing found in a short search
-- Does the check match the printed statement? Yes. "Permutation of natural numbers" is read as: every value is positive, none repeats, and every positive integer occurs. (The entry has offset 0 and a(0) = 1, so the map goes from 0, 1, 2, ... onto 1, 2, 3, ....) The candidate m is required to be positive, and the file proves that a candidate always exists.
 
 
 ### A372420
@@ -1228,21 +1489,6 @@ Nothing smaller works: let 0 < k < K have both digit sums divisible by n. Then s
 **Proved.** The sequence with a(2n) = 2a(n) and a(2n+1) = 2a(n) + 2 + (-1)^n equals the binary Gray code of n plus 3n/2 rounded up. This is proved for all n >= 0, the range of the sequence and of A003188; the entry's name also mentions negative n, which is not covered.
 
 - Check: [`Settled/A163617.lean`](Settled/A163617.lean)
-- Earlier proof: not searched
-- A second agent has not yet compared the Lean statement with the printed text
-
-
-### A173644
-
-[A173644](https://oeis.org/A173644): a(n) = smallest positive integer m such that n^2+7m is a square.
-
-> Conjecture: a(n)= +2*a(n-7) -a(n-14).
->
-> Zak Seidov, Dec 05 2010 (the conjecture line itself is unsigned; this is the author and date of the entry)
-
-**Proved.** Let a(n) be the smallest positive m for which n^2 + 7m is a perfect square. It is now proved that a(n) = 2a(n-7) - a(n-14) for every n >= 15, which is the full range the entry (starting at n = 1) allows. The reason is that the smallest step d from n to the next suitable square root depends only on n mod 7, and 7*a(n) = d(2n+d).
-
-- Check: [`Settled/A173644.lean`](Settled/A173644.lean)
 - Earlier proof: not searched
 - A second agent has not yet compared the Lean statement with the printed text
 
@@ -1412,23 +1658,6 @@ Nothing smaller works: let 0 < k < K have both digit sums divisible by n. Then s
 - A second agent has not yet compared the Lean statement with the printed text
 
 
-### A339147
-
-[A339147](https://oeis.org/A339147): a(1) = 1; a(n) = max (A000005(n-1) , A000005(a(n-1))) , for n > 1.
-
-> Empirically a(n) > A000005(n-1) for (n-1) = p, p >= 19 and for (n-1) = q^2, q >= 5; p, q primes.
->
-> Ctibor O. Zizka, Nov 25 2020
-
-**False.** The recursion can run into a prime value just before a prime index, and then the next term drops to 2. The first time this happens for a prime p >= 19 is p = 1367.
-
-*Counterexample.* p = 1367 (prime), n = 1368: a(1368) = 2 = A000005(1367), so it is not greater. The preceding values are a(1365..1367) = 12, 16, 5. Further failures: p = 1487, 2459, 3863, 4127, 4787, ...
-
-- Check: [`Settled/A339147_refuted.lean`](Settled/A339147_refuted.lean)
-- Earlier proof: not searched
-- A second agent has not yet compared the Lean statement with the printed text
-
-
 ### A339979
 
 [A339979](https://oeis.org/A339979): Coreful Zumkeller numbers: numbers whose set of coreful divisors can be partitioned into two disjoint sets of equal sum.
@@ -1442,23 +1671,6 @@ Nothing smaller works: let 0 < k < K have both digit sums divisible by n. Then s
 *Counterexample.* k = 3375 = 15^3. Its proper coreful divisors 15, 45, 75, 135, 225, 375, 675, 1125 split as 75+135+1125 = 15+45+225+375+675 = 1335, so it is coreful half-Zumkeller. All its coreful divisors together have the odd sum 6045, so it is not a term. In the other direction, 99225 = 315^2 is a term but not coreful half-Zumkeller.
 
 - Check: [`Settled/A339979_refuted.lean`](Settled/A339979_refuted.lean)
-- Earlier proof: not searched
-- A second agent has not yet compared the Lean statement with the printed text
-
-
-### A345993
-
-[A345993](https://oeis.org/A345993): Let m = A344005(n) = smallest m such that n divides m*(m+1); a(n) = gcd(n,m+1).
-
-> Empirical: For n >= 3, a(n) >= 3, and a(n) = 3 iff n in 3*{2^odd, primes == -1 mod 6}.
->
-> Robert Dougherty-Bliss and N. J. A. Sloane (unsigned comment in their own entry, dated Jul 15 2021)
-
-**False.** The rule for when a(n) equals 3 misses odd powers of primes: it allows 3 times a prime of the form 6k-1, but 3 times the cube of such a prime works too. The first missed case is 375 = 3*5*5*5.
-
-*Counterexample.* n = 375 = 3*5^3. The smallest m >= 1 with 375 | m(m+1) is m = 125 (125*126 = 15750 = 42*375), so a(375) = gcd(375,126) = 3. But 375/3 = 125 is neither an odd power of 2 nor a prime. The next counterexamples are 3993 = 3*11^3, 9375 = 3*5^5, 14739 = 3*17^3, 36501 = 3*23^3, 73167 = 3*29^3.
-
-- Check: [`Settled/A345993_refuted.lean`](Settled/A345993_refuted.lean)
 - Earlier proof: not searched
 - A second agent has not yet compared the Lean statement with the printed text
 
@@ -1493,23 +1705,6 @@ Nothing smaller works: let 0 < k < K have both digit sums divisible by n. Then s
 - A second agent has not yet compared the Lean statement with the printed text
 
 
-### A363798
-
-[A363798](https://oeis.org/A363798): Numbers k such that there is no prime p for which p^k + 2*k is prime.
-
-> Includes k = (q^2-1)/2 + j*(q^2-q) for odd primes q and nonnegative integers j such that q^k + 2*k is not prime, since for primes p <> q we have q | p^k + 2*k. Conjecture: all terms are of this form.
->
-> Robert Israel, Jun 23 2023 (author of the sequence, comment in the entry)
-
-**False.** The author thought p^k + 2k can be composite for all primes p only when one fixed small prime q always divides it. For k = 320000 there is another reason: the number always splits algebraically into two factors, and no such q exists.
-
-*Counterexample.* k = 320000. It is a term: 2k = 640000 = 4*20^4 and 4 | k, so with x = p^80000 we get p^k + 2k = x^4 + 4*20^4 = ((x+20)^2+400)*((x-20)^2+400), which is composite for every p. It is not of the form: the form implies q | 2k+1 and (q-1) | k, but 2k+1 = 640001 = 29^2*761, and neither 28 nor 760 divides 320000.
-
-- Check: [`Settled/A363798_refuted.lean`](Settled/A363798_refuted.lean)
-- Earlier proof: not searched
-- A second agent has not yet compared the Lean statement with the printed text
-
-
 ### A370461
 
 [A370461](https://oeis.org/A370461): Minimum diameter of a Cayley digraph on the cyclic group Z_n with two generators.
@@ -1523,23 +1718,6 @@ Nothing smaller works: let 0 < k < K have both digit sums divisible by n. Then s
 *Counterexample.* n = 463: a(463) = 38, but floor(sqrt(3*463)) = floor(sqrt(1389)) = 37. Later exceptions: 502, 677, 853, 856, 873, 963, 1073, ...; at n = 3316 the value is 101 = floor(sqrt(3n)) + 2.
 
 - Check: [`Settled/A370461_refuted.lean`](Settled/A370461_refuted.lean)
-- Earlier proof: not searched
-- A second agent has not yet compared the Lean statement with the printed text
-
-
-### A376360
-
-[A376360](https://oeis.org/A376360): Positions of numbers in A007961 that end in 3.
-
-> Conjecture: {a(n+1) - a(n) : n >= 1} = {4,5,6,7,8,9,10,11,13}. It has been checked that a(n+1) - a(n) is not 12 for 1<=n<=300000.
->
-> Clark Kimberling, Sep 25 2024
-
-**False.** The gap 12, which was believed not to occur, does occur just beyond the range that was checked. Even larger gaps follow, without any bound.
-
-*Counterexample.* a(65603) = 336391 and a(65604) = 336403 differ by 12. Later differences outside the set: 14 (1830598, 1830612) and 16 (starting at 1833303).
-
-- Check: [`Settled/A376360_refuted.lean`](Settled/A376360_refuted.lean)
 - Earlier proof: not searched
 - A second agent has not yet compared the Lean statement with the printed text
 
@@ -1719,30 +1897,6 @@ So sigma(5n) = 6*sigma(n) exactly when sigma(m) = sigma(n) = sigma(5^k) * sigma(
 - Level: one-line
 - Follows from a known theorem: It is a case of the textbook multiplication rule for sigma, sigma(p)*sigma(n) = sigma(p*n) + p*sigma(n/p) with the last term absent when p does not divide n (the Hecke relation). Nothing in the entry or in A283118 proves or comments on it. No web search was made (one-line result).
 - Does the check match the printed statement? Yes, for all n >= 1. A283118(n) is replaced by its definition sigma(5*n).
-
-
-### A276646
-
-[A276646](https://oeis.org/A276646): a(n) = floor(Sum_{k=1..n} 0.k).
-
-> Conjecture: function ((Sum_{k=1..n} 0.k) / n) is bounded above by values 0.55.
->
-> Jaroslav Krizek, Sep 09 2016 (entry author and date; the line itself is unsigned)
-
-**Proved.** Write each whole number behind a decimal point: 0.1, 0.2, ..., 0.9, 0.10, 0.11, and so on. The average of the first n of these is always below 0.55, and it gets as close to 0.55 as you like.
-
-*Why.* Split 1,...,n by number of digits. The numbers with e+1 digits that occur run from 10^e to some K <= 10^(e+1)-1, and 0.k = k/10^(e+1) is an arithmetic progression there, so its mean is
-
-(10^e+K)/(2·10^(e+1)) <= (11·10^e-1)/(20·10^e) < 11/20 = 0.55.
-
-Every block has mean below 0.55, so the overall mean, (Sum 0.k)/n, is below 0.55.
-
-The constant is best possible: a full block sums to 9·10^e·(11·10^e-1)/(20·10^e) = 4.95·10^e-0.45, and adding e = 0,...,D-1 gives, for n = 10^D-1, Sum = 0.55n-0.45D, so the ratio tends to 0.55. (Check D=1: 0.1+...+0.9 = 4.5; D=2: 53.55.)
-
-- Check: [`Settled/A276646.lean`](Settled/A276646.lean)
-- Level: one-line
-- Earlier proof: not searched
-- Does the check match the printed statement? Yes, and slightly stronger: strict inequality for every n >= 1. 0.k is k divided by 10^(number of digits of k), the same as the entry's Magma program. The file also proves that 0.55 cannot be lowered, which the entry does not claim.
 
 
 ### A355007
@@ -2579,6 +2733,22 @@ If k is even, it is a multiple of 54. By computer: 7210 multiples of 54 up to K 
 - Earlier work: YES, already published. Deep Bhattacharjee, preprints.org 202612.0981 (https://www.preprints.org/manuscript/202612.0981). The v1 abstract (9 Dec 2026) says: 'We prove three more, show that the remaining two are false, and prove corrected forms of both.' The v2 abstract (10 Dec 2026, 'Proof of a Progression Law for the Least Prime Factors of Fermat-Type Numbers') says this settles all seven formulas of Chai Wah Wu: 'five hold, and two fail and are corrected'. I read both abstracts through Crossref. The full text was behind a bot check, so I have not seen which counterexamples it gives. The abst
 
 
+### A363798
+
+[A363798](https://oeis.org/A363798): Numbers k such that there is no prime p for which p^k + 2*k is prime.
+
+> Includes k = (q^2-1)/2 + j*(q^2-q) for odd primes q and nonnegative integers j such that q^k + 2*k is not prime, since for primes p <> q we have q | p^k + 2*k. Conjecture: all terms are of this form.
+>
+> Robert Israel, Jun 23 2023 (author of the sequence, comment in the entry)
+
+**False.** The author guessed that p^k + 2k can fail to be prime for every prime p only when one fixed small prime q forces it. That is false for k = 320000: the number always splits algebraically into two factors, and no such q exists. The result is correct, but the author added this same counterexample to the OEIS himself earlier today, so it is not a new finding.
+
+*Counterexample.* k = 320000. It is a term: 2k = 640000 = 4*20^4 and 4 | k, so with x = p^80000 we get p^k + 2k = x^4 + 4*20^4 = ((x+20)^2+400)*((x-20)^2+400), which is composite for every p. It is not of the form: the form implies q | 2k+1 and (q-1) | k, but 2k+1 = 640001 = 29^2*761, and neither 28 nor 760 divides 320000.
+
+- Check: [`Settled/A363798_refuted.lean`](Settled/A363798_refuted.lean)
+- Earlier work: YES, already published in the OEIS. The live entry A363798 (revision #13, approved 25 Dec 2026, 14:54 UTC) has a comment by the author Robert Israel: "The conjecture is false: a counterexample (found by Google Gemini) is k = 320000." It gives the same Sophie Germain factorisation and the same check 640001 = 29^2 * 761. A363796 (revision #19) carries the same comment. The edit history shows it was first submitted at 05:55 UTC the same day. The local snapshot still holds the old revisions (#4 and #14), so the claim looked new.
+
+
 ### A165719
 
 [A165719](https://oeis.org/A165719): Integers of the form k*(k+9)/8.
@@ -2836,6 +3006,30 @@ Four is possible: 10, 11, 12, 13 have digit sums 2, 3, 2, 3 in both bases.
 - Does the check match the printed statement? Yes in substance. "Five or more consecutive terms" is read, as the example 10, 11, 12, 13 requires, as five or more consecutive integers that are all terms: for all n and all L >= 5, the numbers n, ..., n+L-1 are not all terms. A second theorem says the same for successive values a(k), ..., a(k+4). Terms are defined by the digit sums in bases 2 and 3 and compared with all printed terms.
 
 
+### A059324
+
+[A059324](https://oeis.org/A059324): Numbers n such that 6n + 5 is composite.
+
+> Conjecture: There exists no pair of primes (p, q > p^2) such that q - p^2 = 6*n - 4 (see A138479).
+>
+> Philippe LALLOUET, Mar 20 2008
+
+**Proved.** The entry conjectured that when 6n+5 is composite, no prime q lies exactly 6n-4 above the square of a prime p. This is true, but it was already recorded as known in the related entry A138685 in April 2008; the Lean file adds a short formal proof.
+
+*Why.* Let n be a term, so 6n+5 is composite (hence n >= 1), and suppose p and q = p^2+6n-4 are primes with q > p^2.
+
+- p = 2: q = 6n, not prime.
+- p = 3: q = 6n+5, composite by assumption.
+- p > 3: p^2 leaves remainder 1 mod 3, so q = 1+0-4 = 0 mod 3; and q > p^2 > 3, so q is not prime.
+
+Every case is a contradiction. (Conversely, if 6n+5 is prime and n >= 1, then p = 3, q = 6n+5 is such a pair. So among the numbers n >= 1 the property describes the sequence exactly. At n = 0 there is also no such pair, although 5 is prime, simply because q = p^2-4 < p^2.)
+
+- Check: [`Settled/A059324.lean`](Settled/A059324.lean)
+- Level: one-line
+- Earlier work: https://oeis.org/A138685 ("Numbers k such that there is no prime of the form 2k + p^2 for any prime p"), formula line signed N. J. A. Sloane, Apr 20 2008: "Based on comments from Zak Seidov, Don Reble and M. F. Hasler, we now know that these are the numbers k such that k == 1 (mod 3) and 2k + 9 is composite." Put k = 3n-2: then k == 1 (mod 3) always, 2k = 6n-4 and 2k+9 = 6n+5, which is exactly this conjecture. That entry states the result as known but does not print a proof. The programs in https://oeis.org/A138479, the entry the conjecture itself cites, already use the same rule: Farideh Firo
+- Does the check match the printed statement? Yes. The entry does not say which n is meant; the Lean file takes n to be a term of the sequence (6n+5 > 1 and not prime), which is the only reading under which the sentence is true. p, q are primes with q > p^2, and the difference is taken in the integers.
+
+
 ### A133212
 
 [A133212](https://oeis.org/A133212): a(n) = 4*a(n-1) - 6*a(n-2) + 4*a(n-3), n > 3; a(0) = 1, a(1) = 4, a(2) = 12, a(3) = 32.
@@ -2892,30 +3086,6 @@ The exponent is exact: with x^2 = 5s-4, x^4+3x^2+1 = 5 - 25s + 25s^2 is not divi
 - Level: easy
 - Earlier work: Proved three years before the conjecture was posted: T. Lengyel, 'On p-adic properties of some Fibonacci and Lucas numbers', INTEGERS 19 (2019), #A63, Theorem 3.6, equation (3.9): the exact power of 5 in L(a·5^(n+1)) - L(a·5^n) is 2n+1 for positive integers a, n with a not divisible by 5. Take a = 1. https://math.colgate.edu/~integers/t63/t63.pdf (I read the theorem and its proof). The OEIS entry does not mention this paper.
 - Does the check match the printed statement? Yes. Same congruence for all n ≥ r. Lean also covers n = 0 (with a(0) = Lucas(1) = 1), although the entry starts at n = 1, and r may be 0. Lean's route is different (Fibonacci identities), and it does not prove that the exponent 2n+1 is exact.
-
-
-### A059324
-
-[A059324](https://oeis.org/A059324): Numbers n such that 6n + 5 is composite.
-
-> Conjecture: There exists no pair of primes (p, q > p^2) such that q - p^2 = 6*n - 4 (see A138479).
->
-> Philippe LALLOUET, Mar 20 2008
-
-**Proved.** If 6n+5 is not prime, then no prime number is exactly 6n-4 larger than the square of another prime. The reason is only divisibility by 2 and 3.
-
-*Why.* Let n be a term, so 6n+5 is composite (hence n >= 1), and suppose p and q = p^2+6n-4 are primes with q > p^2.
-
-- p = 2: q = 6n, not prime.
-- p = 3: q = 6n+5, composite by assumption.
-- p > 3: p^2 leaves remainder 1 mod 3, so q = 1+0-4 = 0 mod 3; and q > p^2 > 3, so q is not prime.
-
-Every case is a contradiction. (Conversely, if 6n+5 is prime and n >= 1, then p = 3, q = 6n+5 is such a pair. So among the numbers n >= 1 the property describes the sequence exactly. At n = 0 there is also no such pair, although 5 is prime, simply because q = p^2-4 < p^2.)
-
-- Check: [`Settled/A059324.lean`](Settled/A059324.lean)
-- Level: one-line
-- Earlier work: Settled in OEIS one month after it was made. A138685 ("Numbers k such that there is no prime of the form 2k + p^2 for any prime p") has this line by N. J. A. Sloane, Apr 20 2008: "Based on comments from Zak Seidov, Don Reble and M. F. Hasler, we now know that these are the numbers k such that k == 1 (mod 3) and 2k + 9 is composite." With k = 3n-2 this is exactly the conjecture (2k = 6n-4, 2k+9 = 6n+5). The Maple program in A138479 (Alois P. Heinz, 2014) relies on the same fact. Only the A059324 entry was never updated. Found in the local copy of OEIS; no web search made.
-- Does the check match the printed statement? Yes. The entry does not say which n is meant; the Lean file takes n to be a term of the sequence (6n+5 > 1 and not prime), which is the only reading under which the sentence is true. p, q are primes with q > p^2, and the difference is taken in the integers.
 
 
 ### A141419

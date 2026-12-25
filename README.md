@@ -1,20 +1,20 @@
 # Settled
 
-The [On-Line Encyclopedia of Integer Sequences](https://oeis.org) (OEIS) prints many formulas that somebody guessed from the first few terms and nobody proved. This repository proves 29,322 of them, in 17,551 entries, for every n. It also settles 80 single conjectures one by one, and lists 542 printed lines that are wrong or need a correction.
+The [On-Line Encyclopedia of Integer Sequences](https://oeis.org) (OEIS) prints many formulas that somebody guessed from the first few terms and nobody proved. This repository proves 24,082 of them for every n, and confirms the order of 5,240 further recurrences whose coefficients sit in linked files. Together this covers 17,551 entries. It also settles 89 single conjectures one by one, and lists 542 printed lines that need a correction.
 
 | What | How many | How it was checked | Where |
 |---|---|---|---|
-| Guessed formulas proved in bulk | 29,322 formulas in 17,551 entries | exact computer proof for every n, see below | [`bulk/proved.csv`](bulk/proved.csv), [`bulk/`](bulk) |
+| Guessed formulas proved in bulk | 24,082 formulas and 5,240 recurrence orders, in 17,551 entries | exact computer proof for every n, see below | [`bulk/proved.csv`](bulk/proved.csv), [`bulk/`](bulk) |
 | Single conjectures proved | 61 | proof accepted by the Lean kernel | [`RESULTS.md`](RESULTS.md), [`Settled/`](Settled) |
-| Single conjectures shown false | 19 | explicit counterexample, in Lean or a short program | [`RESULTS.md`](RESULTS.md), [`refuted/`](refuted) |
+| Single conjectures shown false | 28 | explicit counterexample, in Lean or a short program | [`RESULTS.md`](RESULTS.md), [`refuted/`](refuted) |
 | Statements proved on paper only | 24 | read and tested by a second agent, not in Lean | [end of `RESULTS.md`](RESULTS.md#settled-on-paper-only) |
 | Printed lines that need a correction | 542 in 520 entries | exact computation | [`ERRATA.md`](ERRATA.md), [`bulk/errata.csv`](bulk/errata.csv) |
 
 ## A few of the results
 
+- **Squares and Mersenne primes ([A225577](https://oeis.org/A225577)), false.** Take the least m > 1 for which 1², 2², …, n² all leave different remainders modulo 2^m − 1. Zhi-Wei Sun conjectured in 2013 that 2^m − 1 is then always the next Mersenne prime above 2n − 1, which would have proved that there are infinitely many of them. It fails at n = 2³⁰. The composite number 2⁴⁹ − 1 = 127 · 4432676798593 already works there: two squares x² and y² with the same remainder would make y − x or y + x a multiple of the large prime factor, and both are smaller than it. The next Mersenne prime is only 2⁶¹ − 1. His companion conjecture for Fibonacci numbers fails in the same way.
 - **Bessel function J₀ ([A046960](https://oeis.org/A046960)), false.** The sequence lists whole numbers where J₀ is positive and smaller than at every term before. From some point on it moves in steps of 710, because 710 is almost exactly 113 full turns of a circle. The entry guesses that this goes on for ever. It stops at 25732, and the next term is 129725.
 - **Sums of non-divisors ([A231548](https://oeis.org/A231548)), false.** Add up the numbers below n that do not divide n. The entry guesses that this sum is never smaller for n than for n − 3. The first exception is n = 332640.
-- **A test for the next prime ([A317587](https://oeis.org/A317587)), false.** For a prime p, an odd value a(p) was expected to be the next prime. For p = 198139 the value is 198151 = 19 · 10429.
 - **Primes by XOR ([A295520](https://oeis.org/A295520)), true.** For each n take the least number whose bitwise XOR with n is prime. For every even n from 4 on, the value for n + 1 is exactly one less than the value for n. The proof uses Bertrand's postulate.
 
 ## What to keep in mind
@@ -22,8 +22,8 @@ The [On-Line Encyclopedia of Integer Sequences](https://oeis.org) (OEIS) prints 
 - **No mathematician has reviewed this.** All of it was written and checked by AI agents (Claude) within about an hour on 25 December 2026. Nothing has been submitted to the OEIS.
 - **The method is not new.** It joins two textbook facts, credited below. What is new, as far as a short search could tell, is the scale. Most single conjectures are easy once somebody looks at them, and `RESULTS.md` gives the level of each one.
 - **Some formulas had a proof before.** In 744 of the 17,551 entries the entry itself, or a table it belongs to, already mentions a proof or a confirmation; `proved.csv` marks them. Proofs that the entry does not mention will have been missed. A separate project with 509 entries (Manji-Jung, 2026) was not compared.
-- **"Proved" is about single formulas, not whole entries.** An entry can hold further guesses that are still open.
-- For 5,240 sequences the entry gives only the order of the recurrence and puts the coefficients in a linked file. There the proof says that a recurrence of exactly that order holds. The coefficients were compared with the linked file for 26 of them; all agreed.
+- **"Proved" is about single formulas, not whole entries.** An entry can hold further guesses that are still open. Some facts are counted twice, because a table repeats the formula that stands in the entry of its column.
+- For 5,240 recurrences the entry gives only the order and puts the coefficients in a linked file. There the proof says that the shortest recurrence has exactly that order. The coefficients were compared with the linked file for 26 of them; all agreed.
 - In 71 entries the recurrence is printed without a range and fails at the first few n; it is proved from the n given in the notes.
 
 ## How the bulk proofs work
