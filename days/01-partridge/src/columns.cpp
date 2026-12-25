@@ -9,7 +9,7 @@
 // sheet open there, and fill the rest from left to right. The same counting works for every n (n = 2 and 4 need no search at all).
 //
 //   g++ -O3 -march=native -o columns columns.cpp
-//   ./columns 7 tube ; ./columns 7 ribbon ; ./columns 7 wreath       (well under a minute each, 300 MB of memory)
+//   ./columns 7 tube ; ./columns 7 ribbon ; ./columns 7 wreath       (about a minute each or less, 300 MB of memory)
 //   ./columns 8 flat                       the ordinary box, to check the program: 18656 = 8 x 2332 solutions (some minutes)
 //   ./columns test 7 ribbon 3  3 3 2 1     a test on a 7 x 7 sheet with three 1x1, three 2x2, two 3x3 and one 4x4: counts the tilings
 //                                          whose column 0 crosses exactly 3 squares. A naive counter must give the same number.

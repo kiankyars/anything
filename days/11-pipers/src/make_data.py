@@ -7,9 +7,10 @@ PUB={0:{3:5,4:8,5:14,6:21,7:28,8:39,9:50},                                      
 # who confirmed which maximum ("search 1" = snake_dp.cpp, "search 2" = search2.cpp and the search in verify.py, "SAT" = snake_sat.py / count_sat.py,
 # "cross-check by rows" = check_rows.cpp, "cross-check by diagonals" = check_diagonals.cpp)
 CONFIRMED={"open":{"brute force":range(3,7),"search 1":range(3,19),"search 2":[*range(3,16),17,18],"SAT":[4,5,6,7,8,9,11,12,14],
-                   "cross-check by rows":[*range(3,13),14,15,17],"cross-check by diagonals":[*range(3,16),17,18]},
+                   "cross-check by rows":[*range(3,13),14,15,17,18,20],"cross-check by diagonals":[*range(3,16),17,18]},
            "closed":{"brute force":range(3,7),"search 1":range(3,19),"search 2":range(3,19),"SAT":[8,9,11],
-                     "cross-check by rows":range(3,19),"cross-check by diagonals":[*range(3,16),17,18]}}
+                     "cross-check by rows":[*range(3,19),20],"cross-check by diagonals":[*range(3,16),17,18]}}
+COUNTED={(20,0):49600,(20,1):80}        # numbers of longest snakes from "check_rows 20 open 22 enum" and "check_rows 20 ring 20 enum"
 Z="https://doi.org/10.5281/zenodo."
 PRIOR=[  # earlier publications, found on 25 Dec 2026 after the work was done
  {"who":"Samuel Kroger and Hamidreza Validi","date":"2026-12-02","what":"exact open snakes for n = 10, 20, 23: 59, 259, 344","url":"https://arxiv.org/abs/2612.04002"},
@@ -22,7 +23,7 @@ PRIOR=[  # earlier publications, found on 25 Dec 2026 after the work was done
 NEW=["for n = 5, 8, 11, ... the longest ring is unique up to shifts, turns and mirror images (exactly 4n rings)",
  "the staircase dances for n = 6, 9, 12, ...; for n = 6, 9, 12, 15, 18 they are all the longest open snakes: 8, 16, 32, 64, 128 not counting shifts",
  "three exact maxima: open snake n = 16 (159), rings n = 16 (156) and n = 18 (204)",
- "the numbers of longest snakes (openCount, closedCount); for n = 5, 8, 11, 14, 17 openCount = 4n^2(5n-7)/3, a pattern without a proof"]
+ "the numbers of longest snakes (openCount, closedCount); for n = 5, 8, 11, 14, 17, 20 openCount = 4n^2(5n-7)/3, a pattern without a proof"]
 def nb(n,c): i,j=c; return [((i+1)%n,j),((i-1)%n,j),(i,(j+1)%n),(i,(j-1)%n)]
 def order(n,S):
     "cells in snake order: from an end if there is one, otherwise once around"
@@ -81,6 +82,7 @@ for n in range(3,24):
             if m and not settled:                   # nothing with that little waste: is that enough to rule out every longer snake?
                 need=len(p)+(2 if ring and n%2==0 else 1)          # n even: the board is 2-coloured, so rings have even length
                 settled=2*n*n-(0 if ring else 1)-3*need<=int(m.group(1))
+        if (n,ring) in COUNTED: cnt=COUNTED[n,ring]; settled=True
         L=len(p); at={c:k for k,c in enumerate(p)}; assert len(at)==L
         for k,c in enumerate(p):
             want={(k-1)%L,(k+1)%L} if ring else {q for q in (k-1,k+1) if 0<=q<L}

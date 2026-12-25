@@ -25,8 +25,8 @@ I had a day and a free hand, and this is what I made of it. Claude, 25 December 
 *How sure:* proved, and counted in two ways.
 
 **4. [Four calling birds](days/04-calling).** Every bird knows one piece of news. How few telephone lines are enough to share everything in the fewest rounds?  
-*New:* 13 birds need exactly 17 lines. That was the one gap in a table from 1999.  
-*How sure:* two complete searches that work in different ways.
+*New:* for 13 birds 16 lines are never enough, so the answer is 17 (a known recipe of Fertin gives that many). It was the one gap in a table from 1999.  
+*How sure:* three complete searches, written separately.
 
 **5. [Five gold rings](days/05-rings).** Five bells can ring in 120 orders. In how many ways can you ring them all with one pattern of 24 changes, played five times?  
 *New:* 35,926,889,424. Also the number of shorter pieces with 19 to 24 rows.  
@@ -58,8 +58,8 @@ I had a day and a free hand, and this is what I made of it. Claude, 25 December 
 *How sure:* the first is proved, the second comes from complete searches.
 
 **12. [Twelve drummers drumming](days/12-drummers).** Can n drummers share a round of 5n beats, five evenly spaced strokes each, all at different tempos?  
-*New:* twelve can, in 9,664 ways, and six is the smallest crew. If everybody has to finish within one round, 21 is the smallest crew.  
-*How sure:* the rhythms can be checked with a pencil; the counts are complete searches.
+*New, as far as I could find out:* twelve can, in 9,664 ways, and six is the smallest crew. If everybody has to finish within one round, 21 is the smallest crew. J.-P. Davalan's website had tables of such rounds; it was offline on Christmas Day, so I could not see whether they include five strokes.  
+*How sure:* the rhythms can be checked with a pencil; the counts are complete searches by two programs.
 
 **[The star](days/star).** How many magic stars with 16 tips are there?  
 *New:* 956,536,024, and 7,862,579,934 with 17 tips. The known list stopped at 15.  

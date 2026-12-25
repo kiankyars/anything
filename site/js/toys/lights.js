@@ -115,7 +115,7 @@ Toys.lights = (root, data, kit) => {
   const row = (columns, e) => { e.style.cssText = `display:grid;gap:8px;grid-template-columns:${columns}`; [...e.children].forEach(c => { c.style.paddingInline = 0; }); return e; };
   pick.setAttribute('role', 'group'); pick.setAttribute('aria-label', 'Size of the board');
   root.append(say, board.el, row('repeat(3,1fr)', btns(button('New puzzle', next), button('The hardest', hardest), button('Start again', again))), row('repeat(5,1fr) 1.3fr', pick), row('1fr 1.5fr 1.65fr', btns(hint, hush, watch)), el('p', { class: 'dim' }, 'The order does not matter, and pressing a lamp twice changes nothing.'));
-  for (const e of root.children) e.style.cssText += ';width:100%;max-width:clamp(20rem,100vh - 18rem,34rem);margin-inline:auto';   // on a wide screen the board and its buttons still fit in one view
+  for (const e of root.children) e.style.cssText += ';width:100%;max-width:clamp(20rem,100vh - 20rem,34rem);margin-inline:auto';   // on a wide screen the board and its buttons still fit in one view
   const press = q => { if (auto) return quit(); if (!lit) { if (performance.now() - dusk < 700) return; return watched || used > need ? again() : next(); }   // a double tap must not skip the stars
     const extra = stage === 2 && !marks.has(q); if (stage < 2) mark([]); flip(q); if (extra) mark([...marks, q], 2, true);   // a press that is not in the shown solution has to be taken back, so it gets a mark
     fresh && lit ? tell('1 press flips a lamp and the ones it is wired to. ', `Best possible: ${need}.`) : tell(); fresh = false; };
@@ -165,7 +165,8 @@ Checks.lights = async (data, say, kit) => {
   const half = times.filter(v => v * 2 === patterns).length, fixed = n * n - half, mean = half / 2 + fixed;
   await say(`${half} lamps are in exactly half of the quiet patterns, so they are pressed in half of the solutions of any puzzle. ${fixed === 1 ? 'One lamp is' : fixed + ' lamps are'} in none. So a solution has at most ${half} / 2 + ${fixed} = ${mean} presses on average, and the best is never worse than the average. The ${D.old} in the encyclopedia is impossible.`, mean === D.average && mean < D.old && times.every(v => v * 2 === patterns || !v));
   const top = K => K.quiet.every(q => q && flips(K.n, q) === 0n) ? limit(K.n, K) : Infinity, best = top({ n, ...D.layers(n) });
-  await say(`The sharper limit: the ${half} lamps fall into ${D.layers(n).flag.length} groups. Each group has a quiet pattern that presses all of it and nothing in the groups before it. Add it whenever more than half of a group is pressed. At most ${best} presses are left, for any puzzle.`, best === D.most);
+  await say(best < Infinity ? `The sharper limit: the ${half} lamps fall into ${D.layers(n).flag.length} groups. Each group has a quiet pattern that presses all of it and nothing in the groups before it. Add it whenever more than half of a group is pressed. At most ${best} presses are left, for any puzzle.`
+    : 'The sharper limit: the stored groups and quiet patterns do not fit together, so they prove nothing.', best === D.most);
   // 3. The other boards of the table, the same way
   const settled = [], open = []; let right = true; for (const v of D.others) { const o = D.hardest(v), Q = quiet(v), s = shortest(v, o.press, Q), up = top({ n: v, ...D.layers(v) }); await breathe(); right &&= flips(v, o.press) === o.lamps && s.need === o.need && up === o.most && s.need <= up; (s.need === up ? settled : open).push(`${s.need === up ? up : `${s.need} to ${up}`} on ${v} by ${v}`); }
   await say(`The larger boards, checked the same way. Settled: ${settled.join(', ')}. Still open: ${open.join(', ')}.`, right);

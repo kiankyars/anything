@@ -56,13 +56,14 @@ All sizes are in `data.json`. As far as we know, everything from 61 tiles on is 
 * All ten published values come out right, and a direct listing, one snowflake at a time, agrees up to 85 tiles.
 * Two quite different fast programs agree digit for digit up to 241 tiles. One remembers how the outline hangs together, the
   other gives every connected piece a name. The first one was also run in another order, up to 199 tiles.
-* Two more programs were written later from the definition alone, as a check. `second_opinion` works from the outside in and
-  gives the same F up to 229 tiles (it keeps the last 64 binary digits). `signed_outline` never looks at what hangs
-  together: it adds up weights that cancel for every pattern with a loose piece or a hole. It agrees up to 121 tiles.
+* Four more programs were written later as a check, separately from the first ones. `second_opinion` works from the outside in and
+  gives the same F up to 229 tiles, `third_opinion` up to 241 tiles, `half_slice` gives the same perfect counts up to 361 tiles
+  (last 64 or 32 binary digits). `signed_outline` never looks at what hangs together: it adds up weights that cancel for all
+  wrong patterns. It agrees up to 121 tiles.
 * On known ground the method works too. With holes allowed it gives [John Mason's numbers](https://oeis.org/A000228/a000228_2.pdf)
   up to 31 tiles. On the flat plane instead of the cone it gives the known counts of hexagon shapes ([A001207](https://oeis.org/A001207)).
 * The cross-checks did catch a bug: the first program's "minimum number of tiles" was once too large by one. It is fixed.
-* For perfect snowflakes two programs agree up to 325 tiles. The values from there to 433 tiles come from one program.
+* The perfect snowflakes have two programs of their own, which agree up to 325 tiles. From 367 to 433 tiles there is only one.
 
 `verify.py` repeats the listing up to 61 tiles, recounts all snowflakes up to 109 tiles and the perfect ones up to 181
 tiles with its own code, and checks every example picture. It needs only Python and about 6 seconds.
@@ -76,10 +77,10 @@ cd src; for f in *.cpp; do g++ -O3 -march=native -o ${f%.cpp} $f; done
 ./label_stream 28 0      # the same with the second program
 ./cone_tm wedge 40       # perfect snowflakes, and ./wedge_labels 40 is the second program for them
 ./brute 12               # direct listing
-./second_opinion 26      # the later check from the outside in; ./signed_outline 20 is the one with the cancelling weights
+./second_opinion 26      # the later checks: also ./third_opinion 28, ./signed_outline 20 and ./half_slice 54
 ```
 
-The first two and the later checks print F, where mirror images count separately. The table above shows (F + P)/2.
+The programs for perfect snowflakes print P, `brute` prints everything, the others print F. The table above shows (F + P)/2.
 The random snowflakes in `data.json` are fair draws: every pattern was equally likely (mirror images count as two patterns).
 
 ## Honest caveats

@@ -59,7 +59,7 @@ Toys['11'] = (root, data, kit) => {
     const line = ([p, q, r], c, t, cap = 'round', e = 0, d = 0) => { const k = e / (Math.hypot(r[0] - p[0], r[1] - p[1]) || 1), ex = (r[0] - p[0]) * k, ey = (r[1] - p[1]) * k; g.strokeStyle = c; g.lineWidth = t; g.lineCap = cap; g.beginPath(); g.moveTo(p[0] - ex - d, p[1] - ey - d); g.lineTo(q[0] - d, q[1] - d); g.lineTo(r[0] + ex - d, r[1] + ey - d); g.stroke(); };
     for (const p of all) line(p.P, EDGE, u * .66 * p.thick);
     for (const p of all) line(p.P, (golden(p.s) ? GOLD : RED)[4], u * .52 * p.thick);
-    for (const p of all) if (p.band) line(p.P, CREAM[5], u * .52 * p.thick, 'butt', .4);
+    for (const p of all) if (p.band) line(p.P, CREAM[5], u * .52 * p.thick, 'butt', Math.max(.4, u * .035)); // a little longer than needed, so that no red shows through in the bends
     if (n < 15) for (const p of all) line(p.P, 'rgba(255,255,255,.3)', u * .09 * p.thick, 'butt', 0, u * .1);
     if (path.length) { const [x, y, dx, dy] = headAt(), hx = mod(x, n), hy = mod(y, n); for (const ax of [0, -n, n]) for (const ay of [0, -n, n]) if (hx + ax > -1.2 && hx + ax < n + 1.2 && hy + ay > -1.2 && hy + ay < n + 1.2) drawHead(g, o + (hx + ax) * u, o + (hy + ay) * u, Math.atan2(dy, dx), u * .46, golden(length()), ring); }
     if (win < 1.7) for (let q = 0; q < n * n; q++) if (free(q)) { const k = Math.sin(Math.PI * clamp((win - (q * 7 % 11) * .09) / .75)) * u * .8; if (k > 1) g.drawImage(star, o + (q % n + .5) * u - k / 2, o + ((q / n | 0) + .5) * u - k / 2, k, k); }
@@ -98,7 +98,8 @@ Toys['11'] = (root, data, kit) => {
       if (hair) { g.lineWidth = w * .0052; g.lineCap = 'round'; const tall = w * .03 * (lean - .5) * 2; for (let t = 0; t < 12; t++) { let f = fir[at * 12 + t]; if (f < 0) continue; g.strokeStyle = NEEDLE[t]; g.beginPath(); for (; f >= 0; f = nextFir[f]) { const e = f >> 1, i = e % N, j = e / N | 0, p = (j * M + i) * 8, s = p + M * 8, [ax, ay, bx, by, up] = NEEDLES[(j * 31 + i * 7 + (f & 1) * 53) % 97], ux = V[p + 8] - V[p], uy = V[p + 9] - V[p + 1], vx = V[s] - V[p], vy = V[s + 1] - V[p + 1], x = V[p] + ux * ax + vx * ay, y = V[p + 1] + uy * ax + vy * ay;
         g.moveTo(x, y); g.lineTo(x + ux * bx + vx * by + V[p + 4] * up * tall, y + uy * bx + vy * by + V[p + 5] * up * tall); } g.stroke(); } }
       for (const end = at === SLICES - 1 ? 1e9 : ((at + 1) / SLICES - .5) * 1.1 * w; next < body.length && body[next][0] < end; next++) { const [, c, wide, cap, p, o, q, d] = body[next]; if (!c) { drawHead(g, p[0], p[1], Math.atan2(o[1] - p[1], o[0] - p[0]), wide, golden(length()), ring); g.lineJoin = 'round'; continue; }
-        g.strokeStyle = c; g.lineWidth = wide; g.lineCap = cap; g.beginPath(); g.moveTo(p[0] - d, p[1] - d); g.lineTo(o[0] - d, o[1] - d); g.lineTo(q[0] - d, q[1] - d); g.stroke(); } } };
+        g.strokeStyle = c; g.lineWidth = wide; g.lineCap = cap; const k = cap === 'butt' && !d ? wide * .06 : 0, a = k / (Math.hypot(p[0] - o[0], p[1] - o[1]) || 1), b = k / (Math.hypot(q[0] - o[0], q[1] - o[1]) || 1);
+        g.beginPath(); g.moveTo(p[0] - d + (p[0] - o[0]) * a, p[1] - d + (p[1] - o[1]) * a); g.lineTo(o[0] - d, o[1] - d); g.lineTo(q[0] - d + (q[0] - o[0]) * b, q[1] - d + (q[1] - o[1]) * b); g.stroke(); } } };
   const picture = canvas(1, (g, w, h) => m > 0 ? wreath(g, w, h) : flat(g, w), 'The board with the snake');
 
   // ---- words
@@ -106,7 +107,7 @@ Toys['11'] = (root, data, kit) => {
     const limit = s.sure ? `The longest possible ${ring ? 'ring ' : ''}here is ${s.best}.` : `The longest found so far is ${s.best}.`;
     say.setAttribute('aria-live', done ? 'polite' : 'off');
     say.replaceChildren(...(!done && example ? [el('b', {}, shown < 1 ? '1 square' : `${Math.floor(shown) + 1} squares`), ' and growing …']
-      : example && !ring && steps.length ? [best, s.sure ? ', and nothing longer fits. ' : ', the longest found so far. ', `Staircase dance ${which + 1} of ${steps.length}: charm again for the next.`]
+      : example && !ring && steps.length ? [best, s.sure ? ', the longest there is. ' : ', the longest found so far. ', `Staircase dance ${which + 1} of ${steps.length}. One more?`]
       : example ? [best, ring ? ', and it bites its own tail. ' : ' long, and it never touches itself. ', ring && more().alone ? 'No other ring is this long.' : s.ways ? `One of ${fmt(s.ways)} longest ${ring ? 'rings' : 'snakes'}.` : s.sure ? 'Nothing longer fits here.' : 'The longest found so far.']
       : !long ? ['Put a finger on any square and draw a snake.']
       : bump ? ['There the snake would touch itself. ', best, ' so far.']
@@ -148,7 +149,7 @@ Toys['11'] = (root, data, kit) => {
   // ---- buttons
   const turn = to => { goal = to; view.set(to); if (reduced) { m = to; if (to && path.length) face(ring ? flow : length()); } if (!to) { spin = mod(spin + Math.PI, TAU) - Math.PI; roll = mod(roll + Math.PI, TAU) - Math.PI; } update(); };
   const show = what => { const steps = more().dances; set(what === 'snake' && steps.length ? steps[which] : B[n][what].path, what === 'ring', what); win = 9; };
-  const charm = what => { const now = music && sound(); if (example === what && shown < length()) { shown = length(); update(); return; } if (!example) keep(); if (what === 'snake' && example === what && more().dances.length) which = (which + 1) % more().dances.length; show(what); shown = reduced ? length() : 0; speed = length() / Math.max(1.6, Math.min(8.6, length() * .11)); note = 0; if (now) noteAt = now.now + .05; update(); };
+  const charm = what => { const now = music && sound(); if (example === what && shown < length()) { shown = length(); update(); return; } if (!example) keep(); if (what === 'snake' && example === what && more().dances.length) which = (which + 1) % more().dances.length; show(what); shown = reduced ? length() : 0; speed = length() / Math.max(1.6, Math.min(what === 'snake' && which && !music ? 3.4 : 8.6, length() * .11)); note = 0; if (now) noteAt = now.now + .05; update(); };
   const view = choice(['Flat', 'Wreath'], 1, i => turn(i)), undo = button('Undo', () => { const p = past.pop(); if (!p) return; set(p.path, p.ring, p.example); shown = length(); win = 9; update(); }, 'alt');
   view.append(undo, button('Clear', () => { if (path.length) keep(); set([]); shown = 0; win = 9; turn(0); }, 'alt'));
   const tune = button('Music', () => { music = !music; tune.setAttribute('aria-pressed', music); if (music) { const s = sound(); if (s) [0, 7, 12].forEach((h, i) => pipe(s, h, s.now + .03 + i * .12, .12)); } update(); }, 'alt'); tune.setAttribute('aria-pressed', 'false');
@@ -186,7 +187,7 @@ const hunt = async (n, k, ring, rest) => { const all = n * n, spare = 2 * all - 
   for (let q = 0; q < all; q++) near(n, q).forEach((p, i) => { side[q * 4 + i] = p; }); is[0] = is[1] = 1;
   const shut = q => { let more = 0; for (let i = q * 4; i < q * 4 + 4; i++) { const p = side[i]; if (!is[p]) { is[p] = 2; gone.push(p); for (let j = p * 4; j < p * 4 + 4; j++) if (is[side[j]] === 2) more++; } } return more; };
   if (!ring) waste[2] = shut(0); marks[2] = gone.length;
-  for (;;) { if (!(++steps & 8191) && performance.now() - clock > 40) { if (steps > 4e8) throw new Error('This search is far too long: the stored lengths cannot be right.'); await rest(steps); clock = performance.now(); }
+  for (;;) { if (!(++steps & 8191) && performance.now() - clock > 40) { if (steps > 1.5e8) return { found: [], steps }; await rest(steps); clock = performance.now(); }
     const head = path[len - 1], i = tried[len]++;
     if (i > 3) { if (len === 2) return { found, steps }; len--; is[path[len]] = 0; while (gone.length > marks[len]) is[gone.pop()] = 0; continue; }
     if (i === 3 && straight[len]) continue; // the first turn goes down, not up
@@ -200,27 +201,27 @@ const hunt = async (n, k, ring, rest) => { const all = n * n, spare = 2 * all - 
     path[len] = q; way[len] = i; len++; straight[len] = straight[len - 1] && i === 0; waste[len] = lost; seen[len] = sees; marks[len] = gone.length; tried[len] = 0; } };
 
 Checks['11'] = async (data, say, kit) => {
-  const { fmt, wait } = kit, B = read(data), sizes = Object.keys(B).map(Number), by = n => `${n} × ${n}`, list = a => a.length < 2 ? a.join() : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1], rest = () => wait(0), same = (a, b) => a.size === b.size && [...a].every(x => b.has(x));
+  const { fmt, wait } = kit, B = read(data), sizes = Object.keys(B).map(Number), by = n => `${n} × ${n}`, list = a => a.length < 2 ? a.join() : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1], rest = () => wait(0), same = (a, b) => a.size === b.size && [...a].every(x => b.has(x)), top = s => Math.max(s.best, s.path.length);
   let ok = true, count = 0, squares = 0; for (const n of sizes) for (const what of ['snake', 'ring']) { const s = B[n][what]; count++; squares += s.path.length; ok &&= right(n, s.path, what === 'ring') && s.path.length === s.best; }
   await say(`Walked along all ${count} stored snakes and rings, from ${by(sizes[0])} to ${by(sizes[sizes.length - 1])}, ${fmt(squares)} squares in all. ${ok ? 'Every square touches the one before and the one after and nothing else, also across the edges, and the lengths are the ones in the table.' : 'At least one of them touches itself, is broken or has the wrong length.'}`, ok);
 
   // the longest rings on n × n: is there really only one, and is it the one that moves every row two squares to the right?
-  const only = async n => { const s = B[n].ring, rule = []; for (let q = 0; q < n * n; q++) if (mod(q % n - 2 * (q / n | 0), n) % 3) rule.push(q); const { found, steps } = await hunt(n, s.best, true, rest), one = pictures(n, [s.path]);
+  const only = async n => { const s = B[n].ring, rule = []; for (let q = 0; q < n * n; q++) if (mod(q % n - 2 * (q / n | 0), n) % 3) rule.push(q); const { found, steps } = await hunt(n, top(s), true, rest), one = pictures(n, [s.path]);
     return { steps, ways: one.size, good: found.length > 0 && found.every(p => p.length === s.best) && same(pictures(n, found), one) && one.has(pictures(n, [rule]).values().next().value) && one.size === s.ways }; };
   const small = [], tiny = [5, 8]; for (const n of tiny) small.push(await only(n)); const fine = small.every(r => r.good);
-  await say(`Only one longest ring, ${tiny.map(by).join(' and ')}: a complete search for rings of ${tiny.map(n => B[n].ring.best).join(' and ')} squares or more ${fine ? 'finds one single ring on each, shifted, turned and mirrored' : 'does NOT agree with the stored ring'}.`, fine);
-  for (const n of [11, 14]) { const r = await only(n), best = B[n].ring.best; await say(`${by(n)}: ${r.good ? `nothing longer than ${best}, and every ring of ${best} squares is the stored one, shifted, turned or mirrored. That makes ${r.ways} pictures` : `the search does NOT agree with one single ring of ${best} squares`}. ${fmt(r.steps)} steps.`, r.good); }
+  await say(`Only one longest ring, ${tiny.map(by).join(' and ')}: a complete search for rings of ${tiny.map(n => B[n].ring.best).join(' and ')} squares or more ${fine ? 'finds one single ring on each, in all its shifted, turned and mirrored places' : 'does NOT agree with the stored ring'}.`, fine);
+  for (const n of [11, 14]) { const r = await only(n), best = B[n].ring.best; await say(`${by(n)}: ${r.good ? `nothing longer than ${best}, and every ring of ${best} squares is the stored one, shifted, turned or mirrored: ${r.ways} ways to lay it` : `the search does NOT agree with one single ring of ${best} squares`}. ${fmt(r.steps)} steps.`, r.good); }
 
   // the staircase dances
-  let agree = true; for (const n of [6, 9]) { const s = B[n].snake, { found } = await hunt(n, s.best, false, rest), all = pictures(n, found); agree &&= found.every(p => p.length === s.best) && all.size === s.ways && same(all, pictures(n, dances(n))) && s.ways === dances(n).length * n * n; }
-  await say(`Staircase dance, ${by(6)} and ${by(9)}: a complete search finds ${agree ? `exactly the ${dances(6).length} and ${dances(9).length} dances, not counting shifts, and nothing longer` : 'something else than the dances'}.`, agree);
+  let agree = true; for (const n of [6, 9]) { const s = B[n].snake, { found } = await hunt(n, top(s), false, rest), all = pictures(n, found); agree &&= found.length > 0 && found.every(p => p.length === s.best) && all.size === s.ways && same(all, pictures(n, dances(n))) && s.ways === dances(n).length * n * n; }
+  await say(`Staircase dance, ${by(6)} and ${by(9)}: ${agree ? `a complete search finds exactly the ${dances(6).length} and ${dances(9).length} dances, not counting shifts, and nothing longer` : 'the search, the dances and the table do NOT agree'}.`, agree);
   let clean = true; const larger = [12, 15, 18]; for (const n of larger) { const d = dances(n); clean &&= d.every(p => right(n, p, false) && p.length === B[n].snake.best) && B[n].snake.ways === d.length * n * n; await wait(0); }
   await say(`Boards of ${list(larger)}: walked along all ${list(larger.map(n => dances(n).length))} dances. ${clean ? `They are clean snakes of ${list(larger.map(n => B[n].snake.best))} squares, exactly as many as the big search counted.` : 'They do NOT fit the table.'}`, clean);
 
   // how many longest snakes and rings there are on the small boards
-  const line = async (ns, what) => { let good = true; const t = []; for (const n of ns) { const s = B[n][what], { found } = await hunt(n, s.best, what === 'ring', rest), ways = pictures(n, found).size; good &&= found.every(p => p.length === s.best) && ways === s.ways; t.push(`${s.best} (${fmt(ways)})`); } return { good, t: t.join(', ') }; };
+  const line = async (ns, what) => { let good = true; const t = []; for (const n of ns) { const s = B[n][what], { found } = await hunt(n, top(s), what === 'ring', rest), ways = pictures(n, found).size; good &&= found.length > 0 && found.every(p => p.length === s.best) && ways === s.ways; t.push(`${s.best} (${fmt(ways)})`); } return { good, t: t.join(', ') }; };
   const a = await line([3, 4, 5, 6, 7, 8, 9], 'snake'); await say(`Longest snakes from ${by(3)} to ${by(9)}, and how many there are, counted from scratch: ${a.t}. ${a.good ? 'As in the table.' : 'NOT as in the table.'}`, a.good);
   const c = await line([3, 4, 5, 6, 7, 8], 'ring'); await say(`The same for rings, ${by(3)} to ${by(8)}: ${c.t}. ${c.good ? 'As in the table.' : 'NOT as in the table.'}`, c.good);
-  await say('Not checked here: that there is only one longest ring on 17 × 17 and beyond, which rests on a proof, and that nothing longer fits on the other boards from 10 × 10 on, which took longer searches on a larger computer.');
+  await say('Not checked here: the single ring on 17 × 17 and beyond, which rests on a proof, and that nothing longer fits for the other rings from 9 × 9 on and for snakes from 10 × 10 on. That rests on proofs or on longer searches by a larger computer.');
 };
 }

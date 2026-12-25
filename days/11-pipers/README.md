@@ -48,7 +48,7 @@ one more staircase, twice as many snakes. (VerifyHash's snake for these sizes is
 **3. Three exact values** (bold in the table). The notes above have them only as "at least".
 
 **4. How many longest snakes there are,** for open snakes up to n = 18 (`data.json`). On 11 × 11: 7744 open snakes, 44 rings. For
-n = 5, 8, 11, 14 and 17 the number of longest open snakes is exactly 4n²(5n − 7)/3. Does that go on? I do not know.
+n = 5, 8, 11, 14, 17 and 20 the number of longest open snakes is exactly 4n²(5n − 7)/3. Does that go on? I do not know.
 
 | n | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|

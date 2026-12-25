@@ -50,5 +50,5 @@ a plain program that compares all pairs of halves, a(20) and a(22) with an uneve
 computed twice with the same program, the second time with the rows in another order (for A324945 a(23), 56 of the 64 partial sums
 changed and the total did not).
 A separately written program (src/second_opinion_walks.cpp: same principle, other code, sorted lists instead of hash tables)
-gives the same A324945 a(19) and A324944 a(19)-a(20), and the same shares of A324944 a(21)-a(24) for 3 of the 44 classes of
-half-way rows, drawn at random.
+gives the same A324945 a(19)-a(21) and A324944 a(19)-a(22), and the same shares of A324944 a(23)-a(24) for 3 of the 44 classes
+of half-way rows, drawn at random.

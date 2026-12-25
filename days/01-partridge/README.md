@@ -57,10 +57,11 @@ odd sizes than fixed points. The few small cases left over have no solutions at 
 small computer search finds none with a half turn. A quarter turn done twice is a half turn, so it is out as well.
 
 **The ribbon** has a surprise. Mirror it across a line, and one lonely point on its far side stays fixed, too. Around that point
-the mirror acts like a half turn, so the 1x1 could sit there. Then every other square that keeps its place is centred on the
-mirror line, and these squares fill the line, whose length is T = 1 + 2 + ... + n. Squares that move swap places in pairs. So the
-line has an odd number of 3x3s, of 5x5s, ..., and an even number of 2x2s, of 4x4s, ... Their lengths add up to an even number
-when T is odd, and to an odd number when T is even, because only the 1x1 is missing. So they cannot fill the line.
+the mirror acts like a half turn, so the 1x1 could sit there. (`verify.py` shows this on a 12 x 5 ribbon.) Then every other
+square that keeps its place is centred on the mirror line. These squares fill the line, whose length is T = 1 + 2 + ... + n. The
+squares that move swap places in pairs. So the line has an odd number of 3x3s, of 5x5s, ..., and an even number of 2x2s, of
+4x4s, ... Compared with 1 + 2 + ... + n, one odd size is missing: the 1x1. So the sides on the line add up to an even number when
+T is odd, and to an odd number when T is even. They cannot fill the line.
 
 ## How it was found and checked
 
@@ -68,17 +69,18 @@ when T is odd, and to an odd number when T is even, because only the 1x1 is miss
 |---|---|
 | tube | `skyline.cpp` (2 million), `plain_skyline.cpp` (38 million), `columns.cpp` (61 million) |
 | ribbon | `corners.cpp` (329 million), `second.cpp` (1535 million), `columns.cpp` (59 million) |
-| wreath | `corners.cpp` (294 million), `second.cpp` (1521 million) |
+| wreath | `corners.cpp` (294 million), `second.cpp` (1521 million), `columns.cpp` (194 million) |
 
 * The skyline programs build upwards and always fill the narrowest gap. `corners.cpp` and `second.cpp` start from the pinwheel and
   always work on the corner with the fewest choices. `columns.cpp` uses the column counting above. It was written later, as a
   cross-check, before its author read the other programs. For n = 2 to 6, too, at least two programs per sheet all found 0.
 * Known values: the flat box gives 0 for n = 2 to 7 and 18656 = 8 x 2332 for n = 8, exactly as published.
-* All but the simple `plain_skyline.cpp` were also tested on small sheets that *do* have solutions. There they agree with naive
-  counters like `brute.cpp`.
+* `skyline.cpp`, `ribbon.cpp`, `corners.cpp`, `second.cpp` and `columns.cpp` were also tested on small sheets that *do* have
+  solutions. There they agree with naive counters like `brute.cpp`.
 * On glued sheets squares could sit at fractional positions. But a whole ring of squares can always be slid until its positions
-  are whole numbers, so searching whole numbers is enough. On the wreath all squares could even lean at the same angle. That needs
-  a right triangle with whole sides and long side T, so only n = 4 and n = 5 (up to n = 8), and `verify.py` finds nothing there.
+  are whole numbers, so searching whole numbers is enough. (For half turns, slide opposite rings by opposite amounts.)
+* On the wreath all squares could even lean at the same angle. That needs a right triangle with whole sides and long side T, so
+  up to n = 8 only n = 4 and n = 5 are possible at all, and `verify.py` finds nothing there.
 
 ## Reproduce
 
@@ -87,7 +89,8 @@ python3 verify.py                                           # under a minute; re
 g++ -O3 -march=native -o columns src/columns.cpp
 ./columns 7 tube ; ./columns 7 ribbon ; ./columns 7 wreath  # about a minute each, or less
 ```
-The first lines of each file in `src/` say how to run it. `skyline.cpp`, `corners.cpp` and `ribbon.cpp` need a processor with AVX-512.
+The first lines of each file in `src/` say how to run it. `columns.cpp`, `second.cpp`, `plain_skyline.cpp`, `bits.cpp`
+and `brute.cpp` run on any computer. The others need a processor with AVX-512.
 
 ## Honest caveats
 

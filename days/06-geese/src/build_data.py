@@ -11,7 +11,9 @@ How the files in results/ were made ("fixed" counts: mirror images counted separ
   mirror_python.txt        count_wedge(40) of verify.py
   turn_holes_labels.txt    label_stream 30 1             turn_holes_strands.txt  strand_fast 30 1 1
   turn_holes_brackets.txt  cone_tm cone 1 26 1           mirror_holes.txt        wedge_labels 30 1
-  second_opinion.txt       second_opinion 38   (only modulo 2^64; a later check, not used by this script)
+  second_opinion.txt       second_opinion 38 (modulo 2^64)       third_opinion.txt       third_opinion 40 (modulo 2^32)
+  half_slice.txt           half_slice 60 (modulo 2^64)
+                           (later checks, not used by this script)
   samples_mirror.txt       sample_perfect.py 30 6 12 60 20 60 30 60   and   sample_perfect.py 36 6 36 45
   samples_turn.txt         ring_sampler N DIR 20261225 n m   for n = 8 (60 draws), 12, 16, 20, 24, 28 (50 each) with
                            N = 28, n = 32 (45) with N = 32 and n = 40 (6) with N = 40, where the layers in the folder

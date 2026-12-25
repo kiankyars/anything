@@ -167,6 +167,11 @@ report([n for n in range(2, 9) if any(math.isqrt(t*t-a*a)**2 == t*t-a*a for t in
 least = lambda length, n: -(-length//n)                        # a column of this length needs at least so many squares of size n or less
 report(all((n*(n+1)//2-1)*least(n*(n+1)//2, n) + 1+least(n*(n+1)//2-1, n) > sum(k*k for k in range(1, n+1)) for n in (2, 4)),
        'n = 2 and n = 4 fail on every sheet by counting alone: the columns would have to cross more squares than there are')
+band = {(3, 2, 1), (4, 2, 3), (0, 0, 3), (2, 3, 2), (3, 0, 2), (0, 3, 2), (5, 0, 2), (7, 0, 5)}             # a ribbon 12 long and 5 wide
+lap = lambda x, y, k: (x, y, k) if x < 12 else (x-12, 5-y-k, k)                                            # one lap further on, all is upside down
+report({(x+i, y+j) for x, y, k in band for i in range(k) for j in range(k)} == {(x, y) for x in range(12) for y in range(5)} and sum(k*k for x, y, k in band) == 60
+       and {lap((19-x-k) % 24, y, k) for x, y, k in band} == band and lap(19-3-1, 2, 1) == (3, 2, 1),
+       'ribbon: a mirror can keep a 1x1 and its pinwheel in place (example on a 12 x 5 ribbon), so the ribbon needs the next check, too')
 report(all((sum(range(3, n+1, 2))+n*(n+1)//2) % 2 for n in range(2, 1000)),
        'ribbon: on a mirror line the odd sizes from 3 up can never add up to T together with pairs (checked up to n = 999)')
 

@@ -86,7 +86,7 @@ EXTENSIONS
     Number of longest induced paths in the n X n torus grid graph, n >= 3 (each path counted once, not once per direction):
     36, 192, 600, 288, 196, 2816, 1296, 76800, 7744, 4608, 35828, 16464, 14400, 4096, 30056, 41472
 
-    For n = 5, 8, 11, 14, 17 this is 4*n^2*(5*n-7)/3. For n = 6, 9, 12, 15, 18 it is 2^(n/3+1)*n^2. Both are observed, not proved.
+    For n = 5, 8, 11, 14, 17, 20 this is 4*n^2*(5*n-7)/3 (n = 20: 49600). For n = 6, 9, 12, 15, 18 it is 2^(n/3+1)*n^2. Both are observed, not proved.
 
     Number of longest induced cycles in the n X n torus grid graph, n >= 3 (4*n for all n == 2 (mod 3), n >= 5, proved):
     6, 168, 20, 468, 28, 32, 1728, 10000, 44, 9432, 104, 56, 64260
@@ -95,7 +95,7 @@ EXTENSIONS
 
 ## How sure is each number?
 
-* n == 2 (mod 3): proved by hand for every size (README.md, src/proofs.txt), and confirmed by complete searches up to n = 17 (rings also for n = 20).
+* n == 2 (mod 3): proved by hand for every size (README.md, src/proofs.txt), and confirmed by complete searches up to n = 17 and for n = 20.
 * All inequalities "a(n) >= ..." are proved by explicit constructions (src/proofs.txt).
 * The other terms come from complete searches by four separately written programs (src/snake_dp.cpp, search2.cpp, check_rows.cpp,
   check_diagonals.cpp). At least three of them agree on every term, except the open snake for n = 16 (159), which only one has

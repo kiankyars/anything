@@ -83,6 +83,7 @@ data = {
               "counts_T": loop_counts,
               "counts_checked": "n<=12: loop.cpp and referee.cpp (written separately); n<=10 also xcyc.cpp, n<=11 also a second researcher's program",
               "counts_T_more": {"11": 282040, "12": 579840, "programs": "loop.cpp and referee.cpp (n=11 also a second researcher's program)"},
+              "prior_work": "J.-P. Davalan's music site had a section 'Circular Perfect Rhythmic Tilings' with explanations and tables; it is offline (25 Dec 2026, known only from a search index), so we do not know whether it covers five strokes",
               "rule_note": "in one sentence: no two drummers play the same pattern, not even turned (same as the step rules, verify.py checks n<=60); the rule about n and 2n matters twice for n<=12: without it n=2 has one loop (steps 2 and 4: 0 2 4 6 8 and 1 5 9 3 7) and n=12 has 592 more up to turning",
               "nodes": loop_nodes, "counts_up_to_turning": {n: (c // (5 * n) if n > 1 else 1) for n, c in loop_counts.items()},
               "smallest": {"n": 6, "beats": 30, "loop": loop6, "loop_other_class": [[1, 0], [2, 12], [4, 11], [8, 5], [11, 25], [14, 26]],

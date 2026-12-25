@@ -1,17 +1,18 @@
-<div class="text"><p class="lead">Every swan wants a lake of its own. Build an island from square tiles, edge to edge. A lake is a gap that is closed in by land on all four sides, and two lakes may touch at a corner. How small can an island with seven lakes be? And how many islands are that small?</p></div>
+<div class="text"><p class="lead">Every swan wants a lake of its own. Build an island from square tiles, edge to edge. A lake is water that the land cuts off from the sea, and two lakes may touch at a corner. How small can an island with seven lakes be? And how many islands are that small?</p></div>
 <section class="toy" aria-label="Play"></section>
-<div class="fact"><div class="text"><p class="big">11, 47, 191, 767, …</p><p>With this many lakes there is exactly one smallest island, one of a kind. Such an endless family was known: 1, 5, 21, 85, … lakes. This is a second one, and it comes with a proof.</p></div></div>
+<div class="fact"><div class="text"><p class="big">11, 47, 191, 767, …</p><p>With this many lakes there is exactly one smallest island. Every other one needs more land. An endless family like this was known: 1, 5, 21, 85, … lakes. This is a second one, with a proof that it never ends.</p></div></div>
 <div class="text">
-<h2>One, and then forty-six million</h2>
-<p>For seven swans the smallest island has 25 tiles, and there are four of them. For eleven swans it has 35 tiles, and there is one. With 47 lakes there is one again. With 60 lakes there are 46,890,392.</p>
-<p>The numbers jump up and down like that for a reason. For each number of lakes there is a limit on how little land can do the job. Sometimes the limit leaves some slack, and there are many ways to use it. Sometimes there is none, and everything has to fit.</p>
-<h2>Doubling</h2>
-<p>To get from 11 lakes to 47, blow the island up. Move every tile to twice its distance, put a lake on every square with two odd coordinates, and fill the rest with land. The result is again the only smallest island. Do it again for 191 lakes, and so on for ever.</p>
-<h2>The numbers</h2>
-<p class="terms">Smallest islands with 1, 2, 3, … lakes: 1, 4, 3, 8, 1, 64, 4, 37, <b>3</b>, <b>37</b>, <b>1</b>, <b>38</b>, <b>3</b>, <b>79</b>, <b>7</b>, <b>227</b>, <b>17</b>, <b>1092</b>, …</p>
-<p class="small">Turned and mirrored copies count as one. The gold numbers are not in the encyclopedia as of 25 December 2026. The folder of this door goes up to 64 lakes.</p>
+<h2>Press “Double it”</h2>
+<p>Set Lakes to 2 and press “Double it” three times. You get 11 lakes, then 47, then 191. Every square moves twice as far out, a new lake opens at each point where four squares met, and land fills the gaps. Each time you get the only smallest island there is.</p>
+<h2>Why there is no other</h2>
+<p>The proof runs backwards. Counting sides shows that a smallest island with 47 lakes fills a box of 13 by 13 squares, and only three of them are sea. They have to be three corners. Then the rest has no choice: in every second row and column, land and lake take turns.</p>
+<p>Take these rows and columns away. What is left is a smallest island with 11 lakes, again with three corners missing. Halve it once more, and you are in a box of 4 by 4. There, only one island has two lakes and three missing corners.</p>
+<h2>From one to 46,890,392</h2>
+<p>For seven swans you need 25 squares, and there are four such islands. For 47 lakes there is one. For 60 lakes there are 46,890,392. It depends on how much sea is left in the box. Three squares of sea have nowhere to go. With 60 lakes there are up to 16, and that leaves millions of choices.</p>
+<p class="terms">Smallest islands with 1, 2, 3, … lakes: 1, 4, 3, 8, 1, 64, 4, 37, <b>3</b>, <b>37</b>, <b>1</b>, <b>38</b>, <b>3</b>, <b>79</b>, <b>7</b>, <b>227</b>, <b>17</b>, <b>1092</b>, <b>99</b>, <b>11</b>, 1, <b>60</b>, …</p>
+<p class="small">Turned and mirrored copies count as one. The gold numbers are new, and so are the next ones up to 64 lakes: not in the On-Line Encyclopedia of Integer Sequences (OEIS) as of 25 December 2026, and I found no earlier publication.</p>
 <h2>How sure is this?</h2>
-<p>The second family is proved for ever, on one page. The counts come from a computer. Two programs that work in different ways agree on all of them: one follows the land, the other follows the water. For most sizes a third one also drew every island and looked at it. Whether there is another family of single islands, I do not know.</p>
-<p class="small">Sources: the smallest sizes and the first family are by <a href="https://doi.org/10.37236/9086">Greg Malen and Érika Roldán, 2020</a>, who call it an open problem to count the smallest islands. The first eight counts are in tables by Tomás Oliveira e Silva.</p>
+<p>The family is proved, but no mathematician has read the proof yet. The counts are complete searches by computer. Three programs that work in different ways agree on all of them, from 1 to 64 lakes. There is at least one more family, 107, 431, 1727, … lakes, which rests partly on such a search. Whether there are others, I do not know.</p>
+<p class="small">Sources: the smallest sizes, the doubling and the first family are by <a href="https://doi.org/10.37236/9086">Greg Malen and Érika Roldán</a>, 2020. They call it an open problem to count the smallest islands. The first eight counts are in <a href="https://sweet.ua.pt/tos/animals/a44.html">tables by Tomás Oliveira e Silva</a>.</p>
 </div>
-<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Finds every smallest island for small numbers of lakes, and doubles the island with 11 lakes.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
+<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Draws every island of up to 14 squares. Finds all the smallest islands with 1 to 12, 21, 26 and 47 lakes, and with as many other numbers as it can in 8 seconds. Doubles on to 767 lakes, and tests every picture and the sums of the whole table.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>

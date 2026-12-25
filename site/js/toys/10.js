@@ -213,12 +213,12 @@ Checks['10'] = async (data, say, kit) => {
   for (const { n, short } of halls) { let sum = 0; for (let i = 1; i <= 2 * n; i++) sum += i; if (sum !== short) wrong ||= [n, short];
     const a = joined(n, n), b = joined(n, n + 1);
     for (let N = 1; N <= (n + 1) * (2 * n + 1); N++) { if (!crowded(n, N)) continue; const mark = new Uint8Array(N); hosts(n, N, mark);
-      const [need, room] = landings(n, N, mark, a, b); if (need <= room) wrong ||= [n, N]; if (n === 12 && N === short) example = ` In 25 by ${N}, for example, it needs ${need} and there is room for at most ${room}.`; counted++; if (counted % 50 === 0) await breathe(); } }
+      const [need, room] = landings(n, N, mark, a, b); if (need <= room) wrong ||= [n, N]; if (n === 10 && N === short) example = ` In 21 by ${N}, for example, it needs ${need} and there is room for at most ${room}.`; counted++; if (counted % 50 === 0) await breathe(); } }
   await say(wrong ? `The count of gold and green columns fails for n = ${wrong[0]}, length ${wrong[1]}.` : `Painted gold and green columns in ${fmt(counted)} halls: every length up to 1 + 2 + … + 2n, for n = 1 to ${top}, and some more. Each time gold needs more landings than there are, so there is no tour.${example}`, !wrong);
 
   // 3. an odd length has an odd number of squares, and every leap changes the colour of the square: so the next even number is the first chance
   const next = halls.filter(h => h.cols === 2 * Math.floor(h.short / 2) + 2), fresh = halls.filter(h => h.fresh), sound = !broken.length && !wrong;
-  await say(!sound ? 'Something above went wrong, so these halls are not proved to be the shortest.' : fresh.some(h => !next.includes(h)) ? 'One of the new lengths is not the next even number.' : `An odd length never works, because every leap goes from a light square to a dark one or back. So the next even number is the first chance, and for n = ${span(next.map(h => h.n))} the tour fits exactly there. That proves all ${fresh.length} new answers: ${list(fresh.map(h => h.cols))}.`, sound && fresh.every(h => next.includes(h)));
+  await say(!sound ? 'Something above went wrong, so these halls are not proved to be the shortest.' : fresh.some(h => !next.includes(h)) ? 'One of the new lengths is not the next even number.' : `An odd length never works: every leap goes from a light square to a dark one or back, and such a hall has one light square too many. So the next even number is the first chance, and for n = ${span(next.map(h => h.n))} the tour fits exactly there. That proves all ${fresh.length} new answers: ${list(fresh.map(h => h.cols))}.`, sound && fresh.every(h => next.includes(h)));
 
   // 4. the other small halls: here the count leaves a few even lengths open. Up to n = 4 a phone can try everything.
   const tried = [], settled = [], left = []; let found = null;
@@ -227,6 +227,7 @@ Checks['10'] = async (data, say, kit) => {
   // 5. the hall that others left open. To see that the search does find tours where there are some, count them in two halls and compare with the stored numbers.
   const none = await count(2, 18), known = data.join_the_dance.filter(d => d.n < 3), seen = []; for (const d of known) seen.push(await count(d.n, d.columns)); const same = known.every((d, i) => d.closed_tours === seen[i] && seen[i] > 0);
   await say(none ? 'There is a tour in 5 by 18.' : !same ? 'The search does not find the stored numbers of tours.' : `Tried every way through 5 by 18: no tour. The same search finds ${list(known.map((d, i) => `${seen[i]} tours in ${d.rows} by ${d.columns}`))}.`, !none && same);
-  await say(`Not proved, here or anywhere: that the next even length goes on working after n = ${top}.${left.map(([n, open]) => ` For n = ${n} the lengths ${list(open)} are not tried here; verify.py in the folder of this door rules them out.`).join('')}`);
+  await say(`Not checked here: that 1 + 2 + … + 2n is too short after n = ${top}. For that there is a proof, in the folder of this door.${left.map(([n, open]) => ` For n = ${n} the lengths ${list(open)} are not tried here either; verify.py in the same folder rules them out.`).join('')}`);
+  await say(`Not proved, here or anywhere: that the next even length goes on working after n = ${top}.`);
 };
 }

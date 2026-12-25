@@ -1,8 +1,8 @@
 // Seven swans a-swimming: every swan wants a lake of its own. What is the smallest island with n lakes, and how many are there?
 {
 // The only two places that know the layout of data.json.
-// read(data)[7] = { n: squares, different: islands, fixed: islands if turned and mirrored copies count too, pictures: [rows, ...], all: is that every one? }
-const read = data => Object.fromEntries(data.table.map(r => [r.lakes, { n: r.squares, different: r.islands, fixed: r.fixed, all: !!data.islands[r.lakes], pictures: (data.islands[r.lakes] || data.samples[r.lakes] || []).map(p => p.split('/')) }]));
+// read(data)[7] = { n: squares, different: islands, fixed: islands if turned and mirrored copies count too, boxes, pictures: [rows, ...], all: is that every one? }
+const read = data => Object.fromEntries(data.table.map(r => [r.lakes, { n: r.squares, different: r.islands, fixed: r.fixed, boxes: r.boxes, all: !!data.islands[r.lakes], pictures: (data.islands[r.lakes] || data.samples[r.lakes] || []).map(p => p.split('/')) }]));
 // The endless families of islands that are the only ones of their size, each the double of the one before: [[lakes, rows], ...]
 const families = data => [data.family, data.family.older_family, data.family.third_family].map(f => f.pictures.map((p, i) => [f.lakes[i], p.split('/')]));
 // No island with k lakes can have fewer squares than this (why: see the check). It is often reached.
@@ -52,13 +52,14 @@ Toys['07'] = (root, data, kit) => {
   const { C, el, button, btns, stepper, canvas, loop, reduced, fmt } = kit, { THREAD, sprite, shade } = Stitch, best = read(data), last = Math.max(...Object.keys(best)), hem = w => Math.max(54, w * .12);
   const art = [{}, { W: THREAD.Y }].map(swap => [SWAN, UP, DOWN].map(m => sprite(m, 12, swap))), waves = [WAVE, BACK].map(m => sprite(m, 8));
   for (const [k, r] of families(data).flat()) best[k] ||= { n: r.join('').split('#').length - 1, different: 1, all: true, pictures: [r] };   // the families go on where the table ends
+  const small = f => f.lakes.length > 0 && f.pieces.length === 1 && f.squares === (best[f.lakes.length]?.n ?? bound(f.lakes.length));   // is this one of the smallest islands? Beyond the table: as small as the bound allows
   let N = 9, land = new Uint8Array(81), shown = land.slice(), seen = flood(N, land), h = 7, nr = 0, by = 'us', own = false, fresh = true, big = false;
   let swans = [], rings = [], flips = [], pace = 0, grow = null, wet = [], stale = true, clock = 0, idle = 0; const ground = document.createElement('canvas');
   const say = el('p', { class: 'say', 'aria-live': 'polite', style: 'min-height:clamp(1.45em,(560px - 100vw)*999,2.9em)' });
   const mid = q => [q % N + .5, (q / N | 0) + .5], many = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`, unit = w => w / (N + .5), sharp = () => Math.min(3, devicePixelRatio || 1);
 
   const paintGround = w => {                                                // sea, lakes, land and stitches, one unit = one square; repainted only when the land changes. Loose pieces are pale, but not while squares are still arriving
-    const s = unit(w) * sharp(), g = ground.getContext('2d'), now = flood(N, shown), main = new Set(flips.length ? now.pieces.flat() : now.pieces[0]), loops = shores(N, shown), thread = now.pieces.length === 1 && best[now.lakes.length]?.n === now.squares ? THREAD.Y : C.white;
+    const s = unit(w) * sharp(), g = ground.getContext('2d'), now = flood(N, shown), main = new Set(flips.length ? now.pieces.flat() : now.pieces[0]), loops = shores(N, shown), thread = small(now) ? THREAD.Y : C.white;
     ground.width = ground.height = Math.round(w * sharp()); stale = false; g.fillStyle = C.blue; g.fillRect(0, 0, ground.width, ground.height); g.setTransform(s, 0, 0, s, s * .25, s * .25);
     g.fillStyle = C.white; g.globalAlpha = .55; for (let y = 0; y <= N; y++) for (let x = 0; x <= N; x++) { g.fillRect(x - .07, y - .015, .14, .03); g.fillRect(x - .015, y - .07, .03, .14); } g.globalAlpha = 1;
     g.fillStyle = THREAD.B; for (const q of [...now.lakes.flat(), ...wet]) g.fillRect(q % N - .01, (q / N | 0) - .01, 1.02, 1.02);
@@ -101,14 +102,14 @@ Toys['07'] = (root, data, kit) => {
   /* ---------- the game ---------- */
   const tell = (...words) => say.replaceChildren(...words), bold = t => el('b', {}, t), touching = () => shores(N, land).some(([, c]) => c.some(v => !v[4]));
   const report = prize => {
-    const k = seen.lakes.length, n = seen.squares, b = best[k], p = seen.pieces.length, next = best[k + 1], lakes = many(k, 'lake');
+    const k = seen.lakes.length, n = seen.squares, b = best[k] ?? (small(seen) ? { n } : null), p = seen.pieces.length, next = best[k + 1], lakes = many(k, 'lake');
     if (!n) tell('Open water. Drag a finger to raise land. Close a ring and a swan will come.');
     else if (by === 'us') tell(...(big ? [bold(`Doubled! ${lakes} with ${n} squares. `), b.different === 1 ? 'Again the least, and the only one there is.' : 'Once more nobody can do it with fewer.'] : fresh ? [bold(`${many(k, 'swan')} on ${lakes}, and only ${n} squares of land. `), 'Tap a square of land!'] : [bold(`${lakes} with ${n} squares. `), 'Nobody can do it with fewer. ', b.different === 1 ? 'The only such island.' : b.all ? `Island ${nr % b.different + 1} of ${fmt(b.different)}.` : b.different ? `One of ${fmt(b.different)} ways.` : '']));
     else if (p > 1) tell(`${k ? lakes + ', but ' : ''}${p} pieces of land. `, touching() ? 'A corner is not enough to join them.' : 'Join them edge to edge to make one island.');
     else if (!k) tell(`${many(n, 'square')} of land, no lake yet. Close a ring and a swan will come.`);
     else if (n !== b?.n) tell(`${lakes} with ${n} squares. `, !b ? `The list ends at ${last} lakes. At least ${bound(k)} are needed here.` : n === b.n + 1 ? `Only one too many: the best is ${b.n}.` : `The best is ${b.n}.`);
     else if (prize === 'first') tell(bold('A golden swan! '), `${n} squares is the least for ${lakes}. `, next ? `Now ${k + 1} lakes with ${next.n}?` : '');
-    else tell(bold(`${lakes} with ${n} squares: as small as can be! `), prize ? won[k].size < b.different ? `You built ${won[k].size} of the ${fmt(b.different)} islands.` : b.different === 1 ? 'The only such island.' : `You built all ${b.different} islands!` : own || brush >= 0 ? '' : 'Can you build one from open water?');
+    else tell(bold(`${lakes} with ${n} squares: as small as can be! `), prize && b.different ? won[k].size < b.different ? `You built ${won[k].size} of the ${fmt(b.different)} islands.` : b.different === 1 ? 'The only such island.' : `You built all ${b.different} islands!` : own || brush >= 0 ? '' : 'Can you build one from open water?');
   };
   const update = () => { seen = flood(N, land); settle(); stale = true; if (!seen.squares) own = true; report(); if (reduced) sea.redraw(); };
   const reward = () => {                                                    // when the finger lifts: is this one of the smallest islands, and did you build it yourself?
@@ -125,12 +126,12 @@ Toys['07'] = (root, data, kit) => {
     const X = N - r[0].length >> 1, Y = N - r.length >> 1; land = new Uint8Array(N * N); r.forEach((row, y) => [...row].forEach((c, x) => { land[(Y + y) * N + X + x] = +(c === '#'); })); return [X, Y, f];
   };
   const sweep = slow => { flips = [...land.keys()].filter(q => land[q] !== shown[q]).sort((a, b) => a % N + (a / N | 0) - b % N - (b / N | 0)); pace = slow ? flips.length / .45 : N * N / .5; if (reduced) finish(); };
-  const WIDE = 13, small = f => f.pieces.length === 1 && f.squares === (best[f.lakes.length]?.n ?? bound(f.lakes.length)), stays = r => side(r) <= WIDE && small(test(twice(r)));   // still one of the smallest when doubled?
+  const WIDE = 13, stays = r => side(r) <= WIDE && small(test(twice(r)));   // still one of the smallest when doubled?
   const album = {}, pages = k => album[k] ||= best[k].pictures.map(r => [stays(r) ? 0 : new Set(eight(r)).size, r]).sort((a, b) => a[0] - b[0]).map(v => v[1]);       // first those, then the most symmetric
   const show = i => { const list = pages(h); let r = list[i % list.length]; for (let k = i / list.length | 0; k-- > 0;) r = turn(r); nr = i; by = 'us'; own = big = false; displayed.add(name(r)); finish(); place(r, room(h)); sweep(); update(); label(); };   // after the last one they come back turned
   const double = () => {
     finish(); fresh = false; const { rows, x, y } = crop(N, land), old = land, M = N, r = twice(rows), f = test(r), k = f.lakes.length, id = name(r), top = small(f), homes = swans.map(s => s.home);
-    if (side(rows) > WIDE) { const b = best[seen.lakes.length], only = b?.different === 1 && b.n === seen.squares; tell(bold(`Doubled again: ${many(k, 'lake')} with ${fmt(f.squares)} squares. `), only ? 'Once more the only one, and so on for ever. ' : '', 'Too fine for this screen.'); return; }
+    if (side(rows) > WIDE) { const b = best[seen.lakes.length], only = b?.different === 1 && b.n === seen.squares; tell(bold(`Next: ${many(k, 'lake')}, ${fmt(f.squares)} squares. `), only ? 'Too fine to draw, but again the only one, and so on for ever.' : 'Too fine to draw on this screen.'); return; }
     const [X, Y, from] = place(r, Math.max(room(k), side(r) + 2 | 1)), to = q => [X + 2 * (q % M - x), Y + 2 * ((q / M | 0) - y)], wet = new Set(seen.lakes.flat());
     grow = reduced ? null : { t: 0, from, squares: [...old.keys()].filter(q => old[q] || wet.has(q)).map(q => [(q % M + .25) * from - .25, ((q / M | 0) + .25) * from - .25, ...to(q), !old[q]]) }; shown.fill(0);
     swans.forEach((s, i) => { if (homes[i] >= 0) { const [a, b] = to(homes[i]); s.home = b * N + a; go(s, a + .5, b + .5, false, .7); } });
@@ -153,7 +154,7 @@ Toys['07'] = (root, data, kit) => {
   for (const t of ['pointerup', 'pointercancel']) sea.el.addEventListener(t, e => { if (brush >= 0 && e.isPrimary) { brush = -1; reward(); label(); } });
 
   const more = button('', () => { fresh = false; show(by === 'us' ? nr + 1 : Math.max(0, nr)); }, 'gold'), larger = button('Double it', double, 'alt'); more.style.cssText = 'flex:1;padding-inline:8px'; larger.style.cssText = 'padding-inline:14px';
-  const clear = button('Clear', () => { fresh = big = false; finish(); land.fill(0); by = 'you'; sweep(); update(); label(); }, 'alt'); clear.style.cssText = 'margin-left:auto';
+  const clear = button('Clear', () => { fresh = big = false; finish(); place(['.'], 9); by = 'you'; sweep(); update(); label(); }, 'alt'); clear.style.cssText = 'margin-left:auto';
   const label = () => { more.textContent = by !== 'us' ? `Smallest with ${many(h, 'lake')}` : best[h].pictures.length > 1 ? `Another with ${many(h, 'lake')}` : 'Turn it around'; const r = seen.squares && crop(N, land).rows; larger.disabled = !r || side(r) < 2; };
   const numbers = Object.keys(best).map(Number).filter(k => best[k].pictures.length), pick = stepper('Lakes', numbers, h - 1, v => { h = v; fresh = false; show(0); }), acts = btns(more, larger); pick.append(clear); acts.style.maxWidth = pick.style.maxWidth = '27rem';
   root.append(say, sea.el, acts, pick, el('p', { class: 'dim' }, 'Tap or drag to raise or sink land. Corners do not join land, but they do stop water. Build a smallest island yourself to win its golden swan.'));
@@ -217,20 +218,29 @@ Checks['07'] = async (data, say, kit) => {
         if (f.lakes.length === h && f.squares === n && f.pieces.length === 1) { all.push(name(r)); fixed += w === l ? 1 : 2; } else if (!waste) bad++; } } return { names: new Set(all), fixed, count: all.length, bad }; };
   const probe = [[1, 8], [2, 12]], again = []; for (const [h, n] of probe) again.push((await every(h, n)).fixed);
   await say(`The search that uses this theory is tested against the patient one, on islands with one square too many: ${list(probe.map(([h, n], i) => `${again[i]} with ${n} squares and ${h} ${h > 1 ? 'lakes' : 'lake'}`))}. Both agree.`, probe.every(([h, n], i) => again[i] === count[n][h]));
-  // 3. The table itself, as far as this device gets in a few seconds: sizes, numbers, and every picture. First the quick ones (1 to 12 lakes always, the rest until the time is over), then the islands that are the only one of their size, then the rest.
-  const all = Object.keys(best).map(Number), alone = all.filter(k => best[k].different === 1), done = new Set(), tested = [], names = {}; let wrong = '', h = 1;
+  // 3. The table itself, as far as this device gets in a few seconds: sizes, numbers and pictures. First 1 to 12 lakes, then the numbers on the way of the endless families, then the rest until the time is over.
+  const all = Object.keys(best).map(Number), alone = all.filter(k => best[k].different === 1), kin = families(data), goal = Object.fromEntries(kin.flat().map(([k, r]) => [name(r), k])), way = new Set(), done = new Set(); let wrong = '', h = 1;
+  for (const k of all) { for (const r of best[k].pictures) if (goal[name(twice(r))]) way.add(k); await rest(); }
   const compare = async h => { const { n, different, fixed, pictures, all } = best[h], less = await every(h, n - 1), now = less && await every(h, n), known = new Set(pictures.map(name)); if (!now) return false;
     done.add(h); wrong = less.fixed ? `${h} lakes: there is a smaller island than the table says.` : now.bad ? `${h} lakes: the search drew an island that fails the flood test.` : now.names.size !== different || now.fixed !== fixed ? `${h} lakes: the table says ${different} islands of ${n} squares, ${fixed} with turned copies. The search finds ${now.names.size}, and ${now.fixed}.`
       : [...known].some(p => !now.names.has(p)) || all && known.size !== different ? `${h} lakes: the pictures do not match the search.` : ''; return !wrong; };
-  for (const k of new Set([...all.filter(k => k < 18), ...alone, ...all])) { end = k < 13 ? Infinity : begin + 8000; if (!await compare(k)) break; } while (done.has(h)) h++;
-  await say(wrong || `Complete search for 1 to ${h - 1} lakes: no island is smaller than the table says, and the different smallest islands number ${list(all.filter(k => k < h).map(k => best[k].different))}. The table says the same.`, !wrong && h > 7);
-  for (const k of alone) for (const r of best[k].pictures) names[name(r)] = k;
-  const steps = [], more = alone.filter(k => k > h && done.has(k)); for (const k of all) { for (const r of best[k].pictures) { const b = names[name(twice(r))]; if (b > k) steps.push([k, b]); } await rest(); }
-  if (!wrong && alone.length) await say(`The table has exactly one smallest island for ${list(alone)} lakes.${more.length ? ` This device searched ${list(more)} as well.` : ''}${steps.length ? ` Doubling leads to them: ${list(steps.map(([a, b]) => `from ${a} to ${b}`))}.` : ''}`, alone.some(k => done.has(k)));
-  // 4. Every picture in the data, also for the numbers that take too long to search here.
-  for (const k of all) { const { n, different, all, pictures } = best[k], good = pictures.filter(r => { const f = test(r); return f.pieces.length === 1 && f.squares === n && f.lakes.length === k; }); tested.push([k, pictures.length, new Set(good.map(name)).size, all && different !== pictures.length]); await rest(); }
+  for (const k of new Set([...all.filter(k => k < 13), ...way, ...all])) { end = k < 13 ? Infinity : begin + (way.has(k) ? 14000 : 8000); if (!await compare(k)) break; } while (done.has(h)) h++;
+  const extra = [...done].filter(k => k > h).sort((a, b) => a - b), ones = alone.filter(k => done.has(k));
+  await say(wrong || `Complete search for 1 to ${h - 1} lakes: no island is smaller than the table says, and the different smallest islands number ${list(all.filter(k => k < h).map(k => best[k].different))}.${extra.map(k => ` For ${k} lakes: ${best[k].different}.`).join('')} The table says the same.`, !wrong && h > 7);
+  if (!wrong) await say(`These numbers of lakes, and no others in the table, have only one smallest island: ${list(alone)}. This device has searched ${ones.length === alone.length ? 'all of them' : list(ones)} completely.`, ones.length > 0);
+  // 4. The endless families: double the first island again and again. bound() is the count of sides from step 2, for any number of lakes.
+  const least = k => best[k]?.n ?? bound(k), fine = (r, k, n) => { const f = test(r); return f.pieces.length === 1 && f.lakes.length === k && f.squares === n; }, chain = [kin[0][0][1]]; while (chain.length < 5) chain.push(twice(chain.at(-1)));
+  const sizes = chain.map(r => { const f = test(r); return [f.lakes.length, f.squares]; }), [seed, ...doubles] = sizes;
+  const kept = kin.every(f => f.every(([k, r], i) => fine(r, k, least(k)) && (!i || name(r) === name(twice(f[i - 1][1]))))) && kin[0].every(([k], i) => k === sizes[i][0]);
+  const works = kept && chain.every((r, i) => fine(r, sizes[i][0], least(sizes[i][0])));
+  await say(works ? `Doubling the island with ${seed[0]} lakes again and again leads to ${list(doubles.map(v => v[0]))} lakes, with ${list(doubles.map(v => v[1]))} squares. Each is one piece of land, and the count of sides allows nothing smaller.` : 'The endless families in the data are not right: a picture or a size does not fit the doubling.', works);
+  // 5. Every picture in the data, and the sums of the whole table, also for the numbers that take too long to search here.
+  const tested = []; for (const k of all) { const { n, different, all, pictures } = best[k], good = pictures.filter(r => fine(r, k, n)); tested.push([k, pictures.length, new Set(good.map(name)).size, all && different !== pictures.length]); await rest(); }
   const sum = i => tested.reduce((a, t) => a + t[i], 0), odd = tested.filter(t => t[1] !== t[2] || t[3]).map(t => t[0]);
-  await say(odd.length ? `The pictures for ${list(odd)} lakes are not right.` : `All ${fmt(sum(1))} pictures in this toy, for up to ${Math.max(...tested.filter(t => t[1]).map(t => t[0]))} lakes, pass the flood test: one piece of land, the right number of squares, the right number of lakes, and no island twice.`, !odd.length && sum(2) > 0);
-  if (h <= last) await say(`Not checked here: the table goes on to ${last} lakes. The larger numbers come from a longer program.`);
+  await say(odd.length ? `The pictures for ${list(odd)} lakes are not right.` : `All ${fmt(sum(1))} pictures, for up to ${Math.max(...tested.filter(t => t[1]).map(t => t[0]))} lakes, pass the flood test: one piece of land, the right number of squares, the right number of lakes, and no island twice.`, !odd.length && sum(2) > 0);
+  // An island in a box that is not square has 4 copies in it, in a square box 8, and fewer if it is its own mirror image or looks the same when turned (Burnside's rule).
+  const off = all.filter(k => { const b = best[k].boxes, copies = b.reduce((a, [w, l, , c]) => a + (w === l ? c : 2 * c), 0), islands = b.reduce((a, [w, l, , c, lr, tb, half, slant, quarter]) => a + (w === l ? (c + lr + tb + half + 2 * slant + 2 * quarter) / 8 : (c + lr + tb + half) / 4), 0); return copies !== best[k].fixed || islands !== best[k].different; });
+  await say(off.length ? `The sums for ${list(off)} lakes are not right.` : `The table goes on to ${last} lakes. Those searches took bigger programs. Here only their sums are checked, with and without turned and mirrored copies, and they fit.`, !off.length);
+  await say('Not checked here: that the doubling gives the only smallest island every time, for ever. For that there is a proof on paper.');
 };
 }
