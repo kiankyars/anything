@@ -234,5 +234,7 @@ Checks['01'] = async (data, say, kit) => {
   let turns = 0, hits = 0, upto = 5; for (let n = 2; n <= upto; n++) { const T = side(n), starts = []; for (let y = 1; 2 * y < T; y++) for (const r of mills(n)) if (y + r[0] <= T && y + 1 + r[1] <= T && y + 1 >= r[2] && y >= r[3]) starts.push(mill(r, y, 2 * T, T + 1)); const r = await tryAll(sewing(2 * T, T + 1, upTo(n), true), starts); turns += r.begun; hits += r.found; }
   await say(`Ribbons with half a twist, of 2, 3, 4 and 5 sizes: ${F(turns)} windmills to begin with, ${none(hits)}.`, hits === sum(known.ribbon.slice(0, upto - 1)));
   await say(`Not checked here: six and seven sizes on the ribbon. ${known.long.length > 1 ? `For seven, ${WORD[known.long.length]} separate programs on a larger computer tried ${and(known.long.sort((a, b) => a - b).map(v => F(round(v / 1e6))))} million positions and found ${known.ribbon[5] ? many(known.ribbon[5], 'solution') : 'nothing'}.` : ''}`);
+  const lean = [2, 3, 4, 5, 6, 7].filter(n => { const T = n * (n + 1) / 2; for (let a = 1; a < T; a++) if (Number.isInteger(Math.sqrt(T * T - a * a))) return true; }); // a slanted grid closes up only where T, a and b make a right triangle
+  await say(`Not checked here either: on wreaths of ${and(lean)} sizes, all patches could also lean at the same angle. Another program tried that and found nothing.`);
 };
 }

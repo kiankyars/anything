@@ -33,7 +33,8 @@ Gluing removes walls, so the squares get more freedom. Is 8 still the smallest n
    Since a flat solution stays a solution when you glue the edges, the smallest number is exactly **8** on all four sheets.
 2. **But with 8 sizes, rolling gives brand-new solutions.** `data.json` holds one for the tube. Wherever you cut that tube open,
    straight from end to end, you slice at least 3 squares. Its bottom ring can be turned by itself, but above that ring every
-   cut still slices at least 2. So it can never be unrolled into a flat solution.
+   cut still slices at least 2. So it can never be unrolled into a flat solution. Two more solutions are for the wreath: cut it
+   open anywhere, straight along or straight across, and you slice at least one square.
 3. **No solution is ever symmetric**, for any n from 2 up, on any of the four sheets: no mirror, no turn and no slide leaves it
    looking the same. (For the flat box this was known, see above. The rolled sheets are new. On the ribbon we need all squares at
    whole-number positions, see below.)
@@ -88,6 +89,8 @@ a half. So T is odd. Both cannot be true.
   are whole numbers, so searching whole numbers is enough. (For half turns, slide opposite rings by opposite amounts.)
 * On the wreath all squares could even lean at the same angle. That needs a right triangle with whole sides and long side T, so
   up to n = 8 only n = 4 and n = 5 are possible at all, and `verify.py` finds nothing there.
+* The web page of this door has one more program. It repeats the complete search for wreaths with 2 to 7 sizes on your phone, and
+  for ribbons with 2 to 5 sizes.
 
 ## Reproduce
 

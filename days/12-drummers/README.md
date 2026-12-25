@@ -14,15 +14,15 @@ What was known:
 - Triplets (3 beats each) work for many n: OEIS [A261516](https://oeis.org/A261516).
 - Quadruplets (4 beats each) first work at 60 beats with 15 drummers, found in 2004 by S. B. Ekhad and L. Pudwell
   and by readers of *Pour la Science*: OEIS [A261517](https://oeis.org/A261517).
-- Quintuplets: J.-P. Davalan's [web pages](https://jeux-et-mathematiques.davalan.fr/rythm/index.html) (2002-2014) say that his
-  computer searches found none on the line for n = 2 to 27.
+- Quintuplets: J.-P. Davalan's [web pages](https://jeux-et-mathematiques.davalan.fr/rythm/index.html) (2002-2014) say that
+  Davalan's computer searches found none on the line for n = 2 to 27.
 - H. Grochowski, J. Grytczuk and J. Przybyło, *Perfect rhythmic tilings*, [arXiv:2612.27446](https://arxiv.org/abs/2612.27446)
   (16 Dec 2026), proved that quintuplet tilings exist once n is large enough, without saying how large. They write
   that no explicit quintuplet tiling seems to be known; their counting heuristic expects the first one near n = 37.
-- Circles are not a new idea. Johnson allowed tilings that wrap around ("open" tilings); his 2004 IRCAM lecture
+- Circles are not a new idea. Johnson allowed tilings that wrap around ("open" tilings); a lecture of 2004 at IRCAM
   ([copy at the OEIS](https://oeis.org/A261517/a261517_2.pdf)) treats them only for duplets and triplets. Davalan went
-  further: a search engine still shows a circle of his with four strokes, twelve drummers on 48 beats, each inside one round.
-  His old site had a section "Circular Perfect Rhythmic Tilings" with tables. That section is offline (25 Dec 2026), so
+  further: a search engine still shows a circle from Davalan's site with four strokes, twelve drummers on 48 beats, each inside one round.
+  The old site had a section "Circular Perfect Rhythmic Tilings" with tables. That section is offline (25 Dec 2026), so
   **we do not know whether five strokes are in it**. N. Alon, M. Dębski, J. Grytczuk and J. Przybyło
   ([arXiv:2603.02786](https://arxiv.org/abs/2603.02786)) use a circle as a tool: with very many drummers, nearly all fit.
 
@@ -87,6 +87,6 @@ Others: `g++ -O3 -o xcyc src/xcyc.cpp && ./xcyc 9 0`, `g++ -O3 -o xc src/xc.cpp 
 
 ## Honest caveats
 - Is it new? The numbers are not in the OEIS (25 Dec 2026) and we found them nowhere else. But we could not open Davalan's
-  page on circular tilings or his article (*Perspectives of New Music* 49, 2011). If his tables reach five strokes, he was first.
+  page on circular tilings or the article in *Perspectives of New Music* 49 (2011). If the tables there reach five strokes, Davalan was first.
 - "None" always means a complete computer search, not a proof on paper. At least two different programs agree each time.
 - Our own counting guess puts the first line tiling at about 31 drummers. It is only a guess.

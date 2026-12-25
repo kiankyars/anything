@@ -81,12 +81,12 @@ Toys['star'] = (root, data, kit) => {
     fly = { t: 0, time, from: new Map(range(2 * n).filter(k => burst || at[k] !== old[k]).map(k => [k, burst ? -1 : old.indexOf(at[k])])) }; };
 
   // ---- the words: never more than two lines on a small phone
-  const say = el('p', { class: 'say', 'aria-live': 'polite', style: 'min-height:clamp(1.45em,(680px - 100vw)*99,2.9em)' }), bold = t => el('b', {}, t), far = d => d ? `${Math.abs(d)} too ${d > 0 ? 'much' : 'little'}` : 'right';
+  const say = el('p', { class: 'say', 'aria-live': 'polite', style: 'min-height:clamp(1.45em,(680px - 100vw)*99,2.9em)' }), bold = t => el('b', {}, t), far = d => d ? `${Math.abs(d)} too ${d > 0 ? 'high' : 'low'}` : 'right';
   const talk = () => { const good = sums.filter(s => s === M).length, off = k => lines.flatMap((l, i) => l.includes(k) ? [sums[i] - M] : []), tell = (...parts) => say.replaceChildren(...parts); hint.hidden = mode !== 'play'; show.textContent = mode === 'play' ? 'Answer' : n === 5 ? 'Another star' : 'Another magic star';
     if (asked >= 0) { const l = lines[asked].slice(); if (geo.beads[l[0]][0] > geo.beads[l[3]][0]) l.reverse(); return tell(l.map(k => at[k]).join(' + ') + ' = ', bold(sums[asked]), `. That is ${far(sums[asked] - M)}.`); } // from left to right
-    if (picked >= 0) { const [a, c] = off(picked); return a === c ? tell('Both lines of ', bold(at[picked]), ` are ${far(a)}. ${a ? 'Which bead belongs there?' : 'Tap another bead to swap them.'}`) : tell('One line of ', bold(at[picked]), ` is ${far(a)}, one is ${far(c)}. Which bead goes there?`); }
+    if (picked >= 0) { const [a, c] = off(picked); return a === c ? tell('Both lines through ', bold(at[picked]), ` are ${far(a)}. ${a ? 'Which bead belongs there?' : 'Tap another bead to swap the two.'}`) : tell('One line through ', bold(at[picked]), ` is ${far(a)}, one is ${far(c)}. Which bead goes there?`); }
     if (ring.length) { const a = off(ring[0]), [x, y] = ring.map(k => at[k]); return !used && !helped ? tell(bold('Oh!'), ' Two beads changed places. Swap ', bold(x), ' and ', bold(y), ': tap one, then the other.')
-      : a[0] === a[1] && a[0] === x - y ? tell('Both lines of ', bold(x), ` are ${far(a[0])}, so `, bold(y), ' belongs there.') : tell('Try to swap ', bold(x), ' and ', bold(y), '.'); }
+      : a[0] === a[1] && a[0] === x - y ? tell('Both lines through ', bold(x), ` are ${far(a[0])}, so `, bold(y), ' belongs there.') : tell('Try to swap ', bold(x), ' and ', bold(y), '.'); }
     if (mode === 'show' && n === facts.calm.n && range(n).every(k => at[k] > n / 2 && at[k] <= 1.5 * n)) return tell(bold('Magic and calm!'), ` The tips hold only ${n / 2 + 1}\u00a0to\u00a0${1.5 * n}. There are `, bold(fmt(facts.calm.count)), ' stars like this.');
     if (mode === 'show') return n === 5 ? tell('With 5 tips no star is magic. ', bold('3 of 5'), ' lines is the best there is.') : tell(bold('Magic!'), ` All ${n} lines make ${M}.`, ...(facts.count(n) ? [' This is one of ', bold(fmt(facts.count(n))), ' ways.'] : []));
     if (mode === 'won' && album.size === 12 && last) return tell(bold('Twelve golden stars!'), ' You solved every size from 5 to 16 tips. Merry Christmas!');
@@ -111,8 +111,8 @@ Toys['star'] = (root, data, kit) => {
   const choose = () => sizes.forEach((b, i) => { const k = i + 5, done = album.has(k), points = range(2 * k).map(j => { const r = j % 2 ? 48 * inner(k) : 48, a = TAU * j / 2 / k - TAU / 4; return (r * Math.cos(a)).toFixed(1) + ',' + (r * Math.sin(a)).toFixed(1); }).join(' '); // the small stars to choose from
     b.setAttribute('aria-pressed', k === n); b.setAttribute('aria-label', `${k} tips${done ? ', solved' : ''}`); b.style.cssText = `padding:0;min-height:48px;background:${night};border:3px solid ${k === n ? C.white : 'transparent'}`;
     b.innerHTML = `<svg viewBox="-50 -50 100 100" width="100%" height="42" style="display:block" aria-hidden="true"><polygon points="${points}" fill="${done ? T.Y : dusk}"/><text y="13" text-anchor="middle" font-size="36" font-weight="700" fill="${done ? C.ink : C.white}">${k}</text></svg>`; });
-  root.append(say, pic.el, btns(button('New puzzle', puzzle, 'gold'), hint, show), el('div', { style: 'display:flex;flex-wrap:wrap;gap:6px' }, ...[sizes.slice(0, 6), sizes.slice(6)].map(six => el('div', { style: 'flex:1 1 300px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px' }, ...six))), el('p', { class: 'dim' }, 'Tap two beads to swap them. A small number is what its pale line adds up to. Tap it too.'));
-  const watch = new IntersectionObserver(([e]) => { if (timer || e.intersectionRatio < .6 && e.intersectionRect.height < innerHeight * .6) return; wake(); timer = setTimeout(() => { const f = intro; quiet(); f?.(); }, 1300); }, { threshold: [.2, .3, .4, .5, .6] });
+  root.append(say, pic.el, btns(button('New puzzle', puzzle, 'gold'), hint, show), el('div', { style: 'display:flex;flex-wrap:wrap;gap:6px' }, ...[sizes.slice(0, 6), sizes.slice(6)].map(six => el('div', { style: 'flex:1 1 300px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px' }, ...six))), el('p', { class: 'dim' }, 'Tap two beads to swap them. A small number is the sum of its pale line. Tap it to see why.'));
+  const watch = new IntersectionObserver(([e]) => { if (timer || e.intersectionRatio < .6 && e.intersectionRect.height < innerHeight * .6) return; wake(); timer = setTimeout(() => { const f = intro; quiet(); f?.(); }, 2400); }, { threshold: [.2, .3, .4, .5, .6] });
   choose(); talk(); watch.observe(pic.el); document.fonts?.ready.then(() => pic.redraw());
   return () => { quiet(); stop?.(); stop = null; pic.stop(); };
 };
@@ -162,7 +162,7 @@ Checks['star'] = async (data, say, kit) => {
 
   for (const n of facts.fresh) { const two = runs(n), ends = two.map(r => sum(r.steps.map(s => sum(s.parts))) / 2), pairs = two.map(r => range(Math.ceil(r.steps.length / 2)).map(i => sum(r.steps.slice(2 * i, 2 * i + 2).map(s => s.whole))).join());
     good = two.length === 2 && two.every(r => r.steps.every(s => sum(s.parts) === s.whole)) && two[0].steps[0].whole !== two[1].steps[0].whole && pairs[0] === pairs[1] && ends.every(e => e === facts.count(n));
-    await say(`${n} tips: added up the ${sum(two.map(r => sum(r.steps.map(s => s.parts.length))))} stored parts of two big counts. They take the stars in a different order. ${good ? `After every second step they agree, and both end at ${fmt(ends[0])}` : `But something does not fit: they end at ${ends.map(fmt).join(' and ')}, and the list says ${fmt(facts.count(n))}`}.`, good); }
+    await say(`${n} tips: added up the ${sum(two.map(r => sum(r.steps.map(s => s.parts.length))))} stored parts of two big counts. They take the stars in different orders. ${good ? `They agree along the way, and both end at ${fmt(ends[0])}` : `But something does not fit: they end at ${ends.map(fmt).join(' and ')}, and the list says ${fmt(facts.count(n))}`}.`, good); }
   await say('Not checked here: the complete counts. For 16 tips three separate programs did that on a larger computer. For 17 tips it was one program, twice, and another one repeated only a part.');
 };
 }

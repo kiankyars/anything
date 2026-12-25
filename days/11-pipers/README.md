@@ -21,7 +21,7 @@ others had been there a few days earlier:
   These notes and [one more](https://doi.org/10.5281/zenodo.25235077) also quote exact open values for every n from 10 to 18 except 16.
 * [Samuel Kroger and Hamidreza Validi](https://arxiv.org/abs/2612.04002), 2 December 2026: exact open snakes for n = 10, 20 and 23.
 * [Kristof Szabo](https://github.com/gringobeast/torus-snake-lean), 22 December 2026: both formulas for n = 5, 8, 11, …, proved by computer in
-  the language Lean. He also proposed longer tables to the OEIS, [rings up to n = 20](https://oeis.org/draft/A357358) and
+  the language Lean. Szabo also proposed longer tables to the OEIS, [rings up to n = 20](https://oeis.org/draft/A357358) and
   [open snakes up to n = 18](https://oeis.org/draft/A357359). On 25 December they were still waiting for the editors.
 
 ## What is new here

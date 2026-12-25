@@ -15,12 +15,12 @@ So: what can three Poulet hens do together?
   (The 2^64 file itself was offline today: the CECM page returns "404".)
 - A Poulet number can be divisible by p^2 only if p is a *Wieferich prime*, 2^(p-1) = 1 (mod p^2).
   Only 1093 and 3511 are known; there are no others below 6.7 x 10^15 (Dorais and Klyve, 2011). See A158358, A247830.
-- A. Rotkiewicz proved there are infinitely many arithmetic rows of three Poulet numbers. His 2000 survey
+- A. Rotkiewicz proved there are infinitely many arithmetic rows of three Poulet numbers. A survey of 2000
   (Acta Math. Inform. Univ. Ostraviensis 8) lists the smallest rows of 3, 4 and 5: 561, 2465, 4369 / 1729 ... 188461 /
-  172081 ... 625921. His 1964 paper "Sur les progressions arithmétiques et géométriques formées de trois nombres
+  172081 ... 625921. Rotkiewicz's paper of 1964, "Sur les progressions arithmétiques et géométriques formées de trois nombres
   pseudopremiers distincts" (Acta Arith. 10 (1964), 325-328) is about *geometric* rows too, and so is "Sur les progressions
   géométriques formées de k nombres pseudopremiers distincts" (Rend. Circ. Mat. Palermo 13 (1964), 369-372). I could not open
-  either (bot check), so the first steps of the argument below may well be his. For squares they are: "Sur les nombres
+  either (bot check), so the first steps of the argument below may well be there already. For squares they are: "Sur les nombres
   pseudopremiers carrés" (Elem. Math. 20 (1965), 39-40), as quoted in E. Lieuwens' thesis of 1971.
 - Which single primes q make 1093 q a Poulet number is in [A273471](https://oeis.org/A273471) (Felix Fröhlich and Max Alekseyev, 2016)
   and on [Gérard Michon's page](http://www.numericana.com/answer/pseudo.htm#wieferich): the same rule as below, for one prime.

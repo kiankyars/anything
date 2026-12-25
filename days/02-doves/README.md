@@ -16,7 +16,7 @@ If the draw is not legal, everything goes back into the hat. How often does it w
 - The number encyclopedia OEIS lists the number of legal draws for 1 to 7 couples, without a formula:
   [A367537](https://oeis.org/A367537) (rules 1+2) and [A367538](https://oeis.org/A367538) (all three rules), by Jeremy F. Alm, 2023.
 - A close relative, [A322750](https://oeis.org/A322750) by Russell Y. Webb, is dated 25 December 2018. It uses rules 1+2 and also wants all
-  couples linked: no group of couples may give only among itself. Three days later he added a question:
+  couples linked: no group of couples may give only among itself. Three days later a question was added:
   "Is there a way to compute the percentage of graphs satisfying the condition in the limit as n approaches infinity?"
   On 25 December 2026 it was still there without an answer. (Since 20 December 2026 the page links a table up to 225 couples by Vladeta Jovovic.)
 - The simpler games are classics. In big parties, "not yourself" alone works 1 time in e = 2.72, and "not yourself, not your partner" 1 time in
@@ -48,7 +48,7 @@ If the draw is not legal, everything goes back into the hat. How often does it w
    get stuck, and the 15 never falls below 8. The warning itself is old (see above); the numbers for four couples without swaps are new.
 
 A small coincidence: the 2018 entry thanks the seven other members of the gift group that inspired it. That makes eight
-people, so presumably four couples - the unluckiest number of couples there is, in his version of the rules too (11/168 = 1 in 15.27).
+people, so presumably four couples - the unluckiest number of couples there is, in the version of the rules used there too (11/168 = 1 in 15.27).
 
 | couples | legal draws (rules 1+2) | tries | legal draws (rules 1+2+3) | tries |
 |--:|--:|--:|--:|--:|

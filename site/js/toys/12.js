@@ -13,7 +13,7 @@ const noneUpTo = data => data.loops.within_one_round_none.n_max_checked; // nobo
 
 Toys['12'] = (root, data, kit) => {
   const { C, el, button, stepper, choice, canvas, loop, sound, reduced, rng, fmt } = kit, all = crews(data), random = rng(12);
-  const colours = [T().Y, T().R, T().W, C.blue, T().O, T().L, T().P, T().B, T().N, T().I, T().K, T().D], strand = [T().Y, C.red, T().W, C.blue, T().O, T().L, T().P, C.blue, T().O, T().I, C.pink, C.red], thread = colours.map(c => Stitch.sprite(['Y'], 26, { Y: c })), hole = Stitch.sprite(['Y'], 26, { Y: '#0c3b2f' });
+  const colours = [T().Y, T().R, T().W, C.blue, T().O, T().L, T().P, T().B, T().N, T().I, '#a583cc', T().D], strand = [T().Y, C.red, T().W, C.blue, T().O, T().L, T().P, C.blue, T().O, T().I, '#a583cc', C.red], thread = colours.map(c => Stitch.sprite(['Y'], 26, { Y: c })), hole = Stitch.sprite(['Y'], 26, { Y: '#0c3b2f' });
   let crew = all.find(c => c.n === 12) || all[0], which = 0, drummers = [], owner = [], playing = 0, picked = -1, stop = null, pos = -1, next = 0, slow = false, puzzle = null, level = 2, wave = null, shift = 0;
   const word = k => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'][k] || String(k), cap = s => s[0].toUpperCase() + s.slice(1);
   const say = el('p', { class: 'say', 'aria-live': 'polite', style: 'min-height:clamp(2.9em, (380px - 100vw) * 99, 4.35em)' }), tell = (...t) => say.replaceChildren(...t), b = t => el('b', {}, t);
@@ -30,7 +30,7 @@ Toys['12'] = (root, data, kit) => {
       g.fillStyle = C.white; g.font = '600 15px Schibsted Grotesk, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; const near = q.some((x, i) => q.some((y, j) => i !== j && Math.min(mod(x - y, N), mod(y - x, N)) < N / 14)); g.strokeStyle = C.felt; g.lineWidth = 6; q.forEach((x, i) => { if (!near || !i || i === 4) for (const f of ['strokeText', 'fillText']) g[f](x, ...at(x, inner - 21)); }); }
     if (pos >= 0) { const x = reduced ? Math.floor(pos) : pos; g.strokeStyle = C.white; g.lineWidth = 2.5; g.beginPath(); g.moveTo(...at(x, inner - w * .1)); g.lineTo(...at(x, inner)); g.stroke(); }
     for (let x = 0; x < N; x++) { const o = owner[x], since = pos < 0 ? 99 : mod(pos - x, N), lift = o < 0 ? 0 : Math.max(0, 1 - since / 2.5) + (wave === null ? 0 : Math.max(0, 1 - Math.abs(wave * (N + 8) - 4 - x) / 4)), z = s * (1 + .4 * Math.min(1, lift));
-      g.save(); g.translate(...at(x, R - deep / 2)); g.rotate(ang(x)); g.globalAlpha = o >= 0 && picked >= 0 && o !== picked && lift < .4 ? .35 : 1; for (let k = 0; k < rows; k++) g.drawImage(o < 0 ? hole : thread[tint(o)], (k - rows / 2) * z, -z / 2, z, z); g.restore();
+      g.save(); g.translate(...at(x, R - deep / 2)); g.rotate(ang(x)); g.globalAlpha = o >= 0 && picked >= 0 && o !== picked && lift < .4 ? puzzle ? .65 : .35 : 1; for (let k = 0; k < rows; k++) g.drawImage(o < 0 ? hole : thread[tint(o)], (k - rows / 2) * z, -z / 2, z, z); g.restore();
     }
     for (const x of puzzle ? [puzzle.first, puzzle.wrong] : []) if (x != null) { g.save(); g.translate(...at(x, R - deep / 2)); g.rotate(ang(x)); g.strokeStyle = puzzle.first === x ? C.gold : C.white; g.lineWidth = 3; g.strokeRect(-deep / 2 - 1.5, -s / 2 - 1.5, deep + 3, s + 3); g.restore(); } // last, or the next stitch would cover them
   }, 'A drum with the beats of the round on its rim and a thread for every jump'); wheel.el.style.cssText += 'width:min(100%,35rem);justify-self:center';
@@ -48,7 +48,7 @@ Toys['12'] = (root, data, kit) => {
   const about = () => { const n = crew.n, N = crew.N;
     if (picked >= 0) { const [d] = drummers[picked], q = beatsOf(N, drummers[picked]); tell(b(d === 1 ? 'This drummer plays five beats in a row: ' : `This drummer jumps ${d} beats each time: `), q.join(', ') + (4 * d >= N ? ', round and round.' : '.')); }
     else if (puzzle) tell(b(`${cap(word(puzzle.missing))} ${puzzle.missing === 1 ? 'drummer is' : 'drummers are'} missing. `), puzzle.first == null ? 'Tap an empty beat, then that drummer’s next one.' : `From beat ${puzzle.first}: where does this drummer strike next?`);
-    else if (playing < n) tell(b(`${cap(word(playing))} ${playing === 1 ? 'drummer strikes' : 'drummers strike'} ${5 * playing} of the ${N} beats. `), 'Add the others.');
+    else if (playing < n) tell(b(`${cap(word(playing))} ${playing === 1 ? 'drummer strikes' : 'drummers strike'} ${5 * playing} of the ${N} beats. `), 'Press + for the next one.');
     else tell(b(`${cap(word(n))} drummers, ${N} beats. `), drummers.every(v => 4 * v[0] < N) ? `All finish within one round. A crew of 2 to ${noneUpTo(data)} cannot.`
       : `${crew.loops.length === crew.ways ? `Way ${which % crew.ways + 1} of ${crew.ways}` : `One of ${fmt(crew.ways)} ways`}. Tap a beat to see its drummer.`); wheel.redraw(); };
   const setUp = () => { drummers = crew.loops[which % crew.loops.length]; playing = crew.n; picked = -1; puzzle = null; shift = 0; count.replaceWith(count = makeCount()); map(); layout(); about(); };
@@ -57,28 +57,29 @@ Toys['12'] = (root, data, kit) => {
   // the puzzle: some drummers are gone; two taps on empty beats fix the start and the jump, the other three strokes follow
   const begin = () => { const keep = crew.loops[Math.floor(random() * crew.loops.length)], order = keep.map((v, i) => [random(), i]).sort((x, y) => x[0] - y[0]).map(x => x[1]), k = Math.min(level, crew.n - 1), gone = order.slice(0, k);
     drummers = [...keep.filter((v, i) => !gone.includes(i))]; puzzle = { missing: k, answers: gone.map(i => keep[i]), base: drummers.length, first: null }; shift = k; playing = drummers.length; picked = -1; map(); layout(); about(); };
-  const finish = () => { const k = puzzle.asked; puzzle = null; picked = -1; level = Math.min(k + 1, 5); map(); layout(); tell(b('Not a single gap. '), `Next time ${word(level)} drummers will be missing.`);
+  const finish = () => { const k = puzzle.asked, { helped } = puzzle; puzzle = null; picked = -1; level = Math.min(helped ? k : k + 1, 5); map(); layout(); tell(b('Not a single gap. '), `Next time ${word(level)} drummers will be missing.`);
     roll(sound()); };
   const waves = [], roll = s => { waves.splice(0).forEach(f => f()); let x = 0, part = 0; // one wave round the drum; sound beat by beat, so that leaving the door ends it at once
     const end = loop((t, dt) => { part += dt / 1.2; while (s && x < Math.min(1, part) * crew.N) strike(s, x++, s.now + .03); wave = reduced || part >= 1 ? null : part; if (part >= 1) end(); wheel.redraw(); }); waves.push(end); };
   const eye = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { eye.disconnect(); if (!stop) roll(null); } }, { threshold: .6 }); if (!reduced) eye.observe(wheel.el); // a silent one says hello
-  const add = v => { puzzle.asked ??= puzzle.missing; drummers.push(v); playing = drummers.length; puzzle.missing--; puzzle.first = puzzle.wrong = puzzle.try = null; picked = drummers.length - 1; map(); layout(); if (!puzzle.missing) return finish(); const [d] = v; tell(b(`Yes, a jump of ${d}. `), `${cap(word(puzzle.missing))} more to find.`); wheel.redraw(); };
+  const add = (v, found = 'Yes') => { puzzle.asked ??= puzzle.missing; drummers.push(v); playing = drummers.length; puzzle.missing--; puzzle.first = puzzle.wrong = puzzle.try = null; picked = drummers.length - 1; map(); layout(); if (!puzzle.missing) return finish(); const [d] = v; tell(b(`${found}, a jump of ${d}. `), `${cap(word(puzzle.missing))} more to find.`); wheel.redraw(); };
   const used = d => drummers.some(u => u[0] === d || 5 * d % crew.N === 0 && 5 * u[0] % crew.N === 0);
   const guess = x => { const N = crew.N; picked = -1; puzzle.wrong = null; if (puzzle.first === x) { puzzle.first = puzzle.try = null; return about(); } if (puzzle.first == null) { puzzle.first = x; puzzle.try = null; return about(); }
     let d = mod(x - puzzle.first, N), a = puzzle.first; if (2 * d > N) { d = N - d; a = mod(a - 4 * d, N); } const v = [d, a], q = beatsOf(N, [mod(x - puzzle.first, N), puzzle.first]), bad = q.find(y => owner[y] >= 0), same = used(d);
     if (bad === undefined && new Set(q).size === 5 && !same) return add(v);
     puzzle.try = [mod(x - puzzle.first, N), puzzle.first]; puzzle.wrong = bad ?? null; puzzle.first = null; tell(b('Not quite. '), bad !== undefined ? `With this jump beat ${bad} would come too, and it is taken.` : new Set(q).size < 5 ? 'With this jump the drummer comes back too early.' : 'Another drummer plays this pattern already, only turned.'); wheel.redraw(); };
   wheel.el.addEventListener('click', e => { const [x, y] = wheel.at(e), m = wheel.w / 2, N = crew.N, turn = mod((Math.atan2(y - m, x - m) + Math.PI / 2) / (2 * Math.PI) * N, N), far = Math.hypot(x - m, y - m) / m, near = Math.round(turn) % N;
-    if (far < .2) { picked = -1; if (puzzle) puzzle.try = puzzle.wrong = null; return about(); }
+    if (far < .2) { picked = -1; if (puzzle) puzzle.try = puzzle.wrong = null; if (!stop) roll(sound()); return about(); }
     if (puzzle) { let best = -1, gap = 2.2; owner.forEach((o, i) => { const g = Math.min(mod(i - turn, N), mod(turn - i, N)); if (o < 0 && g < gap) { gap = g; best = i; } }); if (best >= 0) return guess(best); }
-    picked = owner[near] === picked ? -1 : owner[near]; if (puzzle) puzzle.try = puzzle.wrong = null; about(); });
+    picked = owner[near] === picked ? -1 : owner[near]; if (puzzle) puzzle.try = puzzle.wrong = null; about(); if (!puzzle && owner[near] < 0) tell(b(`Nobody strikes beat ${near} yet. `), 'Press + for the next drummer.'); });
 
   const pace = button('Slow', () => { slow = !slow; pace.setAttribute('aria-pressed', slow); }, 'alt'); pace.setAttribute('aria-pressed', 'false');
   const other = button('Another rhythm', () => { which++; setUp(); }), riddle = button('Puzzle', begin);
-  const show = button('Show me one', () => { const free = v => !used(v[0]) && beatsOf(crew.N, v).every(x => owner[x] < 0), v = puzzle.answers.find(free); if (v) add(v); else tell('One of your drummers is in the way. Take the last one back.'); }), undo = button('Take back', () => { if (drummers.length > puzzle.base) { drummers.pop(); playing = drummers.length; puzzle.missing++; } puzzle.first = puzzle.try = puzzle.wrong = null; picked = -1; map(); layout(); about(); }), quit = button('Leave the puzzle', () => setUp(), 'alt');
+  const show = button('Show me one', () => { const free = v => !used(v[0]) && beatsOf(crew.N, v).every(x => owner[x] < 0), v = puzzle.answers.find(free); if (v) { puzzle.helped = true; add(v, 'Here is one'); } else tell('One of your drummers is in the way. Take the last one back.'); }), undo = button('Take back', () => { if (drummers.length > puzzle.base) { drummers.pop(); playing = drummers.length; puzzle.missing++; } puzzle.first = puzzle.try = puzzle.wrong = null; picked = -1; map(); layout(); about(); }), quit = button('Leave the puzzle', () => setUp(), 'alt');
   const row = el('div', { class: 'btns' }), crewRow = choice(all.map(c => `${c.N} beats`), all.indexOf(crew), i => { crew = all[i]; which = 0; level = 2; setUp(); });
-  let count = el('div'); const layout = () => { row.replaceChildren(...(puzzle ? [play, show, undo, quit] : [play, riddle, crew.loops.length > 1 ? other : ''])); if (puzzle) undo.disabled = drummers.length === puzzle.base; count.style.display = puzzle ? 'none' : ''; crewRow.style.display = puzzle || all.length < 2 ? 'none' : ''; };
-  root.append(say, wheel.el, row, count, crewRow, el('p', { class: 'dim' }, 'A drummer always jumps ahead by the same number of beats, four times. No two drummers play the same pattern, not even turned.'));
+  const rules = el('p', { class: 'dim' }, 'A drummer always jumps ahead by the same number of beats, four times. No two drummers play the same pattern, not even turned.');
+  let count = el('div'); const layout = () => { row.replaceChildren(...(puzzle ? [play, show, undo, quit] : [play, riddle, crew.loops.length > 1 ? other : ''])); if (puzzle) undo.disabled = drummers.length === puzzle.base; count.style.display = puzzle ? 'none' : ''; crewRow.style.display = puzzle || all.length < 2 ? 'none' : ''; rules.style.display = puzzle ? '' : 'none'; };
+  root.append(say, wheel.el, row, count, crewRow, rules);
   setUp();
   return () => { rest(); waves.forEach(f => f()); eye.disconnect(); wheel.stop(); };
 };
@@ -130,9 +131,10 @@ const countAll = async (n, wait) => { const jumps = jumpsOf(n), unit = d => gcd(
   return (await search(n, [1, 0], jumps.filter(d => d > 1), unit, wait)).reduce((sum, c, k) => k ? sum + units * c / k : sum, await countOnly(n, jumps.filter(d => !unit(d)), wait)); };
 
 Checks['12'] = async (data, say, kit) => { const { fmt, wait } = kit;
-  for (const { n, N, loops } of crews(data)) { const longest = Math.max(...loops.flat().map(v => v[0]));
-    await say(`${loops.length === 1 ? `The rhythm for ${n} drummers` : `All ${loops.length} rhythms for ${n} drummers on this wheel`}: each of the ${N} beats is struck exactly once, and no two drummers play the same pattern, not even turned.`,
-      loops.every(l => perfect(n, l)) && new Set(loops.map(l => turned(N, l))).size === loops.length);
+  const wheels = crews(data);
+  await say(`The wheel above has ${wheels.map(({ n, loops }, i) => `${i ? i === wheels.length - 1 ? ' and ' : ', ' : ''}${loops.length} rhythm${loops.length > 1 ? 's' : ''} for ${n} drummers`).join('')}, all different. In each of them every beat is struck exactly once, and no two drummers play the same pattern, not even turned.`,
+    wheels.every(({ n, N, loops }) => loops.every(l => perfect(n, l)) && new Set(loops.map(l => turned(N, l))).size === loops.length));
+  for (const { n, N, loops } of wheels) { const longest = Math.max(...loops.flat().map(v => v[0]));
     if (n > noneUpTo(data)) await say(`All ${n} finish within one round. The longest jump is ${longest} beats, and four of them make ${4 * longest}, less than ${N}.`, 4 * longest < N); }
   const known = n => data.counts_up_to_turning[n] ?? data.counts[n], wrong = n => found[n] === known(n) ? '' : ` The page has ${fmt(known(n))} for ${n} drummers.`, found = {}; for (let n = 2; n < 12; n++) found[n] = await countAll(n, wait); const small = Object.keys(found), miss = small.map(wrong).join('');
   await say(`Counted from scratch for 2 to 11 drummers, turned copies left out: ${small.map(n => fmt(found[n])).join(', ')} rhythms. So 2, 3, 4 or 5 drummers cannot do it, and six can.${miss}`, !miss && [2, 3, 4, 5].every(n => !found[n]) && found[6] > 0);

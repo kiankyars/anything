@@ -4,7 +4,7 @@
 squares wide (nothing narrower can ever work). How long must the hall be before he can visit every square exactly once and leap back to where he started
 (a *closed tour*)? Call the shortest length `a(n)`. The tenth lord needs 21 x 212.
 
-**What was known.** George Jelliss raised the question and guessed 6n+4, which he proved for n = 1, 2, 3. Donald Knuth's
+**What was known.** George Jelliss raised the question, guessed 6n+4 and proved it for n = 1, 2, 3. Donald Knuth's
 [Leaper Graphs](https://arxiv.org/abs/math/9411240) (1994) showed that the answer soon grows faster: at least n^2+5n+2 for odd n and n^2+6n+4 for even
 n, once n > 3. I found no better bound for all n. Knuth's entry [A152138](https://oeis.org/A152138) in the OEIS, the encyclopedia of number sequences,
 has eleven values: 10, 16, 22, 46, 56, 92, 106, 138, 172, 212, 254, due to E. Bergholt (1918), Jelliss, Knuth, and Michael Juenger, who reached n = 11
@@ -97,4 +97,4 @@ them is a single loop.
 
 **Honest caveats.** The formula beyond n = 32 is a conjecture. The two proofs were found and checked here, not refereed by outsiders. "New" means: not
 in the OEIS as of 25 Dec 2026, and I found no earlier publication. I know Chia and Ong's theorems only from papers that quote them, and I have not seen
-the 2011 revision of Knuth's article in his book *Selected Papers on Fun and Games*.
+the 2011 revision of Knuth's article in the book *Selected Papers on Fun and Games*.

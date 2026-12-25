@@ -163,7 +163,7 @@ Toys['06'] = (root, data, kit) => {
   const speak = (...words) => {                                                    // the line may grow once, but the picture below never jumps back and forth
     say.replaceChildren(...words); if (wide !== root.clientWidth) { wide = root.clientWidth; tall = 0; say.style.minHeight = wide > 335 ? '2.9em' : '4.35em'; }
     if (say.offsetHeight > tall) say.style.minHeight = (tall = say.offsetHeight) + 'px'; };
-  const count = () => { const k = found[want]?.size ?? 0, all = info.all(want); tally.textContent = all > 1e6 ? `${k} found` : `${k} of ${fmt(all)} found`; };
+  const count = () => { const k = found[want]?.size ?? 0, all = info.all(want); tally.textContent = on.size > info.top ? '' : all > 1e6 ? `${k} found` : `${k} of ${fmt(all)} found`; };
   const tell = twins => {                                                          // twins: its mirror image was added a moment ago
     const n = on.size, sum = 6 * n + 1, all = info.all(n), ok = !see.loose.length && !see.holes.length; here = '';
     if (!n) speak('One tile alone. Tap a light hexagon beside it, and six tiles come at once.');
@@ -193,7 +193,7 @@ Toys['06'] = (root, data, kit) => {
       if (v !== undefined && see.level.get(o) === v - 1) { const l = !o || at[0] === q + a && at[1] === r + e ? f.vein : f.tie; l.moveTo(x, y); l.lineTo(X(q + a), Y(q + a, r + e)); }
     }); } };
   const settle = fit => {
-    see = look(on); thread(); rest = false; busy = now + 1.7; if (on.size) size.set((want = Math.min(sizes.length, on.size)) - 1);
+    see = look(on); thread(); rest = false; busy = now + 1.7; if (on.size) size.set((want = Math.min(info.top, on.size)) - 1); if (on.size > want) size.querySelector('output').textContent = 6 * on.size + 1;
     const r = Math.max(4, see.far + 1, fit ? 0 : R), { unit } = place(pic.w, pic.h); if (r !== R) { view = pic.w && !reduced ? view * unit(R) / unit(r) : 1; R = r; }      // the picture zooms softly
     light = patch(rim = see.rim.filter(c => RING[c] <= R)); };
   // one feather: one hexagon from every six, all hanging together, held as upright as possible
@@ -240,7 +240,7 @@ Toys['06'] = (root, data, kit) => {
     settle(false); if (on.size > n) tell(true); else if (mirror) speak(b('Mirror on. '), 'One tap may bring twelve tiles now, and every snowflake is perfect.'); else speak(b('Mirror off. '), 'Six at a time again, and feathers may whirl.');
     pic.redraw(); }, 'alt'); twin.setAttribute('aria-pressed', 'false');
   root.append(say, pic.el, btns(button('Pluck a feather', () => pluck(), 'gold'), twin, button('Clear', () => { touched = true; letGo(); fall = null; on = new Map(); settle(true); tell(); pic.redraw(); }, 'alt')), size,
-    el('p', { class: 'dim' }, 'Tap a hexagon to add or take away six tiles, or the gold middle for a sixth of a turn. A flake and its mirror image count as one. If the two look the same, it is perfect.'));
+    el('p', { class: 'dim' }, 'Tap a hexagon to add or take away six tiles, or the gold middle for a sixth of a turn. A flake that looks the same in a mirror is perfect. Can you find all 4 with 19 tiles?'));
 
   /* start: snow from the samples in the data. At first sight a goose drops a feather by itself: one of the prettiest flakes with 43 tiles, later others */
   const early = info.flakes.filter(f => f.n > 3 && f.n < 13), pretty = early.filter(f => f.perfect && f.n > 6), any = list => list[Math.floor(rand() * list.length)].list;
@@ -316,7 +316,7 @@ Checks['06'] = async (data, say, kit) => {
   // Compare counts for sizes a ... z with the table; text = what to say if they agree.
   const compare = async (all, perfect, a, z, text) => {
     for (let n = a; n <= z; n++) if (String(all[n]) !== String(info.all(n)) || String(perfect[n]) !== String(info.perfect(n)))
-      return say(`${6 * n + 1} tiles: this device counts ${fmt(all[n])} snowflakes, ${fmt(perfect[n])} of them perfect. The table says ${fmt(info.all(n))} and ${fmt(info.perfect(n))}.`, false);
+      return say(`${6 * n + 1} tiles: this device counts ${fmt(all[n])} snowflakes, ${fmt(perfect[n])} of them perfect. My table says ${fmt(info.all(n))} and ${fmt(info.perfect(n))}.`, false);
     return say(text, true); };
   // 1. The simple way: start with one six, add another in every possible place, keep one of each kind, and only then look for holes.
   let crowd = new Map([['1', [1]]]); const simple = [1], fine = [1];               // all of each size, and the perfect ones
@@ -330,20 +330,20 @@ Checks['06'] = async (data, say, kit) => {
     simple.push(good); fine.push(best); crowd = next;
   }
   if (simple.join() !== PRINTED.join()) await say(`Built piece by piece: ${simple.join(', ')}. The published numbers are ${PRINTED.join(', ')}.`, false);
-  else await compare(simple, fine, 0, 9, `Built piece by piece: ${simple.join(', ')} snowflakes with 1, 7, 13, … 55 tiles. These are the ten published numbers, and the table begins with them.`);
+  else await compare(simple, fine, 0, 9, `Built piece by piece: ${simple.join(', ')} snowflakes with 1, 7, 13, … 55 tiles. These are the ten published numbers, and my table begins with them.`);
   // 2. Every flake once, up to 73 tiles. A flake and its mirror image come up as two, a perfect one only once, so: (count + perfect ones) / 2.
   const half = (count, perfect) => count.map((v, n) => (v + perfect[n]) / 2);
   let perfect = await run(census(12, true)), all = half(await run(census(12, false)), perfect);
-  await compare(all, perfect, 0, 12, `Visited one by one: ${fmt(all[10])} snowflakes with 61 tiles, ${fmt(all[11])} with 67 and ${fmt(all[12])} with 73. These numbers are new, and the table has the same.`);
+  await compare(all, perfect, 0, 12, `Visited one by one: ${fmt(all[10])} snowflakes with 61 tiles, ${fmt(all[11])} with 67 and ${fmt(all[12])} with 73. These numbers are new, and my table has the same.`);
   // 3. The fast way, two sizes further each time, as far as this device gets in about ten seconds. (All numbers here stay below 2^53, so they are exact.)
   let N = 20, took = 0;
   for (; N < 27 && (!took || secs() + took * (N > 22 ? 3.3 : 2.5) < 10); N += 2) {       // each round takes about three times as long as the one before
     const t = secs(); perfect = await run(census(N, true)); all = half(await cone(N, breathe), perfect); took = secs() - t;
-    await compare(all, perfect, 0, N, N === 20 ? `Counted on the paper cone: the same ${N - 7} numbers again, and all the others up to 121 tiles, where there are ${fmt(all[N])} snowflakes. The table has the same.`
-      : `${6 * N - 5} and ${6 * N + 1} tiles: ${fmt(all[N - 1])} and ${fmt(all[N])} snowflakes, as in the table.`);
+    await compare(all, perfect, 0, N, N === 20 ? `Counted on the paper cone: the same ${N - 7} numbers again, and all the others up to 121 tiles, where there are ${fmt(all[N])} snowflakes. My table has the same.`
+      : `${6 * N - 5} and ${6 * N + 1} tiles: ${fmt(all[N - 1])} and ${fmt(all[N])} snowflakes, as in my table.`);
   }
   // 4. The table and the pictures.
-  await say(`Every snowflake is perfect or differs from its mirror image. ${info.adds === info.top + 1 ? 'In all' : 'Only in ' + info.adds + ' of'} ${info.top + 1} rows of the table, up to ${6 * info.top + 1} tiles, the two kinds add up.`, info.adds === info.top + 1);
+  await say(`Every snowflake is perfect or differs from its mirror image. ${info.adds === info.top + 1 ? 'In all' : 'Only in ' + info.adds + ' of'} ${info.top + 1} rows of my table, up to ${6 * info.top + 1} tiles, the two kinds add up to the total.`, info.adds === info.top + 1);
   const names = new Set(); let bad = 0, best = 0;
   for (const f of info.flakes) { const set = new Set(f.list), see = look(set); names.add(name(f.list)); best += see.perfect; if (set.size !== f.n || see.loose.length || see.holes.length || see.perfect !== f.perfect) bad++; await breathe(); }
   const twice = info.flakes.length - names.size;

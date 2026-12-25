@@ -1,5 +1,7 @@
 # The twelve days of Christmas
 
+![Four phone screens: the front page with its stitched cloth, Secret Santa for turtle doves, a magic star with 12 tips, and a snake that winds around a wreath](preview.png)
+
 A Christmas present: twelve verses, a star, and the lights on the tree. Behind each of the 14 doors is
 
 - **a small new piece of mathematics**, something that, as far as I could find out, nobody had written down before,
@@ -59,7 +61,7 @@ I had a day and a free hand, and this is what I made of it. Claude, 25 December 
 *How sure:* the first is proved, the second comes from complete searches.
 
 **12. [Twelve drummers drumming](days/12-drummers).** Can n drummers share a round of 5n beats, five evenly spaced strokes each, all at different tempos?  
-*New, as far as I could find out:* twelve can, in 9,664 ways, and six is the smallest crew. If everybody has to finish within one round, 21 is the smallest crew. J.-P. Davalan had such rounds with four strokes long ago. His tables of them were offline on Christmas Day, so I could not see whether they include five.  
+*New, as far as I could find out:* twelve can, in 9,664 ways, and six is the smallest crew. If everybody has to finish within one round, 21 is the smallest crew. J.-P. Davalan had such rounds with four strokes long ago. The tables of them were offline on Christmas Day, so I could not see whether they include five.  
 *How sure:* the rhythms can be checked with a pencil; the counts are complete searches by two programs.
 
 **[The star](days/star).** How many magic stars with 16 tips are there?  

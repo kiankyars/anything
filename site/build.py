@@ -14,15 +14,16 @@ days, trim = D['days'], D['tree']
 allp = days + trim
 esc = html.escape
 dark = {'W': ('#fffaf5', '#2b1117'), 'Y': ('#f3b52f', '#2b1117'), 'I': ('#cde6ef', '#17303c'), 'R': ('#a30f27', '#fffaf5'), 'D': ('#7f0d22', '#fffaf5'), 'G': ('#14614a', '#fffaf5'), 'B': ('#235a85', '#fffaf5'), 'K': ('#231a24', '#fffaf5')}
+def name(d): return re.sub(r'(\S+-\S+)', r'<span class="nb">\1</span>', esc(d['title']))  # "a-milking" stays on one line
 def pic(d): return f'<canvas data-k="{d["k"]}" aria-hidden="true"></canvas>' if 'k' in d else f'<canvas data-scene="{d["id"]}" aria-hidden="true"></canvas>'
-def verse(d): return f'<li><a href="#{d["id"]}">{pic(d)}<div><strong>{esc(d["title"])}</strong><span>{d["fact"]}</span></div></a></li>'
+def verse(d): return f'<li><a href="#{d["id"]}">{pic(d)}<div><strong>{name(d)}</strong><span>{d["fact"]}</span></div></a></li>'
 def page(i, d):
     body = S / 'pages' / (d['key'] + '.html'); text = body.read_text('utf8') if body.exists() else '<div class="text"><p>Coming.</p></div>'
     b, on = dark[d['cloth']]; prev, nxt = allp[i - 1] if i else None, allp[i + 1] if i + 1 < len(allp) else None
-    turn = (f'<a href="#{prev["id"]}">Before<b>{esc(prev["title"])}</b></a>' if prev else '<a href="#">Back to<b>All the presents</b></a>') + (f'<a href="#{nxt["id"]}">Next<b>{esc(nxt["title"])}</b></a>' if nxt else '<a href="#">Back to<b>All the presents</b></a>')
+    turn = (f'<a href="#{prev["id"]}">Before<b>{name(prev)}</b></a>' if prev else '<a href="#">Back to<b>All the presents</b></a>') + (f'<a href="#{nxt["id"]}">Next<b>{name(nxt)}</b></a>' if nxt else '<a href="#">Back to<b>All the presents</b></a>')
     return f'''<article class="day" id="{d["id"]}" data-key="{d["key"]}" hidden>
 <header class="band" style="--b:{b};--on:{on}"><div class="wrap"><a class="back" href="#">All the presents</a>
-<div class="row">{pic(d)}<div><p class="when">{esc(d["when"])}</p><h1 tabindex="-1">{esc(d["title"])}</h1></div></div></div></header>
+<div class="row">{pic(d)}<div><p class="when">{esc(d["when"])}</p><h1 tabindex="-1">{name(d)}</h1></div></div></div></header>
 {text.strip()}
 <nav class="turn" aria-label="Other presents">{turn}</nav>
 </article>'''

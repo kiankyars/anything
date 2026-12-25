@@ -12,7 +12,7 @@ a perfect player ever needs for a solvable n x n pattern: OEIS [A353071](https:/
 
 ## What was known
 - William Boyles, [Most Clicks Problem in Lights Out](https://arxiv.org/abs/2201.03452) (2022),
-  posed the problem. When every pattern is solvable (nullity 0), a(n) = n^2. He also solved the
+  posed the problem. When every pattern is solvable (nullity 0), a(n) = n^2. Boyles also solved the
   boards of nullity 2: 26k^2 - 12k + 1 for n = 6k - 1 (5 x 5: 15, found earlier by
   [Jaap Scherphuis](https://www.jaapsch.net/puzzles/lomath.htm); 17 x 17: 199; 41 x 41: 1191).
 - A353071 lists a(1..22) (by Boyles), says 239 <= a(23) <= 305, and records conjectured formulas

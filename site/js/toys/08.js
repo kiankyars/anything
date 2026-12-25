@@ -197,7 +197,7 @@ Toys['08'] = (root, data, kit) => {
   /* ---------- the game ---------- */
   const SHOW = 'Watch the maids do it, in as few pours as can be.', RULE = 'A pour ends only when one jug is empty or the other is full, never at a blue mark. ',
     star = puzzles.findIndex(p => p.pints === claim.pints && p.best === claim.hardest), old = puzzles.findIndex(p => p.caps.join() === '8,5,3' && p.goal.join() === '4,4,0'),
-    jump = i => el('a', { href: location.hash, style: 'color:inherit', onclick: e => { e.preventDefault(); pick.set(i); load(i); } }, `Puzzle ${i + 1}`), dim = el('p', { class: 'dim' });
+    jump = i => el('a', { href: location.hash, style: 'color:inherit', onclick: e => { e.preventDefault(); pick.set(i); load(i); } }, `Puzzle\u00a0${i + 1}`), dim = el('p', { class: 'dim' });
   const count = el('b'), words = el('span', { style: 'display:block' }), say = el('p', { class: 'say', 'aria-live': 'polite', style: 'min-height:4.35em' }, count, words),
     cow = Stitch.sprite(8, 16), hush = el('span');
   cow.setAttribute('aria-hidden', 'true'); cow.style.cssText = 'width:52px;height:52px';
@@ -413,7 +413,8 @@ Checks['08'] = async (data, say, kit) => {
     }
     tried.push(f(sets)); far.push(most);
   }
-  await tell(`Four jugs: all ${tried[0]} choices of sizes for 12 pints and all ${tried[1]} for 24 pints. The hardest puzzles need ${list(far)} pours.`, far[0] === four(12) && far[1] === four(24), `${four(12)} and ${four(24)}`);
+  const hard = [12, 24].map((n, i) => puzzles.findIndex(p => p.pints === n && p.caps.length === 4 && p.best === far[i]) + 1);
+  await tell(`Four jugs: all ${tried[0]} choices of sizes for 12 pints and all ${tried[1]} for 24 pints. The hardest puzzles need ${list(far)} pours${hard.every(k => k) ? `, like puzzles ${list(hard)} above` : ''}.`, far[0] === four(12) && far[1] === four(24), `${four(12)} and ${four(24)}`);
 
   const long = [...records.filter(p => p.pints > n), more[0]], end = puzzles.at(-1);
   await say(`Not repeated here: that no puzzle with ${list(long.map(p => p.pints), 'or')} pints needs more than ${list(long.map(p => p.best), 'or')} pours, and none with ${end.pints} pints and ${end.caps.length} jugs more than ${end.best}. `

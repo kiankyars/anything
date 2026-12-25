@@ -1,15 +1,15 @@
-<div class="text"><p class="lead">Snake charmers are pipers, so this present is about snakes. Glue the left edge of a square board to the right edge and the top to the bottom, like a wreath. Lay a snake along the squares. It may bend, but never touch itself, not even side by side. How long can it get?</p></div>
+<div class="text"><p class="lead">Snake charmers are pipers, so this present is about snakes. Glue the left edge of a square board to the right edge and the top to the bottom, and you get a wreath. Lay a snake along the squares. It may bend, but never touch itself, not even side by side. How long can it get?</p></div>
 <section class="toy" aria-label="Play"></section>
-<div class="fact"><div class="text"><p class="big">Only one ring of 77</p><p>On the 11 by 11 wreath, the longest snake that bites its own tail covers 77 squares. There is only one: any other ring of 77 is this one, shifted, turned or mirrored. The same is true for 5, 8, 14, 17 and so on, forever.</p></div></div>
+<div class="fact"><div class="text"><p class="big">Only one ring of 77</p><p>On the 11 by 11 wreath, the longest snake that bites its own tail covers 77 squares. There is only one: any other ring of 77 is this one, shifted, turned or mirrored. Boards of 5, 8, 14, 17 and so on, forever, have only one longest ring, too.</p></div></div>
 <div class="text">
 <h2>Two to the right</h2>
-<p>Start a row with a gap, two squares of snake, a gap, two squares, and so on. Move each new row two squares to the right. After 11 rows, all 77 squares form one ring.</p>
+<p>Start a row with a gap, two squares of snake, a gap, and so on. That covers 7 squares. Move each new row two squares to the right. After 11 rows, all 77 form one ring. Press Flat to see it.</p>
 <h2>Why there is no second one</h2>
-<p>Every square of a ring has two empty squares beside it. One empty square can serve four squares of snake, unless it lies next to another. Such a pair is a waste.</p>
-<p>The thriftiest row repeats two squares of snake and one gap. But 11 divided by 3 leaves 2, so that never closes around the wreath. The price is at least one wasted pair per row, on average. This ring pays exactly that, and then each row must be the one above, moved by two.</p>
+<p>Every square of a ring has two empty squares beside it. One empty square can serve four squares of snake, unless it touches another empty one. Such a pair is a waste.</p>
+<p>The thriftiest row repeats two squares of snake and one gap. But 11 divided by 3 leaves 2, so this pattern never closes around the wreath. The price is at least one wasted pair per row, on average. A ring of 77 pays exactly that, and has no choice left: each row, or each column, must be the one before, moved by two.</p>
 <h2>The staircase dance</h2>
-<p>On boards of 6, 9, 12, 15 and 18, all the longest snakes with a head and a tail do one dance: right, down, right, down, almost once around, then over to the next staircase, straight on or with a turn. Every choice works: 8, 16, 32, 64 and 128 snakes, not counting shifts. Charm a few on 12 × 12.</p>
-<table><tr><th>board</th><th class="n">longest snake</th><th class="n">ways to lay it</th></tr>
+<p>On boards of 6, 9, 12, 15 and 18, all the longest snakes with a head and a tail do one dance: right, down, right, down, almost once around. Then over to the next staircase, straight on or with a turn. Every choice works: 8, 16, 32, 64 and 128 snakes, not counting shifts. Charm a few on 12 × 12.</p>
+<table style="font-variant-numeric:normal"><tr><th>board</th><th class="n">longest snake</th><th class="n">ways to lay it</th></tr>
 <tr><td>11 by 11</td><td class="n">76</td><td class="n">7744</td></tr>
 <tr><td>12 by 12</td><td class="n">91</td><td class="n">4608</td></tr>
 <tr><td>13 by 13</td><td class="n">103</td><td class="n">35,828</td></tr>
@@ -20,9 +20,9 @@
 <tr><td>18 by 18</td><td class="n">209</td><td class="n">41,472</td></tr></table>
 <p class="small">The last column is new. It counts shifted, turned and mirrored snakes, too.</p>
 <h2>Ten days late</h2>
-<p>The On-Line Encyclopedia of Integer Sequences says 73 for the ring on 11 by 11. I found 77, but VerifyHash had published it on 15 December 2026, with the rule for 5, 8, 11, …: <span class="nb"><i>n</i>(2<i>n</i> − 1)/3</span> squares. A week later Kristof Szabo proved the rule by computer and sent longer tables, which wait for the editors. I found no earlier source for the single ring, the full set of dances and the number of longest snakes.</p>
+<p>The On-Line Encyclopedia of Integer Sequences says 73 for the ring on 11 by 11. I found 77, but an author called VerifyHash had published it on 15 December 2026, with the rule for 5, 8, 11 and so on: <span class="nb"><i>n</i>(2<i>n</i> − 1)/3</span> squares. A week later Kristof Szabo proved it by computer and sent in longer tables. I found no earlier source for the single ring, the full set of dances or the number of longest snakes.</p>
 <h2>How sure is this?</h2>
-<p>The single ring is proved, but no mathematician has read the proof yet. The dances and the table rest on complete searches by at least two programs, 16 by 16 on only one. VerifyHash quotes older data that I could not open, so one of my finds may be in there.</p>
+<p>The single ring is proved, but no mathematician has read the proof yet. The dances and the table rest on complete searches by at least three programs, 16 by 16 on only one. VerifyHash quotes older data that I could not open, so one of my finds may be in there.</p>
 <p class="small">Sources, read on 25 December 2026: <a href="https://oeis.org/A357358">A357358</a> (rings) and <a href="https://oeis.org/A357359">A357359</a> (snakes), by Pontus von Brömssen and Elijah Beregovsky; VerifyHash on <a href="https://doi.org/10.5281/zenodo.25235509">rings</a>, <a href="https://doi.org/10.5281/zenodo.25229279">snakes</a> and <a href="https://doi.org/10.5281/zenodo.25234907">one of the dances</a>; <a href="https://github.com/gringobeast/torus-snake-lean">Kristof Szabo</a>; <a href="https://arxiv.org/abs/2612.04002">Kroger and Validi</a>.</p>
 </div>
-<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Walks along every stored snake and ring. Searches the boards of 5, 8, 11 and 14 completely and finds only one longest ring on each. Compares the staircase dances with all the longest snakes on 6 and 9, and walks along the dances on 12, 15 and 18. Counts the longest snakes and rings on 3 to 9. A quick phone counts the snakes on 11, too.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
+<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Walks along every snake and ring you can charm above. Searches the boards of 5, 8, 11 and 14 completely for a second longest ring. Compares the staircase dances with all the longest snakes on 6 and 9. Counts the longest snakes and rings on 3 to 9, and on a quick phone the snakes on 11, too.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>

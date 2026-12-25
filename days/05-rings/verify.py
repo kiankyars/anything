@@ -396,7 +396,7 @@ part, first = {int(k): [int(z) for z in v] for k, v in DATA["closed_by_halfway_r
 check(all(sum(c * part[x][n - first] for x, c in CLASSES) == LOOP[n - 1] for n in range(first, first + len(part[1]))),
       "the half-way tables add up to the closed counts for %d..%d rows" % (first, first + len(part[1]) - 1))
 got = [(x, disjoint(arrive(9, x), arrive10(x))) for x, c in (CLASSES if DEEP else [(119, 1), (65, 2)])]
-check(all(g == part[x][19 - first] for x, g in got), "NEW closed count for 19 rows: %s" % ("recomputed in full, %d" % LOOP[18] if DEEP else
+check(all(g == part[x][19 - first] for x, g in got), "closed count for 19 rows (not in the OEIS): %s" % ("recomputed in full, %d" % LOOP[18] if DEEP else
       "two pieces recomputed exactly, " + " and ".join("%d touches with row %s after 9 changes" % (g, ROWS[x]) for x, g in got)))
 rnd = random.Random(1677)               # the year of Stedman's Campanalogia
 

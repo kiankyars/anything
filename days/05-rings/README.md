@@ -20,9 +20,9 @@ Stedman's [*Campanalogia*](https://www.gutenberg.org/ebooks/73423) of 1677. (In 
 rows have changed places.) Around 1984 John David
 [listed](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2006-August/014090.html) several thousand symmetrical ones
 by hand, and guessed that there must be over a million in all. In August 2006 Richard Smith let a computer
-[list them all](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2006-August/020869.html). He put mirror images,
+[list them all](https://lists.ringingworld.co.uk/pipermail/ringing-theory/2006-August/020869.html). Smith put mirror images,
 backward versions and near-twins ("Kent/Oxford variants") into one bag and counted 52,227,975 bags. If no bell may stay in
-one place for more than two rows, he found [101](http://ex-parrot.com/~richard/doubles/extents/principles-2-blows.txt).
+one place for more than two rows, Smith found [101](http://ex-parrot.com/~richard/doubles/extents/principles-2-blows.txt).
 **What is new here** is the full count, with every ring counted for itself. We found that number nowhere.
 
 **A second new thing.** You do not have to ring all 120 rows. How many ways are there to ring *n* different rows, and how
@@ -61,7 +61,7 @@ the simpler game with only one swap at a time there is just an
   8,388,608 sets of places on the small map (Karp's method, one family). All agree.
 - Then a second program was written without looking at the first ones (`src/second_opinion.cpp`). It works on the 120 real
   rows. It was run for all six families, and each gives the same number.
-- The same way of gluing finds Richard Smith's 101 rings, one by one, and his count of 3,799 rings with only one swap at a time.
+- The same way of gluing finds Richard Smith's 101 rings, one by one, and Smith's count of 3,799 rings with only one swap at a time.
 - On four bells the same idea gives 216, 88 and 24 extents with 2, 3 and 4 equal parts. Listing all 10,792 one by one agrees.
   (Alexander Holroyd's [table](https://www.math.ubc.ca/~holroyd/minimus.html) of about 2004 gives the same numbers.)
 - The table programs give all 18 + 18 numbers of the OEIS, and every number for 19 rows or more was computed twice. The ways for 19 to 22 rows
@@ -80,5 +80,5 @@ The C++ programs in `src/` (`g++ -O3 -march=native`, some need AVX-512) say at t
 
 **Honest caveats.** These are exact computer counts, not formulas. "New" means: not in the OEIS on 25 December 2026, and
 no earlier publication found by searching the web. Richard Smith's list of 2006 must contain what is needed for the five-part
-number. But he published another count, and it cannot be compared with ours directly, because it depends on which of two
+number. But the count published there is another one, and it cannot be compared with ours directly, because it depends on which of two
 near-twins is thrown away. "Ways" counts every starting point and both directions separately.

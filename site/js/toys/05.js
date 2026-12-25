@@ -9,7 +9,7 @@ const PLACE = ROWS.map(r => r.map((_, b) => r.indexOf(b)));                 // P
 const NEXT = ROWS.map(r => WAYS.map(w => { const q = [...r]; for (const k of w) [q[k], q[k + 1]] = [q[k + 1], q[k]]; return ID.get(q.join('')); }));
 
 // The only place that knows the layout of data.json. loops[n] = how many pieces have n rows (big numbers are strings),
-// paths[n] = the same without coming home; up to n = known this was known before; parts = loops[n] split by the row in the middle.
+// paths[n] = the same without coming home; up to n = known they are in the encyclopedia; parts = loops[n] split by the row in the middle.
 const read = d => ({ loops: ['0', ...d.counts.closed], paths: ['0', ...d.counts.open], known: d.counts.known_terms,
   pieces: d.touches.map(t => t.list.split(' ')), parts: d.closed_by_halfway_row,
   five: d.five_parts, named: d.five_parts.named_rings.rings,                // all 120 rows from one ring of 24 changes, rung 5 times; 112 of them have names
@@ -273,10 +273,10 @@ Checks['05'] = async (data, say, kit) => {
   const bag = []; for (let n = 11; n < 15; n++) { let sum = 0; for (const x of far) { sum += share(x) * await apart(x, n >> 1, n - (n >> 1)); await rest(); } bag.push(sum); }
   await same(`11 to 14 rows, cut in the middle and counted again: ${bag.map(fmt).join(', ')}.`, bag.every((s, i) => s === +loops[11 + i]));
 
-  // 8. the new counts of pieces come in parts, one for each kind of row in the middle: add the parts up, and count one part again
+  // 8. the counts beyond the encyclopedia come in parts, one for each kind of row in the middle: add the parts up, and count one part again
   const fresh = all.slice(known + 1, last + 1), at = parts.first_n, split = fresh.filter(n => parts.table[far[0]][n - at]), sum = n => far.reduce((s, x) => s + BigInt(share(x)) * BigInt(parts.table[x][n - at]), 0n);
   const whole = split.length > 0 && far.every(x => NAME[x] === parts.row[x]) && split.every(n => sum(n) === BigInt(loops[n]));
-  await say(`The counts for ${split[0]} to ${split[split.length - 1]} rows are new. Each was put together from ${far.length} parts, one for every kind of row that can stand in the middle. The parts add up${whole ? '.' : ' to something else!'}`, whole);
+  await say(`Pieces of ${split[0]} to ${split[split.length - 1]} rows: each count was put together from ${far.length} parts, one for every kind of row that can stand in the middle. The parts add up${whole ? '.' : ' to something else!'}`, whole);
   if (early(9)) { const small = far.reduce((a, b) => +parts.table[b][0] < +parts.table[a][0] ? b : a), again = await apart(small, at >> 1, at - (at >> 1));
     await same(`One of these parts, counted again from nothing: ${fmt(again)} pieces of ${at} rows have ${NAME[small]} in the middle.`, again === +parts.table[small][0]); }
 
@@ -293,9 +293,9 @@ Checks['05'] = async (data, say, kit) => {
   const big = x => String(+(x / 1e12).toPrecision(3)), fits = (m, e, x) => Math.abs(m - x) < 5 * e, gcd = (a, b) => b ? gcd(b, a % b) : a, seen = []; let fit = true, wide = 0;
   // a round trip can start at any of its rows and be rung backwards: so the count is even, and 60 times the count can be shared out among n rows
   for (const n of fresh) { const [m, e] = await guess(n, true, 200000), q = n / gcd(n, 60); fit &&= fits(m, e, +loops[n]) && BigInt(loops[n]) % BigInt(q % 2 ? 2 * q : q) === 0n; wide = Math.max(wide, Math.ceil(500 * e / m)); seen.push(big(m)); }
-  await say(`Random tries for ${fresh[0]} to ${last} rows point to ${seen.join(', ')} million million pieces, give or take ${wide} percent. ${fit ? 'The new counts fit, and they can be divided as symmetry demands.' : 'The new counts do not fit!'}`, fit);
+  await say(`Random tries for ${fresh[0]} to ${last} rows point to ${seen.join(', ')} million million pieces, give or take ${wide} percent. ${fit ? 'The numbers on this page fit, and they can be divided as symmetry demands.' : 'The numbers on this page do not fit!'}`, fit);
   const long = all.slice(known + 1, paths.length); let fine = true; for (const n of long) { const [m, e] = await guess(n - 1, false, 50000); fine &&= fits(m, e, +paths[n]); }
-  await say(`Pieces that do not come home, ${long[0]} to ${long[long.length - 1]} rows: the random tries ${fine ? 'fit these counts as well' : 'do not fit these counts'}.`, fine);
+  await say(`Pieces that may end in any row, ${long[0]} to ${long[long.length - 1]} rows long: the random tries ${fine ? 'fit the counts in the file as well' : 'do not fit the counts in the file'}.`, fine);
   await say(`Not proved here: ${one ? '' : 'the big number, and '}the exact counts for ${fresh[0]} to ${last} rows. That would take this device too long. How they were found and checked is told in the folder of this present, days/05-rings.`);
 };
 }
