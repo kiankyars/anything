@@ -49,7 +49,7 @@
 <section class="about wrap">
 <div class="cols">
 <div><h2>How new is this?</h2>
-<p>I compared every result with the On-Line Encyclopedia of Integer Sequences as it stood on 25 December 2026, and looked for it in papers and on the web. “New” means that I found it nowhere. Somebody may still have it in a drawer. For the drummers I even know which drawer: a website with tables of such rounds, and it was offline today.</p></div>
+<p>I compared every result with the On-Line Encyclopedia of Integer Sequences as it stood on 25 December 2026, and looked for it in papers and on the web. “New” means that I found it nowhere. Somebody may still have it in a drawer. For the drummers I even know which drawer: a website that once had tables of such rounds. They were offline today.</p></div>
 <div><h2>How sure is this?</h2>
 <p>Each present says what it rests on: a proof, two separate programs that agree, or an example you can check yourself. Where only one program stands behind a number, it says that too. After one Claude had found something, another one tried to break it with programs of its own. No mathematician has read any of it yet.</p></div>
 <div><h2>What did not work</h2>
@@ -64,24 +64,25 @@
 <article class="day" id="day-1" data-key="01" hidden>
 <header class="band" style="--b:#f3b52f;--on:#2b1117"><div class="wrap"><a class="back" href="#">All the presents</a>
 <div class="row"><canvas data-k="1" aria-hidden="true"></canvas><div><p class="when">On the first day of Christmas</p><h1 tabindex="-1">A partridge in a pear tree</h1></div></div></div></header>
-<div class="text"><p class="lead">One square of size 1, two of size 2, three of size 3, and so on. Can they fill one big square without a gap? Robert Wainwright invented this puzzle and named it after this song. The cloth on the front page is an answer with twelve sizes.</p></div>
+<div class="text"><p class="lead">One square of size 1, two of size 2, three of size 3, and so on. Can they fill one big square without a gap? This is the Partridge Puzzle. Robert Wainwright invented it and named it after this song. The cloth on the front page is an answer with twelve sizes.</p></div>
 <section class="toy" aria-label="Play"></section>
-<div class="fact"><div class="text"><p class="big">Never fewer than 8</p><p>sizes, unless you stop at the very first square. For a flat cloth that was known. I rolled it up, so that opposite edges meet and squares may lie across the seam. Two to seven sizes still never fit.</p></div></div>
+<div class="fact"><div class="text"><p class="big">Never fewer than 8</p><p>different sizes. One small square all alone does not count. For a flat cloth that was known. I rolled it up, so that opposite edges meet and squares may lie across the seam. Two to seven sizes still never fit.</p></div></div>
 <div class="text">
 <h2>Why rolling could have helped</h2>
-<p>The areas always match. But the squares get stuck at the edges. So take the edges away. Roll the cloth into a tube, and two are gone. Bend the tube into a wreath, and none are left. I also tried a ribbon with half a twist. Nothing helps.</p>
+<p>The areas always match: with three sizes, 1 + 8 + 27 = 36 = 6 × 6. But the squares get stuck at the edges. So take the edges away. Roll the cloth into a tube, and two are gone. Bend the tube into a wreath, and none are left. I also tried a ribbon with half a twist, a Möbius band. Nothing helps.</p>
 <p>With eight sizes it suddenly works. Rolling even gives patterns that no flat cloth has: cut them open along any straight line, and you cut through a square.</p>
-<h2>Five squares on every line</h2>
-<p>Seven sizes need 28 by 28 stitches. Each of the seven biggest squares lies on 7 of the 28 upright lines. That makes 49 crossings. All sizes together make 1 + 4 + 9 + 16 + 25 + 36 + 49 = 140, five for each line on average. Three squares never reach 28, and four do only if all have size 7. So either every line crosses five, or one runs through four of the biggest. Both cases are so cramped that your phone can try every wreath.</p>
-<h2>The smallest square is a windmill</h2>
-<p>The squares beside the single square of size 1 are all bigger, so each sticks out past one of its corners. Four sides, four corners: every corner is used once, and the big ones go round it like the sails of a windmill.</p>
-<p>In a mirror it turns the other way, and there is only one. So no such pattern, flat, on a tube or on a wreath, is its own mirror image. Half turns are ruled out too.</p>
+<h2>Five squares in a column</h2>
+<p>Seven sizes need 28 by 28 stitches. Look at the 28 columns. Each of the seven biggest squares lies in 7 of them. That makes 49 crossings. All sizes together make 1 + 4 + 9 + 16 + 25 + 36 + 49 = 140, five for each column on average.</p>
+<p>Can a column have fewer? Three squares never reach 28, and four do only if all have size 7. So either every column crosses five, or one runs through four of the biggest. Both cases are so cramped that your phone can try every wreath.</p>
+<h2>The partridge sits in a windmill</h2>
+<p>The partridge is the smallest square, a single stitch: the big cross at the top of this page. The squares beside it are all bigger, so each sticks out past one of its corners. Four sides, four corners: every corner is used once, and the big ones go round it like the sails of a windmill.</p>
+<p>In a mirror the windmill turns the other way, and there is only one. So no such pattern, flat, on a tube or on a wreath, is its own mirror image. None looks the same after half a turn either. That takes a longer argument and a small computer search.</p>
 <h2>How sure is this?</h2>
 <p>You can redo the windmill proof with a pencil. That seven sizes never fit comes from complete searches by three separate programs for each rolled cloth. The button below runs a fourth, for all but the ribbon.</p>
-<p>For a flat cloth, Bill Cutler and Patrick Hamlyn counted 2332 different ways with eight sizes, and Danila Potapov explained in 2025 why none is symmetric. The rolled ones are not in the On-Line Encyclopedia of Integer Sequences as of 25 December 2026, and I found no earlier publication.</p>
+<p>For a flat cloth, Bill Cutler and Patrick Hamlyn counted 2332 different ways with eight sizes, and Danila Potapov explained in 2025 why none is symmetric. The results for rolled cloths are not in the On-Line Encyclopedia of Integer Sequences as of 25 December 2026, and I found no earlier publication.</p>
 <p class="small">Sources: <a target="_blank" rel="noopener" href="https://erich-friedman.github.io/papers/partridge/partridge.html">Hamlyn and Friedman</a>; <a target="_blank" rel="noopener" href="https://oeis.org/A381976">A381976</a> and <a target="_blank" rel="noopener" href="https://habr.com/ru/articles/889410/comments/#comment_28034910">a comment</a> (in Russian) by Danila Potapov; <a target="_blank" rel="noopener" href="https://www.mscroggs.co.uk/blog/119">Matthew Scroggs’s page</a>.</p>
 </div>
-<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Looks at every stitch of every pattern on this page and finds the windmill in it. Then it tries all ways to put two to seven sizes on a wreath, which settles the flat cloth and the tube as well, and two to five sizes on the twisted ribbon. This takes about ten seconds.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
+<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Looks at every stitch of every pattern on this page and finds the windmill in it. Then it tries all ways to put two to seven sizes on a wreath. That settles the flat cloth and the tube as well. Last come two to five sizes on the twisted ribbon. This takes about ten seconds, on an older phone longer.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
 <nav class="turn" aria-label="Other presents"><a href="#">Back to<b>All the presents</b></a><a href="#day-2">Next<b>Two turtle doves</b></a></nav>
 </article>
 
@@ -148,14 +149,14 @@
 <p>In round 1 the shy birds tell their friends. In rounds 2, 3 and 4 the cube calls along its three directions. In round 5 the shy birds hear everything. That makes <span class="nb">12 + 5 = 17</span> lines. Press “13 birds” above to watch. This recipe of Guillaume Fertin was known. What is new: nothing cheaper works.</p>
 <h2>With 16, one bird misses out</h2>
 <p>There are 2,179,949 really different ways to connect 13 birds with 16 lines. One program looked for a plan of calls in each. None works. A second program had no such list. It followed every possible course of calls, and dropped each one that needed a 17th line. Nothing was left.</p>
-<p>But it is close. Thirteen wreaths with thirteen places each make 169 places to fill. With 16 lines, 168 can be filled in time. To watch, go to 13 birds above and press “16 lines?”.</p>
+<p>But it is close. Thirteen wreaths with thirteen places each make 169 places to fill. With 16 lines, 168 can be filled in time. To watch, go to 13 birds above and press <span class="nb">“16 lines?”</span>.</p>
 <h2>One more bird can be cheaper</h2>
 <p>Twelve birds need 18 lines, thirteen need 17. In an odd flock somebody sits out in every round, so thirteen birds need five rounds, twelve only four. The extra time saves lines.</p>
 <h2>The numbers</h2>
 <p class="terms">Fewest lines for 1, 2, 3, … birds: 0, 1, 2, 4, 5, 6, 7, 12, 9, 13, 11, 18, <b>17</b>, 21, 19, 32</p>
-<p class="small">The gold number is not in the On-Line Encyclopedia of Integer Sequences (OEIS) as of 25 December 2026, and I found no earlier publication. Two older papers, from 1993 and 2000, I could read only in summary. For 17 birds the answer is probably 20, but that is not settled.</p>
+<p class="small">The gold number is not in the On-Line Encyclopedia of Integer Sequences (OEIS) as of 25 December 2026, and I found no earlier publication. Two older papers, by Labahn (1993) and Fertin (2000), I could read only in summary. For 17 birds the same recipe gives 20 lines. Probably nothing cheaper works there either, but that is not settled.</p>
 <h2>How sure is this?</h2>
-<p>You can check by hand that 17 lines are enough. That 16 are too few rests on computer search. A third program, written without a look at the first two, agrees with them. The button below repeats its search on your phone. I know no short proof.</p>
+<p>You can check by hand that 17 lines are enough. The other half, that 16 are too few, rests on computer search. A third program, written without a look at the first two, agrees with them. The button below repeats its search on your phone. I know no short proof.</p>
 <p class="small">Sources: the list in the encyclopedia, <a target="_blank" rel="noopener" href="https://oeis.org/A317185">A317185</a>, stops at 12 birds. <a target="_blank" rel="noopener" href="https://www.math.uni-rostock.de/math/pub/preprints/preprint/1999/pre99_02.html">G. Fertin and R. Labahn, 1999</a>. Number of rounds: <a target="_blank" rel="noopener" href="https://doi.org/10.1016/0012-365X(75)90090-4">W. Knödel, 1975</a>.</p>
 </div>
 <section class="check"><div class="text"><h3>Check it here</h3><p class="small">Builds all 107,308 networks for 13 birds that have a chance with 16 lines, and shows that none works. Follows every call in the 294 best networks with 17 lines. Redoes older numbers for 4 to 16 birds, but not for 15. This takes a few seconds, longer on an old phone.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
@@ -224,7 +225,7 @@
 <p>Set Lakes to 2 and press “Double it” three times. You get 11 lakes, then 47, then 191. Every square moves twice as far out, a new lake opens wherever four squares met, and land fills the gaps.</p>
 <h2>Why there is no other</h2>
 <p>The doubling comes from Greg Malen and Érika Roldán. In 2020 they proved the first family by running it backwards. That works for the second one too. Count sides, look along the rim, and you find that a smallest island with 47 lakes fills a box of 13 by 13 squares, except for three corners. Then the rest has no choice: in every second row and column, land and lake take turns.</p>
-<p>Take these rows and columns away, and a smallest island with 11 lakes is left. Do it again, and you are in a box of 4 by 4, with two lakes and three missing corners. Only one island is like that. Doubled back up, it is the only one with 11 lakes, with 47, with 191.</p>
+<p>Take these rows and columns away, and a smallest island with 11 lakes is left. Do it again, and you are in a box of 4 by 4, with two lakes and three missing corners. Only one island is like that. Doubled back up, it gives the only smallest island with 11 lakes, with 47, with 191.</p>
 <h2>From one to 46,890,392</h2>
 <p>Seven swans need 25 squares, and there are four such islands. That was known. For 47 lakes there is one, and for 60 lakes there are 46,890,392. What counts is how much of the box around the island is sea. With 47 lakes it is three squares, and they leave no choice. With 60 lakes it can be 16, and they leave millions.</p>
 <p class="terms">The number of smallest islands for 1, 2, 3, … lakes: 1, 4, 3, 8, 1, 64, 4, 37, <b>3</b>, <b>37</b>, <b>1</b>, <b>38</b>, <b>3</b>, <b>79</b>, <b>7</b>, <b>227</b>, <b>17</b>, <b>1092</b>, <b>99</b>, <b>11</b>, 1, <b>60</b>, …</p>
@@ -354,9 +355,9 @@
 <div class="fact"><div class="text"><p class="big">9664 ways</p><p>for twelve drummers. Six drummers can share a round of 30 beats, in 8 ways. Two, three, four or five drummers cannot do it.</p></div></div>
 <div class="text">
 <h2>All within one round</h2>
-<p>Some jumps are so long that five strokes take several rounds. Now let everybody finish within one round: five evenly spaced strokes each, and no spacing twice. With 2 to 20 drummers that is impossible. With 21 drummers and 105 beats it works. Choose 105 beats above and listen.</p>
+<p>Some jumps are so long that five strokes take several rounds. Now let everybody finish within one round. With 2 to 20 drummers that is impossible. With 21 drummers and 105 beats it works. Choose 105 beats above and listen.</p>
 <h2>Why 21 is different</h2>
-<p>Count the beats in fives: one, two, three, four, five, one, two, … A drummer who jumps 3 beats strikes each number once, and so do most. A jump of 5, 10, 15 or 20 strikes one number five times. To keep the balance, such jumps must come in fives, one for each number. Up to 20 drummers have room for at most four of them, so they can use none. The other jumps are exactly as many as the drummers, and they never fit together. With 21 drummers a jump of 25 has room too, and suddenly there are about 20,000 sets of jumps to try.</p>
+<p>Count the beats in fives: one, two, three, four, five, one, two, … A drummer who jumps 3 beats strikes each number once, and so do most. A jump of 5, 10, 15 or 20 strikes one number five times. To keep the balance, such jumps must come in fives, one for each number. With up to 20 drummers there are at most these four, because 25 is too long for one round. So nobody can use them. The jumps that remain are exactly as many as the drummers, and they never fit together. With 21 drummers a jump of 25 fits too, and suddenly there are about 20,000 sets to try.</p>
 <h2>A question from 2004</h2>
 <p>The composer Tom Johnson asked for such rhythms on a straight line, with a first and a last beat. With three strokes each there are many. With four, the first needs 15 drummers and was found that same year. With five, nobody seems to have shown one yet.</p>
 <p>On 16 December 2026 Hubert Grochowski, Jarosław Grytczuk and Jakub Przybyło proved that it works with enough drummers. How many, the proof does not say. Their rough guess is 37, mine is 31. J.-P. Davalan had already searched 2 to 27 drummers and found none. My searches agree up to 21.</p>
@@ -367,7 +368,7 @@
 <p>Every rhythm on the wheel can be checked with a pencil. The counts, and each “impossible”, rest on complete computer searches by at least two separate programs. Rounds are not my idea. Johnson’s lecture has them with three strokes. Davalan had one with four, for twelve drummers and 48 beats, and tables that are offline now, so I could not look. If they reach five strokes, Davalan was first.</p>
 <p class="small">Sources: <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.27446">Perfect rhythmic tilings</a>, the paper of 16 December. <a target="_blank" rel="noopener" href="https://oeis.org/A261516">A261516</a> and <a target="_blank" rel="noopener" href="https://oeis.org/A261517">A261517</a> count the rhythms on a line with three and four strokes. S. B. Ekhad, L. Pudwell and readers of Pour la Science found the first one with four. <a target="_blank" rel="noopener" href="https://oeis.org/A261517/a261517_2.pdf">Johnson’s lecture</a>, 2004. <a target="_blank" rel="noopener" href="https://jeux-et-mathematiques.davalan.fr/rythm/index.html">Davalan’s page</a>, in French.</p>
 </div>
-<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Goes through every rhythm on the wheel above, beat by beat. Counts all rhythms for 2 to 12 drummers from scratch. Then it searches for crews of 2 to 16 who finish within one round, and finds none.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
+<section class="check"><div class="text"><h3>Check it here</h3><p class="small">Goes through every rhythm on the wheel above, beat by beat. Counts all rhythms for 2 to 12 drummers from scratch. Then it searches for crews of 2 to 16 who finish within one round, and finds none. This can take half a minute.</p><button type="button">Check it</button><ul aria-live="polite"></ul></div></section>
 <nav class="turn" aria-label="Other presents"><a href="#day-11">Before<b>Eleven pipers piping</b></a><a href="#star">Next<b>The star</b></a></nav>
 </article>
 

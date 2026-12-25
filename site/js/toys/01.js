@@ -31,7 +31,7 @@ Toys['01'] = (root, data, kit) => {
   let t = all[0], T = side(t.n), ox = 0, oy = 0, vx = 0, vy = 0;             // the tiling; how far it is slid, in stitches; how fast
   let fam = 0, age = 9, up = 0, goal = 0, from = [0, 0], clock = 0, joy = 9;  // lit family, since when; 0 flat .. 1 wreath, where it is going; where the edges were; seconds since a success
   let sheet = null, sewn = 0, skins = [], own = [], hold = null, job = null, knot = [0, 0, 0], level = 3, stop = null, later = null, seen = true, fresh = true;
-  let settle = 0, cut = [], least = 0, told = 0, mid = [0, 0];                // glide to a multiple of this; patches cut by each line; the fewest the edges can cut; the number shown; middle of the ripple
+  let settle = 0, cut = [], least = 0, told = 0, mid = [0, 0], wasW = 0;      // glide to a multiple of this; patches cut by each line; the fewest the edges can cut; the number shown; middle of the ripple; how wide the picture was
   const say = el('p', { class: 'say', 'aria-live': 'polite' }), help = el('p', { class: 'dim' }), bow = Stitch.sprite(BOW, 10);
 
   /* ---------- cloth ---------- */
@@ -63,7 +63,8 @@ Toys['01'] = (root, data, kit) => {
       else if (up < 1) { g.fillStyle = Stitch.shade('#fffaf5', .45 + .4 * max(0, lit)); g.fillRect(-.55, -.55, 1.1, 1.1); } } // the back of the cloth is plain linen
     g.setTransform(d, 0, 0, d, 0, 0);
     if (b > .8) { const y1 = L * cx - r * cy * sx, k = D / (D - r), W = w * .3 * ease((b - .8) / .2); knot = [r * sy * k + w / 2 - W / 2, y1 * k + w / 2 - W * .32, W]; g.drawImage(bow, knot[0], knot[1], W, W * .8); }
-    if (up > .2 && up < 1) { const tube = up < .66, q = tube ? (up - .2) / .46 : (up - .66) / .34; g.globalAlpha = clamp(sin(PI * q) * 2.5); g.fillStyle = C.white; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '600 18px "Schibsted Grotesk", sans-serif'; g.fillText(tube ? 'Two edges joined: a tube' : 'All four joined: a wreath', w / 2, 13); g.globalAlpha = 1; }
+    if (up > .2 && up < 1) { const tube = up < .66, q = tube ? (up - .2) / .46 : (up - .66) / .3, words = tube ? 'Two edges joined: a tube' : 'All four joined: a wreath'; g.globalAlpha = clamp(sin(PI * q) * 2.5); g.fillStyle = C.white; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '600 18px "Schibsted Grotesk", sans-serif'; 
+      g.lineJoin = 'round'; g.lineWidth = 8; g.strokeStyle = C.felt; g.strokeText(words, w / 2, 11); g.fillText(words, w / 2, 11); g.globalAlpha = 1; } // a rim of felt keeps the words readable where the wreath comes up to them
   };
 
   /* ---------- the puzzle: some patches are out and lie in the tray under the sheet ---------- */
@@ -90,6 +91,7 @@ Toys['01'] = (root, data, kit) => {
 
   const pic = canvas(w => w + tray(w), (g, w) => {
     if (sewn !== w) { sewn = w; sheet = sew(max(6, ceil(w * g.getTransform().a / T))); if (goal || up > 0) dye(); }
+    if (job && wasW !== w) for (const q of job.all) q.px = target(q); wasW = w; // the phone was turned: the loose patches move along
     if (up > 0) return space(g, w);
     const u = w / T; g.save(); g.beginPath(); g.rect(0, 0, w, w); g.clip(); for (const x of [-mod(ox, T), T - mod(ox, T)]) for (const y of [-mod(oy, T), T - mod(oy, T)]) if (x < T && y < T) g.drawImage(sheet, x * u, y * u, w, w);
     light(g, u, ox, oy, true);
@@ -133,12 +135,12 @@ Toys['01'] = (root, data, kit) => {
   /* ---------- words and buttons ---------- */
   const by = k => `${k}\u00a0×\u00a0${k}`;
   const tell = () => { let a, b = '';
-    if (job) { const m = job.all.length, got = job.all.filter(q => q.at).length; a = job.shown ? 'That is how they were.' : job.won ? job.own ? 'Every stitch is covered, and in your own way: it was different before!' : 'Every stitch is covered again. Well sewn!' : got ? `${Cap(got)} of ${WORD[m]} in place.` : `${Cap(m)} patches are out. Can you fit them back into the hole?`; b = live() ? 'Drag a patch into the hole, or tap it and then tap the place. Tap a patch in the hole to take it out again.' : `Ready for another hole, with ${WORD[level]} patches?`; }
-    else if (fam === 1) { a = 'One partridge, a single stitch. The four patches around it turn like the sails of a windmill.'; b = 'They always do. In a mirror the windmill turns the other way, so none of these patterns is its own mirror image.'; }
-    else if (fam) { const k = fam, s = side(k); a = `${Cap(k)} ${GIFT[k]} of ${by(k)} stitches: ${kit.fmt(k ** 3)}. With all smaller ones: ${kit.fmt(s * s)}\u00a0= ${by(s)}.`; b = 'Tap the same patch again to bring the others back.'; }
+    if (job) { const m = job.all.length, got = job.all.filter(q => q.at).length; a = job.shown ? 'That is how they were.' : job.won ? job.own ? 'Every stitch is covered, and in your own way: it was different before!' : 'Every stitch is covered again. Well sewn!' : got ? `${Cap(got)} of ${WORD[m]} ${got > 1 ? 'are' : 'is'} in.` : `${Cap(m)} patches are out. Can you fit them back into the hole?`; b = live() ? 'Drag a patch into the hole, or tap it and then tap the place. Tap a patch in the hole to take it out again.' : `Ready for another hole, with ${WORD[level]} patches?`; }
+    else if (fam === 1) { a = 'One partridge, a single stitch. The four patches around it always form a windmill.'; b = 'In a mirror it turns the other way. So no such pattern is its own mirror image.'; }
+    else if (fam) { const k = fam, s = side(k); a = `${Cap(k)} ${GIFT[k]} of ${by(k)} stitches: ${kit.fmt(k ** 3)}. With all smaller ones: ${kit.fmt(s * s)}\u00a0= ${by(s)}.`; b = 'The sum is always a square number. Tap the same patch again to bring the others back.'; }
     else if (goal) { a = fresh ? `One patch of ${by(1)}, two of ${by(2)}, up to ${WORD[t.n]} of ${by(t.n)}. Drag the wreath sideways!` : 'Now it has no edges. Drag it sideways: the pattern runs round and round.'; b = fresh || !few ? 'The gold thread shows where the edges met. Tap a patch to count its family.' : `Even without edges, 2 to ${few - 1} sizes never fit. You need\u00a0${few}. The gold thread marks the old edges.`; }
-    else { const c = told = cuts(); b = (least ? `It can never be none: this pattern fits only when ${t.cuts ? 'two of ' : ''}its edges are joined. ` : 'Tap a patch to count its family. ') + 'Find the single stitch and tap it!';
-      a = c > least ? `Laid flat, the edges cut through ${c} patches. Drag it: can you get down to ${least || 'none'}?` : c ? `Only ${c} patches are cut: the fewest possible in this pattern.${joy < 3 ? ' Well found!' : ''}` : `One patch of ${by(1)}, two of ${by(2)}, up to ${WORD[t.n]} of ${by(t.n)}: no gaps, no overlaps.`; }
+    else { const c = told = cuts(); b = (least ? `Zero is impossible: this pattern fits only when ${t.cuts ? 'two' : 'its'} edges are joined. ` : 'Tap a patch to count its family. ') + 'Find the single stitch and tap it!';
+      a = c > least ? `Laid flat, the edges cut ${c} patches. Drag it: can you get down to ${least || 'none'}?` : c ? `Only ${c} patches are cut: the fewest possible in this pattern.${joy < 3 ? ' Well found!' : ''}` : `One patch of ${by(1)}, two of ${by(2)}, up to ${WORD[t.n]} of ${by(t.n)}: no gaps, no overlaps.`; }
     say.textContent = a; help.textContent = b; };
   const mode = () => { const won = job && (job.won || job.shown); main.hidden = !!job; size.hidden = !!job; game.hidden = !job; E.style.touchAction = goal || won ? 'pan-y' : 'none'; nextBtn.disabled = all.filter(q => q.n === t.n).length < 2; outBtn.textContent = `Take ${WORD[level]} patches out`; rollBtn.textContent = goal ? 'Lay it flat' : 'Roll it up';
     showBtn.textContent = won ? `Take ${WORD[level]} out` : 'Show me'; showBtn.className = won ? 'gold' : ''; otherBtn.textContent = won ? 'Roll it up' : 'New hole'; };
@@ -151,7 +153,7 @@ Toys['01'] = (root, data, kit) => {
   const showBtn = button('', () => { if (job.won || job.shown) return takeOut(level); for (const q of job.all) q.at = q.home; job.sel = null; job.shown = true; mode(); tell(); run(); });
   const otherBtn = button('', () => job.won || job.shown ? curl() : takeOut(level)), main = btns(rollBtn, outBtn), game = btns(showBtn, otherBtn, button('Stop', quit, 'alt'));
   const size = stepper('Sizes', sizes, sizes.indexOf(t.n), v => open(all.find(q => q.n === v)), v => '1 to ' + v); size.append(nextBtn);
-  root.append(say, E, main, game, size, help); say.style.minHeight = '2.9em';
+  root.append(say, E, main, game, size, help); say.style.minHeight = help.style.minHeight = '2.9em';
   const io = new IntersectionObserver(e => { seen = e[e.length - 1].intersectionRatio > .29; }, { threshold: .3 }); io.observe(E); // out of sight, nothing moves
   goal = 1; up = reduced ? 1 : -.25; open(t); run(); // the square cloth lies there for a moment, then it rolls itself up
   return () => { stop?.(); io.disconnect(); pic.stop(); };
@@ -215,11 +217,11 @@ Checks['01'] = async (data, say, kit) => {
   const none = found => found ? `${many(found, 'solution')}!` : 'no solution', and = a => a.join(', ').replace(/, ([^,]+)$/, ' and $1'), small = []; for (let n = 2; n <= 6; n++) small.push(await wreath(side(n), upTo(n)));
   await say(`Wreaths of 2, 3, 4, 5 and 6 sizes: ${and(small.map(r => r.begun))} windmills to begin with, then every possible way to go on. That takes ${F(sum(small, r => r.steps))} steps and gives ${none(sum(small, r => r.found))}.`, small.every((r, i) => r.found === known.wreath[i]));
   // 3. seven sizes on the wreath
-  const n = 7, T = side(n), m = v => mod(v, T), squares = upTo(n).slice(1).map(k => k * k), S1 = sewing(T, T, upTo(n)), one = []; S1.allow[1] = 0; // no upright line may cross more than five
+  const n = 7, T = side(n), m = v => mod(v, T), squares = upTo(n).slice(1).map(k => k * k), S1 = sewing(T, T, upTo(n)), one = []; S1.allow[1] = 0; // no column may cross more than five
   for (const [b, s, t, d] of [[6, 7, 7, 7], [7, 6, 7, 7]]) for (let i = 0; i < s; i++) for (let j = 0; j < t; j++) one.push([[0, 0, 1], [m(1 - b), 1, b], [m(-i), 1 + b, s], [m(-j), 1 + b + s, t], [0, T - d, d]]);
-  await say(`Seven sizes, ${by(T)} stitches. A patch of size k lies on k upright lines of stitches. So the ${T} upright lines cross ${squares.join(' + ')} = ${sum(squares)} patches, ${sum(squares) / T} each on average. Fewer than ${T / n} is impossible, and ${T / n} means four patches of ${by(7)}.`, sum(squares) === 5 * T);
-  const r1 = await tryAll(S1, one); await say(`Case 1: every upright line crosses exactly five. Then the line of the single stitch is 1 + 6 + 7 + 7 + 7. ${F(one.length)} ways to begin, ${many(r1.steps, 'step')}: ${none(r1.found)}. If every level line crosses exactly five, turn the wreath by a quarter: the same case.`, !r1.found && r1.begun === one.length);
-  await say(`Case 2: some upright line and some level line cross four patches of ${by(7)} each. They share one, so all seven lie in a cross. This takes a few seconds.`);
+  await say(`Seven sizes, ${by(T)} stitches. A patch of size k lies in k columns of stitches. So the ${T} columns cross ${squares.join(' + ')} = ${sum(squares)} patches, ${sum(squares) / T} each on average. Fewer than ${T / n} is impossible, and ${T / n} means four patches of ${by(7)}.`, sum(squares) === 5 * T);
+  const r1 = await tryAll(S1, one); await say(`Case 1: every column crosses exactly five. Then the column of the single stitch is 1 + 6 + 7 + 7 + 7. ${F(one.length)} ways to begin, ${many(r1.steps, 'step')}: ${none(r1.found)}. If every row crosses exactly five, turn the wreath by a quarter: the same case.`, !r1.found && r1.begun === one.length);
+  await say(`Case 2: some column and some row cross four patches of ${by(7)} each. They share one, so all seven lie in a cross. This takes a few seconds.`);
   const ways = [], S2 = sewing(T, T, upTo(n)); for (let a = -6; a < 7; a++) for (let b = -6; b < 7; b++) for (let c = -6; c < 7; c++) if (max(0, a, b, c) - min(0, a, b, c) < 7) ways.push([a, b, c]); // how far the other three of a line are shifted against the shared one
   const id = ([a, b, c]) => (a * 13 + b) * 13 + c, flips = ways.map(([a, b, c]) => [[a, b, c], [-a, -b, -c], [c, b, a], [-c, -b, -a]].map(id)), pair = (p, q) => p * 1e4 + q; let crosses = 0;
   for (let i = 0; i < ways.length; i++) { const u = ways[i], U = flips[i], post = [[0, 0, 7], [m(u[0]), 7, 7], [m(u[1]), 14, 7], [m(u[2]), 21, 7]]; S2.lay(post);

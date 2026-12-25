@@ -144,7 +144,7 @@ Toys['11'] = (root, data, kit) => {
     const [, , fy, fx] = cell(e), k = Math.ceil(Math.hypot(fx - hand.fx, fy - hand.fy) / .3); for (let i = 1; i <= k; i++) { const r = Math.floor(mix(hand.fy, fy, i / k)), c = Math.floor(mix(hand.fx, fx, i / k)); if (r < -1 || c < -1 || r > n || c > n) continue; const q = mod(r, n) * n + mod(c, n); if (q !== hand.q) { hand.q = q; step(q); } } hand.fx = fx; hand.fy = fy; };
   const up = e => { if (hand?.turning) { if (hand.moved < 8 && e.type === 'pointerup') turn(0); } else if (hand) settle(); hand = null; };
   for (const [t, f] of [['pointerdown', down], ['pointermove', move], ['pointerup', up], ['pointercancel', up]]) picture.el.addEventListener(t, f);
-  picture.el.addEventListener('touchstart', e => { const [r, c] = cell(e.touches[0]); if (m === 0 && e.cancelable && useful(mod(r, n) * n + mod(c, n))) e.preventDefault(); }, { passive: false }); picture.el.style.cssText += ';touch-action:pan-y;max-width:max(300px,74vh);margin-inline:auto';
+  picture.el.addEventListener('touchstart', e => { const [r, c] = cell(e.touches[0]); if ((!m || !goal && !example) && e.cancelable && useful(mod(r, n) * n + mod(c, n))) e.preventDefault(); }, { passive: false }); picture.el.style.cssText += ';touch-action:pan-y;max-width:max(300px,74vh);margin-inline:auto';
   picture.el.tabIndex = 0; picture.el.addEventListener('keydown', e => { const d = ['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp'].indexOf(e.key); if (d < 0 || m > 0) return; e.preventDefault(); keep(); if (example || ring || !path.length) { set([(n >> 1) * (n + 1)]); shown = 0; win = 9; } else step(near(n, path[path.length - 1])[d]); settle(); }); // on a computer
 
   // ---- buttons
@@ -226,8 +226,8 @@ Checks['11'] = async (data, say, kit) => {
 
   // how many longest snakes and rings there are on the small boards
   const line = async (ns, what) => { let good = true; const t = []; for (const n of ns) { const s = B[n][what], { found } = await hunt(n, top(s), what === 'ring', rest), ways = pictures(n, found).size; good &&= found.length > 0 && found.every(p => p.length === s.best) && ways === s.ways; t.push(`${s.best} (${fmt(ways)})`); } return { good, t: t.join(', ') }; };
-  const up9 = [3, 4, 5, 6, 7, 8, 9], a = await line(up9, 'snake'); await say(`Longest snakes from ${by(3)} to ${by(9)}, and in brackets how many there are, counted from scratch: ${a.t}. ${a.good ? 'Charm one above and you read the same numbers.' : 'NOT the numbers you read above.'}`, a.good);
-  const c = await line(up9, 'ring'); await say(`The same for rings: ${c.t}. ${c.good ? 'Again the same as above.' : 'NOT the numbers you read above.'}`, c.good);
+  const up9 = [3, 4, 5, 6, 7, 8, 9], a = await line(up9, 'snake'); await say(`Longest snakes from ${by(3)} to ${by(9)}, and in brackets how many there are, counted from scratch: ${a.t}. ${a.good ? 'My other programs found the same.' : 'NOT what my other programs found.'}`, a.good);
+  const c = await line(up9, 'ring'); await say(`The same for rings: ${c.t}. ${c.good ? 'Again they found the same.' : 'NOT what my other programs found.'}`, c.good);
   // the largest job: listing all longest snakes on 11 × 11 takes 27 million steps. A slow device only looks for a longer one, which takes 2 million.
   const quick = performance.now() - start < 2500, e = B[11].snake, x = await hunt(11, top(e) + (quick ? 0 : 1), false, rest), ways = pictures(11, x.found).size, fits = quick ? x.found.length > 0 && x.found.every(p => p.length === e.best) && ways === e.ways : !x.found.length && x.steps < 1.5e8;
   await say(`${by(11)}: a complete search ${fits ? `finds no snake with a head and a tail longer than ${e.best} squares${quick ? `, and ${fmt(ways)} ways to lay one of ${e.best}` : ''}` : 'for snakes with a head and a tail does NOT agree with the table'}. ${fmt(x.steps)} steps.${quick ? '' : ` To count all snakes of ${e.best} squares as well would take too long on this device.`}`, fits);

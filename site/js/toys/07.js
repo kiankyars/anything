@@ -134,7 +134,7 @@ Toys['07'] = (root, data, kit) => {
   const show = i => { const list = pages(h); let r = list[i % list.length]; for (let k = i / list.length | 0; k-- > 0;) r = turn(r); nr = i; by = 'us'; own = big = false; displayed.add(name(r)); finish(); place(r, room(h)); sweep(); update(); label(); };   // after the last one they come back turned
   const double = () => {
     finish(); fresh = false; const { rows, x, y } = crop(N, land), old = land, M = N, r = twice(rows), f = test(r), k = f.lakes.length, id = name(r), top = small(f), homes = swans.map(s => s.home);
-    if (side(rows) > WIDE) { const only = small(seen) && best[seen.lakes.length]?.different === 1; tell(bold(`Next: ${many(k, 'lake')}, ${fmt(f.squares)} squares. `), only ? 'Too fine to draw. Again the only one, and so on for ever.' : 'Too fine to draw on this screen.'); return; }
+    if (side(rows) > WIDE) { const only = small(seen) && best[seen.lakes.length]?.different === 1; tell(bold(`Next: ${many(k, 'lake')}, ${fmt(f.squares)} squares. `), only ? 'Too fine to draw. The only one, and so on without end.' : 'Too fine to draw on this screen.'); return; }
     const [X, Y, from] = place(r, Math.max(room(k), side(r) + 2 | 1)), to = q => [X + 2 * (q % M - x), Y + 2 * ((q / M | 0) - y)], wet = new Set(seen.lakes.flat());
     grow = reduced ? null : { t: 0, from, squares: [...old.keys()].filter(q => old[q] || wet.has(q)).map(q => [(q % M + .25) * from - .25, ((q / M | 0) + .25) * from - .25, ...to(q), !old[q]]) }; shown.fill(0);
     swans.forEach((s, i) => { if (homes[i] >= 0) { const [a, b] = to(homes[i]); s.home = b * N + a; go(s, a + .5, b + .5, false, .7); } });
@@ -229,7 +229,7 @@ Checks['07'] = async (data, say, kit) => {
   // 2. A little theory. n squares have 4n sides. At least n - 1 pairs of squares are joined, the coast of an island that fills a box of w x l is at least 2(w + l) long, and each of h lakes has at least 4 sides.
   //    So 4n >= 2(n - 1) + 2(w + l) + 4h, that is n >= w + l - 1 + 2h. Whatever is above that is waste: a ring of joined squares, a dent in the coast, or a lake of two squares.
   const m = best[7].n - 1, S = m + 1 - 14, a = S >> 1, b = S - a;
-  await say(`Why 7 lakes need ${m + 1} squares. Counting sides shows: an island with 7 lakes that fits exactly into a box of w by l squares has at least w + l + 13 squares of land. With ${m} squares of land, w + l is at most ${S}, so the box has at most ${a} × ${b} = ${a * b} squares. But ${m} squares of land and 7 lakes need ${m + 7}.`, a * b < m + 7);
+  await say(`Why 7 lakes need ${m + 1} squares. Counting sides shows: an island with 7 lakes that fits exactly into a box of a by b squares has at least a + b + 13 squares of land. With ${m} squares of land, a + b is at most ${S}, so the box has at most ${a} × ${b} = ${a * b} squares. But ${m} squares of land and 7 lakes need ${m + 7}.`, a * b < m + 7);
   let end = Infinity; const pause = async () => { await rest(); return performance.now() > end; };
   const every = async (h, n) => {                                           // all islands of n squares with h lakes: every box that is possible, with or without one waste; null when the time is over
     const all = []; let fixed = 0, bad = 0; for (let waste = 0, T = n + 1 - 2 * h; waste < T; waste++) for (let w = 3; 2 * w <= T - waste; w++) { const l = T - waste - w, room = w * l - n - h; if (room < 0) continue; if (waste > 1) throw new Error('this box is too roomy for the short search');
@@ -262,6 +262,6 @@ Checks['07'] = async (data, say, kit) => {
   // Land, lakes and sea add up to the box. An island in a box that is not square has 4 copies in it, in a square box 8, and fewer if it is its own mirror image or looks the same when turned (Burnside's rule).
   const off = all.filter(k => { const b = best[k].boxes, copies = b.reduce((a, [w, l, , c]) => a + (w === l ? c : 2 * c), 0), islands = b.reduce((a, [w, l, , c, lr, tb, half, slant, quarter]) => a + (w === l ? (c + lr + tb + half + 2 * slant + 2 * quarter) / 8 : (c + lr + tb + half) / 4), 0); return best[k].n < bound(k) || b.some(([w, l, sea]) => w * l !== best[k].n + k + sea) || copies !== best[k].fixed || islands !== best[k].different; });
   await say(off.length ? `The sums for ${list(off)} lakes are not right.` : `The table goes on to ${last} lakes. The bigger searches take too long for this page. Here only their sums are checked: land, lakes and sea add up to the box, and the counts with and without turned and mirrored copies fit each other.`, !off.length);
-  await say('Not checked here: that the doubled island is the only smallest one every time, for ever. That is a proof on paper.');
+  await say('Not checked here: that the doubled island is the only smallest one every time, without end. That is a proof on paper.');
 };
 }

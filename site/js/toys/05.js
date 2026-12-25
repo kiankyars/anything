@@ -61,6 +61,7 @@ Toys['05'] = (root, data, kit) => {
   // it is 16 pixels wider on both sides than the rest, so that the outer bells have room to swing
   let box = {};
   const pic = canvas(w => Math.min(384, Math.max(336, w * .975 - 31)), (g, w, h) => {
+    if (w < 150) return;                                                     // no room for five bells: the page is being turned or measured
     const cell = w > 550 ? 13 : 11, left = w - 16 - 5 * cell, cw = Math.min(96, (left - 28) / 5), x0 = Math.max(16, (left - 40 - 5 * cw) / 2), X = p => x0 + (p + .5) * cw;
     const size = Math.min(66, cw), crown = h - size - 9, base = crown - 22, step = (base - 14) / 10, Y = i => base - (paper - i) * step, first = Math.max(0, Math.floor(paper) - 11);
     const text = (s, x, y, hex, font) => { g.fillStyle = hex; g.font = font + 'px Schibsted Grotesk, sans-serif'; g.fillText(s, x, y); };
@@ -137,7 +138,7 @@ Toys['05'] = (root, data, kit) => {
     if (!own) return OLD[n] ? OLD[n][1] : `**${n} rows**, invented this moment: one of ${count} that long.`;
     if (!end) return 'Your turn! Tap a tile to ring that row next. Find your way back to **12345**.';
     const d = away(end), was = away(end - 1);
-    return d === Infinity ? '**No way home from here:** every road is used up. Take back a few rows.'
+    return d === Infinity ? '**No way home from here:** all roads back are used up. Undo a few rows.'
       : end === 1 ? 'Row **1**. The gold tile goes straight home. Or take a longer way round!'
       : d === 1 ? `Row **${end}**. The gold tile takes you home.`
       : `Row **${end}**${d < was ? ', warmer: home is' : d > was ? ', colder: home is' : ': home is still'} **${d}** steps away.`; };

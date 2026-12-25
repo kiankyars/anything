@@ -59,8 +59,8 @@ Toys['12'] = (root, data, kit) => {
     drummers = [...keep.filter((v, i) => !gone.includes(i))]; puzzle = { missing: k, answers: gone.map(i => keep[i]), base: drummers.length, first: null }; shift = k; playing = drummers.length; picked = -1; map(); layout(); about(); };
   const finish = () => { const k = puzzle.asked, { helped } = puzzle; puzzle = null; picked = -1; level = Math.min(helped ? k : k + 1, 5); map(); layout(); tell(b('Not a single gap. '), `Next time ${word(level)} drummers will be missing.`);
     roll(sound()); };
-  const waves = [], roll = s => { waves.splice(0).forEach(f => f()); let x = 0, part = 0; // one wave round the drum; sound beat by beat, so that leaving the door ends it at once
-    const end = loop((t, dt) => { part += dt / 1.2; while (s && x < Math.min(1, part) * crew.N) strike(s, x++, s.now + .03); wave = reduced || part >= 1 ? null : part; if (part >= 1) end(); wheel.redraw(); }); waves.push(end); };
+  const waves = [], roll = s => { waves.splice(0).forEach(f => f()); let x = 0, part = 0; // one wave round the drum; sound beat by beat, so that leaving the door ends it at once and a phone that is still waking up does not play the first beats all together
+    const end = loop((t, dt) => { part += dt / 1.2; for (; s && x < Math.min(1, part) * crew.N; x++) if (s.ctx.state === 'running') strike(s, x, s.now + .03); wave = reduced || part >= 1 ? null : part; if (part >= 1) end(); wheel.redraw(); }); waves.push(end); };
   const eye = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { eye.disconnect(); if (!stop) roll(null); } }, { threshold: .6 }); if (!reduced) eye.observe(wheel.el); // a silent one says hello
   const add = (v, found = 'Yes') => { puzzle.asked ??= puzzle.missing; drummers.push(v); playing = drummers.length; puzzle.missing--; puzzle.first = puzzle.wrong = puzzle.try = null; picked = drummers.length - 1; map(); layout(); if (!puzzle.missing) return finish(); const [d] = v; tell(b(`${found}, a jump of ${d}. `), `${cap(word(puzzle.missing))} more to find.`); wheel.redraw(); };
   const used = d => drummers.some(u => u[0] === d || 5 * d % crew.N === 0 && 5 * u[0] % crew.N === 0);
@@ -70,7 +70,7 @@ Toys['12'] = (root, data, kit) => {
     puzzle.try = [mod(x - puzzle.first, N), puzzle.first]; puzzle.wrong = bad ?? null; puzzle.first = null; tell(b('Not quite. '), bad !== undefined ? `With this jump beat ${bad} would come too, and it is taken.` : new Set(q).size < 5 ? 'With this jump the drummer comes back too early.' : 'Another drummer plays this pattern already, only turned.'); wheel.redraw(); };
   wheel.el.addEventListener('click', e => { const [x, y] = wheel.at(e), m = wheel.w / 2, N = crew.N, turn = mod((Math.atan2(y - m, x - m) + Math.PI / 2) / (2 * Math.PI) * N, N), far = Math.hypot(x - m, y - m) / m, near = Math.round(turn) % N;
     if (far < .2) { picked = -1; if (puzzle) puzzle.try = puzzle.wrong = null; if (!stop) roll(sound()); return about(); }
-    if (puzzle) { let best = -1, gap = 2.2; owner.forEach((o, i) => { const g = Math.min(mod(i - turn, N), mod(turn - i, N)); if (o < 0 && g < gap) { gap = g; best = i; } }); if (best >= 0) return guess(best); }
+    if (puzzle) { let best = -1, gap = Math.max(.6, Math.min(2.2, 3.5 * N / m)); /* a finger may miss an empty beat by 19 pixels */ owner.forEach((o, i) => { const g = Math.min(mod(i - turn, N), mod(turn - i, N)); if (o < 0 && g < gap) { gap = g; best = i; } }); if (best >= 0) return guess(best); }
     picked = owner[near] === picked ? -1 : owner[near]; if (puzzle) puzzle.try = puzzle.wrong = null; about(); if (!puzzle && owner[near] < 0) tell(b(`Nobody strikes beat ${near} yet. `), 'Press + for the next drummer.'); });
 
   const pace = button('Slow', () => { slow = !slow; pace.setAttribute('aria-pressed', slow); }, 'alt'); pace.setAttribute('aria-pressed', 'false');
@@ -132,7 +132,7 @@ const countAll = async (n, wait) => { const jumps = jumpsOf(n), unit = d => gcd(
 
 Checks['12'] = async (data, say, kit) => { const { fmt, wait } = kit;
   const wheels = crews(data);
-  await say(`The wheel above has ${wheels.map(({ n, loops }, i) => `${i ? i === wheels.length - 1 ? ' and ' : ', ' : ''}${loops.length} rhythm${loops.length > 1 ? 's' : ''} for ${n} drummers`).join('')}, all different. In each of them every beat is struck exactly once, and no two drummers play the same pattern, not even turned.`,
+  await say(`The wheel above has ${wheels.map(({ n, loops }, i) => `${i ? i === wheels.length - 1 ? ' and ' : ', ' : ''}${loops.length > 1 ? loops.length : 'one'}${i ? '' : ' rhythms'} for ${n}${i ? '' : ' drummers'}`).join('')}, all different. In each of them every beat is struck exactly once, and no two drummers play the same pattern, not even turned.`,
     wheels.every(({ n, N, loops }) => loops.every(l => perfect(n, l)) && new Set(loops.map(l => turned(N, l))).size === loops.length));
   for (const { n, N, loops } of wheels) { const longest = Math.max(...loops.flat().map(v => v[0]));
     if (n > noneUpTo(data)) await say(`All ${n} finish within one round. The longest jump is ${longest} beats, and four of them make ${4 * longest}, less than ${N}.`, 4 * longest < N); }

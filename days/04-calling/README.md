@@ -65,6 +65,8 @@ With two computer programs that work in quite different ways. Both try *everythi
   with only one line off first, and it tests a network with a formula instead of playing the calls. That leaves 117,396
   networks with 16 lines. None works. A longer run without this shortcut tested all 2,179,949 networks: again none.
   With 17 lines the program finds the same 294 networks.
+- The web page of this door repeats the referee's search on your phone, with its own way of building the networks. It needs 107,308
+  of them: the same ones, without the repeats that come from symmetry.
 - `verify.py` is one more program, in plain Python. It replays all the networks given here, redoes the small cases and
   shows from scratch that 14 lines are not enough for 13 birds. With `--full` it also compiles program 2 and repeats the
   whole search for 16 lines.
