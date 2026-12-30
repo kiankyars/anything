@@ -1,0 +1,169 @@
+A183304.x	Half the number of n X 3 binary arrays with no element equal to a strict majority of its horizontal and vertical neighbors.
+A183305.x	Half the number of nX4 binary arrays with no element equal to a strict majority of its horizontal and vertical neighbors.
+A183364.x	Number of n X 2 binary arrays with no element equal to the sum mod 3 of its horizontal and vertical neighbors.
+A183382.x	Half the number of n X 3 binary arrays with no element equal to a strict majority of its king-move neighbors.
+A183393.x	Half the number of n X 2 binary arrays with no element equal to a strict majority of its knight-move neighbors.
+A183399.x	Half the number of n X 3 binary arrays with no element equal to a strict majority of its diagonal and antidiagonal neighbors.
+A183494.x	Half the number of nX1 0..2 arrays with no element equal to the sum mod 3 of its horizontal and vertical neighbors.
+A183495.x	Half the number of n X 2 0..2 arrays with no element equal to the sum mod 3 of its horizontal and vertical neighbors.
+A183503.x	Number of n X 1 0..3 arrays with no element equal to the sum mod 4 of its horizontal and vertical neighbors.
+A197102.x	Half the number of n X 1 0..3 arrays with no element equal to the average of its horizontal and vertical neighbors.
+A197435.x	Number of n X 1 0..2 arrays with no element equal to the average of its horizontal and vertical neighbors.
+A230983.x	Number of white square subarrays of (n+1) X (2+1) binary arrays with no element equal to a strict majority of its diagonal and antidiagonal neighbors, with upper left element zero.
+A230984.x	Number of white square subarrays of (n+1) X (3+1) binary arrays with no element equal to a strict majority of its diagonal and antidiagonal neighbors, with upper left element zero.
+A231067.x	Number of black square subarrays of (n+1) X (2+1) binary arrays with no element equal to a strict majority of its diagonal and antidiagonal neighbors, with upper left element zero.
+A231138.x	Number of (n+1) X (1+1) 0..2 arrays with no element equal to a strict majority of its horizontal and vertical neighbors, with upper left element zero.
+A238768.x	Number of n X 1 0..3 arrays with no element equal to the sum modulo 4 of elements to its left or elements above it.
+A239025.x	Number of n X 3 0..2 arrays with no element equal to the sum of elements to its left or one plus the sum of elements above it, modulo 3.
+A239040.x	Number of n X 1 0..3 arrays with no element equal to one plus the sum of elements to its left or one plus the sum of elements above it, modulo 4.
+A239188.x	Number of n X 2 0..4 arrays with no element equal to the sum of elements to its left or the sum of elements above it, modulo 5.
+A239249.x	Number of n X 1 0..4 arrays with no element equal to one plus the sum of elements to its left or one plus the sum of elements above it, modulo 5.
+A239406.x	Number of 2 X n 0..3 arrays with no element equal to one plus the sum of elements to its left or two plus the sum of the elements above it, modulo 4.
+A239594.x	Number of n X 2 0..3 arrays with no element equal to zero plus the sum of elements to its left or one plus the sum of elements above it or one plus the sum of the elements diagonally to its northwest or one plus the sum of the elements antidiagonally to its northeast, modulo 4.
+A239650.x	Number of 2 X n 0..3 arrays with no element equal to zero plus the sum of elements to its left or two plus the sum of the elements above it, modulo 4.
+A239812.x	Number of n X 1 0..3 arrays with no element equal to zero plus the sum of elements to its left or one plus the sum of elements above it, modulo 4.
+A239851.x	Number of n X 1 0..3 arrays with no element equal to zero plus the sum of elements to its left or zero plus the sum of elements above it or one plus the sum of the elements diagonally to its northwest or one plus the sum of the elements antidiagonally to its northeast, modulo 4.
+A239852.x	Number of n X 2 0..3 arrays with no element equal to zero plus the sum of elements to its left or zero plus the sum of elements above it or one plus the sum of the elements diagonally to its northwest or one plus the sum of the elements antidiagonally to its northeast, modulo 4.
+A239980.x	Number of n X 2 0..3 arrays with no element equal to zero plus the sum of elements to its left or two plus the sum of elements above it or one plus the sum of the elements diagonally to its northwest, modulo 4.
+A240034.x	Number of n X 3 0..2 arrays with no element equal to zero plus the sum of elements to its left or zero plus the sum of elements above it or zero plus the sum of the elements diagonally to its northwest, modulo 3.
+A240187.x	Number of n X 2 0..3 arrays with no element equal to zero plus the sum of elements to its left or one plus the sum of elements above it or three plus the sum of the elements diagonally to its northwest, modulo 4.
+A240193.x	Number of 3 X n 0..3 arrays with no element equal to zero plus the sum of elements to its left or one plus the sum of the elements above it or three plus the sum of the elements diagonally to its northwest, modulo 4.
+A240266.x	Number of n X 2 0..3 arrays with no element equal to zero plus the sum of elements to its left or one plus the sum of elements above it or one plus the sum of the elements diagonally to its northwest, modulo 4.
+A240285.x	Number of 2 X n 0..3 arrays with no element equal to one plus the sum of elements to its left or two plus the sum of the elements above it or zero plus the sum of the elements diagonally to its northwest, modulo 4.
+A240290.x	Number of n X 2 0..3 arrays with no element equal to zero plus the sum of elements to its left or two plus the sum of elements above it or two plus the sum of the elements diagonally to its northwest, modulo 4.
+A240322.x	Number of n X 2 0..3 arrays with no element equal to zero plus the sum of elements to its left or zero plus the sum of elements above it or one plus the sum of the elements diagonally to its northwest, modulo 4.
+A240342.x	Number of n X 2 0..3 arrays with no element equal to one plus the sum of elements to its left or one plus the sum of elements above it or three plus the sum of the elements diagonally to its northwest, modulo 4.
+A240382.x	Number of 2 X n 0..3 arrays with no element equal to zero plus the sum of elements to its left or two plus the sum of the elements above it or zero plus the sum of the elements diagonally to its northwest, modulo 4.
+A240389.x	Number of n X 2 0..3 arrays with no element equal to zero plus the sum of elements to its left or one plus the sum of elements above it or two plus the sum of the elements diagonally to its northwest, modulo 4.
+A240428.x	Number of n X 2 0..3 arrays with no element equal to zero plus the sum of elements to its left or zero plus the sum of elements above it or two plus the sum of the elements diagonally to its northwest, modulo 4.
+A240461.x	Number of 2 X n 0..3 arrays with no element equal to one plus the sum of elements to its left or three plus the sum of the elements above it or one plus the sum of the elements diagonally to its northwest, modulo 4.
+A240756.x	Number of n X 2 0..3 arrays with no element equal to one plus the sum of elements to its left or zero plus the sum of elements above it or zero plus the sum of the elements diagonally to its northwest or zero plus the sum of the elements antidiagonally to its northeast, modulo 4.
+A240789.x	Number of n X 2 0..3 arrays with no element equal to one plus the sum of elements to its left or one plus the sum of elements above it or zero plus the sum of the elements diagonally to its northwest or zero plus the sum of the elements antidiagonally to its northeast, modulo 4.
+A241050.x	Number of n X 2 0..3 arrays with no element equal to one plus the sum of elements to its left or zero plus the sum of elements above it or zero plus the sum of the elements diagonally to its northwest or one plus the sum of the elements antidiagonally to its northeast, modulo 4.
+A241055.x	Number of 2 X n 0..3 arrays with no element equal to one plus the sum of elements to its left or zero plus the sum of the elements above it or zero plus the sum of the elements diagonally to its northwest or one plus the sum of the elements antidiagonally to its northeast, modulo 4.
+A241256.x	Number of 2 X n 0..3 arrays with no element equal to one plus the sum of elements to its left or zero plus the sum of the elements above it or one plus the sum of the elements diagonally to its northwest or zero plus the sum of the elements antidiagonally to its northeast, modulo 4.
+A241301.x	Number of n X 2 0..3 arrays with no element equal to zero plus the sum of elements to its left or one plus the sum of elements above it or zero plus the sum of the elements diagonally to its northwest or zero plus the sum of the elements antidiagonally to its northeast, modulo 4.
+A241429.x	Number of n X 2 0..3 arrays with no element equal to one plus the sum of elements to its left or one plus the sum of elements above it or zero plus the sum of the elements diagonally to its northwest or one plus the sum of the elements antidiagonally to its northeast, modulo 4.
+A267729.x	Number of n X 2 0..1 arrays with every repeated value in every row and column greater than or equal to the previous repeated value.
+A267783.x	Number of n X 3 0..1 arrays with every repeated value in every row greater than or equal to, and in every column greater than, the previous repeated value.
+A267928.x	Number of n X 1 0..3 arrays with every repeated value in every row and column greater than the previous repeated value.
+A267947.x	Number of n X 2 0..2 arrays with every repeated value in every row and column one larger mod 3 than the previous repeated value, and upper left element zero.
+A267975.x	Number of 1 X n 0..3 arrays with every repeated value in every row greater than or equal to, and in every column greater than, the previous repeated value.
+A268013.x	Number of n X 1 0..2 arrays with every repeated value in every row and column greater than or equal to the previous repeated value.
+A268094.x	Number of 2 X n 0..2 arrays with every repeated value in every row not one larger and in every column one larger mod 3 than the previous repeated value, and upper left element zero.
+A268165.x	Number of n X 2 0..3 arrays with every repeated value in every row and column one larger mod 4 than the previous repeated value, and upper left element zero.
+A268623.x	Number of n X 3 0..2 arrays with some element plus some horizontally or vertically adjacent neighbor totalling two no more than once.
+A268634.x	Number of n X 3 0..2 arrays with some element plus some horizontally or vertically adjacent neighbor totalling two exactly once.
+A268635.x	Number of n_X_4 0..2 arrays with some element plus some horizontally or vertically adjacent neighbor totalling two exactly once.
+A268744.x	Number of n X 2 binary arrays with some element plus some horizontally or vertically adjacent neighbor totalling two no more than once.
+A268745.x	Number of n X 3 binary arrays with some element plus some horizontally or vertically adjacent neighbor totalling two no more than once.
+A268761.x	Number of n X 3 binary arrays with some element plus some horizontally, vertically, diagonally or antidiagonally adjacent neighbor totalling two exactly once.
+A268762.x	Number of n X 4 binary arrays with some element plus some horizontally, vertically, diagonally or antidiagonally adjacent neighbor totalling two exactly once.
+A268769.x	Number of n X 3 0..2 arrays with some element plus some horizontally, vertically, diagonally or antidiagonally adjacent neighbor totalling two exactly once.
+A268770.x	Number of n X 4 0..2 arrays with some element plus some horizontally, vertically, diagonally or antidiagonally adjacent neighbor totalling two exactly once.
+A268776.x	Number of n X 3 binary arrays with some element plus some horizontally, vertically, diagonally or antidiagonally adjacent neighbor totalling two no more than once.
+A268777.x	Number of n X 4 binary arrays with some element plus some horizontally, vertically, diagonally or antidiagonally adjacent neighbor totalling two no more than once.
+A268783.x	Number of n X 2 binary arrays with some element plus some horizontally, vertically or antidiagonally adjacent neighbor totalling two exactly once.
+A268784.x	Number of n X 3 binary arrays with some element plus some horizontally, vertically or antidiagonally adjacent neighbor totalling two exactly once.
+A268792.x	Number of n X 2 0..2 arrays with some element plus some horizontally, vertically or antidiagonally adjacent neighbor totalling two exactly once.
+A268803.x	Number of n X 2 0..2 arrays with some element plus some horizontally, vertically or antidiagonally adjacent neighbor totalling two not more than once.
+A268881.x	Number of n X 3 binary arrays with some element plus some horizontally or antidiagonally adjacent neighbor totalling two exactly once.
+A268882.x	Number of n X 4 binary arrays with some element plus some horizontally or antidiagonally adjacent neighbor totalling two exactly once.
+A268887.x	Number of 2 X n binary arrays with some element plus some horizontally or antidiagonally adjacent neighbor totalling two exactly once.
+A268888.x	Number of 3 X n binary arrays with some element plus some horizontally or antidiagonally adjacent neighbor totalling two exactly once.
+A268901.x	Number of n X 5 0..2 arrays with some element plus some horizontally or antidiagonally adjacent neighbor totalling two exactly once.
+A268902.x	Number of n X 6 0..2 arrays with some element plus some horizontally or antidiagonally adjacent neighbor totalling two exactly once.
+A268906.x	Number of 3 X n 0..2 arrays with some element plus some horizontally or antidiagonally adjacent neighbor totalling two exactly once.
+A268938.x	Number of length-n 0..2 arrays with no repeated value unequal to the previous repeated value plus one mod 2+1.
+A268940.x	Number of length-n 0..4 arrays with no repeated value unequal to the previous repeated value plus one mod 4+1.
+A268942.x	Number of length-n 0..6 arrays with no repeated value unequal to the previous repeated value plus one mod 6+1.
+A268968.x	Number of n X 5 0..2 arrays with some element plus some horizontally or antidiagonally adjacent neighbor totalling two not more than once.
+A268969.x	Number of n X 6 0..2 arrays with some element plus some horizontally or antidiagonally adjacent neighbor totalling two not more than once.
+A268973.x	Number of 3 X n 0..2 arrays with some element plus some horizontally or antidiagonally adjacent neighbor totalling two not more than once.
+A268989.x	Number of n X 2 binary arrays with some element plus some horizontally or antidiagonally adjacent neighbor totalling two not more than once.
+A268990.x	Number of n X 3 binary arrays with some element plus some horizontally or antidiagonally adjacent neighbor totalling two not more than once.
+A268991.x	Number of n X 4 binary arrays with some element plus some horizontally or antidiagonally adjacent neighbor totalling two not more than once.
+A268996.x	Number of 2 X n binary arrays with some element plus some horizontally or antidiagonally adjacent neighbor totalling two not more than once.
+A268997.x	Number of 3 X n binary arrays with some element plus some horizontally or antidiagonally adjacent neighbor totalling two not more than once.
+A269006.x	Number of n X 3 binary arrays with some element plus some horizontally, diagonally or antidiagonally adjacent neighbor totalling two exactly once.
+A269007.x	Number of n X 4 binary arrays with some element plus some horizontally, diagonally or antidiagonally adjacent neighbor totalling two exactly once.
+A269013.x	Number of 3 X n binary arrays with some element plus some horizontally, diagonally or antidiagonally adjacent neighbor totalling two exactly once.
+A269014.x	Number of 4 X n binary arrays with some element plus some horizontally, diagonally or antidiagonally adjacent neighbor totalling two exactly once.
+A269030.x	Number of n X 3 0..2 arrays with some element plus some horizontally, diagonally or antidiagonally adjacent neighbor totalling two exactly once.
+A269031.x	Number of n X 4 0..2 arrays with some element plus some horizontally, diagonally or antidiagonally adjacent neighbor totalling two exactly once.
+A269036.x	Number of 2 X n 0..2 arrays with some element plus some horizontally, diagonally or antidiagonally adjacent neighbor totalling two exactly once.
+A269037.x	Number of 3 X n 0..2 arrays with some element plus some horizontally, diagonally or antidiagonally adjacent neighbor totalling two exactly once.
+A269047.x	Number of n X 3 0..2 arrays with some element plus some horizontally, diagonally or antidiagonally adjacent neighbor totalling two not more than once.
+A269048.x	Number of n X 4 0..2 arrays with some element plus some horizontally, diagonally or antidiagonally adjacent neighbor totalling two not more than once.
+A269053.x	Number of 2 X n 0..2 arrays with some element plus some horizontally, diagonally or antidiagonally adjacent neighbor totalling two not more than once.
+A269054.x	Number of 3 X n 0..2 arrays with some element plus some horizontally, diagonally or antidiagonally adjacent neighbor totalling two not more than once.
+A269070.x	Number of n X 3 binary arrays with some element plus some horizontally, diagonally or antidiagonally adjacent neighbor totalling two not more than once.
+A269071.x	Number of n X 4 binary arrays with some element plus some horizontally, diagonally or antidiagonally adjacent neighbor totalling two not more than once.
+A269076.x	Number of 2 X n binary arrays with some element plus some horizontally, diagonally or antidiagonally adjacent neighbor totalling two not more than once.
+A269077.x	Number of 3 X n binary arrays with some element plus some horizontally, diagonally or antidiagonally adjacent neighbor totalling two not more than once.
+A269078.x	Number of 4 X n binary arrays with some element plus some horizontally, diagonally or antidiagonally adjacent neighbor totalling two not more than once.
+A269083.x	Number of n X 2 binary arrays with some element plus some horizontally, vertically or antidiagonally adjacent neighbor totalling two not more than once.
+A269084.x	Number of n X 3 binary arrays with some element plus some horizontally, vertically or antidiagonally adjacent neighbor totalling two not more than once.
+A269092.x	Number of n X 3 0..3 arrays with some element plus some horizontally or vertically adjacent neighbor totalling three exactly once.
+A269104.x	Number of n X 3 0..3 arrays with some element plus some horizontally or vertically adjacent neighbor totalling three no more than once.
+A269137.x	Number of n X 2 0..3 arrays with some element plus some horizontally, antidiagonally or vertically adjacent neighbor totalling three no more than once.
+A269146.x	Number of n X 2 0..3 arrays with some element plus some horizontally, antidiagonally or vertically adjacent neighbor totalling three exactly once.
+A269180.x	Number of n X 2 0..3 arrays with some element plus some horizontally, diagonally, antidiagonally or vertically adjacent neighbor totalling three exactly once.
+A269188.x	Number of n X 2 0..3 arrays with some element plus some horizontally, diagonally, antidiagonally or vertically adjacent neighbor totalling three no more than once.
+A269196.x	Number of n X 3 0..3 arrays with some element plus some horizontally, diagonally or antidiagonally adjacent neighbor totalling three no more than once.
+A269197.x	Number of n X 4 0..3 arrays with some element plus some horizontally, diagonally or antidiagonally adjacent neighbor totalling three no more than once.
+A269209.x	Number of n X 3 0..3 arrays with some element plus some horizontally, diagonally or antidiagonally adjacent neighbor totalling three exactly once.
+A269210.x	Number of n X 4 0..3 arrays with some element plus some horizontally, diagonally or antidiagonally adjacent neighbor totalling three exactly once.
+A269273.x	Number of n X 5 0..3 arrays with some element plus some horizontally or antidiagonally adjacent neighbor totalling three exactly once.
+A269278.x	Number of 3 X n 0..3 arrays with some element plus some horizontally or antidiagonally adjacent neighbor totalling three exactly once.
+A269286.x	Number of n X 5 0..3 arrays with some element plus some horizontally or antidiagonally adjacent neighbor totalling three no more than once.
+A269291.x	Number of 3 X n 0..3 arrays with some element plus some horizontally or antidiagonally adjacent neighbor totalling three no more than once.
+A269405.x	Number of length-n 0..4 arrays with no repeated value greater than or equal to the previous repeated value.
+A269431.x	Number of length-n 0..4 arrays with no repeated value greater than the previous repeated value.
+A269463.x	Number of length-n 0..4 arrays with no repeated value equal to the previous repeated value.
+A269488.x	Number of length-n 0..2 arrays with no repeated value differing from the previous repeated value by one.
+A269489.x	Number of length-n 0..3 arrays with no repeated value differing from the previous repeated value by one.
+A269490.x	Number of length-n 0..4 arrays with no repeated value differing from the previous repeated value by one.
+A269491.x	Number of length-n 0..5 arrays with no repeated value differing from the previous repeated value by one.
+A269492.x	Number of length-n 0..6 arrays with no repeated value differing from the previous repeated value by one.
+A269531.x	Number of length-n 0..2 arrays with no repeated value differing from the previous repeated value by other than one.
+A269532.x	Number of length-n 0..3 arrays with no repeated value differing from the previous repeated value by other than one.
+A269533.x	Number of length-n 0..4 arrays with no repeated value differing from the previous repeated value by other than one.
+A269534.x	Number of length-n 0..5 arrays with no repeated value differing from the previous repeated value by other than one.
+A269535.x	Number of length-n 0..6 arrays with no repeated value differing from the previous repeated value by other than one.
+A269578.x	Number of length-n 0..2 arrays with no repeated value differing from the previous repeated value by more than one.
+A269579.x	Number of length-n 0..4 arrays with no repeated value differing from the previous repeated value by more than one.
+A269580.x	Number of length-n 0..5 arrays with no repeated value differing from the previous repeated value by more than one.
+A269601.x	Number of length-n 0..2 arrays with no repeated value differing from the previous repeated value by one or less.
+A269602.x	Number of length-n 0..4 arrays with no repeated value differing from the previous repeated value by one or less.
+A269603.x	Number of length-n 0..5 arrays with no repeated value differing from the previous repeated value by one or less.
+A269604.x	Number of length-n 0..6 arrays with no repeated value differing from the previous repeated value by one or less.
+A269614.x	Number of length-n 0..3 arrays with no repeated value differing from the previous repeated value by other than plus two, zero or minus 1.
+A269615.x	Number of length-n 0..4 arrays with no repeated value differing from the previous repeated value by other than plus two, zero or minus 1.
+A269635.x	Number of length-n 0..3 arrays with no repeated value differing from the previous repeated value by other than plus two or minus 1.
+A269636.x	Number of length-n 0..4 arrays with no repeated value differing from the previous repeated value by other than plus two or minus 1.
+A269674.x	Number of length-n 0..4 arrays with no repeated value differing from the previous repeated value by other than plus or minus one modulo 4+1.
+A269676.x	Number of length-n 0..6 arrays with no repeated value differing from the previous repeated value by other than plus or minus one modulo 6+1.
+A269762.x	Number of n X 3 0..5 arrays with some element plus some horizontally or vertically adjacent neighbor totalling five exactly once.
+A269771.x	Number of length-n 0..3 arrays with every repeated value unequal to the previous repeated value plus one mod 3+1.
+A269772.x	Number of length-n 0..4 arrays with every repeated value unequal to the previous repeated value plus one mod 4+1.
+A269773.x	Number of length-n 0..5 arrays with every repeated value unequal to the previous repeated value plus one mod 5+1.
+A269774.x	Number of length-n 0..6 arrays with every repeated value unequal to the previous repeated value plus one mod 6+1.
+A269775.x	Number of length-n 0..7 arrays with every repeated value unequal to the previous repeated value plus one mod 7+1.
+A269823.x	Number of n X 2 0..4 arrays with some element plus some horizontally, diagonally, antidiagonally or vertically adjacent neighbor totaling four exactly once.
+A269882.x	Number of n X 2 0..5 arrays with some element plus some horizontally, diagonally, antidiagonally or vertically adjacent neighbor totalling five exactly once.
+A269897.x	Number of n X 3 0..6 arrays with some element plus some horizontally or vertically adjacent neighbor totalling six exactly once.
+A269932.x	Number of n X 2 0..6 arrays with some element plus some horizontally, diagonally, antidiagonally or vertically adjacent neighbor totalling six exactly once.
+A270113.x	Number of n X 3 0..7 arrays with some element plus some horizontally or vertically adjacent neighbor totaling seven exactly once.
+A270257.x	Number of 2X2X2 triangular 0..n arrays with some element plus some adjacent element totalling n exactly once.
+A270258.x	Number of 3X3X3 triangular 0..n arrays with some element plus some adjacent element totalling n exactly once.
+A270259.x	Number of 4X4X4 triangular 0..n arrays with some element plus some adjacent element totalling n exactly once.
+A270510.x	Number of 2X2X2 triangular 0..n arrays with some element plus some adjacent element totalling n+1 exactly once.
+A270511.x	Number of 3X3X3 triangular 0..n arrays with some element plus some adjacent element totalling n+1 exactly once.
+A270512.x	Number of 4X4X4 triangular 0..n arrays with some element plus some adjacent element totalling n+1 exactly once.
+A270607.x	Number of 2 X 2 X 2 triangular 0..n arrays with some element plus some adjacent element totaling n+1 or n-1 exactly once.
+A270608.x	Number of 3X3X3 triangular 0..n arrays with some element plus some adjacent element totalling n+1 or n-1 exactly once.
+A270609.x	Number of 4X4X4 triangular 0..n arrays with some element plus some adjacent element totalling n+1 or n-1 exactly once.
+A270851.x	Number of 2X2X2 triangular 0..n arrays with some element plus some adjacent element totalling n+1, n or n-1 exactly once.
+A270852.x	Number of 3X3X3 triangular 0..n arrays with some element plus some adjacent element totalling n+1, n or n-1 exactly once.
+A270853.x	Number of 4X4X4 triangular 0..n arrays with some element plus some adjacent element totalling n+1, n or n-1 exactly once.

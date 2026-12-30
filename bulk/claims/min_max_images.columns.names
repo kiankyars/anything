@@ -1,0 +1,80 @@
+A218242.c1	Hilltop maps: number of nX1 binary arrays indicating the locations of corresponding elements not exceeded by any king-move neighbor in a random 0..3 nX1 array.
+A218242.c2	Hilltop maps: number of nX2 binary arrays indicating the locations of corresponding elements not exceeded by any king-move neighbor in a random 0..3 nX2 array.
+A218242.c3	Hilltop maps: number of nX3 binary arrays indicating the locations of corresponding elements not exceeded by any king-move neighbor in a random 0..3 nX3 array.
+A218242.c4	Hilltop maps: number of nX4 binary arrays indicating the locations of corresponding elements not exceeded by any king-move neighbor in a random 0..3 nX4 array.
+A218242.c5	Hilltop maps: number of nX5 binary arrays indicating the locations of corresponding elements not exceeded by any king-move neighbor in a random 0..3 nX5 array.
+A218319.c1	Hilltop maps: number of nX1 binary arrays indicating the locations of corresponding elements not exceeded by any king-move neighbor in a random 0..2 nX1 array.
+A218319.c2	Hilltop maps: number of nX2 binary arrays indicating the locations of corresponding elements not exceeded by any king-move neighbor in a random 0..2 nX2 array.
+A218319.c3	Hilltop maps: number of nX3 binary arrays indicating the locations of corresponding elements not exceeded by any king-move neighbor in a random 0..2 nX3 array.
+A218319.c4	Hilltop maps: number of nX4 binary arrays indicating the locations of corresponding elements not exceeded by any king-move neighbor in a random 0..2 nX4 array.
+A219502.c1	Number of nX1 arrays of the minimum value of corresponding elements and their horizontal or vertical neighbors in a random, but sorted with lexicographically nondecreasing rows and nonincreasing columns, 0..1 nX1 array.
+A219502.c2	Number of nX2 arrays of the minimum value of corresponding elements and their horizontal or vertical neighbors in a random, but sorted with lexicographically nondecreasing rows and nonincreasing columns, 0..1 nX2 array.
+A219502.c3	Number of nX3 arrays of the minimum value of corresponding elements and their horizontal or vertical neighbors in a random, but sorted with lexicographically nondecreasing rows and nonincreasing columns, 0..1 nX3 array.
+A219502.c4	Number of nX4 arrays of the minimum value of corresponding elements and their horizontal or vertical neighbors in a random, but sorted with lexicographically nondecreasing rows and nonincreasing columns, 0..1 nX4 array.
+A219502.c5	Number of nX5 arrays of the minimum value of corresponding elements and their horizontal or vertical neighbors in a random, but sorted with lexicographically nondecreasing rows and nonincreasing columns, 0..1 nX5 array.
+A219502.c6	Number of nX6 arrays of the minimum value of corresponding elements and their horizontal or vertical neighbors in a random, but sorted with lexicographically nondecreasing rows and nonincreasing columns, 0..1 nX6 array.
+A219502.c7	Number of nX7 arrays of the minimum value of corresponding elements and their horizontal or vertical neighbors in a random, but sorted with lexicographically nondecreasing rows and nonincreasing columns, 0..1 nX7 array.
+A221024.c1	Equals one maps: number of nX1 binary arrays indicating the locations of corresponding elements equal to exactly one of their horizontal, vertical and antidiagonal neighbors in a random 0..3 nX1 array.
+A221024.c2	Equals one maps: number of nX2 binary arrays indicating the locations of corresponding elements equal to exactly one of their horizontal, vertical and antidiagonal neighbors in a random 0..3 nX2 array.
+A221024.c3	Equals one maps: number of nX3 binary arrays indicating the locations of corresponding elements equal to exactly one of their horizontal, vertical and antidiagonal neighbors in a random 0..3 nX3 array.
+A221024.c4	Equals one maps: number of nX4 binary arrays indicating the locations of corresponding elements equal to exactly one of their horizontal, vertical and antidiagonal neighbors in a random 0..3 nX4 array.
+A221024.c5	Equals one maps: number of nX5 binary arrays indicating the locations of corresponding elements equal to exactly one of their horizontal, vertical and antidiagonal neighbors in a random 0..3 nX5 array.
+A221999.c1	Number of binary arrays indicating the locations of trailing edge maxima of a random length-n 0..1 array extended with zeros and convolved with 1,4,6,4,1.
+A221999.c2	Number of binary arrays indicating the locations of trailing edge maxima of a random length-n 0..2 array extended with zeros and convolved with 1,4,6,4,1.
+A221999.c3	Number of binary arrays indicating the locations of trailing edge maxima of a random length-n 0..3 array extended with zeros and convolved with 1,4,6,4,1.
+A221999.c4	Number of binary arrays indicating the locations of trailing edge maxima of a random length-n 0..4 array extended with zeros and convolved with 1,4,6,4,1.
+A222127.c1	Number of binary arrays indicating the locations of trailing edge maxima of a random length-n 0..1 array extended with zeros and convolved with 1,2,1.
+A222127.c2	Number of binary arrays indicating the locations of trailing edge maxima of a random length-n 0..2 array extended with zeros and convolved with 1,2,1.
+A222127.c3	Number of binary arrays indicating the locations of trailing edge maxima of a random length-n 0..3 array extended with zeros and convolved with 1,2,1.
+A222127.c4	Number of binary arrays indicating the locations of trailing edge maxima of a random length-n 0..4 array extended with zeros and convolved with 1,2,1.
+A222127.c5	Number of binary arrays indicating the locations of trailing edge maxima of a random length-n 0..5 array extended with zeros and convolved with 1,2,1.
+A222127.c6	Number of binary arrays indicating the locations of trailing edge maxima of a random length-n 0..6 array extended with zeros and convolved with 1,2,1.
+A222127.c7	Number of binary arrays indicating the locations of trailing edge maxima of a random length-n 0..7 array extended with zeros and convolved with 1,2,1.
+A222334.c1	Number of binary arrays indicating the locations of trailing edge maxima of a random length-n 0..1 array extended with zeros and convolved with 1,1.
+A222334.c2	Number of binary arrays indicating the locations of trailing edge maxima of a random length-n 0..2 array extended with zeros and convolved with 1,1.
+A222334.c3	Number of binary arrays indicating the locations of trailing edge maxima of a random length-n 0..3 array extended with zeros and convolved with 1,1.
+A222334.c4	Number of binary arrays indicating the locations of trailing edge maxima of a random length-n 0..4 array extended with zeros and convolved with 1,1.
+A222334.c5	Number of binary arrays indicating the locations of trailing edge maxima of a random length-n 0..5 array extended with zeros and convolved with 1,1.
+A222334.c6	Number of binary arrays indicating the locations of trailing edge maxima of a random length-n 0..6 array extended with zeros and convolved with 1,1.
+A222334.c7	Number of binary arrays indicating the locations of trailing edge maxima of a random length-n 0..7 array extended with zeros and convolved with 1,1.
+A228740.c1	Number of arrays of the median of three adjacent elements of some length n+2 0..1 array.
+A228740.c2	Number of arrays of the median of three adjacent elements of some length n+2 0..2 array.
+A228740.c3	Number of arrays of the median of three adjacent elements of some length n+2 0..3 array.
+A228740.c4	Number of arrays of the median of three adjacent elements of some length n+2 0..4 array.
+A228740.r1	Number of arrays of the median of three adjacent elements of some length 1+2 0..n array.
+A228740.r2	Number of arrays of the median of three adjacent elements of some length 2+2 0..n array.
+A228740.r3	Number of arrays of the median of three adjacent elements of some length 3+2 0..n array.
+A228740.r4	Number of arrays of the median of three adjacent elements of some length 4+2 0..n array.
+A228977.c1	Number of nX1 0..2 arrays of the median of the corresponding element, the element to the east and the element to the south in a larger (n+1)X(1+1) 0..2 array.
+A228977.c2	Number of nX2 0..2 arrays of the median of the corresponding element, the element to the east and the element to the south in a larger (n+1)X(2+1) 0..2 array.
+A228986.c1	Number of nX1 0..1 arrays of the median of the corresponding element, the element to the east and the element to the south in a larger (n+1)X(1+1) 0..1 array.
+A228986.c2	Number of nX2 0..1 arrays of the median of the corresponding element, the element to the east and the element to the south in a larger (n+1)X(2+1) 0..1 array.
+A228986.c3	Number of nX3 0..1 arrays of the median of the corresponding element, the element to the east and the element to the south in a larger (n+1)X(3+1) 0..1 array.
+A228986.c4	Number of nX4 0..1 arrays of the median of the corresponding element, the element to the east and the element to the south in a larger (n+1)X(4+1) 0..1 array.
+A229010	Number of arrays of median of three adjacent elements of some length n+2 0..6 array, with no adjacent equal elements in the latter.
+A229012.c1	Number of arrays of median of three adjacent elements of some length n+2 0..1 array, with no adjacent equal elements in the latter.
+A229012.c2	Number of arrays of median of three adjacent elements of some length n+2 0..2 array, with no adjacent equal elements in the latter.
+A229012.c3	Number of arrays of median of three adjacent elements of some length n+2 0..3 array, with no adjacent equal elements in the latter.
+A229012.c4	Number of arrays of median of three adjacent elements of some length n+2 0..4 array, with no adjacent equal elements in the latter.
+A229012.c5	Number of arrays of median of three adjacent elements of some length n+2 0..5 array, with no adjacent equal elements in the latter.
+A229012.c6	Number of arrays of median of three adjacent elements of some length n+2 0..6 array, with no adjacent equal elements in the latter.
+A229012.r1	Number of arrays of median of three adjacent elements of some length 1+2 0..n array, with no adjacent equal elements in the latter.
+A229012.r2	Number of arrays of median of three adjacent elements of some length 2+2 0..n array, with no adjacent equal elements in the latter.
+A229012.r3	Number of arrays of median of three adjacent elements of some length 3+2 0..n array, with no adjacent equal elements in the latter.
+A229012.r4	Number of arrays of median of three adjacent elements of some length 4+2 0..n array, with no adjacent equal elements in the latter.
+A229105.c1	Number of nX1 0..3 arrays of the median of the corresponding element, the element to the east and the element to the south in a larger (n+1)X(1+1) 0..3 array.
+A229105.c2	Number of nX2 0..3 arrays of the median of the corresponding element, the element to the east and the element to the south in a larger (n+1)X(2+1) 0..3 array.
+A229320.c1	Number of nX1 0..3 arrays of the median of the corresponding element, the element to the east and the element to the south in a larger (n+1)X(1+1) 0..3 array without adjacent equal elements in the latter.
+A229320.c2	Number of nX2 0..3 arrays of the median of the corresponding element, the element to the east and the element to the south in a larger (n+1)X(2+1) 0..3 array without adjacent equal elements in the latter.
+A229392.c1	Number of nX1 0..3 arrays of the sum of the corresponding element, the element to the east and the element to the south in a larger (n+1)X(1+1) 0..1 array.
+A229392.c2	Number of nX2 0..3 arrays of the sum of the corresponding element, the element to the east and the element to the south in a larger (n+1)X(2+1) 0..1 array.
+A229392.c3	Number of nX3 0..3 arrays of the sum of the corresponding element, the element to the east and the element to the south in a larger (n+1)X(3+1) 0..1 array.
+A229392.c4	Number of nX4 0..3 arrays of the sum of the corresponding element, the element to the east and the element to the south in a larger (n+1)X(4+1) 0..1 array.
+A229392.c5	Number of nX5 0..3 arrays of the sum of the corresponding element, the element to the east and the element to the south in a larger (n+1)X(5+1) 0..1 array.
+A229437.c1	Number of nX1 0..6 arrays of the sum of the corresponding element, the element to the east and the element to the south in a larger (n+1)X(1+1) 0..2 array.
+A229437.c2	Number of nX2 0..6 arrays of the sum of the corresponding element, the element to the east and the element to the south in a larger (n+1)X(2+1) 0..2 array.
+A229517	Number of n X 4 0..2 arrays of the median of the corresponding element, the element to the east and the element to the south in a larger (n+1) X 5 0..2 array without adjacent equal elements in the latter.
+A229521.c1	Number of n X 1 0..2 arrays of the median of the corresponding element, the element to the east and the element to the south in a larger (n+1) X (1+1) 0..2 array without adjacent equal elements in the latter.
+A229521.c2	Number of n X 2 0..2 arrays of the median of the corresponding element, the element to the east and the element to the south in a larger (n+1) X (2+1) 0..2 array without adjacent equal elements in the latter.
+A229521.c3	Number of n X 3 0..2 arrays of the median of the corresponding element, the element to the east and the element to the south in a larger (n+1) X (3+1) 0..2 array without adjacent equal elements in the latter.
+A229521.c4	Number of n X 4 0..2 arrays of the median of the corresponding element, the element to the east and the element to the south in a larger (n+1) X (4+1) 0..2 array without adjacent equal elements in the latter.

@@ -1,0 +1,296 @@
+A181207	Number of n X 3 binary matrices with no two 1's adjacent diagonally or antidiagonally.
+A181208	Number of n X 4 binary matrices with no two 1's adjacent diagonally or antidiagonally.
+A181209	Number of n X 5 binary matrices with no two 1's adjacent diagonally or antidiagonally.
+A181210	Number of nX6 binary matrices with no two 1's adjacent diagonally or antidiagonally.
+A181211	Number of nX7 binary matrices with no two 1's adjacent diagonally or antidiagonally.
+A181214	Number of n X 3 binary matrices with no three 1's adjacent in a line diagonally or antidiagonally.
+A181215	Number of nX4 binary matrices with no three 1's adjacent in a line diagonally or antidiagonally.
+A181216	Number of nX5 binary matrices with no three 1's adjacent in a line diagonally or antidiagonally.
+A181219	Number of n X 3 binary matrices with no three 1's adjacent in a line horizontally, vertically, diagonally or antidiagonally.
+A181220	Number of n X 4 binary matrices with no three 1's adjacent in a line horizontally, vertically, diagonally or antidiagonally.
+A181239	Number of n X 4 binary matrices with no 2 X 2 circuit having pattern 0101 in any orientation.
+A181240	Number of nX5 binary matrices with no 2X2 circuit having pattern 0101 in any orientation.
+A181241	Number of nX6 binary matrices with no 2X2 circuit having pattern 0101 in any orientation.
+A181242	Number of nX7 binary matrices with no 2X2 circuit having pattern 0101 in any orientation.
+A181245	T(n,k) = Number of n X k binary matrices with no 2 X 2 circuit having pattern 0101 in any orientation.
+A181246	Number of n X 3 binary matrices with no 2 X 2 block having four 1's.
+A181247	Number of n X 4 binary matrices with no 2 X 2 block having four 1's.
+A181248	Number of nX5 binary matrices with no 2X2 block having four 1's.
+A181249	Number of nX6 binary matrices with no 2X2 block having four 1's.
+A181250	Number of n X 7 binary matrices with no 2 X 2 block having four 1's.
+A181251	Number of n X 8 binary matrices with no 2 X 2 block having four 1's.
+A181253	T(n,k)=Number of nXk binary matrices with no 2X2 block having four 1's.
+A181255	Number of (n+2) X 3 binary matrices with every 3 X 3 block having exactly four 1's.
+A181256	Number of (n+2)X4 binary matrices with every 3X3 block having exactly four 1's.
+A181257	Number of (n+2)X5 binary matrices with every 3X3 block having exactly four 1's.
+A181258	Number of (n+2)X6 binary matrices with every 3X3 block having exactly four 1's.
+A181259	Number of (n+2)X7 binary matrices with every 3X3 block having exactly four 1's.
+A181260	Number of (n+2)X8 binary matrices with every 3X3 block having exactly four 1's.
+A181262	T(n,k) = number of (n+2) X (k+2) binary matrices with every 3 X 3 block having exactly four 1's.
+A194021	Number of ways to arrange 4 points on an n X n X n triangular grid on an isosceles triangle so that it balances at the midpoint of its central altitude.
+A194475	Number of ways to arrange 3 indistinguishable points on an n X n X n triangular grid so that no three points are in the same row or diagonal.
+A194476	Number of ways to arrange 4 indistinguishable points on an n X n X n triangular grid so that no three points are in the same row or diagonal.
+A194477	Number of ways to arrange 5 indistinguishable points on an n X n X n triangular grid so that no three points are in the same row or diagonal.
+A194481	Number of ways to arrange 4 indistinguishable points on an n X n X n triangular grid so that no four points are in the same row or diagonal.
+A194482	Number of ways to arrange 5 indistinguishable points on an n X n X n triangular grid so that no four points are in the same row or diagonal.
+A194483	Number of ways to arrange 6 indistinguishable points on an n X n X n triangular grid so that no four points are in the same row or diagonal.
+A194484	Number of ways to arrange 7 indistinguishable points on an n X n X n triangular grid so that no four points are in the same row or diagonal.
+A195523	Number of lower triangles of a 5 X 5 -n..n array with all row and column sums zero.
+A195524	Number of lower triangles of a 6X6 -n..n array with all row and column sums zero.
+A199531	Number of -n..n arrays x(0..3) of 4 elements with zero sum and no two consecutive zero elements.
+A199532	Number of -n..n arrays x(0..4) of 5 elements with zero sum and no two consecutive zero elements.
+A199533	Number of -n..n arrays x(0..5) of 6 elements with zero sum and no two consecutive zero elements.
+A199534	Number of -n..n arrays x(0..6) of 7 elements with zero sum and no two consecutive zero elements.
+A199705	Number of -n..n arrays x(0..2) of 3 elements with zero sum and no two neighbors equal.
+A199706	Number of -n..n arrays x(0..3) of 4 elements with zero sum and no two neighbors equal.
+A199707	Number of -n..n arrays x(0..4) of 5 elements with zero sum and no two neighbors equal.
+A199708	Number of -n..n arrays x(0..5) of 6 elements with zero sum and no two neighbors equal.
+A199709	Number of -n..n arrays x(0..6) of 7 elements with zero sum and no two neighbors equal.
+A199834	Number of -n..n arrays x(0..4) of 5 elements with zero sum and no two neighbors summing to zero.
+A199836	Number of -n..n arrays x(0..6) of 7 elements with zero sum and no two neighbors summing to zero.
+A199837	Number of -n..n arrays x(0..7) of 8 elements with zero sum and no two neighbors summing to zero.
+A199838	Number of -n..n arrays x(0..8) of 9 elements with zero sum and no two neighbors summing to zero.
+A199839	Number of -n..n arrays x(0..9) of 10 elements with zero sum and no two neighbors summing to zero.
+A199848	Number of -n..n arrays x(0..3) of 4 elements with zero sum and no element more than one greater than the previous.
+A199849	Number of -n..n arrays x(0..4) of 5 elements with zero sum and no element more than one greater than the previous.
+A199850	Number of -n..n arrays x(0..5) of 6 elements with zero sum and no element more than one greater than the previous.
+A199851	Number of -n..n arrays x(0..6) of 7 elements with zero sum and no element more than one greater than the previous.
+A199899	Number of -n..n arrays x(0..3) of 4 elements with zero sum, and adjacent elements not both strictly positive and not both strictly negative.
+A199900	Number of -n..n arrays x(0..4) of 5 elements with zero sum, and adjacent elements not both strictly positive and not both strictly negative.
+A199901	Number of -n..n arrays x(0..5) of 6 elements with zero sum, and adjacent elements not both strictly positive and not both strictly negative.
+A199902	Number of -n..n arrays x(0..6) of 7 elements with zero sum, and adjacent elements not both strictly positive and not both strictly negative.
+A199910	Number of -n..n arrays x(0..2) of 3 elements with zero sum, and adjacent elements not equal modulo three (with -1 modulo 3 = 2).
+A199911	Number of -n..n arrays x(0..3) of 4 elements with zero sum, and adjacent elements not equal modulo three (with -1 modulo 3 = 2).
+A199912	Number of -n..n arrays x(0..4) of 5 elements with zero sum, and adjacent elements not equal modulo three (with -1 modulo 3 = 2).
+A199913	Number of -n..n arrays x(0..5) of 6 elements with zero sum, and adjacent elements not equal modulo three (with -1 modulo 3 = 2).
+A199914	Number of -n..n arrays x(0..6) of 7 elements with zero sum, and adjacent elements not equal modulo three (with -1 modulo 3 = 2).
+A199944	Number of -n..n arrays x(0..2) of 3 elements with zeroth through 2nd differences all nonzero.
+A199945	Number of -n..n arrays x(0..3) of 4 elements with zeroth through 3rd differences all nonzero.
+A199946	Number of -n..n arrays x(0..4) of 5 elements with zeroth through 4th differences all nonzero.
+A200039	Number of -n..n arrays x(0..2) of 3 elements with sum zero and with zeroth through 2nd differences all nonzero.
+A200040	Number of -n..n arrays x(0..3) of 4 elements with sum zero and with zeroth through 3rd differences all nonzero.
+A200041	Number of -n..n arrays x(0..4) of 5 elements with sum zero and with zeroth through 4th differences all nonzero.
+A200083	Number of 0..n arrays x(0..4) of 5 elements with zero 3rd differences.
+A200084	Number of 0..n arrays x(0..5) of 6 elements with zero 4th differences.
+A200085	Number of 0..n arrays x(0..6) of 7 elements with zero 5th differences.
+A200155	Number of 0..n arrays x(0..3) of 4 elements with zero 3rd differences.
+A200156	Number of 0..n arrays x(0..4) of 5 elements with zero 4th difference.
+A200157	Number of 0..n arrays x(0..5) of 6 elements with zero 5th difference.
+A200158	Number of 0..n arrays x(0..6) of 7 elements with zero 6th difference.
+A200166	Number of -n..n arrays x(0..2) of 3 elements with nonzero sum and with zero through 2 differences all nonzero.
+A200167	Number of -n..n arrays x(0..3) of 4 elements with nonzero sum and with zero through 3 differences all nonzero.
+A200168	Number of -n..n arrays x(0..4) of 5 elements with nonzero sum and with zero through 4 differences all nonzero.
+A200182	Number of -n..n arrays x(0..3) of 4 elements with zero sum and no two consecutive declines, no adjacent equal elements, and no element more than one greater than the previous (random base sawtooth pattern).
+A200183	Number of -n..n arrays x(0..4) of 5 elements with zero sum and no two consecutive declines, no adjacent equal elements, and no element more than one greater than the previous (random base sawtooth pattern).
+A200184	Number of -n..n arrays x(0..5) of 6 elements with zero sum and no two consecutive declines, no adjacent equal elements, and no element more than one greater than the previous (random base sawtooth pattern).
+A200185	Number of -n..n arrays x(0..6) of 7 elements with zero sum and no two consecutive declines, no adjacent equal elements, and no element more than one greater than the previous (random base sawtooth pattern).
+A200205	Number of -n..n arrays x(0..3) of 4 elements with zero sum and nonzero second and third differences.
+A200206	Number of -n..n arrays x(0..4) of 5 elements with zero sum and nonzero second and third differences.
+A200207	Number of -n..n arrays x(0..5) of 6 elements with zero sum and nonzero second and third differences.
+A200253	Number of 0..n arrays x(0..3) of 4 elements with each no smaller than the sum of its previous elements modulo (n+1).
+A200254	Number of 0..n arrays x(0..4) of 5 elements with each no smaller than the sum of its previous elements modulo (n+1).
+A200255	Number of 0..n arrays x(0..5) of 6 elements with each no smaller than the sum of its previous elements modulo (n+1).
+A200256	Number of 0..n arrays x(0..6) of 7 elements with each no smaller than the sum of its previous elements modulo (n+1).
+A200273	Number of 0..n arrays x(0..5) of 6 elements with zero 3rd differences.
+A200274	Number of 0..n arrays x(0..6) of 7 elements with zero 4th differences.
+A200330	Number of 0..n arrays x(0..6) of 7 elements with zero 3rd differences.
+A200371	Number of 0..n arrays x(0..8) of 9 elements with zero 3rd differences.
+A200431	Number of -n..n arrays x(0..3) of 4 elements with zero sum and no two or three adjacent elements summing to zero.
+A200432	Number of -n..n arrays x(0..4) of 5 elements with zero sum and no two or three adjacent elements summing to zero.
+A200433	Number of -n..n arrays x(0..5) of 6 elements with zero sum and no two or three adjacent elements summing to zero.
+A200434	Number of -n..n arrays x(0..6) of 7 elements with zero sum and no two or three adjacent elements summing to zero.
+A200435	Number of -n..n arrays x(0..7) of 8 elements with zero sum and no two or three adjacent elements summing to zero.
+A200436	Number of -n..n arrays x(0..8) of 9 elements with zero sum and no two or three adjacent elements summing to zero.
+A200437	Number of -n..n arrays x(0..9) of 10 elements with zero sum and no two or three adjacent elements summing to zero.
+A200444	Number of 0..n arrays x(0..7) of 8 elements with zero 3rd differences.
+A200455	Number of -n..n arrays x(0..2) of 3 elements with zero sum and nonzero first and second differences.
+A200456	Number of -n..n arrays x(0..3) of 4 elements with zero sum and nonzero first and second differences.
+A200457	Number of -n..n arrays x(0..4) of 5 elements with zero sum and nonzero first and second differences.
+A200458	Number of -n..n arrays x(0..5) of 6 elements with zero sum and nonzero first and second differences.
+A200470	Number of 0..n arrays x(0..5) of 6 elements with each no smaller than the sum of its four previous neighbors modulo (n+1).
+A200554	Number of -n..n arrays x(0..3) of 4 elements with zero sum and nonzero second differences.
+A200555	Number of -n..n arrays x(0..4) of 5 elements with zero sum and nonzero second differences.
+A200556	Number of -n..n arrays x(0..5) of 6 elements with zero sum and nonzero second differences.
+A200557	Number of -n..n arrays x(0..6) of 7 elements with zero sum and nonzero second differences.
+A200669	Number of 0..n arrays x(0..4) of 5 elements with each no smaller than the sum of its three previous neighbors modulo (n+1).
+A200670	Number of 0..n arrays x(0..5) of 6 elements with each no smaller than the sum of its three previous neighbors modulo (n+1).
+A200784	Number of 0..7 arrays x(0..n+1) of n+2 elements without any two consecutive increases.
+A200786	Number of 0..n arrays x(0..3) of 4 elements without any two consecutive increases.
+A200787	Number of 0..n arrays x(0..4) of 5 elements without any two consecutive increases.
+A200788	Number of 0..n arrays x(0..5) of 6 elements without any two consecutive increases.
+A200789	Number of 0..n arrays x(0..6) of 7 elements without any two consecutive increases.
+A200790	Number of 0..n arrays x(0..7) of 8 elements without any two consecutive increases.
+A200791	Number of 0..n arrays x(0..8) of 9 elements without any two consecutive increases.
+A200833	Number of 0..3 arrays x(0..n+1) of n+2 elements without any two consecutive increases or two consecutive decreases.
+A200834	Number of 0..4 arrays x(0..n+1) of n+2 elements without any two consecutive increases or two consecutive decreases.
+A200835	Number of 0..5 arrays x(0..n+1) of n+2 elements without any two consecutive increases or two consecutive decreases.
+A200836	Number of 0..6 arrays x(0..n+1) of n+2 elements without any two consecutive increases or two consecutive decreases.
+A200837	Number of 0..7 arrays x(0..n+1) of n+2 elements without any two consecutive increases or two consecutive decreases.
+A200839	Number of 0..n arrays x(0..3) of 4 elements without any two consecutive increases or two consecutive decreases.
+A200840	Number of 0..n arrays x(0..4) of 5 elements without any two consecutive increases or two consecutive decreases.
+A200841	Number of 0..n arrays x(0..5) of 6 elements without any two consecutive increases or two consecutive decreases.
+A200842	Number of 0..n arrays x(0..6) of 7 elements without any two consecutive increases or two consecutive decreases.
+A200843	Number of 0..n arrays x(0..7) of 8 elements without any two consecutive increases or two consecutive decreases.
+A200844	Number of 0..n arrays x(0..8) of 9 elements without any two consecutive increases or two consecutive decreases.
+A200865	Number of 0..2 arrays x(0..n+1) of n+2 elements without any interior element greater than both neighbors or less than both neighbors.
+A200866	Number of 0..3 arrays x(0..n+1) of n+2 elements without any interior element greater than both neighbors or less than both neighbors.
+A200867	Number of 0..4 arrays x(0..n+1) of n+2 elements without any interior element greater than both neighbors or less than both neighbors.
+A200868	Number of 0..5 arrays x(0..n+1) of n+2 elements without any interior element greater than both neighbors or less than both neighbors.
+A200869	Number of 0..6 arrays x(0..n+1) of n+2 elements without any interior element greater than both neighbors or less than both neighbors.
+A200870	Number of 0..7 arrays x(0..n+1) of n+2 elements without any interior element greater than both neighbors or less than both neighbors.
+A200872	Number of 0..n arrays x(0..3) of 4 elements without any interior element greater than both neighbors or less than both neighbors.
+A200873	Number of 0..n arrays x(0..4) of 5 elements without any interior element greater than both neighbors or less than both neighbors.
+A200874	Number of 0..n arrays x(0..5) of 6 elements without any interior element greater than both neighbors or less than both neighbors.
+A200875	Number of 0..n arrays x(0..6) of 7 elements without any interior element greater than both neighbors or less than both neighbors.
+A200876	Number of 0..n arrays x(0..7) of 8 elements without any interior element greater than both neighbors or less than both neighbors.
+A200877	Number of 0..n arrays x(0..8) of 9 elements without any interior element greater than both neighbors or less than both neighbors.
+A200880	Number of 0..2 arrays x(0..n+1) of n+2 elements without any interior element greater than both neighbors.
+A200881	Number of 0..3 arrays x(0..n+1) of n+2 elements without any interior element greater than both neighbors.
+A200882	Number of 0..4 arrays x(0..n+1) of n+2 elements without any interior element greater than both neighbors.
+A200883	Number of 0..5 arrays x(0..n+1) of n+2 elements without any interior element greater than both neighbors.
+A200884	Number of 0..6 arrays x(0..n+1) of n+2 elements without any interior element greater than both neighbors.
+A200885	Number of 0..7 arrays x(0..n+1) of n+2 elements without any interior element greater than both neighbors.
+A200887	Number of 0..n arrays x(0..3) of 4 elements without any interior element greater than both neighbors.
+A200888	Number of 0..n arrays x(0..4) of 5 elements without any interior element greater than both neighbors.
+A200889	Number of 0..n arrays x(0..5) of 6 elements without any interior element greater than both neighbors.
+A200890	Number of 0..n arrays x(0..6) of 7 elements without any interior element greater than both neighbors.
+A200891	Number of 0..n arrays x(0..7) of 8 elements without any interior element greater than both neighbors.
+A200892	Number of 0..n arrays x(0..8) of 9 elements without any interior element greater than both neighbors.
+A201043	Number of -n..n arrays of 4 elements with adjacent element differences also in -n..n.
+A201044	Number of -n..n arrays of 5 elements with adjacent element differences also in -n..n.
+A201045	Number of -n..n arrays of 6 elements with adjacent element differences also in -n..n.
+A201046	Number of -n..n arrays of 7 elements with adjacent element differences also in -n..n.
+A201089	Number of -n..n arrays of 4 elements with first and second differences also in -n..n.
+A201090	Number of -n..n arrays of 5 elements with first and second differences also in -n..n.
+A201091	Number of -n..n arrays of 6 elements with first and second differences also in -n..n.
+A201092	Number of -n..n arrays of 7 elements with first and second differences also in -n..n.
+A201812	Number of arrays of 4 integers in -n..n with sum zero and equal numbers of elements greater than zero and less than zero.
+A201813	Number of arrays of 5 integers in -n..n with sum zero and equal numbers of elements greater than zero and less than zero.
+A201814	Number of arrays of 6 integers in -n..n with sum zero and equal numbers of elements greater than zero and less than zero.
+A201815	Number of arrays of 7 integers in -n..n with sum zero and equal numbers of elements greater than zero and less than zero.
+A201874	Number of zero-sum -n..n arrays of 3 elements with first and second differences also in -n..n.
+A201875	Number of zero-sum -n..n arrays of 4 elements with first and second differences also in -n..n.
+A201876	Number of zero-sum -n..n arrays of 5 elements with first and second differences also in -n..n.
+A201877	Number of zero-sum -n..n arrays of 6 elements with first and second differences also in -n..n.
+A202077	Number of arrays of 5 integers in -n..n with sum zero and the sum of every adjacent pair being odd.
+A202078	Number of arrays of 7 integers in -n..n with sum zero and the sum of every adjacent pair being odd.
+A202079	Number of arrays of 8 integers in -n..n with sum zero and the sum of every adjacent pair being odd.
+A202080	Number of arrays of 9 integers in -n..n with sum zero and the sum of every adjacent pair being odd.
+A202125	Number of -n..n arrays of 4 elements with first, second and third differences also in -n..n.
+A202126	Number of -n..n arrays of 5 elements with first, second and third differences also in -n..n.
+A202127	Number of -n..n arrays of 6 elements with first, second and third differences also in -n..n.
+A202253	Number of zero-sum -n..n arrays of 3 elements with adjacent element differences also in -n..n.
+A202254	Number of zero-sum -n..n arrays of 4 elements with adjacent element differences also in -n..n.
+A202255	Number of zero-sum -n..n arrays of 5 elements with adjacent element differences also in -n..n.
+A202256	Number of zero-sum -n..n arrays of 6 elements with adjacent element differences also in -n..n.
+A202257	Number of zero-sum -n..n arrays of 7 elements with adjacent element differences also in -n..n.
+A202512	Number of zero-sum -n..n arrays of 4 elements with first through third differences also in -n..n.
+A202513	Number of zero-sum -n..n arrays of 5 elements with first through third differences also in -n..n.
+A202652	Number of 3X3 0..n arrays with no row or column sum equal to the previous.
+A202665	Number of -n..n arrays of 5 elements with first through fourth differences also in -n..n.
+A202785	Number of 3 X 3 0..n arrays with row and column sums equal.
+A202865	Number of 3 X 3 0..n arrays with row and column sums one greater than the previous row and column.
+A202866	Number of 4 X 4 0..n arrays with row and column sums one greater than the previous row and column.
+A202963	Number of arrays of 3 integers in -n..n with sum zero and adjacent elements differing in absolute value.
+A202964	Number of arrays of 4 integers in -n..n with sum zero and adjacent elements differing in absolute value.
+A202965	Number of arrays of 5 integers in -n..n with sum zero and adjacent elements differing in absolute value.
+A202966	Number of arrays of 6 integers in -n..n with sum zero and adjacent elements differing in absolute value.
+A202967	Number of arrays of 7 integers in -n..n with sum zero and adjacent elements differing in absolute value.
+A202968	Number of arrays of 8 integers in -n..n with sum zero and adjacent elements differing in absolute value.
+A202969	Number of arrays of 9 integers in -n..n with sum zero and adjacent elements differing in absolute value.
+A207101	Number of 0..n arrays x(0..3) of 4 elements with each no smaller than the sum of its two previous neighbors modulo (n+1).
+A207102	Number of 0..n arrays x(0..4) of 5 elements with each no smaller than the sum of its two previous neighbors modulo (n+1).
+A207103	Number of 0..n arrays x(0..5) of 6 elements with each no smaller than the sum of its two previous neighbors modulo (n+1).
+A208598	Number of 4-bead necklaces labeled with numbers -n..n not allowing reversal, with sum zero.
+A208599	Number of 5-bead necklaces labeled with numbers -n..n not allowing reversal, with sum zero.
+A208600	Number of 6-bead necklaces labeled with numbers -n..n not allowing reversal, with sum zero.
+A208601	Number of 7-bead necklaces labeled with numbers -n..n not allowing reversal, with sum zero.
+A208826	Number of 5-bead necklaces labeled with numbers -n..n allowing reversal, with sum zero.
+A208827	Number of 6-bead necklaces labeled with numbers -n..n allowing reversal, with sum zero.
+A208828	Number of 7-bead necklaces labeled with numbers -n..n allowing reversal, with sum zero.
+A208946	Number of 4-bead necklaces labeled with numbers -n..n not allowing reversal, with sum zero with no three beads in a row equal.
+A208947	Number of 5-bead necklaces labeled with numbers -n..n not allowing reversal, with sum zero with no three beads in a row equal.
+A208948	Number of 6-bead necklaces labeled with numbers -n..n not allowing reversal, with sum zero with no three beads in a row equal.
+A208949	Number of 7-bead necklaces labeled with numbers -n..n not allowing reversal, with sum zero with no three beads in a row equal.
+A208971	Number of 4-bead necklaces labeled with numbers -n..n allowing reversal, with sum zero and first and second differences in -n..n.
+A208972	Number of 5-bead necklaces labeled with numbers -n..n allowing reversal, with sum zero and first and second differences in -n..n.
+A208973	Number of 6-bead necklaces labeled with numbers -n..n allowing reversal, with sum zero and first and second differences in -n..n.
+A208995	Number of 4-bead necklaces labeled with numbers -n..n not allowing reversal, with sum zero and first differences in -n..n.
+A208996	Number of 5-bead necklaces labeled with numbers -n..n not allowing reversal, with sum zero and first differences in -n..n.
+A208997	Number of 6-bead necklaces labeled with numbers -n..n not allowing reversal, with sum zero and first differences in -n..n.
+A208998	Number of 7-bead necklaces labeled with numbers -n..n not allowing reversal, with sum zero and first differences in -n..n.
+A209008	Number of 4-bead necklaces labeled with numbers -n..n not allowing reversal, with sum zero and first and second differences in -n..n.
+A209009	Number of 5-bead necklaces labeled with numbers -n..n not allowing reversal, with sum zero and first and second differences in -n..n.
+A209010	Number of 6-bead necklaces labeled with numbers -n..n not allowing reversal, with sum zero and first and second differences in -n..n.
+A209033	Number of 5-bead necklaces labeled with numbers -n..n allowing reversal, with sum zero and first differences in -n..n.
+A209034	Number of 6-bead necklaces labeled with numbers -n..n allowing reversal, with sum zero and first differences in -n..n.
+A209035	Number of 7-bead necklaces labeled with numbers -n..n allowing reversal, with sum zero and first differences in -n..n.
+A209345	Number of 4-bead necklaces labeled with numbers -n..n allowing reversal, with sum zero with no three beads in a row equal.
+A209346	Number of 5-bead necklaces labeled with numbers -n..n allowing reversal, with sum zero with no three beads in a row equal.
+A209347	Number of 6-bead necklaces labeled with numbers -n..n allowing reversal, with sum zero with no three beads in a row equal.
+A209348	Number of 7-bead necklaces labeled with numbers -n..n allowing reversal, with sum zero with no three beads in a row equal.
+A213801	Number of 3 X 3 0..n symmetric arrays with all rows summing to floor(n*3/2).
+A213802	Number of 4X4 0..n symmetric arrays with all rows summing to 2*n.
+A213964	Number of 4X4 0..n matrices with row and column 1..4 having sum <= i*n.
+A214596	Number of 3X3X3 triangular 0..n arrays with every horizontal row having the same average value.
+A214597	Number of 4X4X4 triangular 0..n arrays with every horizontal row having the same average value.
+A214598	Number of 5X5X5 triangular 0..n arrays with every horizontal row having the same average value.
+A215191	Number of arrays of 4 0..n integers with no sum of consecutive elements equal to a disjoint adjacent sum of an equal number of elements.
+A215192	Number of arrays of 5 0..n integers with no sum of consecutive elements equal to a disjoint adjacent sum of an equal number of elements.
+A215193	Number of arrays of 6 0..n integers with no sum of consecutive elements equal to a disjoint adjacent sum of an equal number of elements.
+A224561	Number of (n+3) X 4 0..1 matrices with each 4 X 4 subblock idempotent.
+A224562	Number of (n+3) X 5 0..1 matrices with each 4 X 4 subblock idempotent.
+A224563	Number of (n+3) X 6 0..1 matrices with each 4 X 4 subblock idempotent.
+A224564	Number of (n+3) X 7 0..1 matrices with each 4 X 4 subblock idempotent.
+A224565	Number of (n+3) X 8 0..1 matrices with each 4 X 4 subblock idempotent.
+A224566	Number of (n+3) X 9 0..1 matrices with each 4 X 4 subblock idempotent.
+A224567	Number of (n+3) X 10 0..1 matrices with each 4 X 4 subblock idempotent.
+A224570	Number of (n+5)X6 0..1 matrices with each 6X6 subblock idempotent.
+A224571	Number of (n+5)X7 0..1 matrices with each 6X6 subblock idempotent.
+A224572	Number of (n+5) X 8 0..1 matrices with each 6 X 6 subblock idempotent.
+A224573	Number of (n+5)X9 0..1 matrices with each 6X6 subblock idempotent.
+A224574	Number of (n+5) X 10 0..1 matrices with each 6 X 6 subblock idempotent.
+A224575	Number of (n+5) X 11 0..1 matrices with each 6 X 6 subblock idempotent.
+A224576	Number of (n+5)X12 0..1 matrices with each 6X6 subblock idempotent.
+A224581	Number of (n+6)X7 0..1 matrices with each 7X7 subblock idempotent.
+A224582	Number of (n+6)X8 0..1 matrices with each 7X7 subblock idempotent.
+A224583	Number of (n+6)X9 0..1 matrices with each 7X7 subblock idempotent.
+A224584	Number of (n+6)X10 0..1 matrices with each 7X7 subblock idempotent.
+A224585	Number of (n+6)X11 0..1 matrices with each 7X7 subblock idempotent.
+A224586	Number of (n+6)X12 0..1 matrices with each 7X7 subblock idempotent.
+A224587	Number of (n+6)X13 0..1 matrices with each 7X7 subblock idempotent.
+A224590	Number of (n+7)X8 0..1 matrices with each 8X8 subblock idempotent.
+A224591	Number of (n+7)X9 0..1 matrices with each 8X8 subblock idempotent.
+A224592	Number of (n+7)X10 0..1 matrices with each 8X8 subblock idempotent.
+A224593	Number of (n+7)X11 0..1 matrices with each 8X8 subblock idempotent.
+A224594	Number of (n+7)X12 0..1 matrices with each 8X8 subblock idempotent.
+A224595	Number of (n+7)X13 0..1 matrices with each 8X8 subblock idempotent.
+A224618	Number of (n+4)X5 0..2 matrices with each 5X5 subblock idempotent.
+A224619	Number of (n+4)X6 0..2 matrices with each 5X5 subblock idempotent.
+A224620	Number of (n+4)X7 0..2 matrices with each 5X5 subblock idempotent.
+A224621	Number of (n+4) X 8 0..2 matrices with each 5 X 5 subblock idempotent.
+A224622	Number of (n+4) X 9 0..2 matrices with each 5 X 5 subblock idempotent.
+A224623	Number of (n+4) X 10 0..2 matrices with each 5 X 5 subblock idempotent.
+A224624	Number of (n+4) X 11 0..2 matrices with each 5 X 5 subblock idempotent.
+A224629	Number of (n+5)X6 0..2 matrices with each 6X6 subblock idempotent.
+A224682	Number of (n+4)X(n+4) 0..1 matrices with each 5X5 subblock idempotent.
+A224683	Number of (n+4)X5 0..1 matrices with each 5X5 subblock idempotent.
+A224684	Number of (n+4)X6 0..1 matrices with each 5X5 subblock idempotent.
+A224685	Number of (n+4) X 7 0..1 matrices with each 5 X 5 subblock idempotent.
+A224686	Number of (n+4) X 8 0..1 matrices with each 5 X 5 subblock idempotent.
+A224687	Number of (n+4) X 9 0..1 matrices with each 5 X 5 subblock idempotent.
+A224688	Number of (n+4) X 10 0..1 matrices with each 5 X 5 subblock idempotent.
+A224689	Number of (n+4) X 11 0..1 matrices with each 5 X 5 subblock idempotent.
+A224721	Number of (n+3) X 4 0..2 matrices with each 4 X 4 subblock idempotent.
+A224722	Number of (n+3) X 5 0..2 matrices with each 4 X 4 subblock idempotent.
+A224723	Number of (n+3) X 6 0..2 matrices with each 4 X 4 subblock idempotent.
+A224724	Number of (n+3) X 7 0..2 matrices with each 4 X 4 subblock idempotent.
+A224725	Number of (n+3) X 8 0..2 matrices with each 4 X 4 subblock idempotent.
+A224726	Number of (n+3) X 9 0..2 matrices with each 4 X 4 subblock idempotent.
+A224727	Number of (n+3) X 10 0..2 matrices with each 4 X 4 subblock idempotent.
+A229418	Number of 4X4 0..n zero-diagonal arrays with corresponding row and column sums equal.
+A229871	Number of 4X4 0..n arrays with corresponding row and column sums equal.
+A271035	Number of 3 X 3 X 3 triangular 0..n arrays with some element less than a w, nw or ne neighbor exactly once.
+A271036	Number of 4 X 4 X 4 triangular 0..n arrays with some element less than a w, nw or ne neighbor exactly once.
+A271037	Number of 5X5X5 triangular 0..n arrays with some element less than a w, nw or ne neighbor exactly once.
+A271038	Number of 6X6X6 triangular 0..n arrays with some element less than a w, nw or ne neighbor exactly once.

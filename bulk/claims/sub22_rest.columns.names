@@ -1,0 +1,709 @@
+A203732.c2	Number of (n+1)X(2+1) 0..7 arrays with every 2X2 subblock having equal diagonal elements or equal antidiagonal elements.
+A203732.c3	Number of (n+1)X(3+1) 0..7 arrays with every 2X2 subblock having equal diagonal elements or equal antidiagonal elements.
+A203732.c4	Number of (n+1)X(4+1) 0..7 arrays with every 2X2 subblock having equal diagonal elements or equal antidiagonal elements.
+A203826.c4	Number of (n+1)X(4+1) 0..3 arrays with no 2X2 subblock having equal diagonal elements or equal antidiagonal elements.
+A203835.c2	Number of (n+1)X(2+1) 0..2 arrays with every 2X2 subblock having equal diagonal elements or equal antidiagonal elements.
+A203835.c3	Number of (n+1)X(3+1) 0..2 arrays with every 2X2 subblock having equal diagonal elements or equal antidiagonal elements.
+A203835.c4	Number of (n+1)X(4+1) 0..2 arrays with every 2X2 subblock having equal diagonal elements or equal antidiagonal elements.
+A203878.c4	Number of (n+1)X(4+1) 0..3 arrays with no 2X2 subblock having equal diagonal elements or equal antidiagonal elements, and new values 0..3 introduced in row major order.
+A203887.c2	Number of (n+1)X(2+1) 0..6 arrays with every 2X2 subblock having equal diagonal elements or equal antidiagonal elements.
+A203887.c3	Number of (n+1)X(3+1) 0..6 arrays with every 2X2 subblock having equal diagonal elements or equal antidiagonal elements.
+A203887.c4	Number of (n+1)X(4+1) 0..6 arrays with every 2X2 subblock having equal diagonal elements or equal antidiagonal elements.
+A203984.c4	Number of (n+1)X(4+1) 0..2 arrays with no 2X2 subblock having equal diagonal elements or equal antidiagonal elements, and new values 0..2 introduced in row major order.
+A203984.c5	Number of (n+1)X(5+1) 0..2 arrays with no 2X2 subblock having equal diagonal elements or equal antidiagonal elements, and new values 0..2 introduced in row major order.
+A204076.c2	Number of (n+1)X(2+1) 0..2 arrays with every 2X2 subblock having equal diagonal elements or equal antidiagonal elements, and new values 0..2 introduced in row major order.
+A204076.c3	Number of (n+1)X(3+1) 0..2 arrays with every 2X2 subblock having equal diagonal elements or equal antidiagonal elements, and new values 0..2 introduced in row major order.
+A204076.c4	Number of (n+1)X(4+1) 0..2 arrays with every 2X2 subblock having equal diagonal elements or equal antidiagonal elements, and new values 0..2 introduced in row major order.
+A204713.c1	Number of (n+1) X (1+1) 0..1 arrays with the permanents of all 2 X 2 subblocks equal and nonzero.
+A204713.c2	Number of (n+1) X (2+1) 0..1 arrays with the permanents of all 2 X 2 subblocks equal and nonzero.
+A204713.c3	Number of (n+1) X (3+1) 0..1 arrays with the permanents of all 2 X 2 subblocks equal and nonzero.
+A204713.c4	Number of (n+1) X (4+1) 0..1 arrays with the permanents of all 2 X 2 subblocks equal and nonzero.
+A204713.c5	Number of (n+1) X (5+1) 0..1 arrays with the permanents of all 2 X 2 subblocks equal and nonzero.
+A205193.c1	Number of (n+1) X (1+1) 0..1 arrays with the number of clockwise edge increases in every 2 X 2 subblock differing from each horizontal or vertical neighbor.
+A205193.c2	Number of (n+1) X (2+1) 0..1 arrays with the number of clockwise edge increases in every 2 X 2 subblock differing from each horizontal or vertical neighbor.
+A205193.c3	Number of (n+1) X (3+1) 0..1 arrays with the number of clockwise edge increases in every 2 X 2 subblock differing from each horizontal or vertical neighbor.
+A205193.c4	Number of (n+1) X (4+1) 0..1 arrays with the number of clockwise edge increases in every 2 X 2 subblock differing from each horizontal or vertical neighbor.
+A205193.c5	Number of (n+1) X (5+1) 0..1 arrays with the number of clockwise edge increases in every 2 X 2 subblock differing from each horizontal or vertical neighbor.
+A205193.c6	Number of (n+1) X (6+1) 0..1 arrays with the number of clockwise edge increases in every 2 X 2 subblock differing from each horizontal or vertical neighbor.
+A205193.c7	Number of (n+1) X (7+1) 0..1 arrays with the number of clockwise edge increases in every 2 X 2 subblock differing from each horizontal or vertical neighbor.
+A205193.c8	Number of (n+1) X (8+1) 0..1 arrays with the number of clockwise edge increases in every 2 X 2 subblock differing from each horizontal or vertical neighbor.
+A205193.c9	Number of (n+1) X (9+1) 0..1 arrays with the number of clockwise edge increases in every 2 X 2 subblock differing from each horizontal or vertical neighbor.
+A205193.c10	Number of (n+1) X (10+1) 0..1 arrays with the number of clockwise edge increases in every 2 X 2 subblock differing from each horizontal or vertical neighbor.
+A205193.c11	Number of (n+1) X (11+1) 0..1 arrays with the number of clockwise edge increases in every 2 X 2 subblock differing from each horizontal or vertical neighbor.
+A205193.c12	Number of (n+1) X (12+1) 0..1 arrays with the number of clockwise edge increases in every 2 X 2 subblock differing from each horizontal or vertical neighbor.
+A205193.c13	Number of (n+1) X (13+1) 0..1 arrays with the number of clockwise edge increases in every 2 X 2 subblock differing from each horizontal or vertical neighbor.
+A205193.c14	Number of (n+1) X (14+1) 0..1 arrays with the number of clockwise edge increases in every 2 X 2 subblock differing from each horizontal or vertical neighbor.
+A205193.c15	Number of (n+1) X (15+1) 0..1 arrays with the number of clockwise edge increases in every 2 X 2 subblock differing from each horizontal or vertical neighbor.
+A206267.c1	Number of (n+1)X(1+1) 0..1 arrays with the number of rightwards and downwards edge increases in each 2X2 subblock equal to the number in all its horizontal and vertical neighbors.
+A206267.c2	Number of (n+1)X(2+1) 0..1 arrays with the number of rightwards and downwards edge increases in each 2X2 subblock equal to the number in all its horizontal and vertical neighbors.
+A206267.c3	Number of (n+1)X(3+1) 0..1 arrays with the number of rightwards and downwards edge increases in each 2X2 subblock equal to the number in all its horizontal and vertical neighbors.
+A206267.c4	Number of (n+1)X(4+1) 0..1 arrays with the number of rightwards and downwards edge increases in each 2X2 subblock equal to the number in all its horizontal and vertical neighbors.
+A206267.c5	Number of (n+1)X(5+1) 0..1 arrays with the number of rightwards and downwards edge increases in each 2X2 subblock equal to the number in all its horizontal and vertical neighbors.
+A206267.c6	Number of (n+1)X(6+1) 0..1 arrays with the number of rightwards and downwards edge increases in each 2X2 subblock equal to the number in all its horizontal and vertical neighbors.
+A206267.c7	Number of (n+1)X(7+1) 0..1 arrays with the number of rightwards and downwards edge increases in each 2X2 subblock equal to the number in all its horizontal and vertical neighbors.
+A206343.c1	Number of (n+1)X(1+1) 0..3 arrays with every 2X2 subblock having nonzero determinant and commuting with every horizontal or vertical neighbor.
+A206343.c2	Number of (n+1)X(2+1) 0..3 arrays with every 2X2 subblock having nonzero determinant and commuting with every horizontal or vertical neighbor.
+A206343.c3	Number of (n+1)X(3+1) 0..3 arrays with every 2X2 subblock having nonzero determinant and commuting with every horizontal or vertical neighbor.
+A206343.c4	Number of (n+1)X(4+1) 0..3 arrays with every 2X2 subblock having nonzero determinant and commuting with every horizontal or vertical neighbor.
+A206343.c5	Number of (n+1)X(5+1) 0..3 arrays with every 2X2 subblock having nonzero determinant and commuting with every horizontal or vertical neighbor.
+A206343.c6	Number of (n+1)X(6+1) 0..3 arrays with every 2X2 subblock having nonzero determinant and commuting with every horizontal or vertical neighbor.
+A206343.c7	Number of (n+1)X(7+1) 0..3 arrays with every 2X2 subblock having nonzero determinant and commuting with every horizontal or vertical neighbor.
+A207149.c1	Number of (n+1) X (1+1) 0..2 arrays with every 2 X 2 subblock having nonzero determinant and commuting with every horizontal or vertical neighbor.
+A207149.c2	Number of (n+1) X (2+1) 0..2 arrays with every 2 X 2 subblock having nonzero determinant and commuting with every horizontal or vertical neighbor.
+A207149.c3	Number of (n+1) X (3+1) 0..2 arrays with every 2 X 2 subblock having nonzero determinant and commuting with every horizontal or vertical neighbor.
+A207149.c4	Number of (n+1) X (4+1) 0..2 arrays with every 2 X 2 subblock having nonzero determinant and commuting with every horizontal or vertical neighbor.
+A207149.c5	Number of (n+1) X (5+1) 0..2 arrays with every 2 X 2 subblock having nonzero determinant and commuting with every horizontal or vertical neighbor.
+A207149.c6	Number of (n+1) X (6+1) 0..2 arrays with every 2 X 2 subblock having nonzero determinant and commuting with every horizontal or vertical neighbor.
+A207149.c7	Number of (n+1) X (7+1) 0..2 arrays with every 2 X 2 subblock having nonzero determinant and commuting with every horizontal or vertical neighbor.
+A224550.c1	Number of (n+1)X(1+1) 0..1 matrices with each 2X2 subblock idempotent.
+A224550.c2	Number of (n+1)X(2+1) 0..1 matrices with each 2X2 subblock idempotent.
+A224665.r1	Number of 1 X 1 0..n matrices with each 2X2 subblock idempotent.
+A224665.r2	Number of 2 X 2 0..n matrices with each 2X2 subblock idempotent.
+A224665.r3	Number of 3 X 3 0..n matrices with each 2X2 subblock idempotent.
+A224665.r4	Number of 4 X 4 0..n matrices with each 2X2 subblock idempotent.
+A224665.r5	Number of 5 X 5 0..n matrices with each 2X2 subblock idempotent.
+A224665.r6	Number of 6 X 6 0..n matrices with each 2X2 subblock idempotent.
+A224665.r7	Number of 7 X 7 0..n matrices with each 2X2 subblock idempotent.
+A224665.r8	Number of 8 X 8 0..n matrices with each 2X2 subblock idempotent.
+A224665.r9	Number of 9 X 9 0..n matrices with each 2X2 subblock idempotent.
+A224665.r10	Number of 10 X 10 0..n matrices with each 2X2 subblock idempotent.
+A224676.c1	Number of (n+1)X(1+1) 0..2 matrices with each 2X2 subblock idempotent.
+A224676.c2	Number of (n+1)X(2+1) 0..2 matrices with each 2X2 subblock idempotent.
+A226717.c1	Number of nX1 (-1,0,1) arrays of determinants of 2X2 subblocks of some (n+1)X(1+1) binary array.
+A226717.c2	Number of nX2 (-1,0,1) arrays of determinants of 2X2 subblocks of some (n+1)X(2+1) binary array.
+A226717.c3	Number of nX3 (-1,0,1) arrays of determinants of 2X2 subblocks of some (n+1)X(3+1) binary array.
+A226852.c1	Number of n X 1 (0,1,2) arrays of permanents of 2 X 2 subblocks of some (n+1) X (1+1) binary array.
+A226852.c2	Number of n X 2 (0,1,2) arrays of permanents of 2 X 2 subblocks of some (n+1) X (2+1) binary array.
+A226852.c3	Number of n X 3 (0,1,2) arrays of permanents of 2 X 2 subblocks of some (n+1) X (3+1) binary array.
+A226992.c1	Number of nX1 0..4 arrays of sums of 2X2 subblocks of some (n+1)X(1+1) binary array with rows and columns of the latter in lexicographically nondecreasing order.
+A227025.c1	Number of nX1 (0,1,2) arrays of permanents of 2X2 subblocks of some (n+1)X(1+1) binary array with rows and columns of the latter in lexicographically nondecreasing order.
+A227256.c1	Number of nX1 binary arrays indicating whether each 2X2 subblock of a larger binary array has lexicographically nondecreasing rows and columns, for some larger (n+1)X(1+1) binary array with rows and columns of the latter in lexicographically nondecreasing order.
+A227333.c1	Number of n X 1 0,1 arrays indicating 2 X 2 subblocks of some larger (n+1) X (1+1) binary array having two adjacent 1's and two adjacent 0's, with rows and columns of the latter in lexicographically nondecreasing order.
+A227442.c1	Number of n X 1 0,1 arrays indicating 2 X 2 subblocks of some larger (n+1) X (1+1) binary array having two adjacent 1's and two adjacent 0's.
+A227442.c2	Number of n X 2 0,1 arrays indicating 2 X 2 subblocks of some larger (n+1) X (2+1) binary array having two adjacent 1's and two adjacent 0's.
+A227442.c3	Number of n X 3 0,1 arrays indicating 2 X 2 subblocks of some larger (n+1) X (3+1) binary array having two adjacent 1's and two adjacent 0's.
+A227558.c1	Number of nX1 0,1 arrays indicating 2X2 subblocks of some larger (n+1)X(1+1) binary array having nonzero determinant, with rows and columns of the latter in lexicographically nondecreasing order.
+A227558.c2	Number of nX2 0,1 arrays indicating 2X2 subblocks of some larger (n+1)X(2+1) binary array having nonzero determinant, with rows and columns of the latter in lexicographically nondecreasing order.
+A227592	Number of nX4 0,1 arrays indicating 2X2 subblocks of some larger (n+1)X5 binary array having nonzero determinant.
+A227594.c1	Number of nX1 0,1 arrays indicating 2X2 subblocks of some larger (n+1)X(1+1) binary array having nonzero determinant.
+A227594.c2	Number of nX2 0,1 arrays indicating 2X2 subblocks of some larger (n+1)X(2+1) binary array having nonzero determinant.
+A227594.c3	Number of nX3 0,1 arrays indicating 2X2 subblocks of some larger (n+1)X(3+1) binary array having nonzero determinant.
+A227594.c4	Number of nX4 0,1 arrays indicating 2X2 subblocks of some larger (n+1)X(4+1) binary array having nonzero determinant.
+A227641.c1	Number of nX1 0,1 arrays indicating 2X2 subblocks of some larger (n+1)X(1+1) binary array having determinant equal to one, with rows and columns of the latter in nondecreasing lexicographic order.
+A227641.c2	Number of nX2 0,1 arrays indicating 2X2 subblocks of some larger (n+1)X(2+1) binary array having determinant equal to one, with rows and columns of the latter in nondecreasing lexicographic order.
+A227679.c1	Number of nX1 0,1 arrays indicating 2X2 subblocks of some larger (n+1)X(1+1) binary array having an odd sum, with rows and columns of the latter in lexicographically nondecreasing order.
+A227751.c1	Number of n X 1 0,1 arrays indicating 2 X 2 subblocks of some larger (n+1) X (1+1) binary array having determinant equal to one.
+A227751.c2	Number of n X 2 0,1 arrays indicating 2 X 2 subblocks of some larger (n+1) X (2+1) binary array having determinant equal to one.
+A227751.c3	Number of n X 3 0,1 arrays indicating 2 X 2 subblocks of some larger (n+1) X (3+1) binary array having determinant equal to one.
+A227751.c4	Number of n X 4 0,1 arrays indicating 2 X 2 subblocks of some larger (n+1) X (4+1) binary array having determinant equal to one.
+A235261.c1	Number of (n+1)X(1+1) 0..3 arrays with 2X2 subblock sums lexicographically nondecreasing columnwise and rowwise.
+A235430.c1	Number of (n+1)X(1+1) 0..3 arrays with the difference between each 2X2 subblock maximum and minimum lexicographically nondecreasing rowwise and columnwise.
+A235437.c1	Number of (n+1)X(1+1) 0..2 arrays with the difference between each 2X2 subblock maximum and minimum lexicographically nondecreasing rowwise and columnwise.
+A235437.c2	Number of (n+1)X(2+1) 0..2 arrays with the difference between each 2X2 subblock maximum and minimum lexicographically nondecreasing rowwise and columnwise.
+A235445	Number of (n+1)X(4+1) 0..1 arrays with the difference between each 2X2 subblock maximum and minimum lexicographically nondecreasing rowwise and columnwise.
+A235449.c1	Number of (n+1) X (1+1) 0..1 arrays with the difference between each 2 X 2 subblock maximum and minimum lexicographically nondecreasing rowwise and columnwise.
+A235449.c2	Number of (n+1) X (2+1) 0..1 arrays with the difference between each 2 X 2 subblock maximum and minimum lexicographically nondecreasing rowwise and columnwise.
+A235449.c3	Number of (n+1) X (3+1) 0..1 arrays with the difference between each 2 X 2 subblock maximum and minimum lexicographically nondecreasing rowwise and columnwise.
+A235449.c4	Number of (n+1) X (4+1) 0..1 arrays with the difference between each 2 X 2 subblock maximum and minimum lexicographically nondecreasing rowwise and columnwise.
+A235506.c1	Number of (n+1) X (1+1) 0..3 arrays with the sum of each 2 X 2 subblock maximum and minimum lexicographically nondecreasing rowwise and columnwise.
+A235517.c1	Number of (n+1)X(1+1) 0..1 arrays with the sum of each 2X2 subblock maximum and minimum lexicographically nondecreasing rowwise and columnwise.
+A235517.c2	Number of (n+1)X(2+1) 0..1 arrays with the sum of each 2X2 subblock maximum and minimum lexicographically nondecreasing rowwise and columnwise.
+A235517.c3	Number of (n+1)X(3+1) 0..1 arrays with the sum of each 2X2 subblock maximum and minimum lexicographically nondecreasing rowwise and columnwise.
+A235531.c1	Number of (n+1)X(1+1) 0..2 arrays with the sum of each 2X2 subblock two median terms lexicographically nondecreasing rowwise and columnwise.
+A235543	Number of (n+1)X(3+1) 0..1 arrays with the sum of each 2X2 subblock two median terms lexicographically nondecreasing rowwise and columnwise.
+A235548.c1	Number of (n+1)X(1+1) 0..1 arrays with the sum of each 2X2 subblock two median terms lexicographically nondecreasing rowwise and columnwise.
+A235548.c2	Number of (n+1)X(2+1) 0..1 arrays with the sum of each 2X2 subblock two median terms lexicographically nondecreasing rowwise and columnwise.
+A235548.c3	Number of (n+1)X(3+1) 0..1 arrays with the sum of each 2X2 subblock two median terms lexicographically nondecreasing rowwise and columnwise.
+A235555.c1	Number of (n+1)X(1+1) 0..1 arrays with the sum of each 2X2 subblock two extreme terms minus its two median terms lexicographically nondecreasing rowwise and columnwise.
+A235555.c2	Number of (n+1)X(2+1) 0..1 arrays with the sum of each 2X2 subblock two extreme terms minus its two median terms lexicographically nondecreasing rowwise and columnwise.
+A235555.c3	Number of (n+1)X(3+1) 0..1 arrays with the sum of each 2X2 subblock two extreme terms minus its two median terms lexicographically nondecreasing rowwise and columnwise.
+A235561	Number of (n+1)X(2+1) 0..2 arrays with the difference of the upper and lower median value of each 2X2 subblock in lexicographically nondecreasing order rowwise and columnwise.
+A235565.c1	Number of (n+1) X (1+1) 0..2 arrays with the difference of the upper and lower median value of each 2 X 2 subblock in lexicographically nondecreasing order rowwise and columnwise.
+A235565.c2	Number of (n+1) X (2+1) 0..2 arrays with the difference of the upper and lower median value of each 2 X 2 subblock in lexicographically nondecreasing order rowwise and columnwise.
+A235573.c1	Number of (n+1)X(1+1) 0..1 arrays with the difference of the upper and lower median value of each 2X2 subblock in lexicographically nondecreasing order rowwise and columnwise.
+A235573.c2	Number of (n+1)X(2+1) 0..1 arrays with the difference of the upper and lower median value of each 2X2 subblock in lexicographically nondecreasing order rowwise and columnwise.
+A235573.c3	Number of (n+1)X(3+1) 0..1 arrays with the difference of the upper and lower median value of each 2X2 subblock in lexicographically nondecreasing order rowwise and columnwise.
+A235655	Number of (n+1)X(3+1) 0..1 arrays with the difference of the upper median and minimum value of each 2X2 subblock in lexicographically nondecreasing order rowwise and columnwise.
+A235660.c1	Number of (n+1)X(1+1) 0..1 arrays with the difference of the upper median and minimum value of each 2X2 subblock in lexicographically nondecreasing order rowwise and columnwise.
+A235660.c2	Number of (n+1)X(2+1) 0..1 arrays with the difference of the upper median and minimum value of each 2X2 subblock in lexicographically nondecreasing order rowwise and columnwise.
+A235660.c3	Number of (n+1)X(3+1) 0..1 arrays with the difference of the upper median and minimum value of each 2X2 subblock in lexicographically nondecreasing order rowwise and columnwise.
+A235842.c1	Number of (n+1)X(1+1) 0..2 arrays with the sum of each 2X2 subblock two extreme terms minus its two median terms lexicographically nondecreasing rowwise and columnwise.
+A235845	Number of (n+1)X(3+1) 0..3 arrays with the upper median unequal to the lower median in every 2X2 subblock.
+A235849.c1	Number of (n+1)X(1+1) 0..3 arrays with the upper median unequal to the lower median in every 2X2 subblock.
+A235849.c2	Number of (n+1)X(2+1) 0..3 arrays with the upper median unequal to the lower median in every 2X2 subblock.
+A235849.c3	Number of (n+1)X(3+1) 0..3 arrays with the upper median unequal to the lower median in every 2X2 subblock.
+A235852	Number of (n+1)X(3+1) 0..3 arrays with the upper median equal to the lower median in every 2X2 subblock.
+A235856.c1	Number of (n+1)X(1+1) 0..3 arrays with the upper median equal to the lower median in every 2X2 subblock.
+A235856.c2	Number of (n+1)X(2+1) 0..3 arrays with the upper median equal to the lower median in every 2X2 subblock.
+A235856.c3	Number of (n+1)X(3+1) 0..3 arrays with the upper median equal to the lower median in every 2X2 subblock.
+A235902.c1	Number of (n+1)X(1+1) 0..2 arrays with the minimum plus the maximum equal to the lower median plus the upper median in every 2X2 subblock.
+A235902.c2	Number of (n+1)X(2+1) 0..2 arrays with the minimum plus the maximum equal to the lower median plus the upper median in every 2X2 subblock.
+A235902.c3	Number of (n+1)X(3+1) 0..2 arrays with the minimum plus the maximum equal to the lower median plus the upper median in every 2X2 subblock.
+A235902.c4	Number of (n+1)X(4+1) 0..2 arrays with the minimum plus the maximum equal to the lower median plus the upper median in every 2X2 subblock.
+A235902.c5	Number of (n+1)X(5+1) 0..2 arrays with the minimum plus the maximum equal to the lower median plus the upper median in every 2X2 subblock.
+A235902.c6	Number of (n+1)X(6+1) 0..2 arrays with the minimum plus the maximum equal to the lower median plus the upper median in every 2X2 subblock.
+A235909	Number of (n+1)X(6+1) 0..2 arrays with the minimum plus the maximum unequal to the lower median plus the upper median in every 2X2 subblock.
+A235911.c1	Number of (n+1)X(1+1) 0..2 arrays with the minimum plus the maximum unequal to the lower median plus the upper median in every 2X2 subblock.
+A235911.c2	Number of (n+1)X(2+1) 0..2 arrays with the minimum plus the maximum unequal to the lower median plus the upper median in every 2X2 subblock.
+A235911.c3	Number of (n+1)X(3+1) 0..2 arrays with the minimum plus the maximum unequal to the lower median plus the upper median in every 2X2 subblock.
+A235911.c4	Number of (n+1)X(4+1) 0..2 arrays with the minimum plus the maximum unequal to the lower median plus the upper median in every 2X2 subblock.
+A235911.c5	Number of (n+1)X(5+1) 0..2 arrays with the minimum plus the maximum unequal to the lower median plus the upper median in every 2X2 subblock.
+A235928	Number of (n+1)X(3+1) 0..3 arrays with the minimum plus the maximum unequal to the lower median plus the upper median in every 2X2 subblock.
+A235932.c1	Number of (n+1)X(1+1) 0..3 arrays with the minimum plus the maximum unequal to the lower median plus the upper median in every 2X2 subblock.
+A235932.c2	Number of (n+1)X(2+1) 0..3 arrays with the minimum plus the maximum unequal to the lower median plus the upper median in every 2X2 subblock.
+A235932.c3	Number of (n+1)X(3+1) 0..3 arrays with the minimum plus the maximum unequal to the lower median plus the upper median in every 2X2 subblock.
+A235967	Number of (n+1)X(3+1) 0..3 arrays colored with the upper median value of each 2X2 subblock.
+A235972.c1	Number of (n+1)X(1+1) 0..3 arrays colored with the upper median value of each 2X2 subblock.
+A235972.c2	Number of (n+1)X(2+1) 0..3 arrays colored with the upper median value of each 2X2 subblock.
+A235972.c3	Number of (n+1)X(3+1) 0..3 arrays colored with the upper median value of each 2X2 subblock.
+A235977	Number of (n+1)X(4+1) 0..2 arrays with the upper median equal to the lower median in every 2X2 subblock.
+A235981.c1	Number of (n+1)X(1+1) 0..2 arrays with the upper median equal to the lower median in every 2X2 subblock.
+A235981.c2	Number of (n+1)X(2+1) 0..2 arrays with the upper median equal to the lower median in every 2X2 subblock.
+A235981.c3	Number of (n+1)X(3+1) 0..2 arrays with the upper median equal to the lower median in every 2X2 subblock.
+A235981.c4	Number of (n+1)X(4+1) 0..2 arrays with the upper median equal to the lower median in every 2X2 subblock.
+A236005	Number of (n+1)X(3+1) 0..3 arrays with the minimum plus the maximum equal to the lower median plus the upper median in every 2X2 subblock.
+A236009.c1	Number of (n+1)X(1+1) 0..3 arrays with the minimum plus the maximum equal to the lower median plus the upper median in every 2X2 subblock.
+A236009.c2	Number of (n+1)X(2+1) 0..3 arrays with the minimum plus the maximum equal to the lower median plus the upper median in every 2X2 subblock.
+A236009.c3	Number of (n+1)X(3+1) 0..3 arrays with the minimum plus the maximum equal to the lower median plus the upper median in every 2X2 subblock.
+A236018.c1	Number of (n+1)X(1+1) 0..2 arrays colored with the sum of the maximum and minimum values of each 2X2 subblock.
+A236018.c2	Number of (n+1)X(2+1) 0..2 arrays colored with the sum of the maximum and minimum values of each 2X2 subblock.
+A236018.c3	Number of (n+1)X(3+1) 0..2 arrays colored with the sum of the maximum and minimum values of each 2X2 subblock.
+A236018.c4	Number of (n+1)X(4+1) 0..2 arrays colored with the sum of the maximum and minimum values of each 2X2 subblock.
+A236018.c5	Number of (n+1)X(5+1) 0..2 arrays colored with the sum of the maximum and minimum values of each 2X2 subblock.
+A236018.c6	Number of (n+1)X(6+1) 0..2 arrays colored with the sum of the maximum and minimum values of each 2X2 subblock.
+A236018.c7	Number of (n+1)X(7+1) 0..2 arrays colored with the sum of the maximum and minimum values of each 2X2 subblock.
+A236030	Number of (n+1) X (3+1) 0..2 arrays colored with the difference of the upper median and the lower median in each 2 X 2 subblock.
+A236035.c1	Number of (n+1)X(1+1) 0..2 arrays colored with the difference of the upper median and the lower median in each 2X2 subblock.
+A236035.c2	Number of (n+1)X(2+1) 0..2 arrays colored with the difference of the upper median and the lower median in each 2X2 subblock.
+A236035.c3	Number of (n+1)X(3+1) 0..2 arrays colored with the difference of the upper median and the lower median in each 2X2 subblock.
+A236038	Number of (n+1)X(2+1) 0..3 arrays colored with the difference of the upper median and the lower median in each 2X2 subblock.
+A236041.c1	Number of (n+1)X(1+1) 0..3 arrays colored with the difference of the upper median and the lower median in each 2X2 subblock.
+A236041.c2	Number of (n+1)X(2+1) 0..3 arrays colored with the difference of the upper median and the lower median in each 2X2 subblock.
+A236055.c1	Number of (n+1)X(1+1) 0..2 arrays colored with the difference of the maximum and minimum in each 2X2 subblock.
+A236055.c2	Number of (n+1)X(2+1) 0..2 arrays colored with the difference of the maximum and minimum in each 2X2 subblock.
+A236055.c3	Number of (n+1)X(3+1) 0..2 arrays colored with the difference of the maximum and minimum in each 2X2 subblock.
+A236055.c4	Number of (n+1)X(4+1) 0..2 arrays colored with the difference of the maximum and minimum in each 2X2 subblock.
+A236055.c5	Number of (n+1)X(5+1) 0..2 arrays colored with the difference of the maximum and minimum in each 2X2 subblock.
+A236055.c6	Number of (n+1)X(6+1) 0..2 arrays colored with the difference of the maximum and minimum in each 2X2 subblock.
+A236055.c7	Number of (n+1)X(7+1) 0..2 arrays colored with the difference of the maximum and minimum in each 2X2 subblock.
+A236060	Number of (n+1)X(3+1) 0..2 arrays colored with the difference of the upper median and the minimum in each 2X2 subblock.
+A236065.c1	Number of (n+1)X(1+1) 0..2 arrays colored with the difference of the upper median and the minimum in each 2X2 subblock.
+A236065.c2	Number of (n+1)X(2+1) 0..2 arrays colored with the difference of the upper median and the minimum in each 2X2 subblock.
+A236065.c3	Number of (n+1)X(3+1) 0..2 arrays colored with the difference of the upper median and the minimum in each 2X2 subblock.
+A236078	Number of (n+1)X(2+1) 0..2 arrays with the sum of each 2X2 subblock maximum and minimum lexicographically nondecreasing rowwise and columnwise.
+A236082.c1	Number of (n+1)X(1+1) 0..2 arrays with the sum of each 2X2 subblock maximum and minimum lexicographically nondecreasing rowwise and columnwise.
+A236082.c2	Number of (n+1)X(2+1) 0..2 arrays with the sum of each 2X2 subblock maximum and minimum lexicographically nondecreasing rowwise and columnwise.
+A236087.c1	Number of (n+1)X(1+1) 0..3 arrays colored with the difference of the upper median and the minimum in each 2X2 subblock.
+A236091	Number of (n+1)X(3+1) 0..2 arrays colored with the difference of the maximum and the upper median in each 2X2 subblock.
+A236096.c1	Number of (n+1) X (1+1) 0..2 arrays colored with the difference of the maximum and the upper median in each 2 X 2 subblock.
+A236096.c2	Number of (n+1) X (2+1) 0..2 arrays colored with the difference of the maximum and the upper median in each 2 X 2 subblock.
+A236096.c3	Number of (n+1) X (3+1) 0..2 arrays colored with the difference of the maximum and the upper median in each 2 X 2 subblock.
+A236114	Number of (n+1)X(2+1) 0..3 arrays colored with the difference of the maximum and the upper median in each 2X2 subblock.
+A236118.c1	Number of (n+1)X(1+1) 0..3 arrays colored with the difference of the maximum and the upper median in each 2X2 subblock.
+A236118.c2	Number of (n+1)X(2+1) 0..3 arrays colored with the difference of the maximum and the upper median in each 2X2 subblock.
+A236123.c1	Number of (n+1)X(1+1) 0..3 arrays colored with the sets of distinct values in every 2X2 subblock.
+A236123.c2	Number of (n+1)X(2+1) 0..3 arrays colored with the sets of distinct values in every 2X2 subblock.
+A236127.c1	Number of (n+1)X(1+1) 0..3 arrays colored with the maximum plus the upper median minus the lower median of every 2X2 subblock.
+A236130	Number of (n+1)X(1+1) 0..3 arrays colored with the maximum plus the upper median plus the lower median minus the minimum of every 2X2 subblock.
+A236133.c1	Number of (n+1)X(1+1) 0..3 arrays colored with the maximum plus the upper median plus the lower median minus the minimum of every 2X2 subblock.
+A236137.c1	Number of (n+1)X(1+1) 0..3 arrays colored with the maximum plus the lower median minus the upper median minus the minimum of every 2X2 subblock.
+A236142.c1	Number of (n+1)X(1+1) 0..3 arrays colored with the maximum plus the upper median plus the minimum minus the lower median of every 2X2 subblock.
+A236151	Number of (n+1)X(4+1) 0..2 arrays colored with the sets of distinct values in every 2X2 subblock.
+A236155.c1	Number of (n+1)X(1+1) 0..2 arrays colored with the sets of distinct values in every 2X2 subblock.
+A236155.c2	Number of (n+1)X(2+1) 0..2 arrays colored with the sets of distinct values in every 2X2 subblock.
+A236155.c3	Number of (n+1)X(3+1) 0..2 arrays colored with the sets of distinct values in every 2X2 subblock.
+A236155.c4	Number of (n+1)X(4+1) 0..2 arrays colored with the sets of distinct values in every 2X2 subblock.
+A236160	Number of (n+1)X(4+1) 0..2 arrays colored with the sets of distinct values in every 2X2 subblock, with new values 0..2 introduced row-major order.
+A236164.c1	Number of (n+1)X(1+1) 0..2 arrays colored with the sets of distinct values in every 2X2 subblock, with new values 0..2 introduced row-major order.
+A236164.c2	Number of (n+1)X(2+1) 0..2 arrays colored with the sets of distinct values in every 2X2 subblock, with new values 0..2 introduced row-major order.
+A236164.c3	Number of (n+1)X(3+1) 0..2 arrays colored with the sets of distinct values in every 2X2 subblock, with new values 0..2 introduced row-major order.
+A236164.c4	Number of (n+1)X(4+1) 0..2 arrays colored with the sets of distinct values in every 2X2 subblock, with new values 0..2 introduced row-major order.
+A236198.c1	Number of (n+1) X (1+1) 0..3 arrays colored with the upper median plus the lower median minus the minimum of every 2 X 2 subblock.
+A236202.c1	Number of (n+1) X (1+1) 0..3 arrays colored with the maximum plus the upper median minus the lower median minus the minimum of every 2 X 2 subblock.
+A236251	Number of (n+1)X(1+1) 0..3 arrays colored with the maximum plus the upper median plus the lower median of every 2X2 subblock.
+A236254.c1	Number of (n+1)X(1+1) 0..3 arrays colored with the maximum plus the upper median plus the lower median of every 2X2 subblock.
+A236262.c1	Number of (n+1) X (1+1) 0..3 arrays colored with the sets of distinct values in every 2 X 2 subblock, with new values 0..3 introduced row-major order.
+A236262.c2	Number of (n+1) X (2+1) 0..3 arrays colored with the sets of distinct values in every 2 X 2 subblock, with new values 0..3 introduced row-major order.
+A236274	Number of (n+1)X(4+1) 0..2 arrays with the upper median unequal to the lower median in every 2X2 subblock.
+A236278.c1	Number of (n+1)X(1+1) 0..2 arrays with the upper median unequal to the lower median in every 2X2 subblock.
+A236278.c2	Number of (n+1)X(2+1) 0..2 arrays with the upper median unequal to the lower median in every 2X2 subblock.
+A236278.c3	Number of (n+1)X(3+1) 0..2 arrays with the upper median unequal to the lower median in every 2X2 subblock.
+A236278.c4	Number of (n+1)X(4+1) 0..2 arrays with the upper median unequal to the lower median in every 2X2 subblock.
+A236299.c1	Number of (n+1)X(1+1) 0..3 arrays colored with the maximum plus the upper median plus the minimum of every 2X2 subblock.
+A236319.c1	Number of (n+1)X(1+1) 0..3 arrays colored with the maximum plus the lower median minus the minimum of every 2X2 subblock.
+A236354.c1	Number of (n+1)X(1+1) 0..2 arrays colored with the sum of the upper and lower median values of each 2X2 subblock.
+A236354.c2	Number of (n+1)X(2+1) 0..2 arrays colored with the sum of the upper and lower median values of each 2X2 subblock.
+A236451.c1	Number of (n+1)X(1+1) 0..3 arrays colored with the difference of the maximum and minimum in each 2X2 subblock.
+A236451.c2	Number of (n+1)X(2+1) 0..3 arrays colored with the difference of the maximum and minimum in each 2X2 subblock.
+A236500.c1	Number of (n+1)X(1+1) 0..3 arrays colored with the sum of the maximum and minimum values of each 2X2 subblock.
+A236500.c2	Number of (n+1)X(2+1) 0..3 arrays colored with the sum of the maximum and minimum values of each 2X2 subblock.
+A236505.c1	Number of (n+1)X(1+1) 0..3 arrays colored with the maximum plus the minimum minus the lower median of every 2X2 subblock.
+A236588.c1	Number of (n+1)X(1+1) 0..3 arrays colored with the maximum plus the upper median minus the minimum of every 2X2 subblock.
+A236592.c1	Number of (n+1)X(1+1) 0..3 arrays colored with the maximum plus the minimum minus the upper median minus the lower median of every 2X2 subblock.
+A236596.c1	Number of (n+1)X(1+1) 0..3 arrays colored with the maximum plus the lower median minus the upper median of every 2X2 subblock.
+A236601.c1	Number of (n+1)X(1+1) 0..3 arrays colored with the maximum plus the upper median of every 2X2 subblock.
+A236610.c1	Number of (n+1)X(1+1) 0..2 arrays colored with the maximum plus the lower median minus the minimum of every 2X2 subblock.
+A236610.c2	Number of (n+1)X(2+1) 0..2 arrays colored with the maximum plus the lower median minus the minimum of every 2X2 subblock.
+A236618.c1	Number of (n+1)X(1+1) 0..2 arrays colored with the maximum plus the upper median of every 2X2 subblock.
+A236618.c2	Number of (n+1)X(2+1) 0..2 arrays colored with the maximum plus the upper median of every 2X2 subblock.
+A236624.c1	Number of (n+1)X(1+1) 0..3 arrays colored with the maximum plus the lower median of every 2X2 subblock.
+A236636	Number of (n+1)X(2+1) 0..2 arrays colored with the maximum plus the upper median plus the minimum of every 2X2 subblock.
+A236640.c1	Number of (n+1)X(1+1) 0..2 arrays colored with the maximum plus the upper median plus the minimum of every 2X2 subblock.
+A236640.c2	Number of (n+1)X(2+1) 0..2 arrays colored with the maximum plus the upper median plus the minimum of every 2X2 subblock.
+A236645.c1	Number of (n+1)X(1+1) 0..2 arrays colored with the maximum plus the upper median plus the lower median minus the minimum of every 2X2 subblock.
+A236651.c1	Number of (n+1)X(1+1) 0..2 arrays colored with the maximum plus the upper median minus the lower median minus the minimum of every 2X2 subblock.
+A236651.c2	Number of (n+1)X(2+1) 0..2 arrays colored with the maximum plus the upper median minus the lower median minus the minimum of every 2X2 subblock.
+A236657.c1	Number of (n+1)X(1+1) 0..3 arrays colored with the sum of the upper and lower median values of each 2X2 subblock.
+A236663.c1	Number of (n+1)X(1+1) 0..2 arrays colored with the maximum plus the upper median plus the lower median of every 2X2 subblock.
+A236669.c1	Number of (n+1)X(1+1) 0..2 arrays colored with the maximum plus the lower median minus the upper median minus the minimum of every 2X2 subblock.
+A236669.c2	Number of (n+1)X(2+1) 0..2 arrays colored with the maximum plus the lower median minus the upper median minus the minimum of every 2X2 subblock.
+A236704.c1	Number of (n+1)X(1+1) 0..2 arrays colored with the maximum plus the lower median minus the upper median of every 2X2 subblock.
+A236704.c2	Number of (n+1)X(2+1) 0..2 arrays colored with the maximum plus the lower median minus the upper median of every 2X2 subblock.
+A236706	Number of (n+1)X(2+1) 0..2 arrays colored with the maximum plus the upper median minus the lower median of every 2X2 subblock.
+A236710.c1	Number of (n+1)X(1+1) 0..2 arrays colored with the maximum plus the upper median minus the lower median of every 2X2 subblock.
+A236710.c2	Number of (n+1)X(2+1) 0..2 arrays colored with the maximum plus the upper median minus the lower median of every 2X2 subblock.
+A236719.c1	Number of (n+1) X (1+1) 0..2 arrays colored with the maximum plus the lower median of every 2 X 2 subblock.
+A236719.c2	Number of (n+1) X (2+1) 0..2 arrays colored with the maximum plus the lower median of every 2 X 2 subblock.
+A236723	Number of (n+1)X(3+1) 0..2 arrays with the maximum plus the upper median plus the lower median minus the minimum of every 2X2 subblock equal.
+A236728.c1	Number of (n+1)X(1+1) 0..2 arrays with the maximum plus the upper median plus the lower median minus the minimum of every 2X2 subblock equal.
+A236728.c2	Number of (n+1)X(2+1) 0..2 arrays with the maximum plus the upper median plus the lower median minus the minimum of every 2X2 subblock equal.
+A236728.c3	Number of (n+1)X(3+1) 0..2 arrays with the maximum plus the upper median plus the lower median minus the minimum of every 2X2 subblock equal.
+A236732	Number of (n+1)X(3+1) 0..2 arrays with the upper median minus the lower median of every 2X2 subblock equal.
+A236737.c1	Number of (n+1)X(1+1) 0..2 arrays with the upper median minus the lower median of every 2X2 subblock equal.
+A236737.c2	Number of (n+1)X(2+1) 0..2 arrays with the upper median minus the lower median of every 2X2 subblock equal.
+A236737.c3	Number of (n+1)X(3+1) 0..2 arrays with the upper median minus the lower median of every 2X2 subblock equal.
+A236742	Number of (n+1)X(4+1) 0..2 arrays with the upper median plus the lower median of every 2X2 subblock equal.
+A236746.c1	Number of (n+1)X(1+1) 0..2 arrays with the upper median plus the lower median of every 2X2 subblock equal.
+A236746.c2	Number of (n+1)X(2+1) 0..2 arrays with the upper median plus the lower median of every 2X2 subblock equal.
+A236746.c3	Number of (n+1)X(3+1) 0..2 arrays with the upper median plus the lower median of every 2X2 subblock equal.
+A236746.c4	Number of (n+1)X(4+1) 0..2 arrays with the upper median plus the lower median of every 2X2 subblock equal.
+A236776	Number of (n+1)X(2+1) 0..2 arrays colored with the maximum plus the upper median plus the minimum minus the lower median of every 2X2 subblock.
+A236780.c1	Number of (n+1)X(1+1) 0..2 arrays colored with the maximum plus the upper median plus the minimum minus the lower median of every 2X2 subblock.
+A236780.c2	Number of (n+1)X(2+1) 0..2 arrays colored with the maximum plus the upper median plus the minimum minus the lower median of every 2X2 subblock.
+A236784	Number of (n+1)X(3+1) 0..2 arrays with the upper median plus the lower median minus the minimum of every 2X2 subblock equal.
+A236789.c1	Number of (n+1)X(1+1) 0..2 arrays with the upper median plus the lower median minus the minimum of every 2X2 subblock equal.
+A236789.c2	Number of (n+1)X(2+1) 0..2 arrays with the upper median plus the lower median minus the minimum of every 2X2 subblock equal.
+A236789.c3	Number of (n+1)X(3+1) 0..2 arrays with the upper median plus the lower median minus the minimum of every 2X2 subblock equal.
+A236793	Number of (n+1)X(3+1) 0..2 arrays with the maximum plus the upper median plus the minimum of every 2X2 subblock equal.
+A236798.c1	Number of (n+1)X(1+1) 0..2 arrays with the maximum plus the upper median plus the minimum of every 2X2 subblock equal.
+A236798.c2	Number of (n+1)X(2+1) 0..2 arrays with the maximum plus the upper median plus the minimum of every 2X2 subblock equal.
+A236798.c3	Number of (n+1)X(3+1) 0..2 arrays with the maximum plus the upper median plus the minimum of every 2X2 subblock equal.
+A236809.c1	Number of (n+1)X(1+1) 0..2 arrays with the maximum plus the lower median minus the upper median minus the minimum of every 2X2 subblock equal.
+A236809.c2	Number of (n+1)X(2+1) 0..2 arrays with the maximum plus the lower median minus the upper median minus the minimum of every 2X2 subblock equal.
+A236809.c3	Number of (n+1)X(3+1) 0..2 arrays with the maximum plus the lower median minus the upper median minus the minimum of every 2X2 subblock equal.
+A236809.c4	Number of (n+1)X(4+1) 0..2 arrays with the maximum plus the lower median minus the upper median minus the minimum of every 2X2 subblock equal.
+A236809.c5	Number of (n+1)X(5+1) 0..2 arrays with the maximum plus the lower median minus the upper median minus the minimum of every 2X2 subblock equal.
+A236814	Number of (n+1)X(3+1) 0..2 arrays with the maximum plus the lower median minus the minimum of every 2X2 subblock equal.
+A236819.c1	Number of (n+1)X(1+1) 0..2 arrays with the maximum plus the lower median minus the minimum of every 2X2 subblock equal.
+A236819.c2	Number of (n+1)X(2+1) 0..2 arrays with the maximum plus the lower median minus the minimum of every 2X2 subblock equal.
+A236819.c3	Number of (n+1)X(3+1) 0..2 arrays with the maximum plus the lower median minus the minimum of every 2X2 subblock equal.
+A236823	Number of (n+1)X(3+1) 0..2 arrays with the maximum plus the minimum minus the lower median of every 2X2 subblock equal.
+A236828.c1	Number of (n+1)X(1+1) 0..2 arrays with the maximum plus the minimum minus the lower median of every 2X2 subblock equal.
+A236828.c2	Number of (n+1)X(2+1) 0..2 arrays with the maximum plus the minimum minus the lower median of every 2X2 subblock equal.
+A236828.c3	Number of (n+1)X(3+1) 0..2 arrays with the maximum plus the minimum minus the lower median of every 2X2 subblock equal.
+A236870	Number of (n+1)X(3+1) 0..2 arrays with the maximum plus the upper median minus the lower median of every 2X2 subblock equal.
+A236875.c1	Number of (n+1)X(1+1) 0..2 arrays with the maximum plus the upper median minus the lower median of every 2X2 subblock equal.
+A236875.c2	Number of (n+1)X(2+1) 0..2 arrays with the maximum plus the upper median minus the lower median of every 2X2 subblock equal.
+A236875.c3	Number of (n+1)X(3+1) 0..2 arrays with the maximum plus the upper median minus the lower median of every 2X2 subblock equal.
+A236879	Number of (n+1) X (3+1) 0..2 arrays with the maximum plus the upper median plus the lower median of every 2 X 2 subblock equal.
+A236884.c1	Number of (n+1) X (1+1) 0..2 arrays with the maximum plus the upper median plus the lower median of every 2 X 2 subblock equal.
+A236884.c2	Number of (n+1) X (2+1) 0..2 arrays with the maximum plus the upper median plus the lower median of every 2 X 2 subblock equal.
+A236884.c3	Number of (n+1) X (3+1) 0..2 arrays with the maximum plus the upper median plus the lower median of every 2 X 2 subblock equal.
+A236889	Number of (n+1)X(4+1) 0..2 arrays with the maximum plus the upper median minus the lower median minus the minimum of every 2X2 subblock equal.
+A236893.c1	Number of (n+1)X(1+1) 0..2 arrays with the maximum plus the upper median minus the lower median minus the minimum of every 2X2 subblock equal.
+A236893.c2	Number of (n+1)X(2+1) 0..2 arrays with the maximum plus the upper median minus the lower median minus the minimum of every 2X2 subblock equal.
+A236893.c3	Number of (n+1)X(3+1) 0..2 arrays with the maximum plus the upper median minus the lower median minus the minimum of every 2X2 subblock equal.
+A236893.c4	Number of (n+1)X(4+1) 0..2 arrays with the maximum plus the upper median minus the lower median minus the minimum of every 2X2 subblock equal.
+A236898	Number of (n+1)X(4+1) 0..2 arrays with the maximum plus the upper median of every 2X2 subblock equal.
+A236902.c1	Number of (n+1)X(1+1) 0..2 arrays with the maximum plus the upper median of every 2X2 subblock equal.
+A236902.c2	Number of (n+1)X(2+1) 0..2 arrays with the maximum plus the upper median of every 2X2 subblock equal.
+A236902.c3	Number of (n+1)X(3+1) 0..2 arrays with the maximum plus the upper median of every 2X2 subblock equal.
+A236902.c4	Number of (n+1)X(4+1) 0..2 arrays with the maximum plus the upper median of every 2X2 subblock equal.
+A236911.c1	Number of (n+1)X(1+1) 0..3 arrays with the maximum plus the upper median plus the minimum of every 2X2 subblock equal.
+A236946	Number of (n+1)X(5+1) 0..3 arrays with the maximum of every 2X2 subblock equal.
+A236947	Number of (n+1)X(6+1) 0..3 arrays with the maximum of every 2X2 subblock equal.
+A236948	Number of (n+1)X(7+1) 0..3 arrays with the maximum of every 2X2 subblock equal.
+A236949.c1	Number of (n+1)X(1+1) 0..3 arrays with the maximum of every 2X2 subblock equal.
+A236949.c2	Number of (n+1)X(2+1) 0..3 arrays with the maximum of every 2X2 subblock equal.
+A236949.c3	Number of (n+1)X(3+1) 0..3 arrays with the maximum of every 2X2 subblock equal.
+A236949.c4	Number of (n+1)X(4+1) 0..3 arrays with the maximum of every 2X2 subblock equal.
+A236949.c5	Number of (n+1)X(5+1) 0..3 arrays with the maximum of every 2X2 subblock equal.
+A236979.c1	Number of (n+1)X(1+1) 0..3 arrays with the maximum plus the upper median minus the minimum of every 2X2 subblock equal.
+A236981	Number of (n+1)X(2+1) 0..3 arrays with the maximum plus the upper median plus the lower median of every 2X2 subblock equal.
+A236987.c1	Number of (n+1)X(1+1) 0..3 arrays with the maximum plus the upper median plus the lower median of every 2X2 subblock equal.
+A236987.c2	Number of (n+1)X(2+1) 0..3 arrays with the maximum plus the upper median plus the lower median of every 2X2 subblock equal.
+A236997.c1	Number of (n+1)X(1+1) 0..2 arrays with the maximum plus the lower median minus the upper median minus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A236997.c2	Number of (n+1)X(2+1) 0..2 arrays with the maximum plus the lower median minus the upper median minus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A236997.c3	Number of (n+1)X(3+1) 0..2 arrays with the maximum plus the lower median minus the upper median minus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A236997.c4	Number of (n+1)X(4+1) 0..2 arrays with the maximum plus the lower median minus the upper median minus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A236997.c5	Number of (n+1)X(5+1) 0..2 arrays with the maximum plus the lower median minus the upper median minus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237007.c1	Number of (n+1) X (1+1) 0..3 arrays with the upper median plus the lower median of every 2 X 2 subblock equal.
+A237007.c2	Number of (n+1) X (2+1) 0..3 arrays with the upper median plus the lower median of every 2 X 2 subblock equal.
+A237033	Number of (n+1) X (6+1) 0..2 arrays with the maximum of every 2 X 2 subblock equal.
+A237034	Number of (n+1)X(7+1) 0..2 arrays with the maximum of every 2X2 subblock equal.
+A237035.c1	Number of (n+1)X(1+1) 0..2 arrays with the maximum of every 2X2 subblock equal.
+A237035.c2	Number of (n+1)X(2+1) 0..2 arrays with the maximum of every 2X2 subblock equal.
+A237035.c3	Number of (n+1)X(3+1) 0..2 arrays with the maximum of every 2X2 subblock equal.
+A237035.c4	Number of (n+1)X(4+1) 0..2 arrays with the maximum of every 2X2 subblock equal.
+A237035.c5	Number of (n+1)X(5+1) 0..2 arrays with the maximum of every 2X2 subblock equal.
+A237062	Number of (n+1)X(3+1) 0..2 arrays with the maximum plus the upper median plus the minimum minus the lower median of every 2X2 subblock equal.
+A237067.c1	Number of (n+1)X(1+1) 0..2 arrays with the maximum plus the upper median plus the minimum minus the lower median of every 2X2 subblock equal.
+A237067.c2	Number of (n+1)X(2+1) 0..2 arrays with the maximum plus the upper median plus the minimum minus the lower median of every 2X2 subblock equal.
+A237067.c3	Number of (n+1)X(3+1) 0..2 arrays with the maximum plus the upper median plus the minimum minus the lower median of every 2X2 subblock equal.
+A237071	Number of (n+1)X(3+1) 0..3 arrays with the upper median of every 2X2 subblock equal.
+A237076.c1	Number of (n+1)X(1+1) 0..3 arrays with the upper median of every 2X2 subblock equal.
+A237076.c2	Number of (n+1)X(2+1) 0..3 arrays with the upper median of every 2X2 subblock equal.
+A237076.c3	Number of (n+1)X(3+1) 0..3 arrays with the upper median of every 2X2 subblock equal.
+A237082.c1	Number of (n+1)X(1+1) 0..2 arrays colored with the maximum plus the minimum minus the upper median minus the lower median of every 2X2 subblock.
+A237082.c2	Number of (n+1)X(2+1) 0..2 arrays colored with the maximum plus the minimum minus the upper median minus the lower median of every 2X2 subblock.
+A237090.c1	Number of (n+1)X(1+1) 0..3 arrays with the maximum plus the upper median plus the lower median minus the minimum of every 2X2 subblock equal.
+A237094	Number of (n+1)X(3+1) 0..2 arrays with the maximum plus the lower median minus the upper median of every 2X2 subblock equal.
+A237099.c1	Number of (n+1)X(1+1) 0..2 arrays with the maximum plus the lower median minus the upper median of every 2X2 subblock equal.
+A237099.c2	Number of (n+1)X(2+1) 0..2 arrays with the maximum plus the lower median minus the upper median of every 2X2 subblock equal.
+A237099.c3	Number of (n+1)X(3+1) 0..2 arrays with the maximum plus the lower median minus the upper median of every 2X2 subblock equal.
+A237103	Number of (n+1)X(3+1) 0..2 arrays with the maximum minus the upper median of every 2X2 subblock equal.
+A237108.c1	Number of (n+1)X(1+1) 0..2 arrays with the maximum minus the upper median of every 2X2 subblock equal.
+A237108.c2	Number of (n+1)X(2+1) 0..2 arrays with the maximum minus the upper median of every 2X2 subblock equal.
+A237108.c3	Number of (n+1)X(3+1) 0..2 arrays with the maximum minus the upper median of every 2X2 subblock equal.
+A237136	Number of (n+1)X(2+1) 0..3 arrays with the maximum plus the upper median of every 2X2 subblock equal.
+A237137	Number of (n+1)X(3+1) 0..3 arrays with the maximum plus the upper median of every 2X2 subblock equal.
+A237142.c1	Number of (n+1)X(1+1) 0..3 arrays with the maximum plus the upper median of every 2X2 subblock equal.
+A237142.c2	Number of (n+1)X(2+1) 0..3 arrays with the maximum plus the upper median of every 2X2 subblock equal.
+A237142.c3	Number of (n+1)X(3+1) 0..3 arrays with the maximum plus the upper median of every 2X2 subblock equal.
+A237144	Number of (n+1)X(2+1) 0..3 arrays with the maximum plus the lower median of every 2X2 subblock equal.
+A237150.c1	Number of (n+1)X(1+1) 0..3 arrays with the maximum plus the lower median of every 2X2 subblock equal.
+A237150.c2	Number of (n+1)X(2+1) 0..3 arrays with the maximum plus the lower median of every 2X2 subblock equal.
+A237154	Number of (n+1)X(4+1) 0..3 arrays with the maximum plus the minimum of every 2X2 subblock equal.
+A237158.c1	Number of (n+1) X (1+1) 0..3 arrays with the maximum plus the minimum of every 2 X 2 subblock equal.
+A237158.c2	Number of (n+1) X (2+1) 0..3 arrays with the maximum plus the minimum of every 2 X 2 subblock equal.
+A237158.c3	Number of (n+1) X (3+1) 0..3 arrays with the maximum plus the minimum of every 2 X 2 subblock equal.
+A237158.c4	Number of (n+1) X (4+1) 0..3 arrays with the maximum plus the minimum of every 2 X 2 subblock equal.
+A237163	Number of (n+1)X(4+1) 0..2 arrays with the maximum plus the minimum minus the upper median minus the lower median of every 2X2 subblock equal.
+A237167.c1	Number of (n+1)X(1+1) 0..2 arrays with the maximum plus the minimum minus the upper median minus the lower median of every 2X2 subblock equal.
+A237167.c2	Number of (n+1)X(2+1) 0..2 arrays with the maximum plus the minimum minus the upper median minus the lower median of every 2X2 subblock equal.
+A237167.c3	Number of (n+1)X(3+1) 0..2 arrays with the maximum plus the minimum minus the upper median minus the lower median of every 2X2 subblock equal.
+A237167.c4	Number of (n+1)X(4+1) 0..2 arrays with the maximum plus the minimum minus the upper median minus the lower median of every 2X2 subblock equal.
+A237170	Number of (n+1)X(2+1) 0..3 arrays with the maximum minus the lower median of every 2X2 subblock equal.
+A237175.c1	Number of (n+1)X(1+1) 0..3 arrays with the maximum minus the lower median of every 2X2 subblock equal.
+A237175.c2	Number of (n+1)X(2+1) 0..3 arrays with the maximum minus the lower median of every 2X2 subblock equal.
+A237182.c1	Number of (n+1)X(1+1) 0..2 arrays colored with the maximum plus the minimum minus the lower median of every 2X2 subblock.
+A237182.c2	Number of (n+1)X(2+1) 0..2 arrays colored with the maximum plus the minimum minus the lower median of every 2X2 subblock.
+A237205	Number of (n+1)X(2+1) 0..3 arrays with the upper median plus the lower median minus the minimum of every 2X2 subblock equal.
+A237211.c1	Number of (n+1)X(1+1) 0..3 arrays with the upper median plus the lower median minus the minimum of every 2X2 subblock equal.
+A237211.c2	Number of (n+1)X(2+1) 0..3 arrays with the upper median plus the lower median minus the minimum of every 2X2 subblock equal.
+A237213	Number of (n+1)X(2+1) 0..3 arrays with the maximum plus the upper median minus the lower median minus the minimum of every 2X2 subblock equal.
+A237218.c1	Number of (n+1)X(1+1) 0..3 arrays with the maximum plus the upper median minus the lower median minus the minimum of every 2X2 subblock equal.
+A237218.c2	Number of (n+1)X(2+1) 0..3 arrays with the maximum plus the upper median minus the lower median minus the minimum of every 2X2 subblock equal.
+A237220	Number of (n+1)X(2+1) 0..3 arrays with the maximum plus the lower median minus the upper median of every 2X2 subblock equal.
+A237225.c1	Number of (n+1)X(1+1) 0..3 arrays with the maximum plus the lower median minus the upper median of every 2X2 subblock equal.
+A237225.c2	Number of (n+1)X(2+1) 0..3 arrays with the maximum plus the lower median minus the upper median of every 2X2 subblock equal.
+A237234.c1	Number of (n+1)X(1+1) 0..2 arrays with the maximum plus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237234.c2	Number of (n+1)X(2+1) 0..2 arrays with the maximum plus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237234.c3	Number of (n+1)X(3+1) 0..2 arrays with the maximum plus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237234.c4	Number of (n+1)X(4+1) 0..2 arrays with the maximum plus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237234.c5	Number of (n+1)X(5+1) 0..2 arrays with the maximum plus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237234.c6	Number of (n+1)X(6+1) 0..2 arrays with the maximum plus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237234.c7	Number of (n+1)X(7+1) 0..2 arrays with the maximum plus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237237	Number of (n+1)X(3+1) 0..3 arrays with the maximum plus the lower median minus the upper median minus the minimum of every 2X2 subblock equal.
+A237241.c1	Number of (n+1)X(1+1) 0..3 arrays with the maximum plus the lower median minus the upper median minus the minimum of every 2X2 subblock equal.
+A237241.c2	Number of (n+1)X(2+1) 0..3 arrays with the maximum plus the lower median minus the upper median minus the minimum of every 2X2 subblock equal.
+A237241.c3	Number of (n+1)X(3+1) 0..3 arrays with the maximum plus the lower median minus the upper median minus the minimum of every 2X2 subblock equal.
+A237249.c1	Number of (n+1)X(1+1) 0..2 arrays with the maximum plus the upper median minus the lower median minus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237249.c2	Number of (n+1)X(2+1) 0..2 arrays with the maximum plus the upper median minus the lower median minus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237249.c3	Number of (n+1)X(3+1) 0..2 arrays with the maximum plus the upper median minus the lower median minus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237249.c4	Number of (n+1)X(4+1) 0..2 arrays with the maximum plus the upper median minus the lower median minus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237249.c5	Number of (n+1)X(5+1) 0..2 arrays with the maximum plus the upper median minus the lower median minus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237294	Number of (n+1)X(2+1) 0..3 arrays with the maximum plus the minimum minus the upper median minus the lower median of every 2X2 subblock equal.
+A237299.c1	Number of (n+1)X(1+1) 0..3 arrays with the maximum plus the minimum minus the upper median minus the lower median of every 2X2 subblock equal.
+A237299.c2	Number of (n+1)X(2+1) 0..3 arrays with the maximum plus the minimum minus the upper median minus the lower median of every 2X2 subblock equal.
+A237304	Number of (n+1)X(4+1) 0..2 arrays with the upper median of every 2X2 subblock equal.
+A237308.c1	Number of (n+1)X(1+1) 0..2 arrays with the upper median of every 2X2 subblock equal.
+A237308.c2	Number of (n+1)X(2+1) 0..2 arrays with the upper median of every 2X2 subblock equal.
+A237308.c3	Number of (n+1)X(3+1) 0..2 arrays with the upper median of every 2X2 subblock equal.
+A237308.c4	Number of (n+1)X(4+1) 0..2 arrays with the upper median of every 2X2 subblock equal.
+A237310	Number of (n+1)X(2+1) 0..3 arrays with the maximum plus the lower median minus the minimum of every 2X2 subblock equal.
+A237315.c1	Number of (n+1)X(1+1) 0..3 arrays with the maximum plus the lower median minus the minimum of every 2X2 subblock equal.
+A237315.c2	Number of (n+1)X(2+1) 0..3 arrays with the maximum plus the lower median minus the minimum of every 2X2 subblock equal.
+A237324.c1	Number of (n+1)X(1+1) 0..2 arrays with the maximum plus the upper median plus the minimum minus the lower median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237324.c2	Number of (n+1)X(2+1) 0..2 arrays with the maximum plus the upper median plus the minimum minus the lower median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237324.c3	Number of (n+1)X(3+1) 0..2 arrays with the maximum plus the upper median plus the minimum minus the lower median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237332.c1	Number of (n+1)X(1+1) 0..2 arrays with the maximum plus the upper median plus the lower median minus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237332.c2	Number of (n+1)X(2+1) 0..2 arrays with the maximum plus the upper median plus the lower median minus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237335	Number of (n+1)X(3+1) 0..3 arrays with the maximum minus the minimum of every 2X2 subblock equal.
+A237340.c1	Number of (n+1)X(1+1) 0..3 arrays with the maximum minus the minimum of every 2X2 subblock equal.
+A237340.c2	Number of (n+1)X(2+1) 0..3 arrays with the maximum minus the minimum of every 2X2 subblock equal.
+A237340.c3	Number of (n+1)X(3+1) 0..3 arrays with the maximum minus the minimum of every 2X2 subblock equal.
+A237375.c1	Number of (n+1)X(1+1) 0..2 arrays with the maximum plus the upper median plus the lower median plus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237375.c2	Number of (n+1)X(2+1) 0..2 arrays with the maximum plus the upper median plus the lower median plus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237375.c3	Number of (n+1)X(3+1) 0..2 arrays with the maximum plus the upper median plus the lower median plus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237384.c1	Number of (n+1)X(1+1) 0..2 arrays with the maximum plus the minimum minus the upper median minus the lower median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237384.c2	Number of (n+1)X(2+1) 0..2 arrays with the maximum plus the minimum minus the upper median minus the lower median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237384.c3	Number of (n+1)X(3+1) 0..2 arrays with the maximum plus the minimum minus the upper median minus the lower median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237384.c4	Number of (n+1)X(4+1) 0..2 arrays with the maximum plus the minimum minus the upper median minus the lower median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237384.c5	Number of (n+1)X(5+1) 0..2 arrays with the maximum plus the minimum minus the upper median minus the lower median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237386	Number of (n+1)X(2+1) 0..2 arrays colored with the maximum plus the upper median minus the minimum of every 2X2 subblock.
+A237391.c1	Number of (n+1)X(1+1) 0..2 arrays colored with the maximum plus the upper median minus the minimum of every 2X2 subblock.
+A237391.c2	Number of (n+1)X(2+1) 0..2 arrays colored with the maximum plus the upper median minus the minimum of every 2X2 subblock.
+A237393	Number of (n+1)X(2+1) 0..3 arrays with the maximum plus the upper median minus the lower median of every 2X2 subblock equal.
+A237398.c1	Number of (n+1)X(1+1) 0..3 arrays with the maximum plus the upper median minus the lower median of every 2X2 subblock equal.
+A237398.c2	Number of (n+1)X(2+1) 0..3 arrays with the maximum plus the upper median minus the lower median of every 2X2 subblock equal.
+A237403.c1	Number of (n+1) X (1+1) 0..3 arrays with the maximum plus the upper median plus the lower median minus the minimum of every 2 X 2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237412.c1	Number of (n+1) X (1+1) 0..2 arrays with the maximum plus the upper median plus the minimum of every 2 X 2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237412.c2	Number of (n+1) X (2+1) 0..2 arrays with the maximum plus the upper median plus the minimum of every 2 X 2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237463.c1	Number of (n+1)X(1+1) 0..2 arrays with the maximum plus the lower median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237463.c2	Number of (n+1)X(2+1) 0..2 arrays with the maximum plus the lower median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237463.c3	Number of (n+1)X(3+1) 0..2 arrays with the maximum plus the lower median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237472.c1	Number of (n+1)X(1+1) 0..2 arrays with the maximum plus the lower median minus the upper median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237472.c2	Number of (n+1)X(2+1) 0..2 arrays with the maximum plus the lower median minus the upper median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237472.c3	Number of (n+1)X(3+1) 0..2 arrays with the maximum plus the lower median minus the upper median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237476	Number of (n+1)X(3+1) 0..2 arrays with the maximum plus the lower median of every 2X2 subblock equal.
+A237481.c1	Number of (n+1)X(1+1) 0..2 arrays with the maximum plus the lower median of every 2X2 subblock equal.
+A237481.c2	Number of (n+1)X(2+1) 0..2 arrays with the maximum plus the lower median of every 2X2 subblock equal.
+A237481.c3	Number of (n+1)X(3+1) 0..2 arrays with the maximum plus the lower median of every 2X2 subblock equal.
+A237483	Number of (n+1)X(2+1) 0..3 arrays with the maximum plus the minimum minus the lower median of every 2X2 subblock equal.
+A237488.c1	Number of (n+1)X(1+1) 0..3 arrays with the maximum plus the minimum minus the lower median of every 2X2 subblock equal.
+A237488.c2	Number of (n+1)X(2+1) 0..3 arrays with the maximum plus the minimum minus the lower median of every 2X2 subblock equal.
+A237494.c1	Number of (n+1)X(1+1) 0..3 arrays with the maximum plus the upper median minus the lower median minus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237494.c2	Number of (n+1)X(2+1) 0..3 arrays with the maximum plus the upper median minus the lower median minus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237511.c1	Number of (n+1)X(1+1) 0..2 arrays with the maximum plus the upper median minus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237511.c2	Number of (n+1)X(2+1) 0..2 arrays with the maximum plus the upper median minus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237538.c1	Number of (n+1)X(1+1) 0..3 arrays with the upper median minus the lower median of every 2X2 subblock equal.
+A237538.c2	Number of (n+1)X(2+1) 0..3 arrays with the upper median minus the lower median of every 2X2 subblock equal.
+A237544.c1	Number of (n+1)X(1+1) 0..3 arrays with the maximum plus the lower median minus the upper median minus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237544.c2	Number of (n+1)X(2+1) 0..3 arrays with the maximum plus the lower median minus the upper median minus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237553	Number of (n+1)X(4+1) 0..2 arrays with the maximum minus the upper median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237557.c1	Number of (n+1)X(1+1) 0..2 arrays with the maximum minus the upper median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237557.c2	Number of (n+1)X(2+1) 0..2 arrays with the maximum minus the upper median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237557.c3	Number of (n+1)X(3+1) 0..2 arrays with the maximum minus the upper median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237557.c4	Number of (n+1)X(4+1) 0..2 arrays with the maximum minus the upper median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237567.c1	Number of (n+1)X(1+1) 0..2 arrays with the upper median plus the lower median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237567.c2	Number of (n+1)X(2+1) 0..2 arrays with the upper median plus the lower median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237567.c3	Number of (n+1)X(3+1) 0..2 arrays with the upper median plus the lower median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237574.c1	Number of (n+1)X(1+1) 0..3 arrays with the upper median minus the lower median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237574.c2	Number of (n+1)X(2+1) 0..3 arrays with the upper median minus the lower median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237637.c1	Number of (n+1) X (1+1) 0..2 arrays with the upper median of every 2 X 2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237637.c2	Number of (n+1) X (2+1) 0..2 arrays with the upper median of every 2 X 2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237637.c3	Number of (n+1) X (3+1) 0..2 arrays with the upper median of every 2 X 2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237637.c4	Number of (n+1) X (4+1) 0..2 arrays with the upper median of every 2 X 2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237637.c5	Number of (n+1) X (5+1) 0..2 arrays with the upper median of every 2 X 2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237637.c6	Number of (n+1) X (6+1) 0..2 arrays with the upper median of every 2 X 2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237637.c7	Number of (n+1) X (7+1) 0..2 arrays with the upper median of every 2 X 2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237677.c1	Number of (n+1)X(1+1) 0..3 arrays with the maximum plus the upper median plus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237679	Number of (n+1)X(2+1) 0..2 arrays colored with the upper median plus the lower median minus the minimum of every 2X2 subblock.
+A237683.c1	Number of (n+1)X(1+1) 0..2 arrays colored with the upper median plus the lower median minus the minimum of every 2X2 subblock.
+A237683.c2	Number of (n+1)X(2+1) 0..2 arrays colored with the upper median plus the lower median minus the minimum of every 2X2 subblock.
+A237694.c1	Number of (n+1)X(1+1) 0..3 arrays with the maximum plus the upper median plus the minimum minus the lower median of every 2X2 subblock equal.
+A237725	Number of (n+1)X(3+1) 0..2 arrays with the maximum plus the upper median minus the lower median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237730.c1	Number of (n+1)X(1+1) 0..2 arrays with the maximum plus the upper median minus the lower median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237730.c2	Number of (n+1)X(2+1) 0..2 arrays with the maximum plus the upper median minus the lower median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237730.c3	Number of (n+1)X(3+1) 0..2 arrays with the maximum plus the upper median minus the lower median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237779.c1	Number of (n+1)X(1+1) 0..2 arrays with the maximum plus the upper median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237779.c2	Number of (n+1)X(2+1) 0..2 arrays with the maximum plus the upper median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237779.c3	Number of (n+1)X(3+1) 0..2 arrays with the maximum plus the upper median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237785.c1	Number of (n+1)X(1+1) 0..3 arrays with the maximum plus the upper median plus the minimum minus the lower median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237791.c1	Number of (n+1)X(1+1) 0..3 arrays with the maximum plus the minimum minus the lower median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237804	Number of (n+1)X(3+1) 0..2 arrays with the maximum plus the upper median minus the minimum of every 2X2 subblock equal.
+A237809.c1	Number of (n+1)X(1+1) 0..2 arrays with the maximum plus the upper median minus the minimum of every 2X2 subblock equal.
+A237809.c2	Number of (n+1)X(2+1) 0..2 arrays with the maximum plus the upper median minus the minimum of every 2X2 subblock equal.
+A237809.c3	Number of (n+1)X(3+1) 0..2 arrays with the maximum plus the upper median minus the minimum of every 2X2 subblock equal.
+A237845	Number of (n+1)X(3+1) 0..2 arrays with the maximum minus the lower median of every 2X2 subblock equal.
+A237850.c1	Number of (n+1) X (1+1) 0..2 arrays with the maximum minus the lower median of every 2 X 2 subblock equal.
+A237850.c2	Number of (n+1) X (2+1) 0..2 arrays with the maximum minus the lower median of every 2 X 2 subblock equal.
+A237850.c3	Number of (n+1) X (3+1) 0..2 arrays with the maximum minus the lower median of every 2 X 2 subblock equal.
+A237868.c1	Number of (n+1)X(1+1) 0..2 arrays with the upper median plus the lower median minus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237868.c2	Number of (n+1)X(2+1) 0..2 arrays with the upper median plus the lower median minus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237892	Number of (n+1)X(2+1) 0..3 arrays with the maximum minus the upper median of every 2X2 subblock equal.
+A237898.c1	Number of (n+1)X(1+1) 0..3 arrays with the maximum minus the upper median of every 2X2 subblock equal.
+A237898.c2	Number of (n+1)X(2+1) 0..3 arrays with the maximum minus the upper median of every 2X2 subblock equal.
+A237904.c1	Number of (n+1)X(1+1) 0..3 arrays with the maximum plus the upper median minus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237911.c1	Number of (n+1)X(1+1) 0..3 arrays with the maximum minus the upper median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237911.c2	Number of (n+1)X(2+1) 0..3 arrays with the maximum minus the upper median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237916	Number of (n+1)X(2+1) 0..3 arrays with the upper median plus the lower median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237921.c1	Number of (n+1)X(1+1) 0..3 arrays with the upper median plus the lower median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237921.c2	Number of (n+1)X(2+1) 0..3 arrays with the upper median plus the lower median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237923	Number of (n+1) X (2+1) 0..3 arrays with the maximum plus the lower median of every 2 X 2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237927.c1	Number of (n+1)X(1+1) 0..3 arrays with the maximum plus the lower median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237927.c2	Number of (n+1)X(2+1) 0..3 arrays with the maximum plus the lower median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237936.c1	Number of (n+1)X(1+1) 0..3 arrays with the upper median plus the lower median minus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237941	Number of (n+1)X(4+1) 0..2 arrays with the maximum minus the minimum of every 2X2 subblock equal.
+A237945.c1	Number of (n+1)X(1+1) 0..2 arrays with the maximum minus the minimum of every 2X2 subblock equal.
+A237945.c2	Number of (n+1)X(2+1) 0..2 arrays with the maximum minus the minimum of every 2X2 subblock equal.
+A237945.c3	Number of (n+1)X(3+1) 0..2 arrays with the maximum minus the minimum of every 2X2 subblock equal.
+A237945.c4	Number of (n+1)X(4+1) 0..2 arrays with the maximum minus the minimum of every 2X2 subblock equal.
+A237951.c1	Number of (n+1)X(1+1) 0..3 arrays with the maximum plus the upper median plus the lower median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237956.c1	Number of (n+1)X(1+1) 0..3 arrays with the maximum plus the upper median plus the lower median plus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237956.c2	Number of (n+1)X(2+1) 0..3 arrays with the maximum plus the upper median plus the lower median plus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237960	Number of (n+1)X(3+1) 0..2 arrays with the maximum plus the lower median minus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237965.c1	Number of (n+1)X(1+1) 0..2 arrays with the maximum plus the lower median minus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237965.c2	Number of (n+1)X(2+1) 0..2 arrays with the maximum plus the lower median minus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237965.c3	Number of (n+1)X(3+1) 0..2 arrays with the maximum plus the lower median minus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237974.c1	Number of (n+1)X(1+1) 0..3 arrays with the upper median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237974.c2	Number of (n+1)X(2+1) 0..3 arrays with the upper median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A237974.c3	Number of (n+1)X(3+1) 0..3 arrays with the upper median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A238046.c1	Number of (n+1)X(1+1) 0..2 arrays with the upper median minus the lower median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A238046.c2	Number of (n+1)X(2+1) 0..2 arrays with the upper median minus the lower median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A238046.c3	Number of (n+1)X(3+1) 0..2 arrays with the upper median minus the lower median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A238054.c1	Number of (n+1)X(1+1) 0..3 arrays with the maximum plus the minimum minus the upper median minus the lower median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A238054.c2	Number of (n+1)X(2+1) 0..3 arrays with the maximum plus the minimum minus the upper median minus the lower median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A238063.c1	Number of (n+1)X(1+1) 0..3 arrays with the maximum plus the lower median minus the upper median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A238072.c1	Number of (n+1)X(1+1) 0..3 arrays with the maximum minus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A238072.c2	Number of (n+1)X(2+1) 0..3 arrays with the maximum minus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A238072.c3	Number of (n+1)X(3+1) 0..3 arrays with the maximum minus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A238081.c1	Number of (n+1)X(1+1) 0..3 arrays with the maximum plus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A238081.c2	Number of (n+1)X(2+1) 0..3 arrays with the maximum plus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A238081.c3	Number of (n+1)X(3+1) 0..3 arrays with the maximum plus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A238145.c1	Number of (n+1)X(1+1) 0..3 arrays with the maximum plus the lower median minus the minimum of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A238149	Number of (n+1)X(2+1) 0..3 arrays with the maximum plus the upper median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A238155.c1	Number of (n+1) X (1+1) 0..3 arrays with the maximum plus the upper median of every 2 X 2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A238155.c2	Number of (n+1) X (2+1) 0..3 arrays with the maximum plus the upper median of every 2 X 2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A238177	Number of (n+1)X(5+1) 0..2 arrays with the maximum plus the minimum of every 2X2 subblock equal.
+A238180.c1	Number of (n+1)X(1+1) 0..2 arrays with the maximum plus the minimum of every 2X2 subblock equal.
+A238180.c2	Number of (n+1)X(2+1) 0..2 arrays with the maximum plus the minimum of every 2X2 subblock equal.
+A238180.c3	Number of (n+1)X(3+1) 0..2 arrays with the maximum plus the minimum of every 2X2 subblock equal.
+A238180.c4	Number of (n+1)X(4+1) 0..2 arrays with the maximum plus the minimum of every 2X2 subblock equal.
+A238180.c5	Number of (n+1)X(5+1) 0..2 arrays with the maximum plus the minimum of every 2X2 subblock equal.
+A238250	Number of (n+1)X(3+1) 0..1 arrays with 2X2 subblock sums lexicographically nondecreasing columnwise and rowwise.
+A238255.c1	Number of (n+1)X(1+1) 0..1 arrays with 2X2 subblock sums lexicographically nondecreasing columnwise and rowwise.
+A238255.c2	Number of (n+1)X(2+1) 0..1 arrays with 2X2 subblock sums lexicographically nondecreasing columnwise and rowwise.
+A238255.c3	Number of (n+1)X(3+1) 0..1 arrays with 2X2 subblock sums lexicographically nondecreasing columnwise and rowwise.
+A238298.c1	Number of (n+1) X (1+1) 0..3 arrays with the maximum plus the upper median minus the lower median of every 2 X 2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A238307	Number of (n+1)X(2+1) 0..3 arrays with the maximum minus the lower median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A238311.c1	Number of (n+1)X(1+1) 0..3 arrays with the maximum minus the lower median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A238311.c2	Number of (n+1)X(2+1) 0..3 arrays with the maximum minus the lower median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.
+A250913.c1	Number of (n+1)X(1+1) 0..2 arrays with no 2X2 subblock having its maximum diagonal element less than its minimum antidiagonal element.
+A250913.c2	Number of (n+1)X(2+1) 0..2 arrays with no 2X2 subblock having its maximum diagonal element less than its minimum antidiagonal element.
+A250913.c3	Number of (n+1)X(3+1) 0..2 arrays with no 2X2 subblock having its maximum diagonal element less than its minimum antidiagonal element.
+A250913.c4	Number of (n+1)X(4+1) 0..2 arrays with no 2X2 subblock having its maximum diagonal element less than its minimum antidiagonal element.
+A250913.c5	Number of (n+1)X(5+1) 0..2 arrays with no 2X2 subblock having its maximum diagonal element less than its minimum antidiagonal element.
+A250923	Number of (n+1)X(4+1) 0..2 arrays with no 2X2 subblock having its minimum diagonal element less than its minimum antidiagonal element.
+A250927.c1	Number of (n+1)X(1+1) 0..2 arrays with no 2X2 subblock having its minimum diagonal element less than its minimum antidiagonal element.
+A250927.c2	Number of (n+1)X(2+1) 0..2 arrays with no 2X2 subblock having its minimum diagonal element less than its minimum antidiagonal element.
+A250927.c3	Number of (n+1)X(3+1) 0..2 arrays with no 2X2 subblock having its minimum diagonal element less than its minimum antidiagonal element.
+A250927.c4	Number of (n+1)X(4+1) 0..2 arrays with no 2X2 subblock having its minimum diagonal element less than its minimum antidiagonal element.
+A250956.c1	Number of (n+1)X(1+1) 0..1 arrays with no 2X2 subblock having its maximum diagonal element less than its minimum antidiagonal element.
+A250956.c2	Number of (n+1)X(2+1) 0..1 arrays with no 2X2 subblock having its maximum diagonal element less than its minimum antidiagonal element.
+A250956.c3	Number of (n+1)X(3+1) 0..1 arrays with no 2X2 subblock having its maximum diagonal element less than its minimum antidiagonal element.
+A250956.c4	Number of (n+1)X(4+1) 0..1 arrays with no 2X2 subblock having its maximum diagonal element less than its minimum antidiagonal element.
+A250956.c5	Number of (n+1)X(5+1) 0..1 arrays with no 2X2 subblock having its maximum diagonal element less than its minimum antidiagonal element.
+A250956.c6	Number of (n+1)X(6+1) 0..1 arrays with no 2X2 subblock having its maximum diagonal element less than its minimum antidiagonal element.
+A250960	Number of (n+1)X(3+1) 0..3 arrays with no 2X2 subblock having its minimum diagonal element less than its minimum antidiagonal element.
+A250965.c1	Number of (n+1)X(1+1) 0..3 arrays with no 2X2 subblock having its minimum diagonal element less than its minimum antidiagonal element.
+A250965.c2	Number of (n+1)X(2+1) 0..3 arrays with no 2X2 subblock having its minimum diagonal element less than its minimum antidiagonal element.
+A250965.c3	Number of (n+1)X(3+1) 0..3 arrays with no 2X2 subblock having its minimum diagonal element less than its minimum antidiagonal element.
+A251065.c1	Number of (n+1)X(1+1) 0..2 arrays with no 2X2 subblock having x11-x00 less than x10-x01.
+A251065.c2	Number of (n+1)X(2+1) 0..2 arrays with no 2X2 subblock having x11-x00 less than x10-x01.
+A251065.c3	Number of (n+1)X(3+1) 0..2 arrays with no 2X2 subblock having x11-x00 less than x10-x01.
+A251065.r1	Number of (1+1)X(n+1) 0..2 arrays with no 2X2 subblock having x11-x00 less than x10-x01.
+A251065.r2	Number of (2+1)X(n+1) 0..2 arrays with no 2X2 subblock having x11-x00 less than x10-x01.
+A251065.r3	Number of (3+1)X(n+1) 0..2 arrays with no 2X2 subblock having x11-x00 less than x10-x01.
+A251065.r4	Number of (4+1)X(n+1) 0..2 arrays with no 2X2 subblock having x11-x00 less than x10-x01.
+A251065.r5	Number of (5+1)X(n+1) 0..2 arrays with no 2X2 subblock having x11-x00 less than x10-x01.
+A251065.r6	Number of (6+1)X(n+1) 0..2 arrays with no 2X2 subblock having x11-x00 less than x10-x01.
+A251098	Number of (n+1)X(6+1) 0..1 arrays with no 2X2 subblock having its minimum diagonal element less than its minimum antidiagonal element.
+A251100.c1	Number of (n+1)X(1+1) 0..1 arrays with no 2X2 subblock having its minimum diagonal element less than its minimum antidiagonal element.
+A251100.c2	Number of (n+1)X(2+1) 0..1 arrays with no 2X2 subblock having its minimum diagonal element less than its minimum antidiagonal element.
+A251100.c3	Number of (n+1)X(3+1) 0..1 arrays with no 2X2 subblock having its minimum diagonal element less than its minimum antidiagonal element.
+A251100.c4	Number of (n+1)X(4+1) 0..1 arrays with no 2X2 subblock having its minimum diagonal element less than its minimum antidiagonal element.
+A251100.c5	Number of (n+1)X(5+1) 0..1 arrays with no 2X2 subblock having its minimum diagonal element less than its minimum antidiagonal element.
+A251100.c6	Number of (n+1)X(6+1) 0..1 arrays with no 2X2 subblock having its minimum diagonal element less than its minimum antidiagonal element.
+A251217	Number of (n+1)X(6+1) 0..1 arrays with no 2X2 subblock having zero or two 1s.
+A251219.c1	Number of (n+1)X(1+1) 0..1 arrays with no 2X2 subblock having zero or two 1s.
+A251219.c2	Number of (n+1)X(2+1) 0..1 arrays with no 2X2 subblock having zero or two 1s.
+A251219.c3	Number of (n+1)X(3+1) 0..1 arrays with no 2X2 subblock having zero or two 1s.
+A251219.c4	Number of (n+1)X(4+1) 0..1 arrays with no 2X2 subblock having zero or two 1s.
+A251219.c5	Number of (n+1)X(5+1) 0..1 arrays with no 2X2 subblock having zero or two 1s.
+A251219.c6	Number of (n+1)X(6+1) 0..1 arrays with no 2X2 subblock having zero or two 1s.
+A251266	Number of (n+1)X(6+1) 0..1 arrays with no 2X2 subblock having x11-x00 less than x10-x01.
+A251268.c1	Number of (n+1)X(1+1) 0..1 arrays with no 2X2 subblock having x11-x00 less than x10-x01.
+A251268.c2	Number of (n+1)X(2+1) 0..1 arrays with no 2X2 subblock having x11-x00 less than x10-x01.
+A251268.c3	Number of (n+1)X(3+1) 0..1 arrays with no 2X2 subblock having x11-x00 less than x10-x01.
+A251268.c4	Number of (n+1)X(4+1) 0..1 arrays with no 2X2 subblock having x11-x00 less than x10-x01.
+A251268.c5	Number of (n+1)X(5+1) 0..1 arrays with no 2X2 subblock having x11-x00 less than x10-x01.
+A251268.c6	Number of (n+1)X(6+1) 0..1 arrays with no 2X2 subblock having x11-x00 less than x10-x01.
+A251268.r1	Number of (1+1)X(n+1) 0..1 arrays with no 2X2 subblock having x11-x00 less than x10-x01.
+A251268.r2	Number of (2+1)X(n+1) 0..1 arrays with no 2X2 subblock having x11-x00 less than x10-x01.
+A251268.r3	Number of (3+1)X(n+1) 0..1 arrays with no 2X2 subblock having x11-x00 less than x10-x01.
+A251268.r4	Number of (4+1)X(n+1) 0..1 arrays with no 2X2 subblock having x11-x00 less than x10-x01.
+A251268.r5	Number of (5+1)X(n+1) 0..1 arrays with no 2X2 subblock having x11-x00 less than x10-x01.
+A251268.r6	Number of (6+1)X(n+1) 0..1 arrays with no 2X2 subblock having x11-x00 less than x10-x01.
+A251268.r7	Number of (7+1)X(n+1) 0..1 arrays with no 2X2 subblock having x11-x00 less than x10-x01.
+A251283.c1	Number of (n+1)X(1+1) 0..3 arrays with no 2X2 subblock having its maximum diagonal element less than its minimum antidiagonal element.
+A251283.c2	Number of (n+1)X(2+1) 0..3 arrays with no 2X2 subblock having its maximum diagonal element less than its minimum antidiagonal element.
+A251283.c3	Number of (n+1)X(3+1) 0..3 arrays with no 2X2 subblock having its maximum diagonal element less than its minimum antidiagonal element.
+A251283.c4	Number of (n+1)X(4+1) 0..3 arrays with no 2X2 subblock having its maximum diagonal element less than its minimum antidiagonal element.
+A251324	Number of (n+1) X (6+1) 0..1 arrays with every 2 X 2 subblock having one or two 1's.
+A251326.c1	Number of (n+1)X(1+1) 0..1 arrays with every 2X2 subblock having one or two 1s.
+A251326.c2	Number of (n+1)X(2+1) 0..1 arrays with every 2X2 subblock having one or two 1s.
+A251326.c3	Number of (n+1)X(3+1) 0..1 arrays with every 2X2 subblock having one or two 1s.
+A251326.c4	Number of (n+1)X(4+1) 0..1 arrays with every 2X2 subblock having one or two 1s.
+A251326.c5	Number of (n+1)X(5+1) 0..1 arrays with every 2X2 subblock having one or two 1s.
+A251326.c6	Number of (n+1)X(6+1) 0..1 arrays with every 2X2 subblock having one or two 1s.
+A251801.c1	Number of (n+1)X(1+1) 0..3 arrays with no 2X2 subblock having x11-x00 less than x10-x01.
+A251801.c2	Number of (n+1)X(2+1) 0..3 arrays with no 2X2 subblock having x11-x00 less than x10-x01.
+A251801.r1	Number of (1+1)X(n+1) 0..3 arrays with no 2X2 subblock having x11-x00 less than x10-x01.
+A251801.r2	Number of (2+1)X(n+1) 0..3 arrays with no 2X2 subblock having x11-x00 less than x10-x01.
+A251801.r3	Number of (3+1)X(n+1) 0..3 arrays with no 2X2 subblock having x11-x00 less than x10-x01.
+A251801.r4	Number of (4+1)X(n+1) 0..3 arrays with no 2X2 subblock having x11-x00 less than x10-x01.
+A251804	Number of (4+1)X(n+1) 0..3 arrays with no 2X2 subblock having x11-x00 less than x10-x01.
+A253231.c1	Number of (n+1)X(1+1) 0..1 arrays with every 2X2 subblock diagonal minimum minus antidiagonal minimum nondecreasing horizontally and diagonal maximum minus antidiagonal maximum nondecreasing vertically.
+A253231.c2	Number of (n+1)X(2+1) 0..1 arrays with every 2X2 subblock diagonal minimum minus antidiagonal minimum nondecreasing horizontally and diagonal maximum minus antidiagonal maximum nondecreasing vertically.
+A253310	Number of (n+1) X (4+1) 0..2 arrays with every 2 X 2 subblock diagonal maximum minus antidiagonal maximum unequal to its neighbors horizontally, vertically, diagonally and antidiagonally.
+A253313	Number of (n+1)X(7+1) 0..2 arrays with every 2X2 subblock diagonal maximum minus antidiagonal maximum unequal to its neighbors horizontally, vertically, diagonally and antidiagonally.
+A253314.c1	Number of (n+1)X(1+1) 0..2 arrays with every 2X2 subblock diagonal maximum minus antidiagonal maximum unequal to its neighbors horizontally, vertically, diagonally and antidiagonally.
+A253314.c2	Number of (n+1)X(2+1) 0..2 arrays with every 2X2 subblock diagonal maximum minus antidiagonal maximum unequal to its neighbors horizontally, vertically, diagonally and antidiagonally.
+A253314.c3	Number of (n+1)X(3+1) 0..2 arrays with every 2X2 subblock diagonal maximum minus antidiagonal maximum unequal to its neighbors horizontally, vertically, diagonally and antidiagonally.
+A253314.c4	Number of (n+1)X(4+1) 0..2 arrays with every 2X2 subblock diagonal maximum minus antidiagonal maximum unequal to its neighbors horizontally, vertically, diagonally and antidiagonally.
+A253314.c5	Number of (n+1)X(5+1) 0..2 arrays with every 2X2 subblock diagonal maximum minus antidiagonal maximum unequal to its neighbors horizontally, vertically, diagonally and antidiagonally.
+A253314.c6	Number of (n+1)X(6+1) 0..2 arrays with every 2X2 subblock diagonal maximum minus antidiagonal maximum unequal to its neighbors horizontally, vertically, diagonally and antidiagonally.
+A253348	Number of (n+1)X(6+1) 0..1 arrays with every 2X2 subblock diagonal maximum minus antidiagonal maximum nondecreasing horizontally, vertically and ne-to-sw antidiagonally.
+A253349	Number of (n+1)X(7+1) 0..1 arrays with every 2X2 subblock diagonal maximum minus antidiagonal maximum nondecreasing horizontally, vertically and ne-to-sw antidiagonally.
+A253350.c1	Number of (n+1)X(1+1) 0..1 arrays with every 2X2 subblock diagonal maximum minus antidiagonal maximum nondecreasing horizontally, vertically and ne-to-sw antidiagonally.
+A253350.c2	Number of (n+1)X(2+1) 0..1 arrays with every 2X2 subblock diagonal maximum minus antidiagonal maximum nondecreasing horizontally, vertically and ne-to-sw antidiagonally.
+A253350.c3	Number of (n+1)X(3+1) 0..1 arrays with every 2X2 subblock diagonal maximum minus antidiagonal maximum nondecreasing horizontally, vertically and ne-to-sw antidiagonally.
+A253350.c4	Number of (n+1)X(4+1) 0..1 arrays with every 2X2 subblock diagonal maximum minus antidiagonal maximum nondecreasing horizontally, vertically and ne-to-sw antidiagonally.
+A253350.c5	Number of (n+1)X(5+1) 0..1 arrays with every 2X2 subblock diagonal maximum minus antidiagonal maximum nondecreasing horizontally, vertically and ne-to-sw antidiagonally.
+A253350.c6	Number of (n+1)X(6+1) 0..1 arrays with every 2X2 subblock diagonal maximum minus antidiagonal maximum nondecreasing horizontally, vertically and ne-to-sw antidiagonally.
+A253350.r1	Number of (1+1)X(n+1) 0..1 arrays with every 2X2 subblock diagonal maximum minus antidiagonal maximum nondecreasing horizontally, vertically and ne-to-sw antidiagonally.
+A253350.r2	Number of (2+1)X(n+1) 0..1 arrays with every 2X2 subblock diagonal maximum minus antidiagonal maximum nondecreasing horizontally, vertically and ne-to-sw antidiagonally.
+A253350.r3	Number of (3+1)X(n+1) 0..1 arrays with every 2X2 subblock diagonal maximum minus antidiagonal maximum nondecreasing horizontally, vertically and ne-to-sw antidiagonally.
+A253350.r4	Number of (4+1)X(n+1) 0..1 arrays with every 2X2 subblock diagonal maximum minus antidiagonal maximum nondecreasing horizontally, vertically and ne-to-sw antidiagonally.
+A253350.r5	Number of (5+1)X(n+1) 0..1 arrays with every 2X2 subblock diagonal maximum minus antidiagonal maximum nondecreasing horizontally, vertically and ne-to-sw antidiagonally.
+A253350.r6	Number of (6+1)X(n+1) 0..1 arrays with every 2X2 subblock diagonal maximum minus antidiagonal maximum nondecreasing horizontally, vertically and ne-to-sw antidiagonally.
+A253350.r7	Number of (7+1)X(n+1) 0..1 arrays with every 2X2 subblock diagonal maximum minus antidiagonal maximum nondecreasing horizontally, vertically and ne-to-sw antidiagonally.
+A253355	Number of (6+1)X(n+1) 0..1 arrays with every 2X2 subblock diagonal maximum minus antidiagonal maximum nondecreasing horizontally, vertically and ne-to-sw antidiagonally.
+A253356	Number of (7+1)X(n+1) 0..1 arrays with every 2X2 subblock diagonal maximum minus antidiagonal maximum nondecreasing horizontally, vertically and ne-to-sw antidiagonally.
+A253397.c1	Number of (n+1) X (1+1) 0..1 arrays with every 2 X 2 subblock antidiagonal maximum minus diagonal minimum nondecreasing horizontally and diagonal maximum minus antidiagonal minimum nondecreasing vertically.
+A253397.c2	Number of (n+1) X (2+1) 0..1 arrays with every 2 X 2 subblock antidiagonal maximum minus diagonal minimum nondecreasing horizontally and diagonal maximum minus antidiagonal minimum nondecreasing vertically.
+A253397.c3	Number of (n+1) X (3+1) 0..1 arrays with every 2 X 2 subblock antidiagonal maximum minus diagonal minimum nondecreasing horizontally and diagonal maximum minus antidiagonal minimum nondecreasing vertically.
+A253397.c4	Number of (n+1) X (4+1) 0..1 arrays with every 2 X 2 subblock antidiagonal maximum minus diagonal minimum nondecreasing horizontally and diagonal maximum minus antidiagonal minimum nondecreasing vertically.
+A253397.c5	Number of (n+1) X (5+1) 0..1 arrays with every 2 X 2 subblock antidiagonal maximum minus diagonal minimum nondecreasing horizontally and diagonal maximum minus antidiagonal minimum nondecreasing vertically.
+A253397.c6	Number of (n+1) X (6+1) 0..1 arrays with every 2 X 2 subblock antidiagonal maximum minus diagonal minimum nondecreasing horizontally and diagonal maximum minus antidiagonal minimum nondecreasing vertically.
+A253397.c7	Number of (n+1) X (7+1) 0..1 arrays with every 2 X 2 subblock antidiagonal maximum minus diagonal minimum nondecreasing horizontally and diagonal maximum minus antidiagonal minimum nondecreasing vertically.
+A253407.c1	Number of (n+1)X(1+1) 0..2 arrays with every 2X2 subblock diagonal maximum plus antidiagonal minimum unequal to its neighbors horizontally, vertically and ne+sw antidiagonally.
+A253407.c2	Number of (n+1)X(2+1) 0..2 arrays with every 2X2 subblock diagonal maximum plus antidiagonal minimum unequal to its neighbors horizontally, vertically and ne+sw antidiagonally.
+A253407.c3	Number of (n+1)X(3+1) 0..2 arrays with every 2X2 subblock diagonal maximum plus antidiagonal minimum unequal to its neighbors horizontally, vertically and ne+sw antidiagonally.
+A253407.c4	Number of (n+1)X(4+1) 0..2 arrays with every 2X2 subblock diagonal maximum plus antidiagonal minimum unequal to its neighbors horizontally, vertically and ne+sw antidiagonally.
+A253524.c1	Number of (n+1)X(1+1) 0..2 arrays with every 2X2 subblock diagonal minimum minus antidiagonal minimum nondecreasing horizontally and diagonal maximum minus antidiagonal maximum nondecreasing vertically.
+A253524.c2	Number of (n+1)X(2+1) 0..2 arrays with every 2X2 subblock diagonal minimum minus antidiagonal minimum nondecreasing horizontally and diagonal maximum minus antidiagonal maximum nondecreasing vertically.
+A253524.c3	Number of (n+1)X(3+1) 0..2 arrays with every 2X2 subblock diagonal minimum minus antidiagonal minimum nondecreasing horizontally and diagonal maximum minus antidiagonal maximum nondecreasing vertically.
+A253524.c4	Number of (n+1)X(4+1) 0..2 arrays with every 2X2 subblock diagonal minimum minus antidiagonal minimum nondecreasing horizontally and diagonal maximum minus antidiagonal maximum nondecreasing vertically.
+A253524.c5	Number of (n+1)X(5+1) 0..2 arrays with every 2X2 subblock diagonal minimum minus antidiagonal minimum nondecreasing horizontally and diagonal maximum minus antidiagonal maximum nondecreasing vertically.
+A253533.c1	Number of (n+1)X(1+1) 0..2 arrays with every 2X2 subblock antidiagonal maximum minus diagonal minimum nondecreasing horizontally and diagonal maximum minus antidiagonal minimum nondecreasing vertically.
+A253533.c2	Number of (n+1)X(2+1) 0..2 arrays with every 2X2 subblock antidiagonal maximum minus diagonal minimum nondecreasing horizontally and diagonal maximum minus antidiagonal minimum nondecreasing vertically.
+A253533.c3	Number of (n+1)X(3+1) 0..2 arrays with every 2X2 subblock antidiagonal maximum minus diagonal minimum nondecreasing horizontally and diagonal maximum minus antidiagonal minimum nondecreasing vertically.
+A253533.c4	Number of (n+1)X(4+1) 0..2 arrays with every 2X2 subblock antidiagonal maximum minus diagonal minimum nondecreasing horizontally and diagonal maximum minus antidiagonal minimum nondecreasing vertically.
+A253533.c5	Number of (n+1)X(5+1) 0..2 arrays with every 2X2 subblock antidiagonal maximum minus diagonal minimum nondecreasing horizontally and diagonal maximum minus antidiagonal minimum nondecreasing vertically.
+A253533.c6	Number of (n+1)X(6+1) 0..2 arrays with every 2X2 subblock antidiagonal maximum minus diagonal minimum nondecreasing horizontally and diagonal maximum minus antidiagonal minimum nondecreasing vertically.
+A253533.c7	Number of (n+1)X(7+1) 0..2 arrays with every 2X2 subblock antidiagonal maximum minus diagonal minimum nondecreasing horizontally and diagonal maximum minus antidiagonal minimum nondecreasing vertically.
+A253656	Number of (n+1)X(2+1) 0..2 arrays with every 2X2 subblock diagonal maximum minus antidiagonal maximum unequal to its neighbors horizontally, vertically and nw-se diagonally.
+A253662.c1	Number of (n+1)X(1+1) 0..2 arrays with every 2X2 subblock diagonal maximum minus antidiagonal maximum unequal to its neighbors horizontally, vertically and nw-se diagonally.
+A253662.c2	Number of (n+1)X(2+1) 0..2 arrays with every 2X2 subblock diagonal maximum minus antidiagonal maximum unequal to its neighbors horizontally, vertically and nw-se diagonally.
+A253731.c1	Number of (n+1) X (1+1) 0..2 arrays with every 2 X 2 subblock diagonal maximum minus antidiagonal maximum unequal to its neighbors horizontally and vertically.
+A253731.c2	Number of (n+1) X (2+1) 0..2 arrays with every 2 X 2 subblock diagonal maximum minus antidiagonal maximum unequal to its neighbors horizontally and vertically.
+A254418	Number of (n+1)X(4+1) 0..2 arrays with every 2X2 subblock diagonal maximum minus antidiagonal maximum nondecreasing horizontally, vertically and ne-to-sw antidiagonally.
+A254422.c1	Number of (n+1)X(1+1) 0..2 arrays with every 2X2 subblock diagonal maximum minus antidiagonal maximum nondecreasing horizontally, vertically and ne-to-sw antidiagonally.
+A254422.c2	Number of (n+1)X(2+1) 0..2 arrays with every 2X2 subblock diagonal maximum minus antidiagonal maximum nondecreasing horizontally, vertically and ne-to-sw antidiagonally.
+A254422.c3	Number of (n+1)X(3+1) 0..2 arrays with every 2X2 subblock diagonal maximum minus antidiagonal maximum nondecreasing horizontally, vertically and ne-to-sw antidiagonally.
+A254422.c4	Number of (n+1)X(4+1) 0..2 arrays with every 2X2 subblock diagonal maximum minus antidiagonal maximum nondecreasing horizontally, vertically and ne-to-sw antidiagonally.
+A254422.r4	Number of (4+1)X(n+1) 0..2 arrays with every 2X2 subblock diagonal maximum minus antidiagonal maximum nondecreasing horizontally, vertically and ne-to-sw antidiagonally.
+A254425	Number of (4+1)X(n+1) 0..2 arrays with every 2X2 subblock diagonal maximum minus antidiagonal maximum nondecreasing horizontally, vertically and ne-to-sw antidiagonally.

@@ -1,0 +1,450 @@
+A166777	Number of nX2 1..4 arrays containing at least one of each value, all equal values connected, and rows considered as a single number in nondecreasing order.
+A166781	Number of nX3 1..2 arrays containing at least one of each value, all equal values connected, and rows considered as a single number in nondecreasing order.
+A166782	Number of n X 3 1..3 arrays containing at least one of each value, all equal values connected, and rows considered as a single number in nondecreasing order.
+A166786	Number of nX4 1..2 arrays containing at least one of each value, all equal values connected, and rows considered as a single number in nondecreasing order.
+A183409	Number of n X 2 binary arrays with each sum of a(1..i,1..j) no greater than i*j/2 and rows and columns in nondecreasing order.
+A183410	Number of nX3 binary arrays with each sum of a(1..i,1..j) no greater than i*j/2 and rows and columns in nondecreasing order.
+A183897	Number of nondecreasing arrangements of n+3 numbers in 0..2 with each number being the sum mod 3 of three others.
+A183898	Number of nondecreasing arrangements of n+3 numbers in 0..3 with each number being the sum mod 4 of three others.
+A183899	Number of nondecreasing arrangements of n+3 numbers in 0..4 with each number being the sum mod 5 of three others.
+A183900	Number of nondecreasing arrangements of n+3 numbers in 0..5 with each number being the sum mod 6 of three others.
+A183901	Number of nondecreasing arrangements of n+3 numbers in 0..6 with each number being the sum mod 7 of three others.
+A183902	Number of nondecreasing arrangements of n+3 numbers in 0..7 with each number being the sum mod 8 of three others.
+A183903	Number of nondecreasing arrangements of n+3 numbers in 0..8 with each number being the sum mod 9 of three others.
+A183905	Number of nondecreasing arrangements of n+2 numbers in 0..2 with each number being the sum mod 3 of two others.
+A183906	Number of nondecreasing arrangements of n+2 numbers in 0..3 with each number being the sum mod 4 of two others.
+A183907	Number of nondecreasing arrangements of n+2 numbers in 0..4 with each number being the sum mod 5 of two others.
+A183908	Number of nondecreasing arrangements of n+2 numbers in 0..5 with each number being the sum mod 6 of two others.
+A183909	Number of nondecreasing arrangements of n+2 numbers in 0..6 with each number being the sum mod 7 of two others.
+A183910	Number of nondecreasing arrangements of n+2 numbers in 0..7 with each number being the sum mod 8 of two others.
+A183911	Number of nondecreasing arrangements of n+2 numbers in 0..8 with each number being the sum mod 9 of two others.
+A183913	Number of nondecreasing arrangements of n numbers in -5..5 with sum zero.
+A183914	Number of nondecreasing arrangements of n numbers in -6..6 with sum zero.
+A183920	Number of nondecreasing arrangements of n numbers in -2..2 with sum zero and sum of squares not greater than n*6/3.
+A183921	Number of nondecreasing arrangements of n numbers in -3..3 with sum zero and sum of squares not greater than n*12/3.
+A183928	Number of nondecreasing arrangements of n numbers in -2..2 with sum zero and sum of squares less than 2n.
+A183929	Number of nondecreasing arrangements of n numbers in -3..3 with sum zero and sum of squares less than n*12/3.
+A188125	Number of strictly increasing arrangements of 6 nonzero numbers in -(n+4)..(n+4) with sum zero.
+A188127	Number of strictly increasing arrangements of 8 nonzero numbers in -(n+6)..(n+6) with sum zero.
+A188182	Number of strictly increasing arrangements of 4 numbers in -(n+2)..(n+2) with sum zero.
+A188183	Number of strictly increasing arrangements of 5 numbers in -(n+3)..(n+3) with sum zero.
+A188184	Number of strictly increasing arrangements of 6 numbers in -(n+4)..(n+4) with sum zero.
+A188185	Number of strictly increasing arrangements of 7 numbers in -(n+5)..(n+5) with sum zero.
+A188186	Number of strictly increasing arrangements of 8 numbers in -(n+6)..(n+6) with sum zero.
+A188212	Number of nondecreasing arrangements of 4 numbers in -(n+2)..(n+2) with sum zero.
+A188213	Number of nondecreasing arrangements of 6 numbers in -(n+4)..(n+4) with sum zero.
+A188214	Number of nondecreasing arrangements of 8 numbers in -(n+6)..(n+6) with sum zero.
+A188237	Number of nondecreasing arrangements of 4 numbers in -(n+2)..(n+2) with sum zero and not more than two numbers equal.
+A188238	Number of nondecreasing arrangements of 5 numbers in -(n+3)..(n+3) with sum zero and not more than two numbers equal.
+A188239	Number of nondecreasing arrangements of 6 numbers in -(n+4)..(n+4) with sum zero and not more than two numbers equal.
+A188240	Number of nondecreasing arrangements of 7 numbers in -(n+5)..(n+5) with sum zero and not more than two numbers equal.
+A188241	Number of nondecreasing arrangements of 8 numbers in -(n+6)..(n+6) with sum zero and not more than two numbers equal.
+A188270	Number of nondecreasing strings of numbers (x(i), i=1..n) in -2..2 with sum x(i)^3 equal to 0.
+A188271	Number of nondecreasing strings of numbers x(i=1..n) in -3..3 with sum x(i)^3 equal to 0.
+A188334	Number of nondecreasing arrangements of 4 nonzero numbers in -(n+2)..(n+2) with sum zero.
+A188335	Number of nondecreasing arrangements of 5 nonzero numbers in -(n+3)..(n+3) with sum zero.
+A188336	Number of nondecreasing arrangements of 6 nonzero numbers in -(n+4)..(n+4) with sum zero.
+A188337	Number of nondecreasing arrangements of 7 nonzero numbers in -(n+5)..(n+5) with sum zero.
+A188338	Number of nondecreasing arrangements of 8 nonzero numbers in -(n+6)..(n+6) with sum zero.
+A189320	Number of nondecreasing arrangements of n+2 numbers in 0..3 with the last equal to 3 and each after the second equal to the sum of one or two of the preceding four.
+A189321	Number of nondecreasing arrangements of n+2 numbers in 0..4 with the last equal to 4 and each after the second equal to the sum of one or two of the preceding four.
+A189322	Number of nondecreasing arrangements of n+2 numbers in 0..5 with the last equal to 5 and each after the second equal to the sum of one or two of the preceding four.
+A189323	Number of nondecreasing arrangements of n+2 numbers in 0..6 with the last equal to 6 and each after the second equal to the sum of one or two of the preceding four.
+A189324	Number of nondecreasing arrangements of n+2 numbers in 0..7 with the last equal to 7 and each after the second equal to the sum of one or two of the preceding four.
+A189325	Number of nondecreasing arrangements of n+2 numbers in 0..8 with the last equal to 8 and each after the second equal to the sum of one or two of the preceding four.
+A189327	Number of nondecreasing arrangements of 4 numbers in 0..n with the last equal to n and each after the second equal to the sum of one or two of the preceding four.
+A189328	Number of nondecreasing arrangements of 5 numbers in 0..n with the last equal to n and each after the second equal to the sum of one or two of the preceding four.
+A189329	Number of nondecreasing arrangements of 6 numbers in 0..n with the last equal to n and each after the second equal to the sum of one or two of the preceding four.
+A189330	Number of nondecreasing arrangements of 7 numbers in 0..n with the last equal to n and each after the second equal to the sum of one or two of the preceding four.
+A190035	Number of nondecreasing arrangements of n+2 numbers in 0..3 with the last equal to 3 and each after the second equal to the sum of one or two of the preceding three.
+A190036	Number of nondecreasing arrangements of n+2 numbers in 0..4 with the last equal to 4 and each after the second equal to the sum of one or two of the preceding three.
+A190037	Number of nondecreasing arrangements of n+2 numbers in 0..5 with the last equal to 5 and each after the second equal to the sum of one or two of the preceding three.
+A190038	Number of nondecreasing arrangements of n+2 numbers in 0..6 with the last equal to 6 and each after the second equal to the sum of one or two of the preceding three.
+A190039	Number of nondecreasing arrangements of n+2 numbers in 0..7 with the last equal to 7 and each after the second equal to the sum of one or two of the preceding three.
+A190040	Number of nondecreasing arrangements of n+2 numbers in 0..8 with the last equal to 8 and each after the second equal to the sum of one or two of the preceding three.
+A190042	Number of nondecreasing arrangements of 5 numbers in 0..n with the last equal to n and each after the second equal to the sum of one or two of the preceding three.
+A190043	Number of nondecreasing arrangements of 6 numbers in 0..n with the last equal to n and each after the second equal to the sum of one or two of the preceding three.
+A190044	Number of nondecreasing arrangements of 7 numbers in 0..n with the last equal to n and each after the second equal to the sum of one or two of the preceding three.
+A200058	Number of -n..n arrays x(0..3) of 4 elements with zero sum and elements alternately strictly increasing and strictly decreasing.
+A200059	Number of -n..n arrays x(0..4) of 5 elements with zero sum and elements alternately strictly increasing and strictly decreasing.
+A200060	Number of -n..n arrays x(0..5) of 6 elements with zero sum and elements alternately strictly increasing and strictly decreasing.
+A200061	Number of -n..n arrays x(0..6) of 7 elements with zero sum and elements alternately strictly increasing and strictly decreasing.
+A200193	Number of -n..n arrays x(0..3) of 4 elements with zero sum, adjacent elements differing by more than one, and elements alternately increasing and decreasing.
+A200194	Number of -n..n arrays x(0..4) of 5 elements with zero sum, adjacent elements differing by more than one, and elements alternately increasing and decreasing.
+A200195	Number of -n..n arrays x(0..5) of 6 elements with zero sum, adjacent elements differing by more than one, and elements alternately increasing and decreasing.
+A200196	Number of -n..n arrays x(0..6) of 7 elements with zero sum, adjacent elements differing by more than one, and elements alternately increasing and decreasing.
+A200528	Number of n X 2 0..2 arrays with every row and column running average nondecreasing rightwards and downwards.
+A200759	Number of 0..3 arrays x(0..n-1) of n elements with nondecreasing average value.
+A200760	Number of 0..4 arrays x(0..n-1) of n elements with nondecreasing average value.
+A200764	Number of 0..n arrays x(0..3) of 4 elements with nondecreasing average value.
+A200765	Number of 0..n arrays x(0..4) of 5 elements with nondecreasing average value.
+A200766	Number of 0..n arrays x(0..5) of 6 elements with nondecreasing average value.
+A200943	Number of 0..n arrays x(0..3) of 4 elements with nondecreasing average value and 0..n occur with instance counts within one of each other.
+A200944	Number of 0..n arrays x(0..4) of 5 elements with nondecreasing average value and 0..n occur with instance counts within one of each other.
+A200945	Number of 0..n arrays x(0..5) of 6 elements with nondecreasing average value and 0..n occur with instance counts within one of each other.
+A200984	Number of nX2 0..4 arrays with every row and column nondecreasing rightwards and downwards, and the number of instances of each value within one of each other.
+A201066	Number of nX2 0..6 arrays with every row and column nondecreasing rightwards and downwards, and the number of instances of each value within one of each other.
+A201136	Number of n X 2 0..5 arrays with every row and column nondecreasing rightwards and downwards, and the number of instances of each value within one of each other.
+A201149	Number of nX2 0..2 arrays with every diagonal, row and column running average nondecreasing rightwards and downwards and diagonally.
+A201189	Number of nX2 0..2 arrays with every row and column running average nondecreasing rightwards and downwards but some diagonal running average having a decrease.
+A201371	Number of n X 4 0..1 arrays with rows and columns lexicographically nondecreasing read forwards, and nonincreasing read backwards.
+A201372	Number of n X 5 0..1 arrays with rows and columns lexicographically nondecreasing read forwards, and nonincreasing read backwards.
+A201373	Number of n X 6 0..1 arrays with rows and columns lexicographically nondecreasing read forwards, and nonincreasing read backwards.
+A201374	Number of nX7 0..1 arrays with rows and columns lexicographically nondecreasing read forwards, and nonincreasing read backwards.
+A201379	Number of nX3 0..1 arrays with rows and columns lexicographically nondecreasing and the instance counts of every value within one of each other.
+A201380	Number of nX4 0..1 arrays with rows and columns lexicographically nondecreasing and the instance counts of every value within one of each other.
+A201426	Number of nX2 0..2 arrays with rows and columns lexicographically nondecreasing and the instance counts of every value within one of each other.
+A201445	Number of n X 2 0..3 arrays with every row and column nondecreasing rightwards and downwards, and the number of instances of each value within one of each other.
+A201446	Number of nX3 0..3 arrays with every row and column nondecreasing rightwards and downwards, and the number of instances of each value within one of each other.
+A201490	Number of nX2 zero-sum -2..2 arrays with rows and columns lexicographically nondecreasing.
+A201500	Number of n X 3 0..1 arrays with every row and column running average nondecreasing rightwards and downwards, and the number of instances of each value within one of each other.
+A201501	Number of n X 5 0..1 arrays with every row and column running average nondecreasing rightwards and downwards, and the number of instances of each value within one of each other.
+A201502	Number of nX7 0..1 arrays with every row and column running average nondecreasing rightwards and downwards, and the number of instances of each value within one of each other.
+A201695	Number of n X 3 0..2 arrays with rows and columns lexicographically nondecreasing read forwards and nonincreasing read backwards.
+A201696	Number of n X 4 0..2 arrays with rows and columns lexicographically nondecreasing read forwards and nonincreasing read backwards.
+A201697	Number of nX5 0..2 arrays with rows and columns lexicographically nondecreasing read forwards and nonincreasing read backwards.
+A201975	Number of n X 2 0..3 arrays with rows and columns lexicographically nondecreasing read forwards and nonincreasing read backwards.
+A201976	Number of n X 3 0..3 arrays with rows and columns lexicographically nondecreasing read forwards and nonincreasing read backwards.
+A201977	Number of nX4 0..3 arrays with rows and columns lexicographically nondecreasing read forwards and nonincreasing read backwards.
+A201978	Number of n X 5 0..3 arrays with rows and columns lexicographically nondecreasing read forwards and nonincreasing read backwards.
+A202027	Number of n X 2 zero-sum -1..1 arrays with rows and columns lexicographically nondecreasing.
+A202028	Number of nX3 zero-sum -1..1 arrays with rows and columns lexicographically nondecreasing.
+A202330	Number of (n+1) X 4 binary arrays with consecutive windows of two bits considered as a binary number nondecreasing in every row and column.
+A202331	Number of (n+1) X 5 binary arrays with consecutive windows of two bits considered as a binary number nondecreasing in every row and column.
+A202332	Number of (n+1) X 6 binary arrays with consecutive windows of two bits considered as a binary number nondecreasing in every row and column.
+A202333	Number of (n+1) X 7 binary arrays with consecutive windows of two bits considered as a binary number nondecreasing in every row and column.
+A202334	Number of (n+1) X 8 binary arrays with consecutive windows of two bits considered as a binary number nondecreasing in every row and column.
+A202455	Number of (n+2) X 4 binary arrays with consecutive windows of three bits considered as a binary number nondecreasing in every row and column.
+A202456	Number of (n+2) X 5 binary arrays with consecutive windows of three bits considered as a binary number nondecreasing in every row and column.
+A202457	Number of (n+2) X 6 binary arrays with consecutive windows of three bits considered as a binary number nondecreasing in every row and column.
+A202458	Number of (n+2) X 7 binary arrays with consecutive windows of three bits considered as a binary number nondecreasing in every row and column.
+A202459	Number of (n+2) X 8 binary arrays with consecutive windows of three bits considered as a binary number nondecreasing in every row and column.
+A202460	Number of (n+2) X 9 binary arrays with consecutive windows of three bits considered as a binary number nondecreasing in every row and column.
+A202752	Number of n X 4 nonnegative integer arrays with each row and column increasing from zero by 0 or 1.
+A202753	Number of n X 5 nonnegative integer arrays with each row and column increasing from zero by 0 or 1.
+A202754	Number of n X 6 nonnegative integer arrays with each row and column increasing from zero by 0 or 1.
+A202755	Number of nX7 nonnegative integer arrays with each row and column increasing from zero by 0 or 1.
+A202807	Number of n X 3 nonnegative integer arrays with each row and column increasing from zero by 0, 1 or 2.
+A202808	Number of n X 4 nonnegative integer arrays with each row and column increasing from zero by 0, 1 or 2.
+A202809	Number of nX5 nonnegative integer arrays with each row and column increasing from zero by 0, 1 or 2.
+A202810	Number of nX6 nonnegative integer arrays with each row and column increasing from zero by 0, 1 or 2.
+A202811	Number of nX7 nonnegative integer arrays with each row and column increasing from zero by 0, 1 or 2.
+A202919	Number of n X 3 nonnegative integer arrays with each row and column increasing from zero by 0, 1, 2 or 3.
+A202920	Number of nX4 nonnegative integer arrays with each row and column increasing from zero by 0, 1, 2 or 3.
+A202921	Number of n X 5 nonnegative integer arrays with each row and column increasing from zero by 0, 1, 2 or 3.
+A202922	Number of nX6 nonnegative integer arrays with each row and column increasing from zero by 0, 1, 2 or 3.
+A202923	Number of nX7 nonnegative integer arrays with each row and column increasing from zero by 0, 1, 2 or 3.
+A202933	Number of (n+3) X 5 binary arrays with consecutive windows of four bits considered as a binary number nondecreasing in every row and column.
+A202934	Number of (n+3) X 6 binary arrays with consecutive windows of four bits considered as a binary number nondecreasing in every row and column.
+A202935	Number of (n+3) X 7 binary arrays with consecutive windows of four bits considered as a binary number nondecreasing in every row and column.
+A202936	Number of (n+3) X 8 binary arrays with consecutive windows of four bits considered as a binary number nondecreasing in every row and column.
+A202937	Number of (n+3) X 9 binary arrays with consecutive windows of four bits considered as a binary number nondecreasing in every row and column.
+A202938	Number of (n+3)X10 binary arrays with consecutive windows of four bits considered as a binary number nondecreasing in every row and column.
+A203286	Number of arrays of 2n nondecreasing integers in -3..3 with sum zero and equal numbers greater than zero and less than zero.
+A203287	Number of arrays of 2n nondecreasing integers in -4..4 with sum zero and equal numbers greater than zero and less than zero.
+A203288	Number of arrays of 2n nondecreasing integers in -5..5 with sum zero and equal numbers greater than zero and less than zero.
+A203289	Number of arrays of 2n nondecreasing integers in -6..6 with sum zero and equal numbers greater than zero and less than zero.
+A203290	Number of arrays of 2n nondecreasing integers in -7..7 with sum zero and equal numbers greater than zero and less than zero.
+A203292	Number of arrays of 4 nondecreasing integers in -n..n with sum zero and equal numbers greater than zero and less than zero.
+A203293	Number of arrays of 6 nondecreasing integers in -n..n with sum zero and equal numbers greater than zero and less than zero.
+A203294	Number of arrays of 8 nondecreasing integers in -n..n with sum zero and equal numbers greater than zero and less than zero.
+A203295	Number of arrays of 10 nondecreasing integers in -n..n with sum zero and equal numbers greater than zero and less than zero.
+A203296	Number of arrays of 12 nondecreasing integers in -n..n with sum zero and equal numbers greater than zero and less than zero.
+A203297	Number of arrays of 14 nondecreasing integers in -n..n with sum zero and equal numbers greater than zero and less than zero.
+A203446	Number of (n+1) X 3 0..1 arrays with column and row pair sums b(i,j)=a(i,j)+a(i,j-1) and c(i,j)=a(i,j)+a(i-1,j) such that rows of b(i,j) and columns of c(i,j) are lexicographically nondecreasing.
+A203447	Number of (n+1)X4 0..1 arrays with column and row pair sums b(i,j)=a(i,j)+a(i,j-1) and c(i,j)=a(i,j)+a(i-1,j) such that rows of b(i,j) and columns of c(i,j) are lexicographically nondecreasing.
+A203448	Number of (n+1)X5 0..1 arrays with column and row pair sums b(i,j)=a(i,j)+a(i,j-1) and c(i,j)=a(i,j)+a(i-1,j) such that rows of b(i,j) and columns of c(i,j) are lexicographically nondecreasing.
+A203449	Number of (n+1)X6 0..1 arrays with column and row pair sums b(i,j)=a(i,j)+a(i,j-1) and c(i,j)=a(i,j)+a(i-1,j) such that rows of b(i,j) and columns of c(i,j) are lexicographically nondecreasing.
+A203657	Number of (n+1)X2 0..7 arrays with column and row pair sums b(i,j)=a(i,j)+a(i,j-1) and c(i,j)=a(i,j)+a(i-1,j) such that rows of b(i,j) and columns of c(i,j) are lexicographically nondecreasing.
+A203665	Number of (n+1)X2 0..6 arrays with column and row pair sums b(i,j)=a(i,j)+a(i,j-1) and c(i,j)=a(i,j)+a(i-1,j) nondecreasing in column and row directions, respectively.
+A203710	Number of (n+1)X2 0..5 arrays with column and row pair sums b(i,j)=a(i,j)+a(i,j-1) and c(i,j)=a(i,j)+a(i-1,j) such that rows of b(i,j) and columns of c(i,j) are lexicographically nondecreasing.
+A203721	Number of (n+1) X 2 0..2 arrays with column and row pair sums b(i,j)=a(i,j)+a(i,j-1) and c(i,j)=a(i,j)+a(i-1,j) nondecreasing in column and row directions, respectively.
+A203722	Number of (n+1)X3 0..2 arrays with column and row pair sums b(i,j)=a(i,j)+a(i,j-1) and c(i,j)=a(i,j)+a(i-1,j) nondecreasing in column and row directions, respectively.
+A203723	Number of (n+1) X 4 0..2 arrays with column and row pair sums b(i,j)=a(i,j)+a(i,j-1) and c(i,j)=a(i,j)+a(i-1,j) nondecreasing in column and row directions, respectively.
+A203724	Number of (n+1)X5 0..2 arrays with column and row pair sums b(i,j)=a(i,j)+a(i,j-1) and c(i,j)=a(i,j)+a(i-1,j) nondecreasing in column and row directions, respectively.
+A203725	Number of (n+1)X6 0..2 arrays with column and row pair sums b(i,j)=a(i,j)+a(i,j-1) and c(i,j)=a(i,j)+a(i-1,j) nondecreasing in column and row directions, respectively.
+A203726	Number of (n+1)X7 0..2 arrays with column and row pair sums b(i,j)=a(i,j)+a(i,j-1) and c(i,j)=a(i,j)+a(i-1,j) nondecreasing in column and row directions, respectively.
+A203727	Number of (n+1)X8 0..2 arrays with column and row pair sums b(i,j)=a(i,j)+a(i,j-1) and c(i,j)=a(i,j)+a(i-1,j) nondecreasing in column and row directions, respectively.
+A203734	Number of (n+1)X2 0..3 arrays with column and row pair sums b(i,j)=a(i,j)+a(i,j-1) and c(i,j)=a(i,j)+a(i-1,j) nondecreasing in column and row directions, respectively.
+A203735	Number of (n+1)X3 0..3 arrays with column and row pair sums b(i,j)=a(i,j)+a(i,j-1) and c(i,j)=a(i,j)+a(i-1,j) nondecreasing in column and row directions, respectively.
+A203736	Number of (n+1)X4 0..3 arrays with column and row pair sums b(i,j)=a(i,j)+a(i,j-1) and c(i,j)=a(i,j)+a(i-1,j) nondecreasing in column and row directions, respectively.
+A203737	Number of (n+1)X5 0..3 arrays with column and row pair sums b(i,j)=a(i,j)+a(i,j-1) and c(i,j)=a(i,j)+a(i-1,j) nondecreasing in column and row directions, respectively.
+A203738	Number of (n+1)X6 0..3 arrays with column and row pair sums b(i,j)=a(i,j)+a(i,j-1) and c(i,j)=a(i,j)+a(i-1,j) nondecreasing in column and row directions, respectively.
+A203739	Number of (n+1)X7 0..3 arrays with column and row pair sums b(i,j)=a(i,j)+a(i,j-1) and c(i,j)=a(i,j)+a(i-1,j) nondecreasing in column and row directions, respectively.
+A203780	Number of (n+1) X 2 0..3 arrays with column and row pair sums b(i,j)=a(i,j)+a(i,j-1) and c(i,j)=a(i,j)+a(i-1,j) such that rows of b(i,j) and columns of c(i,j) are lexicographically nondecreasing.
+A203781	Number of (n+1)X3 0..3 arrays with column and row pair sums b(i,j)=a(i,j)+a(i,j-1) and c(i,j)=a(i,j)+a(i-1,j) such that rows of b(i,j) and columns of c(i,j) are lexicographically nondecreasing.
+A203863	Number of (n+1)X2 0..4 arrays with column and row pair sums b(i,j)=a(i,j)+a(i,j-1) and c(i,j)=a(i,j)+a(i-1,j) nondecreasing in column and row directions, respectively.
+A203864	Number of (n+1) X 3 0..4 arrays with column and row pair sums b(i,j) = a(i,j)+a(i,j-1) and c(i,j) = a(i,j)+a(i-1,j) nondecreasing in column and row directions, respectively.
+A203865	Number of (n+1) X 4 0..4 arrays with column and row pair sums b(i,j)=a(i,j)+a(i,j-1) and c(i,j)=a(i,j)+a(i-1,j) nondecreasing in column and row directions, respectively.
+A203889	Number of (n+1)X2 0..4 arrays with column and row pair sums b(i,j)=a(i,j)+a(i,j-1) and c(i,j)=a(i,j)+a(i-1,j) such that rows of b(i,j) and columns of c(i,j) are lexicographically nondecreasing.
+A203890	Number of (n+1)X3 0..4 arrays with column and row pair sums b(i,j)=a(i,j)+a(i,j-1) and c(i,j)=a(i,j)+a(i-1,j) such that rows of b(i,j) and columns of c(i,j) are lexicographically nondecreasing.
+A203909	Number of (n+1)X2 0..6 arrays with column and row pair sums b(i,j)=a(i,j)+a(i,j-1) and c(i,j)=a(i,j)+a(i-1,j) such that rows of b(i,j) and columns of c(i,j) are lexicographically nondecreasing.
+A203937	Number of (n+1) X 2 0..5 arrays with column and row pair sums b(i,j)=a(i,j)+a(i,j-1) and c(i,j)=a(i,j)+a(i-1,j) nondecreasing in column and row directions, respectively.
+A203938	Number of (n+1)X3 0..5 arrays with column and row pair sums b(i,j)=a(i,j)+a(i,j-1) and c(i,j)=a(i,j)+a(i-1,j) nondecreasing in column and row directions, respectively.
+A203958	Number of (n+1) X 2 0..2 arrays with column and row pair sums b(i,j)=a(i,j)+a(i,j-1) and c(i,j)=a(i,j)+a(i-1,j) such that rows of b(i,j) and columns of c(i,j) are lexicographically nondecreasing.
+A203959	Number of (n+1)X3 0..2 arrays with column and row pair sums b(i,j)=a(i,j)+a(i,j-1) and c(i,j)=a(i,j)+a(i-1,j) such that rows of b(i,j) and columns of c(i,j) are lexicographically nondecreasing.
+A203960	Number of (n+1)X4 0..2 arrays with column and row pair sums b(i,j)=a(i,j)+a(i,j-1) and c(i,j)=a(i,j)+a(i-1,j) such that rows of b(i,j) and columns of c(i,j) are lexicographically nondecreasing.
+A204332	Number of (n+1)X2 0..7 arrays with column and row pair sums b(i,j)=a(i,j)+a(i,j-1) and c(i,j)=a(i,j)+a(i-1,j) nondecreasing in column and row directions, respectively.
+A204644	Number of (n+1) X 2 0..1 arrays with column and row pair sums b(i,j)=a(i,j)+a(i,j-1) and c(i,j)=a(i,j)+a(i-1,j) nondecreasing in column and row directions, respectively.
+A204645	Number of (n+1) X 3 0..1 arrays with column and row pair sums b(i,j)=a(i,j)+a(i,j-1) and c(i,j)=a(i,j)+a(i-1,j) nondecreasing in column and row directions, respectively.
+A204646	Number of (n+1) X 4 0..1 arrays with column and row pair sums b(i,j)=a(i,j)+a(i,j-1) and c(i,j)=a(i,j)+a(i-1,j) nondecreasing in column and row directions, respectively.
+A204647	Number of (n+1) X 5 0..1 arrays with column and row pair sums b(i,j)=a(i,j)+a(i,j-1) and c(i,j)=a(i,j)+a(i-1,j) nondecreasing in column and row directions, respectively.
+A204648	Number of (n+1) X 6 0..1 arrays with column and row pair sums b(i,j)=a(i,j)+a(i,j-1) and c(i,j)=a(i,j)+a(i-1,j) nondecreasing in column and row directions, respectively.
+A204649	Number of (n+1) X 7 0..1 arrays with column and row pair sums b(i,j)=a(i,j)+a(i,j-1) and c(i,j)=a(i,j)+a(i-1,j) nondecreasing in column and row directions, respectively.
+A204650	Number of (n+1) X 8 0..1 arrays with column and row pair sums b(i,j)=a(i,j)+a(i,j-1) and c(i,j)=a(i,j)+a(i-1,j) nondecreasing in column and row directions, respectively.
+A212532	Number of nondecreasing sequences of n 1..4 integers with every element dividing the sequence sum.
+A212533	Number of nondecreasing sequences of n 1..5 integers with every element dividing the sequence sum.
+A212534	Number of nondecreasing sequences of n 1..6 integers with every element dividing the sequence sum.
+A212537	Number of nondecreasing sequences of 4 1..n integers with every element dividing the sequence sum.
+A212864	Number of nondecreasing sequences of n 1..4 integers with no element dividing the sequence sum.
+A212865	Number of nondecreasing sequences of n 1..5 integers with no element dividing the sequence sum.
+A212866	Number of nondecreasing sequences of n 1..6 integers with no element dividing the sequence sum.
+A214907	Number of 3 X 3 X 3 triangular 0..n arrays with every horizontal row nondecreasing and having the same average value.
+A214908	Number of 4X4X4 triangular 0..n arrays with every horizontal row nondecreasing and having the same average value.
+A215183	Number of 3 X 3 X 3 triangular 0..n arrays with every horizontal row nondecreasing, first elements of rows nonincreasing, last elements of rows nondecreasing, and every row having the same average value.
+A215184	Number of 4 X 4 X 4 triangular 0..n arrays with every horizontal row nondecreasing, first elements of rows nonincreasing, last elements of rows nondecreasing, and every row having the same average value.
+A222098	Number of n X 2 0..5 arrays with entries increasing mod 6 by 0, 1, 2 or 3 rightwards and downwards, starting with upper left zero.
+A222099	Number of n X 3 0..5 arrays with entries increasing mod 6 by 0, 1, 2 or 3 rightwards and downwards, starting with upper left zero.
+A222100	Number of nX4 0..5 arrays with entries increasing mod 6 by 0, 1, 2 or 3 rightwards and downwards, starting with upper left zero.
+A222138	Number of nX2 0..4 arrays with no entry increasing mod 5 by 4 rightwards or downwards, starting with upper left zero.
+A222139	Number of n X 3 0..4 arrays with no entry increasing mod 5 by 4 rightwards or downwards, starting with upper left zero.
+A222140	Number of n X 4 0..4 arrays with no entry increasing mod 5 by 4 rightwards or downwards, starting with upper left zero.
+A222141	Number of nX5 0..4 arrays with no entry increasing mod 5 by 4 rightwards or downwards, starting with upper left zero.
+A222142	Number of nX6 0..4 arrays with no entry increasing mod 5 by 4 rightwards or downwards, starting with upper left zero.
+A222166	Number of nX5 0..4 arrays with entries increasing mod 5 by 0, 1 or 2 rightwards and downwards, starting with upper left zero.
+A222167	Number of nX6 0..4 arrays with entries increasing mod 5 by 0, 1 or 2 rightwards and downwards, starting with upper left zero.
+A222276	Number of n X 3 0..5 arrays with no entry increasing mod 6 by 5 rightwards or downwards, starting with upper left zero.
+A222277	Number of n X 4 0..5 arrays with no entry increasing mod 6 by 5 rightwards or downwards, starting with upper left zero.
+A222278	Number of nX5 0..5 arrays with no entry increasing mod 6 by 5 rightwards or downwards, starting with upper left zero.
+A222279	Number of nX6 0..5 arrays with no entry increasing mod 6 by 5 rightwards or downwards, starting with upper left zero.
+A222335	Number of nX2 0..6 arrays with no entry increasing mod 7 by 6 rightwards or downwards, starting with upper left zero.
+A222336	Number of n X 3 0..6 arrays with no entry increasing mod 7 by 6 rightwards or downwards, starting with upper left zero.
+A222337	Number of n X 4 0..6 arrays with no entry increasing mod 7 by 6 rightwards or downwards, starting with upper left zero.
+A222338	Number of nX5 0..6 arrays with no entry increasing mod 7 by 6 rightwards or downwards, starting with upper left zero.
+A222439	Number of n X 3 0..3 arrays with entries increasing mod 4 by 0, 1 or 2 rightwards and downwards, starting with upper left zero.
+A222440	Number of n X 4 0..3 arrays with entries increasing mod 4 by 0, 1 or 2 rightwards and downwards, starting with upper left zero.
+A222441	Number of nX5 0..3 arrays with entries increasing mod 4 by 0, 1 or 2 rightwards and downwards, starting with upper left zero.
+A222442	Number of n X 6 0..3 arrays with entries increasing mod 4 by 0, 1 or 2 rightwards and downwards, starting with upper left zero.
+A222443	Number of nX7 0..3 arrays with entries increasing mod 4 by 0, 1 or 2 rightwards and downwards, starting with upper left zero.
+A222459	Number of n X 3 0..7 arrays with no entry increasing mod 8 by 7 rightwards or downwards, starting with upper left zero.
+A222460	Number of n X 4 0..7 arrays with no entry increasing mod 8 by 7 rightwards or downwards, starting with upper left zero.
+A222461	Number of nX5 0..7 arrays with no entry increasing mod 8 by 7 rightwards or downwards, starting with upper left zero.
+A222993	Number of n X 2 0..2 arrays with successive rows and columns fitting to straight lines with nondecreasing slope, with a single point array taken as having zero slope.
+A223069	Number of n X 2 0..3 arrays with successive rows and columns fitting to straight lines with nondecreasing slope, with a single point array taken as having zero slope.
+A223764	Number of n X 2 0..1 arrays with rows, columns and antidiagonals unimodal and diagonals nondecreasing.
+A223765	Number of n X 3 0..1 arrays with rows, columns and antidiagonals unimodal and diagonals nondecreasing.
+A223766	Number of n X 4 0..1 arrays with rows, columns and antidiagonals unimodal and diagonals nondecreasing.
+A223767	Number of nX5 0..1 arrays with rows, columns and antidiagonals unimodal and diagonals nondecreasing.
+A223768	Number of nX6 0..1 arrays with rows, columns and antidiagonals unimodal and diagonals nondecreasing.
+A223769	Number of nX7 0..1 arrays with rows, columns and antidiagonals unimodal and diagonals nondecreasing.
+A223772	Number of n X 3 0..1 arrays with rows and columns unimodal and antidiagonals nondecreasing.
+A223773	Number of n X 4 0..1 arrays with rows and columns unimodal and antidiagonals nondecreasing.
+A223774	Number of n X 5 0..1 arrays with rows and columns unimodal and antidiagonals nondecreasing.
+A223775	Number of n X 6 0..1 arrays with rows and columns unimodal and antidiagonals nondecreasing.
+A223776	Number of nX7 0..1 arrays with rows and columns unimodal and antidiagonals nondecreasing.
+A223833	Number of n X 3 0..1 arrays with rows, diagonals and antidiagonals unimodal and columns nondecreasing.
+A223834	Number of n X 4 0..1 arrays with rows, diagonals and antidiagonals unimodal and columns nondecreasing.
+A223835	Number of n X 5 0..1 arrays with rows, diagonals and antidiagonals unimodal and columns nondecreasing.
+A223836	Number of n X 6 0..1 arrays with rows, diagonals and antidiagonals unimodal and columns nondecreasing.
+A223837	Number of n X 7 0..1 arrays with rows, diagonals and antidiagonals unimodal and columns nondecreasing.
+A223839	Number of 3 X n 0..1 arrays with rows, diagonals and antidiagonals unimodal and columns nondecreasing.
+A223840	Number of 4 X n 0..1 arrays with rows, diagonals and antidiagonals unimodal and columns nondecreasing.
+A223841	Number of 5 X n 0..1 arrays with rows, diagonals and antidiagonals unimodal and columns nondecreasing.
+A223842	Number of 6 X n 0..1 arrays with rows, diagonals and antidiagonals unimodal and columns nondecreasing.
+A223843	Number of 7 X n 0..1 arrays with rows, diagonals and antidiagonals unimodal and columns nondecreasing.
+A223859	Number of n X 3 0..3 arrays with rows and antidiagonals unimodal and columns nondecreasing.
+A223860	Number of n X 4 0..3 arrays with rows and antidiagonals unimodal and columns nondecreasing.
+A223861	Number of nX5 0..3 arrays with rows and antidiagonals unimodal and columns nondecreasing.
+A223862	Number of nX6 0..3 arrays with rows and antidiagonals unimodal and columns nondecreasing.
+A223863	Number of nX7 0..3 arrays with rows and antidiagonals unimodal and columns nondecreasing.
+A223865	Number of 2Xn 0..3 arrays with rows and antidiagonals unimodal and columns nondecreasing.
+A223866	Number of 3Xn 0..3 arrays with rows and antidiagonals unimodal and columns nondecreasing.
+A223867	Number of 4Xn 0..3 arrays with rows and antidiagonals unimodal and columns nondecreasing.
+A223868	Number of 5Xn 0..3 arrays with rows and antidiagonals unimodal and columns nondecreasing.
+A223869	Number of 6Xn 0..3 arrays with rows and antidiagonals unimodal and columns nondecreasing.
+A223870	Number of 7Xn 0..3 arrays with rows and antidiagonals unimodal and columns nondecreasing.
+A223913	Number of n X 3 0..2 arrays with rows and antidiagonals unimodal and columns nondecreasing.
+A223914	Number of n X 4 0..2 arrays with rows and antidiagonals unimodal and columns nondecreasing.
+A223915	Number of nX5 0..2 arrays with rows and antidiagonals unimodal and columns nondecreasing.
+A223916	Number of nX6 0..2 arrays with rows and antidiagonals unimodal and columns nondecreasing.
+A223917	Number of nX7 0..2 arrays with rows and antidiagonals unimodal and columns nondecreasing.
+A223919	Number of 2 X n 0..2 arrays with rows and antidiagonals unimodal and columns nondecreasing.
+A223920	Number of 3Xn 0..2 arrays with rows and antidiagonals unimodal and columns nondecreasing.
+A223921	Number of 4Xn 0..2 arrays with rows and antidiagonals unimodal and columns nondecreasing.
+A223922	Number of 5Xn 0..2 arrays with rows and antidiagonals unimodal and columns nondecreasing.
+A223923	Number of 6Xn 0..2 arrays with rows and antidiagonals unimodal and columns nondecreasing.
+A223927	Number of n X 2 0..2 arrays with rows, columns and antidiagonals unimodal and diagonals nondecreasing.
+A223928	Number of n X 3 0..2 arrays with rows, columns and antidiagonals unimodal and diagonals nondecreasing.
+A223929	Number of nX4 0..2 arrays with rows, columns and antidiagonals unimodal and diagonals nondecreasing.
+A223930	Number of nX5 0..2 arrays with rows, columns and antidiagonals unimodal and diagonals nondecreasing.
+A223931	Number of nX6 0..2 arrays with rows, columns and antidiagonals unimodal and diagonals nondecreasing.
+A223944	Number of n X 3 0..1 arrays with diagonals and antidiagonals unimodal and rows nondecreasing.
+A223945	Number of n X 4 0..1 arrays with diagonals and antidiagonals unimodal and rows nondecreasing.
+A223946	Number of nX5 0..1 arrays with diagonals and antidiagonals unimodal and rows nondecreasing.
+A223947	Number of nX6 0..1 arrays with diagonals and antidiagonals unimodal and rows nondecreasing.
+A223948	Number of n X 7 0..1 arrays with diagonals and antidiagonals unimodal and rows nondecreasing.
+A223950	Number of 3 X n 0..1 arrays with diagonals and antidiagonals unimodal and rows nondecreasing.
+A223951	Number of 4 X n 0..1 arrays with diagonals and antidiagonals unimodal and rows nondecreasing.
+A223952	Number of 5 X n 0..1 arrays with diagonals and antidiagonals unimodal and rows nondecreasing.
+A223953	Number of 6 X n 0..1 arrays with diagonals and antidiagonals unimodal and rows nondecreasing.
+A223954	Number of 7 X n 0..1 arrays with diagonals and antidiagonals unimodal and rows nondecreasing.
+A223956	Number of nX3 0..3 arrays with antidiagonals unimodal and rows and diagonals nondecreasing.
+A223957	Number of nX4 0..3 arrays with antidiagonals unimodal and rows and diagonals nondecreasing.
+A223962	Number of 2 X n 0..3 arrays with antidiagonals unimodal and rows and diagonals nondecreasing.
+A223963	Number of 3 X n 0..3 arrays with antidiagonals unimodal and rows and diagonals nondecreasing.
+A223964	Number of 4Xn 0..3 arrays with antidiagonals unimodal and rows and diagonals nondecreasing.
+A223965	Number of 5 X n 0..3 arrays with antidiagonals unimodal and rows and diagonals nondecreasing.
+A223966	Number of 6Xn 0..3 arrays with antidiagonals unimodal and rows and diagonals nondecreasing.
+A223967	Number of 7Xn 0..3 arrays with antidiagonals unimodal and rows and diagonals nondecreasing.
+A223982	Number of n X 3 0..3 arrays with rows unimodal and columns nondecreasing.
+A223983	Number of nX4 0..3 arrays with rows unimodal and columns nondecreasing.
+A223984	Number of nX5 0..3 arrays with rows unimodal and columns nondecreasing.
+A223985	Number of nX6 0..3 arrays with rows unimodal and columns nondecreasing.
+A223986	Number of nX7 0..3 arrays with rows unimodal and columns nondecreasing.
+A223988	Number of 3Xn 0..3 arrays with rows unimodal and columns nondecreasing.
+A223989	Number of 4Xn 0..3 arrays with rows unimodal and columns nondecreasing.
+A223994	Number of nX3 0..2 arrays with antidiagonals unimodal and rows and diagonals nondecreasing.
+A223995	Number of nX4 0..2 arrays with antidiagonals unimodal and rows and diagonals nondecreasing.
+A223996	Number of nX5 0..2 arrays with antidiagonals unimodal and rows and diagonals nondecreasing.
+A223997	Number of nX6 0..2 arrays with antidiagonals unimodal and rows and diagonals nondecreasing.
+A224000	Number of 2 X n 0..2 arrays with antidiagonals unimodal and rows and diagonals nondecreasing.
+A224001	Number of 3 X n 0..2 arrays with antidiagonals unimodal and rows and diagonals nondecreasing.
+A224002	Number of 4 X n 0..2 arrays with antidiagonals unimodal and rows and diagonals nondecreasing.
+A224003	Number of 5Xn 0..2 arrays with antidiagonals unimodal and rows and diagonals nondecreasing.
+A224004	Number of 6 X n 0..2 arrays with antidiagonals unimodal and rows and diagonals nondecreasing.
+A224005	Number of 7 X n 0..2 arrays with antidiagonals unimodal and rows and diagonals nondecreasing.
+A224007	Number of n X 3 0..2 arrays with rows nondecreasing and antidiagonals unimodal.
+A224008	Number of n X 4 0..2 arrays with rows nondecreasing and antidiagonals unimodal.
+A224009	Number of n X 5 0..2 arrays with rows nondecreasing and antidiagonals unimodal.
+A224010	Number of n X 6 0..2 arrays with rows nondecreasing and antidiagonals unimodal.
+A224011	Number of n X 7 0..2 arrays with rows nondecreasing and antidiagonals unimodal.
+A224013	Number of 3 X n 0..2 arrays with rows nondecreasing and antidiagonals unimodal.
+A224014	Number of 4 X n 0..2 arrays with rows nondecreasing and antidiagonals unimodal.
+A224015	Number of 5 X n 0..2 arrays with rows nondecreasing and antidiagonals unimodal.
+A224016	Number of 6Xn 0..2 arrays with rows nondecreasing and antidiagonals unimodal.
+A224017	Number of 7Xn 0..2 arrays with rows nondecreasing and antidiagonals unimodal.
+A224019	Number of n X 3 0..3 arrays with rows nondecreasing and antidiagonals unimodal.
+A224020	Number of nX4 0..3 arrays with rows nondecreasing and antidiagonals unimodal.
+A224021	Number of nX5 0..3 arrays with rows nondecreasing and antidiagonals unimodal.
+A224022	Number of nX6 0..3 arrays with rows nondecreasing and antidiagonals unimodal.
+A224023	Number of nX7 0..3 arrays with rows nondecreasing and antidiagonals unimodal.
+A224025	Number of 3 X n 0..3 arrays with rows nondecreasing and antidiagonals unimodal.
+A224026	Number of 4Xn 0..3 arrays with rows nondecreasing and antidiagonals unimodal.
+A224027	Number of 5Xn 0..3 arrays with rows nondecreasing and antidiagonals unimodal.
+A224028	Number of 6Xn 0..3 arrays with rows nondecreasing and antidiagonals unimodal.
+A224029	Number of 7Xn 0..3 arrays with rows nondecreasing and antidiagonals unimodal.
+A224033	Number of n X 3 0..1 arrays with antidiagonals unimodal and rows and diagonals nondecreasing.
+A224034	Number of nX4 0..1 arrays with antidiagonals unimodal and rows and diagonals nondecreasing.
+A224035	Number of n X 5 0..1 arrays with antidiagonals unimodal and rows and diagonals nondecreasing.
+A224036	Number of nX6 0..1 arrays with antidiagonals unimodal and rows and diagonals nondecreasing.
+A224037	Number of nX7 0..1 arrays with antidiagonals unimodal and rows and diagonals nondecreasing.
+A224039	Number of 3 X n 0..1 arrays with antidiagonals unimodal and rows and diagonals nondecreasing.
+A224040	Number of 4 X n 0..1 arrays with antidiagonals unimodal and rows and diagonals nondecreasing.
+A224041	Number of 5 X n 0..1 arrays with antidiagonals unimodal and rows and diagonals nondecreasing.
+A224042	Number of 6 X n 0..1 arrays with antidiagonals unimodal and rows and diagonals nondecreasing.
+A224043	Number of 7 X n 0..1 arrays with antidiagonals unimodal and rows and diagonals nondecreasing.
+A224045	Number of nX3 0..3 arrays with rows and columns unimodal and antidiagonals nondecreasing.
+A224046	Number of n X 4 0..3 arrays with rows and columns unimodal and antidiagonals nondecreasing.
+A224052	Number of nX3 0..2 arrays with rows and columns unimodal and antidiagonals nondecreasing.
+A224053	Number of n X 4 0..2 arrays with rows and columns unimodal and antidiagonals nondecreasing.
+A224054	Number of nX5 0..2 arrays with rows and columns unimodal and antidiagonals nondecreasing.
+A224055	Number of nX6 0..2 arrays with rows and columns unimodal and antidiagonals nondecreasing.
+A224058	Number of nX2 0..3 arrays with rows, columns and antidiagonals unimodal and diagonals nondecreasing.
+A224059	Number of nX3 0..3 arrays with rows, columns and antidiagonals unimodal and diagonals nondecreasing.
+A224060	Number of nX4 0..3 arrays with rows, columns and antidiagonals unimodal and diagonals nondecreasing.
+A224128	Number of n X 3 0..1 arrays with rows nondecreasing and antidiagonals unimodal.
+A224129	Number of n X 4 0..1 arrays with rows nondecreasing and antidiagonals unimodal.
+A224130	Number of n X 5 0..1 arrays with rows nondecreasing and antidiagonals unimodal.
+A224131	Number of n X 6 0..1 arrays with rows nondecreasing and antidiagonals unimodal.
+A224132	Number of n X 7 0..1 arrays with rows nondecreasing and antidiagonals unimodal.
+A224134	Number of 3 X n 0..1 arrays with rows nondecreasing and antidiagonals unimodal.
+A224135	Number of 4 X n 0..1 arrays with rows nondecreasing and antidiagonals unimodal.
+A224136	Number of 5 X n 0..1 arrays with rows nondecreasing and antidiagonals unimodal.
+A224137	Number of 6 X n 0..1 arrays with rows nondecreasing and antidiagonals unimodal.
+A224138	Number of 7 X n 0..1 arrays with rows nondecreasing and antidiagonals unimodal.
+A224141	Number of n X 3 0..1 arrays with rows and antidiagonals unimodal and columns nondecreasing.
+A224142	Number of n X 4 0..1 arrays with rows and antidiagonals unimodal and columns nondecreasing.
+A224143	Number of n X 5 0..1 arrays with rows and antidiagonals unimodal and columns nondecreasing.
+A224144	Number of n X 6 0..1 arrays with rows and antidiagonals unimodal and columns nondecreasing.
+A224145	Number of n X 7 0..1 arrays with rows and antidiagonals unimodal and columns nondecreasing.
+A224147	Number of 3 X n 0..1 arrays with rows and antidiagonals unimodal and columns nondecreasing.
+A224148	Number of 4 X n 0..1 arrays with rows and antidiagonals unimodal and columns nondecreasing.
+A224149	Number of 5 X n 0..1 arrays with rows and antidiagonals unimodal and columns nondecreasing.
+A224150	Number of 6 X n 0..1 arrays with rows and antidiagonals unimodal and columns nondecreasing.
+A224151	Number of 7Xn 0..1 arrays with rows and antidiagonals unimodal and columns nondecreasing.
+A224153	Number of n X 3 0..1 arrays with diagonals and rows unimodal and antidiagonals nondecreasing.
+A224154	Number of nX4 0..1 arrays with diagonals and rows unimodal and antidiagonals nondecreasing.
+A224155	Number of nX5 0..1 arrays with diagonals and rows unimodal and antidiagonals nondecreasing.
+A224156	Number of nX6 0..1 arrays with diagonals and rows unimodal and antidiagonals nondecreasing.
+A224157	Number of nX7 0..1 arrays with diagonals and rows unimodal and antidiagonals nondecreasing.
+A224159	Number of 3 X n 0..1 arrays with diagonals and rows unimodal and antidiagonals nondecreasing.
+A224160	Number of 4 X n 0..1 arrays with diagonals and rows unimodal and antidiagonals nondecreasing.
+A224161	Number of 5Xn 0..1 arrays with diagonals and rows unimodal and antidiagonals nondecreasing.
+A224162	Number of 6Xn 0..1 arrays with diagonals and rows unimodal and antidiagonals nondecreasing.
+A224163	Number of 7Xn 0..1 arrays with diagonals and rows unimodal and antidiagonals nondecreasing.
+A224168	Number of n X 3 0..3 arrays with rows, diagonals and antidiagonals unimodal and columns nondecreasing.
+A224169	Number of n X 4 0..3 arrays with rows, diagonals and antidiagonals unimodal and columns nondecreasing.
+A224170	Number of n X 5 0..3 arrays with rows, diagonals and antidiagonals unimodal and columns nondecreasing.
+A224171	Number of n X 6 0..3 arrays with rows, diagonals and antidiagonals unimodal and columns nondecreasing.
+A224172	Number of n X 7 0..3 arrays with rows, diagonals and antidiagonals unimodal and columns nondecreasing.
+A224174	Number of 3 X n 0..3 arrays with rows, diagonals and antidiagonals unimodal and columns nondecreasing.
+A224175	Number of 4 X n 0..3 arrays with rows, diagonals and antidiagonals unimodal and columns nondecreasing.
+A224185	Number of n X 3 0..2 arrays with rows unimodal and columns nondecreasing.
+A224186	Number of n X 4 0..2 arrays with rows unimodal and columns nondecreasing.
+A224187	Number of nX5 0..2 arrays with rows unimodal and columns nondecreasing.
+A224188	Number of n X 6 0..2 arrays with rows unimodal and columns nondecreasing.
+A224189	Number of nX7 0..2 arrays with rows unimodal and columns nondecreasing.
+A224191	Number of 4Xn 0..2 arrays with rows unimodal and columns nondecreasing.
+A224192	Number of 5Xn 0..2 arrays with rows unimodal and columns nondecreasing.
+A224193	Number of 6Xn 0..2 arrays with rows unimodal and columns nondecreasing.
+A224199	Number of nX3 0..3 arrays with rows unimodal and antidiagonals nondecreasing.
+A224200	Number of nX4 0..3 arrays with rows unimodal and antidiagonals nondecreasing.
+A224201	Number of nX5 0..3 arrays with rows unimodal and antidiagonals nondecreasing.
+A224202	Number of nX6 0..3 arrays with rows unimodal and antidiagonals nondecreasing.
+A224205	Number of 3Xn 0..3 arrays with rows unimodal and antidiagonals nondecreasing.
+A224206	Number of 4Xn 0..3 arrays with rows unimodal and antidiagonals nondecreasing.
+A224257	Number of n X 3 0..2 arrays with rows, diagonals and antidiagonals unimodal and columns nondecreasing.
+A224258	Number of n X 4 0..2 arrays with rows, diagonals and antidiagonals unimodal and columns nondecreasing.
+A224259	Number of n X 5 0..2 arrays with rows, diagonals and antidiagonals unimodal and columns nondecreasing.
+A224260	Number of n X 6 0..2 arrays with rows, diagonals and antidiagonals unimodal and columns nondecreasing.
+A224261	Number of n X 7 0..2 arrays with rows, diagonals and antidiagonals unimodal and columns nondecreasing.
+A224263	Number of 3 X n 0..2 arrays with rows, diagonals and antidiagonals unimodal and columns nondecreasing.
+A224264	Number of 4 X n 0..2 arrays with rows, diagonals and antidiagonals unimodal and columns nondecreasing.
+A224265	Number of 5 X n 0..2 arrays with rows, diagonals and antidiagonals unimodal and columns nondecreasing.
+A224266	Number of 6 X n 0..2 arrays with rows, diagonals and antidiagonals unimodal and columns nondecreasing.
+A224276	Number of nX3 0..3 arrays with diagonals and rows unimodal and antidiagonals nondecreasing.
+A224282	Number of 3 X n 0..3 arrays with diagonals and rows unimodal and antidiagonals nondecreasing.
+A224283	Number of 4Xn 0..3 arrays with diagonals and rows unimodal and antidiagonals nondecreasing.
+A224305	Number of n X 3 0..2 arrays with diagonals and rows unimodal and antidiagonals nondecreasing.
+A224306	Number of nX4 0..2 arrays with diagonals and rows unimodal and antidiagonals nondecreasing.
+A224311	Number of 3Xn 0..2 arrays with diagonals and rows unimodal and antidiagonals nondecreasing.
+A224312	Number of 4Xn 0..2 arrays with diagonals and rows unimodal and antidiagonals nondecreasing.
+A224313	Number of 5Xn 0..2 arrays with diagonals and rows unimodal and antidiagonals nondecreasing.
+A224314	Number of 6Xn 0..2 arrays with diagonals and rows unimodal and antidiagonals nondecreasing.
+A224348	Number of nX3 0..2 arrays with diagonals and antidiagonals unimodal and rows nondecreasing.
+A224349	Number of n X 4 0..2 arrays with diagonals and antidiagonals unimodal and rows nondecreasing.
+A224354	Number of 3 X n 0..2 arrays with diagonals and antidiagonals unimodal and rows nondecreasing.
+A224355	Number of 4 X n 0..2 arrays with diagonals and antidiagonals unimodal and rows nondecreasing.
+A224356	Number of 5Xn 0..2 arrays with diagonals and antidiagonals unimodal and rows nondecreasing.
+A224357	Number of 6Xn 0..2 arrays with diagonals and antidiagonals unimodal and rows nondecreasing.
+A224358	Number of 7Xn 0..2 arrays with diagonals and antidiagonals unimodal and rows nondecreasing.
+A224369	Number of n X 3 0..2 arrays with rows unimodal and antidiagonals nondecreasing.
+A224370	Number of n X 4 0..2 arrays with rows unimodal and antidiagonals nondecreasing.
+A224371	Number of nX5 0..2 arrays with rows unimodal and antidiagonals nondecreasing.
+A224372	Number of nX6 0..2 arrays with rows unimodal and antidiagonals nondecreasing.
+A224373	Number of nX7 0..2 arrays with rows unimodal and antidiagonals nondecreasing.
+A224375	Number of 3Xn 0..2 arrays with rows unimodal and antidiagonals nondecreasing.
+A224376	Number of 4 X n 0..2 arrays with rows unimodal and antidiagonals nondecreasing.
+A224377	Number of 5Xn 0..2 arrays with rows unimodal and antidiagonals nondecreasing.
+A224378	Number of 6Xn 0..2 arrays with rows unimodal and antidiagonals nondecreasing.
+A224386	Number of nX3 0..3 arrays with diagonals and antidiagonals unimodal and rows nondecreasing.
+A224392	Number of 3 X n 0..3 arrays with diagonals and antidiagonals unimodal and rows nondecreasing.
+A224393	Number of 4Xn 0..3 arrays with diagonals and antidiagonals unimodal and rows nondecreasing.
+A224394	Number of 5Xn 0..3 arrays with diagonals and antidiagonals unimodal and rows nondecreasing.
+A224395	Number of 6Xn 0..3 arrays with diagonals and antidiagonals unimodal and rows nondecreasing.
+A224404	Number of n X 3 0..1 arrays with rows unimodal and antidiagonals nondecreasing.
+A224405	Number of n X 4 0..1 arrays with rows unimodal and antidiagonals nondecreasing.
+A224406	Number of n X 5 0..1 arrays with rows unimodal and antidiagonals nondecreasing.
+A224407	Number of n X 6 0..1 arrays with rows unimodal and antidiagonals nondecreasing.
+A224408	Number of n X 7 0..1 arrays with rows unimodal and antidiagonals nondecreasing.
+A224410	Number of 3 X n 0..1 arrays with rows unimodal and antidiagonals nondecreasing.

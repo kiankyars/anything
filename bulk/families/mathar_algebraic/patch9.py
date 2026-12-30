@@ -1,0 +1,12 @@
+s=open('writeout.py').read()
+s=s.replace("SKIP=set('''","SKIP=set('''A003435 A051397 A105750 ",1)
+s=s.replace("""        elif st=='FALSE': note.append('exact terms from the g.f. violate it at n = %s'%q['x'][:90])""","""        elif st=='FALSE':
+            m=re.match(r'SHIFT (-?\\d+) \\(n>=(\\d+)\\) (.*)',q['x'])
+            note.append('fails already for the published terms, at n = %s'%(m.group(3) if m else q['x'])[:60])
+            if m: note.append('index shift: it is true, and proved here for all n >= %s, if every coefficient p_k(n) is replaced by p_k(n%+d), i.e. it was written for another offset'%(m.group(2),-int(m.group(1))))
+            if a in FIXED: note.append(FIXED[a])""")
+s=s.replace("if __name__=='__main__':\n","import os\nFIXED=json.load(open('fixed.json')) if os.path.exists('fixed.json') else {}\nif __name__=='__main__':\n",1)
+s=s.replace("rk={'PROVED':0,'FALSE':1,","rk={'PROVED':0,'FALSE':(1 if 'SHIFT' in q['x'] else 1.5),")
+s=s.replace("{0:'PROVED',1:'FALSE'}.get(rk,'OPEN')","{0:'PROVED',1:'FALSE',1.5:'FALSE'}.get(rk,'OPEN')")
+s=s.replace("1:'also examined, FALSE: ',","1:'also examined, FALSE: ',1.5:'also examined, FALSE: ',")
+open('writeout.py','w').write(s)
